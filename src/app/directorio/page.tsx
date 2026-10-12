@@ -46,7 +46,14 @@ const MOCK_CREATORS = allCreators.map((c, i) => ({
   plan: c.plan,
 }))
 
-export default function DirectorioPage() {
+export default async function DirectorioPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ discipline?: string }>
+}) {
+  const { discipline } = await searchParams
+  const initialDiscipline = DISCIPLINES.some((d) => d.id === discipline) ? discipline! : 'all'
+
   const directoryItemList = itemListSchema({
     name: 'Directorio de profesionales verificados en LATAM — Nebbuler',
     description:
@@ -129,6 +136,7 @@ export default function DirectorioPage() {
             name_es: d.name,
             icon: d.icon,
           }))}
+          initialDiscipline={initialDiscipline}
         />
 
         {/* Newsletter */}

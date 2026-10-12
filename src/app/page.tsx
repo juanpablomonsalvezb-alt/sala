@@ -20,7 +20,8 @@ import {
 } from "@/components/home-animations";
 import { featuredCreators as featuredCreatorsData } from "@/data/creators"
 import SubscribeWidget from "@/components/newsletter/SubscribeWidget"
-import { ToolsDropdown, CreatorsDropdown } from "@/components/tools-dropdown"
+import { ToolsDropdown, CreatorsDropdown, ExploreDropdown } from "@/components/tools-dropdown"
+import { getOfficialPosts } from "@/lib/official-content"
 import { HomeAuthActions, HeroAuthButtons } from "@/components/auth-nav-actions"
 import { HumanBadge, DemoProfileLabel } from "@/components/human-badge"
 
@@ -49,7 +50,9 @@ const faqs = [
 
 /* ─── Page (Server Component) ───────────────────────────────────────────── */
 
-export default function Home() {
+export default async function Home() {
+  const officialPosts = await getOfficialPosts(4)
+
   return (
     <div className="min-h-screen bg-white text-[#111]">
 
@@ -69,8 +72,8 @@ export default function Home() {
 
           {/* Nav links */}
           <nav className="hidden md:flex items-center gap-0 flex-1 pl-0">
+            <ExploreDropdown />
             {[
-              { label: "Explorar",        href: "/directorio" },
               { label: "Demo",            href: "/demo" },
             ].map(({ label, href }) => (
               <Link
@@ -89,6 +92,60 @@ export default function Home() {
           <HomeAuthActions />
         </div>
       </header>
+
+      {/* ── PRIMERA PLANA — último contenido de Nebbuler Oficial ─────────── */}
+      {officialPosts.length > 0 && (
+        <section className="border-b border-[#E0E0E0] bg-[#FAFAFA]">
+          <div className="max-w-7xl mx-auto px-6 py-10">
+            <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#C41C1C] mb-5">
+              Nebbuler Oficial · Primera plana
+            </p>
+            <div className="grid md:grid-cols-[1.6fr_1fr] gap-10">
+              {/* Historia principal */}
+              <Link
+                href={`/${officialPosts[0].creatorSlug}/${officialPosts[0].slug}`}
+                className="group"
+              >
+                <h2 className="font-serif font-bold text-[clamp(26px,4vw,44px)] leading-[1.1] tracking-[-0.01em] text-[#111] group-hover:text-[#B31C1C] transition-colors">
+                  {officialPosts[0].title}
+                </h2>
+                {officialPosts[0].excerpt && (
+                  <p className="mt-3 text-[15px] text-[#555] leading-relaxed">
+                    {officialPosts[0].excerpt}
+                  </p>
+                )}
+                <p className="mt-3 text-[11px] text-[#767676] uppercase tracking-[0.08em]">
+                  {officialPosts[0].creatorName}
+                  {officialPosts[0].category && ` · ${officialPosts[0].category}`}
+                  {" · "}
+                  {officialPosts[0].readTimeMinutes} min de lectura
+                </p>
+              </Link>
+
+              {/* Secundarias */}
+              {officialPosts.length > 1 && (
+                <div className="flex flex-col divide-y divide-[#E0E0E0] md:border-l md:border-[#E0E0E0] md:pl-8">
+                  {officialPosts.slice(1).map((post) => (
+                    <Link
+                      key={post.id}
+                      href={`/${post.creatorSlug}/${post.slug}`}
+                      className="group py-4 first:pt-0"
+                    >
+                      <h3 className="font-serif font-bold text-[17px] leading-tight text-[#111] group-hover:text-[#B31C1C] transition-colors">
+                        {post.title}
+                      </h3>
+                      <p className="mt-1.5 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
+                        {post.creatorName}
+                        {post.category && ` · ${post.category}`}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── HERO — portada editorial: primero el lector ─────────────────── */}
       <section className="border-b border-[#E0E0E0]">

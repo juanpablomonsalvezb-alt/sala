@@ -46,6 +46,21 @@ const TOOLS: NavItem[] = [
   },
 ];
 
+// Orden fijo: primero las disciplinas que publica Nebbuler Oficial, luego
+// el resto del directorio. Los ids deben calzar con DISCIPLINES en
+// src/app/directorio/page.tsx (quedan sincronizados a mano por ahora).
+const EXPLORE_LINKS: NavItem[] = [
+  { label: 'Negocios', href: '/directorio?discipline=negocios', desc: 'Estrategia, gestión y mercados' },
+  { label: 'Tecnología', href: '/directorio?discipline=tecnologia', desc: 'Software, producto e innovación' },
+  { label: 'Economía', href: '/directorio?discipline=economia', desc: 'Macroeconomía y política monetaria' },
+  { label: 'Derecho', href: '/directorio?discipline=derecho', desc: 'Legal, tributario y regulatorio' },
+  { label: 'Medicina', href: '/directorio?discipline=medicina', desc: 'Salud y bienestar' },
+  { label: 'Finanzas', href: '/directorio?discipline=finanzas', desc: 'Inversión y finanzas personales' },
+  { label: 'Arquitectura', href: '/directorio?discipline=arquitectura', desc: 'Diseño urbano y construcción' },
+  { label: 'Ingeniería', href: '/directorio?discipline=ingenieria', desc: 'Industria y procesos' },
+  { label: 'Ver todo el directorio →', href: '/directorio', desc: 'Todos los profesionales verificados' },
+];
+
 const CREATOR_LINKS: NavItem[] = [
   {
     label: 'Cómo funciona',
@@ -66,6 +81,10 @@ const CREATOR_LINKS: NavItem[] = [
 
 export function ToolsDropdown() {
   return <NavDropdown label="Herramientas" title="Herramientas gratuitas" items={TOOLS} />;
+}
+
+export function ExploreDropdown() {
+  return <NavDropdown label="Explorar" title="Categorías" items={EXPLORE_LINKS} />;
 }
 
 export function CreatorsDropdown() {

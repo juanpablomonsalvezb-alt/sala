@@ -20,10 +20,11 @@ type DirectorioClientProps = {
     discipline?: string
   }>
   disciplines: Array<{ id: string; name_es: string; icon?: string }>
+  initialDiscipline?: string
 }
 
-export default function DirectorioClient({ creators, disciplines }: DirectorioClientProps) {
-  const [selected, setSelected] = useState('all')
+export default function DirectorioClient({ creators, disciplines, initialDiscipline }: DirectorioClientProps) {
+  const [selected, setSelected] = useState(initialDiscipline ?? 'all')
 
   const filtered =
     selected === 'all'

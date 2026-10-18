@@ -70,7 +70,7 @@ export default function Page() {
             Cómo monetizar tus conocimientos de economía: guía para economistas en LATAM
           </h1>
 
-          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#C41C1C] pl-5">
+          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#FF4F00] pl-5">
             Monetizar tus conocimientos de economía es posible sin necesidad de miles de seguidores, sin canal de YouTube y sin ser una figura pública. El modelo de newsletter de pago permite a economistas, analistas financieros y consultores macroeconómicos cobrar directamente por su análisis, usando solo su expertise y una audiencia pequeña pero calificada. En Latinoamérica existe una demanda real de análisis económico riguroso en español — y muy poca oferta de calidad con precio accesible.
           </p>
 
@@ -93,7 +93,7 @@ export default function Page() {
                 <span className="font-serif text-3xl font-bold text-[#DEDEDE] shrink-0">{m.num}</span>
                 <div>
                   <h3 className="font-sans font-bold text-[#121212] mb-1">{m.titulo}</h3>
-                  <p className="text-xs font-sans text-[#C41C1C] font-bold mb-2">{m.precio}</p>
+                  <p className="text-xs font-sans text-[#FF4F00] font-bold mb-2">{m.precio}</p>
                   <p className="font-sans text-sm text-[#555] leading-relaxed">{m.desc}</p>
                 </div>
               </div>
@@ -103,7 +103,7 @@ export default function Page() {
           <div className="bg-[#F7F7F7] border border-[#DEDEDE] p-6 mb-10 text-center">
             <p className="font-sans text-sm text-[#666] mb-2">La cuenta que cambia la perspectiva:</p>
             <p className="font-serif text-3xl font-bold text-[#121212]">100 suscriptores × $29.990 =</p>
-            <p className="font-serif text-4xl font-bold text-[#C41C1C] mt-1">$2.999.000/mes</p>
+            <p className="font-serif text-4xl font-bold text-[#FF4F00] mt-1">$2.999.000/mes</p>
             <p className="font-sans text-xs text-[#999] mt-2">Recurrente. Sin dejar tu trabajo actual. Sin nuevos clientes.</p>
           </div>
 
@@ -128,7 +128,7 @@ export default function Page() {
               'Anunciar el lanzamiento a tu red profesional existente',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3 font-sans text-sm text-[#333]">
-                <span className="text-[#C41C1C] font-bold">✓</span>
+                <span className="text-[#FF4F00] font-bold">✓</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -141,7 +141,7 @@ export default function Page() {
             </h3>
             <Link
               href="/para-creadores"
-              className="inline-block bg-[#C41C1C] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#A01515] transition-colors"
+              className="inline-block bg-[#FF4F00] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#D43D00] transition-colors"
             >
               Crear mi newsletter en Nebbuler →
             </Link>

@@ -89,7 +89,7 @@ export function WidgetInstaller({ slug, creatorName }: Props) {
           className={`absolute top-3 right-3 px-3 py-1.5 rounded text-[11px] font-sans font-semibold uppercase tracking-[0.06em] transition-all duration-150 ${
             copied
               ? 'bg-green-600 text-white'
-              : 'bg-[#C41C1C] text-white hover:bg-[#a01717]'
+              : 'bg-[#FF4F00] text-white hover:bg-[#a01717]'
           }`}
         >
           {copied ? '✓ Copiado' : 'Copiar'}

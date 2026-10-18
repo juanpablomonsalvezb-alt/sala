@@ -17,6 +17,9 @@ interface CreatePostInput {
   content: string
   isFree: boolean
   publish: boolean
+  postType?: 'post' | 'revista'
+  coverImageUrl?: string | null
+  revistaPdf?: { path: string; name: string; size: number } | null
 }
 
 interface UpdatePostInput extends CreatePostInput {
@@ -50,11 +53,64 @@ async function getCreatorForUser(userId: string) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, error } = await (supabase as any)
     .from('sala_creators')
-    .select('id, name, slug, publication_name, price_clp')
+    .select('id, name, slug, publication_name, price_clp, is_official')
     .eq('user_id', userId)
     .maybeSingle()
   if (error) return null
-  return data as Pick<Creator, 'id' | 'name' | 'slug' | 'publication_name' | 'price_clp'> | null
+  return data as Pick<Creator, 'id' | 'name' | 'slug' | 'publication_name' | 'price_clp' | 'is_official'> | null
+}
+
+// Solo Nebbuler Oficial puede publicar ediciones de la Revista o fijar portada.
+// Se revalida acá, no basta con ocultar el control en el cliente.
+type SanitizedPostMeta = {
+  postType: 'post' | 'revista'
+  coverImageUrl: string | null
+  revistaPdfPath: string | null
+  revistaPdfName: string | null
+  revistaPdfSize: number | null
+}
+
+const EMPTY_REVISTA_PDF = { revistaPdfPath: null, revistaPdfName: null, revistaPdfSize: null }
+
+// El path llega del cliente, así que no se guarda tal cual: tiene que ser un
+// PDF dentro de la carpeta del propio usuario, sin saltos de directorio.
+function isOwnPdfPath(path: string, userId: string): boolean {
+  return (
+    path.startsWith(`${userId}/`) &&
+    path.endsWith('.pdf') &&
+    !path.includes('..') &&
+    path.split('/').length === 2
+  )
+}
+
+function sanitizePostType(
+  creator: { is_official?: boolean },
+  input: {
+    postType?: 'post' | 'revista'
+    coverImageUrl?: string | null
+    revistaPdf?: { path: string; name: string; size: number } | null
+  },
+  userId: string
+): SanitizedPostMeta {
+  if (!creator.is_official) {
+    return { postType: 'post', coverImageUrl: null, ...EMPTY_REVISTA_PDF }
+  }
+  const postType = input.postType === 'revista' ? 'revista' : 'post'
+  const coverImageUrl = input.coverImageUrl?.trim() || null
+
+  // El PDF solo tiene sentido en una edición de la Revista.
+  const pdf = postType === 'revista' ? input.revistaPdf : null
+  if (!pdf?.path || !isOwnPdfPath(pdf.path, userId)) {
+    return { postType, coverImageUrl, ...EMPTY_REVISTA_PDF }
+  }
+
+  return {
+    postType,
+    coverImageUrl,
+    revistaPdfPath: pdf.path,
+    revistaPdfName: (pdf.name || 'edicion.pdf').slice(0, 200),
+    revistaPdfSize: Number.isFinite(pdf.size) && pdf.size > 0 ? Math.round(pdf.size) : null,
+  }
 }
 
 export async function createPost(input: CreatePostInput): Promise<PostResult> {
@@ -74,6 +130,8 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
   const safeHtml = sanitizeHtml(input.content)
   const excerpt = stripHtml(safeHtml).slice(0, 200)
   const uniqueSlug = `${baseSlug}-${Date.now().toString(36)}`
+  const { postType, coverImageUrl, revistaPdfPath, revistaPdfName, revistaPdfSize } =
+    sanitizePostType(creator, input, user.id)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const supabaseAny = supabase as any
@@ -88,6 +146,11 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
       slug: uniqueSlug,
       read_time_minutes: estimateReadTime(safeHtml),
       published_at: input.publish ? new Date().toISOString() : null,
+      post_type: postType,
+      cover_image_url: coverImageUrl,
+      revista_pdf_path: revistaPdfPath,
+      revista_pdf_name: revistaPdfName,
+      revista_pdf_size: revistaPdfSize,
     })
     .select('id')
     .single()
@@ -142,6 +205,8 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
 
   const safeHtml = sanitizeHtml(input.content)
   const excerpt = stripHtml(safeHtml).slice(0, 200)
+  const { postType, coverImageUrl, revistaPdfPath, revistaPdfName, revistaPdfSize } =
+    sanitizePostType(creator, input, user.id)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const supabaseAny = supabase as any
@@ -166,6 +231,11 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     excerpt,
     is_free: input.isFree,
     read_time_minutes: estimateReadTime(safeHtml),
+    post_type: postType,
+    cover_image_url: coverImageUrl,
+    revista_pdf_path: revistaPdfPath,
+    revista_pdf_name: revistaPdfName,
+    revista_pdf_size: revistaPdfSize,
   }
   // Solo establecer published_at la primera vez que se publica
   if (!wasPublished && willPublish) {

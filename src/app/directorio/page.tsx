@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Nav from '@/components/nav'
 import DirectorioClient from './directorio-client'
 import { allCreators } from '@/data/creators'
 import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
@@ -95,7 +96,8 @@ export default async function DirectorioPage({
         dangerouslySetInnerHTML={{ __html: safeJsonLd(directoryBreadcrumbs) }}
       />
 
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-[#F6F4F1]">
+        <Nav />
         {/* Header editorial */}
         <div className="border-b border-[#DEDEDE]">
           <div className="max-w-6xl mx-auto px-6 py-12">
@@ -164,7 +166,7 @@ export default async function DirectorioPage({
             </p>
             <Link
               href="/para-creadores"
-              className="inline-block bg-[#C41C1C] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#A01515] transition-colors"
+              className="inline-block bg-[#FF4F00] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#D43D00] transition-colors"
             >
               Empieza hoy
             </Link>

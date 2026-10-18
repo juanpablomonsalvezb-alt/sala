@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/client";
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 const schema = z.object({
   email: z.string().email("Correo electrónico inválido"),
@@ -48,16 +49,12 @@ export default function RecuperarContrasenaPage() {
   return (
     <div className="min-h-dvh bg-white flex flex-col">
       {/* Franja roja superior */}
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
 
       {/* Header */}
       <header className="pt-10 pb-0 text-center px-6">
-        <Link
-          href="/"
-          className="font-serif text-[38px] font-bold tracking-tight text-[#121212] leading-none inline-block"
-          style={{ letterSpacing: "-0.01em" }}
-        >
-          NEBBULER
+        <Link href="/" className="inline-block">
+          <NebbulerWordmark size={38} />
         </Link>
         <hr className="mt-5 border-t border-[#121212]" />
       </header>
@@ -82,8 +79,8 @@ export default function RecuperarContrasenaPage() {
 
               {/* Error */}
               {authError && (
-                <div className="mb-5 border-l-2 border-[#C41C1C] pl-3 py-1">
-                  <p className="font-sans text-[13px] text-[#C41C1C]">{authError}</p>
+                <div className="mb-5 border-l-2 border-[#FF4F00] pl-3 py-1">
+                  <p className="font-sans text-[13px] text-[#FF4F00]">{authError}</p>
                 </div>
               )}
 
@@ -109,7 +106,7 @@ export default function RecuperarContrasenaPage() {
                     className="w-full border-b border-[#DEDEDE] px-0 py-2.5 font-sans text-[14px] text-[#121212] placeholder:text-[#AAAAAA] bg-white transition-colors duration-150 focus:outline-none focus:border-[#121212]"
                   />
                   {errors.email && (
-                    <p className="font-sans text-[12px] text-[#C41C1C]">
+                    <p className="font-sans text-[12px] text-[#FF4F00]">
                       {errors.email.message}
                     </p>
                   )}

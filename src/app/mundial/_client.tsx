@@ -99,7 +99,7 @@ export function MundialClient() {
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
         {/* INPUTS */}
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-6">
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-6">
             Tu perfil de creador
           </p>
 
@@ -157,7 +157,7 @@ export function MundialClient() {
                 step={1000}
                 value={seguidores}
                 onChange={(e) => setSeguidores(Number(e.target.value))}
-                className="w-full accent-[#C41C1C]"
+                className="w-full accent-[#FF4F00]"
               />
               <div className="flex justify-between text-xs text-black/40 mt-1">
                 <span>1K</span>
@@ -176,7 +176,7 @@ export function MundialClient() {
                 step={1}
                 value={precioUsd}
                 onChange={(e) => setPrecioUsd(Number(e.target.value))}
-                className="w-full accent-[#C41C1C]"
+                className="w-full accent-[#FF4F00]"
               />
               <p className="text-xs text-black/50 mt-1">
                 ~{fmtLocal(precioUsd * tasa, seleccion.moneda_simbolo, seleccion.moneda)}/mes para tu audiencia
@@ -187,7 +187,7 @@ export function MundialClient() {
 
         {/* RESULTADO */}
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-6">
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-6">
             Tus números durante el Mundial
           </p>
 
@@ -222,7 +222,7 @@ export function MundialClient() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-[#C41C1C] to-[#8B1414] text-white p-6">
+          <div className="bg-gradient-to-br from-[#FF4F00] to-[#8B1414] text-white p-6">
             <p className="text-white/80 text-xs tracking-[0.2em] uppercase mb-2">
               Ganás extra en 60 días de Mundial
             </p>
@@ -262,7 +262,7 @@ export function MundialClient() {
             </a>
             <a
               href="#aplicar"
-              className="inline-flex items-center gap-2 bg-[#C41C1C] text-white px-4 py-2.5 text-sm font-medium hover:bg-[#a01515] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#FF4F00] text-white px-4 py-2.5 text-sm font-medium hover:bg-[#D43D00] transition-colors"
             >
               Aplicar al programa →
             </a>

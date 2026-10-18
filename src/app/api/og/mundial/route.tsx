@@ -26,7 +26,7 @@ export async function GET() {
             left: -150,
             width: 500,
             height: 500,
-            background: '#C41C1C',
+            background: '#FF4F00',
             filter: 'blur(140px)',
             opacity: 0.35,
             borderRadius: '50%',
@@ -61,7 +61,7 @@ export async function GET() {
               style={{
                 width: 14,
                 height: 48,
-                background: 'linear-gradient(180deg, #C41C1C 0%, #1C3FC4 100%)',
+                background: 'linear-gradient(180deg, #FF4F00 0%, #1C3FC4 100%)',
               }}
             />
             <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: '0.08em' }}>
@@ -110,10 +110,10 @@ export async function GET() {
               maxWidth: 920,
             }}
           >
-            Mientras Substack te cobra <span style={{ color: '#C41C1C', fontWeight: 700 }}>10%</span>{' '}
+            Mientras Substack te cobra <span style={{ color: '#FF4F00', fontWeight: 700 }}>10%</span>{' '}
             durante el Mundial, tú cobras{' '}
             <span style={{ fontStyle: 'italic', color: 'white', fontWeight: 600 }}>en pesos</span>,
-            con <span style={{ color: '#C41C1C', fontWeight: 700 }}>0% comisión</span> hasta el 31 de julio.
+            con <span style={{ color: '#FF4F00', fontWeight: 700 }}>0% comisión</span> hasta el 31 de julio.
           </span>
         </div>
 

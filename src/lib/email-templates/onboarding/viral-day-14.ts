@@ -72,7 +72,7 @@ export function buildViralDay14Email(
     : `<tr><td style="padding:0 0 28px 0;"><p style="margin:0;font-family:Georgia,serif;font-size:16px;color:#666666;font-style:italic;">Aún no tenemos quotes destacados — pero apenas ${escapeHtml(ctx.creator.name)} publique uno nuevo, te llegará al correo y podrás compartirlo.</p></td></tr>`
 
   const inner = `
-    <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;color:#C41C1C;text-transform:uppercase;font-weight:bold;">Día 14 · Comparte una cita</p>
+    <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;color:#FF4F00;text-transform:uppercase;font-weight:bold;">Día 14 · Comparte una cita</p>
     <h1 style="margin:0 0 22px;font-family:Georgia,serif;font-size:28px;font-weight:bold;color:#121212;line-height:1.25;">Una idea que valga la pena compartir</h1>
     <p style="margin:0 0 28px;font-family:Georgia,serif;font-size:17px;color:#333333;line-height:1.7;">${greeting} ¿hay alguna frase de los últimos análisis de ${escapeHtml(ctx.creator.name)} que te haya marcado? Compártela con un click y haz crecer la conversación.</p>
 

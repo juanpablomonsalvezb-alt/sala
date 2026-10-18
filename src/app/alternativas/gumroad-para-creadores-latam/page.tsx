@@ -50,7 +50,7 @@ export default function GumroadAlternativa() {
           <hr className="nyt-rule mb-8" />
           <div className="grid md:grid-cols-2 gap-5">
             <div className="border border-[#DEDEDE] p-6">
-              <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#C41C1C] mb-2">GUMROAD ONE-SHOT</p>
+              <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#FF4F00] mb-2">GUMROAD ONE-SHOT</p>
               <p className="font-serif text-[24px] font-bold text-[#121212] mb-3">US$1.000</p>
               <p className="font-sans text-[13px] text-[#666] leading-[1.6]">100 ventas × US$10 — 14% comisión = US$860 reales. Necesitas re-vender cada mes para mantener este ingreso.</p>
             </div>

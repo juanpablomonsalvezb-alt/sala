@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import Link from 'next/link'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 type FormState = 'idle' | 'sending' | 'success' | 'error'
 
@@ -69,11 +70,11 @@ export default function ContactoPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
       <div className="border-b border-[#DEDEDE] py-3 px-6">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link href="/" className="font-serif text-[22px] font-bold text-[#121212] tracking-tight">
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={22} />
           </Link>
         </div>
       </div>
@@ -93,7 +94,7 @@ export default function ContactoPage() {
         </p>
 
         {/* Separador */}
-        <div className="w-8 h-[2px] bg-[#C41C1C] mb-16" />
+        <div className="w-8 h-[2px] bg-[#FF4F00] mb-16" />
 
         {/* Formulario */}
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-12">
@@ -155,7 +156,7 @@ export default function ContactoPage() {
 
           {/* Error global */}
           {errors.form && (
-            <p className="font-sans text-[13px] text-[#C41C1C]">{errors.form}</p>
+            <p className="font-sans text-[13px] text-[#FF4F00]">{errors.form}</p>
           )}
 
           {/* Submit */}
@@ -163,7 +164,7 @@ export default function ContactoPage() {
             <button
               type="submit"
               disabled={state === 'sending'}
-              className="group relative bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.15em] uppercase px-10 py-4 hover:bg-[#C41C1C] transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="group relative bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.15em] uppercase px-10 py-4 hover:bg-[#FF4F00] transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {state === 'sending' ? (
                 <span className="flex items-center gap-3">
@@ -189,7 +190,7 @@ export default function ContactoPage() {
             </p>
             <a
               href="mailto:hello@nebbuler.com"
-              className="font-serif text-[16px] text-[#121212] hover:text-[#C41C1C] transition-colors"
+              className="font-serif text-[16px] text-[#121212] hover:text-[#FF4F00] transition-colors"
             >
               hello@nebbuler.com
             </a>
@@ -223,7 +224,7 @@ export default function ContactoPage() {
 function SuccessState() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
       <div className="border-b border-[#DEDEDE] py-3 px-6">
         <div className="max-w-3xl mx-auto">
           <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">NEBBULER</Link>
@@ -233,7 +234,7 @@ function SuccessState() {
       <div className="flex-1 flex items-center justify-center px-6">
         <div className="max-w-md text-center">
           {/* Ícono decorativo */}
-          <div className="w-16 h-[2px] bg-[#C41C1C] mx-auto mb-10" />
+          <div className="w-16 h-[2px] bg-[#FF4F00] mx-auto mb-10" />
 
           <h2 className="font-serif text-[36px] font-bold text-[#121212] leading-tight mb-5">
             Mensaje recibido.
@@ -245,7 +246,7 @@ function SuccessState() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/"
-              className="inline-block bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.15em] uppercase px-8 py-3 hover:bg-[#C41C1C] transition-colors"
+              className="inline-block bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.15em] uppercase px-8 py-3 hover:bg-[#FF4F00] transition-colors"
             >
               Volver al inicio
             </Link>
@@ -265,7 +266,7 @@ function SuccessState() {
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function fieldClass(hasError: boolean) {
-  return `w-full bg-transparent border-0 border-b ${hasError ? 'border-[#C41C1C]' : 'border-[#DEDEDE]'} pb-3 pt-1 font-sans text-[15px] text-[#121212] placeholder-[#BBBBBB] focus:outline-none focus:border-[#121212] transition-colors`
+  return `w-full bg-transparent border-0 border-b ${hasError ? 'border-[#FF4F00]' : 'border-[#DEDEDE]'} pb-3 pt-1 font-sans text-[15px] text-[#121212] placeholder-[#BBBBBB] focus:outline-none focus:border-[#121212] transition-colors`
 }
 
 function Field({
@@ -284,7 +285,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p className="mt-2 font-sans text-[12px] text-[#C41C1C]">{error}</p>
+        <p className="mt-2 font-sans text-[12px] text-[#FF4F00]">{error}</p>
       )}
     </div>
   )

@@ -187,7 +187,7 @@ export default async function TrendingArticlePage({ params }: Params) {
       {typedCreators.length > 0 && (
         <div className="bg-gradient-to-b from-white to-[#f5f5f5] border-t border-[#e0e0e0] py-12 px-6 mt-12">
           <div className="max-w-3xl mx-auto">
-            <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-4">
+            <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-4">
               Historias de éxito
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#121212] mb-3">
@@ -208,13 +208,13 @@ export default async function TrendingArticlePage({ params }: Params) {
                     href={`/${creator.slug}`}
                     className={`block p-6 border transition-all group ${
                       isHighEarner
-                        ? 'border-[#C41C1C] bg-white shadow-md hover:shadow-lg'
+                        ? 'border-[#FF4F00] bg-white shadow-md hover:shadow-lg'
                         : 'border-[#e0e0e0] bg-white hover:border-[#121212] hover:shadow-sm'
                     }`}
                   >
                     <div className="flex justify-between items-start mb-4">
                       <div className="flex-1">
-                        <h3 className="font-sans font-semibold text-[#121212] group-hover:text-[#C41C1C] mb-1 text-lg">
+                        <h3 className="font-sans font-semibold text-[#121212] group-hover:text-[#FF4F00] mb-1 text-lg">
                           {creator.name}
                         </h3>
                         <p className="text-xs text-[#999] font-sans capitalize">
@@ -222,7 +222,7 @@ export default async function TrendingArticlePage({ params }: Params) {
                         </p>
                       </div>
                       {isHighEarner && (
-                        <span className="text-xs font-sans font-bold text-[#C41C1C] bg-[#FFF5F5] px-2 py-1">
+                        <span className="text-xs font-sans font-bold text-[#FF4F00] bg-[#FFF5F5] px-2 py-1">
                           TOP
                         </span>
                       )}
@@ -243,7 +243,7 @@ export default async function TrendingArticlePage({ params }: Params) {
                       </div>
                       <div className="flex justify-between items-center">
                         <span className="font-sans text-xs text-[#999]">Ingreso mensual</span>
-                        <span className="font-sans font-bold text-[#C41C1C] text-sm">
+                        <span className="font-sans font-bold text-[#FF4F00] text-sm">
                           ${monthlyIncome.toLocaleString('es-CL')}
                         </span>
                       </div>
@@ -269,7 +269,7 @@ export default async function TrendingArticlePage({ params }: Params) {
       {/* CTA - Become Creator */}
       <div className="bg-[#121212] border-t border-[#e0e0e0] py-12 px-6 mt-12">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-4">
+          <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-4">
             Oportunidad para ti
           </p>
           <h2 className="font-serif text-3xl font-bold text-white mb-4">

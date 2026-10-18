@@ -40,7 +40,7 @@ export function PulseCountdown() {
 
   return (
     <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#BBB] font-sans">
-      <span className="w-2 h-2 rounded-full bg-[#C41C1C] animate-pulse" />
+      <span className="w-2 h-2 rounded-full bg-[#FF4F00] animate-pulse" />
       <span>
         Próxima actualización en{' '}
         <span className="text-[#FAFAF7] font-bold tabular-nums">

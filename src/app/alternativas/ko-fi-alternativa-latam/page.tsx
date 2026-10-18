@@ -51,9 +51,9 @@ export default function KofiAlternativa() {
               <tbody className="text-[#444]">
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Modelo de negocio</td><td className="py-3 px-4 text-[#15803D] font-semibold">Membresía recurrente</td><td className="py-3 px-4">Donaciones + membresía básica</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Comisión por transacción</td><td className="py-3 px-4 text-[#15803D] font-semibold">0%</td><td className="py-3 px-4">0% (donaciones) / Gold $6/mes</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#C41C1C]">Solo USD (Stripe/PayPal)</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#FF4F00]">Solo USD (Stripe/PayPal)</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Editor de contenido</td><td className="py-3 px-4 text-[#15803D]">Tiptap (profesional)</td><td className="py-3 px-4">Básico</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#C41C1C]">Solo inglés</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#FF4F00]">Solo inglés</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Paywall de contenido</td><td className="py-3 px-4 text-[#15803D]">Nativo</td><td className="py-3 px-4">Limitado</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Percepción profesional</td><td className="py-3 px-4 text-[#15803D]">Plataforma profesional</td><td className="py-3 px-4">Plataforma de propinas</td></tr>
               </tbody>
@@ -73,15 +73,15 @@ export default function KofiAlternativa() {
             <p>El modelo de Ko-fi es brillante para su propósito: permitir que fans apoyen a creadores con donaciones puntuales. Pero para un profesional serio, las propinas tienen tres problemas fundamentales:</p>
             <div className="grid md:grid-cols-3 gap-4 mt-6">
               <div className="border border-[#DEDEDE] bg-white p-5">
-                <p className="font-serif text-[18px] font-bold text-[#C41C1C] mb-2">Impredecibles</p>
+                <p className="font-serif text-[18px] font-bold text-[#FF4F00] mb-2">Impredecibles</p>
                 <p className="text-[13px]">No puedes planificar tu negocio con ingresos que varían de $5 a $50/mes sin patrón</p>
               </div>
               <div className="border border-[#DEDEDE] bg-white p-5">
-                <p className="font-serif text-[18px] font-bold text-[#C41C1C] mb-2">Devalúan</p>
+                <p className="font-serif text-[18px] font-bold text-[#FF4F00] mb-2">Devalúan</p>
                 <p className="text-[13px]">Pedir "un café" por tu trabajo profesional envía un mensaje de que tu contenido vale $3</p>
               </div>
               <div className="border border-[#DEDEDE] bg-white p-5">
-                <p className="font-serif text-[18px] font-bold text-[#C41C1C] mb-2">No escalan</p>
+                <p className="font-serif text-[18px] font-bold text-[#FF4F00] mb-2">No escalan</p>
                 <p className="text-[13px]">Con membresías, 100 suscriptores = ingreso fijo mensual. Con propinas, 100 fans = $0-$200 aleatorios</p>
               </div>
             </div>

@@ -102,7 +102,7 @@ export default function AlternativasIndex() {
           <h1 className="font-serif text-[48px] md:text-[68px] font-bold text-[#121212] leading-[1.02] tracking-[-0.025em] mb-6">
             Comparativas honestas con
             <br />
-            <em className="text-[#C41C1C] not-italic font-bold">otras plataformas</em>.
+            <em className="text-[#FF4F00] not-italic font-bold">otras plataformas</em>.
           </h1>
           <p className="font-serif text-[20px] md:text-[22px] italic text-[#444] leading-[1.55] mb-4 max-w-2xl">
             Substack, Patreon, Beehiiv, Gumroad, Medium. Cinco plataformas dominantes — todas
@@ -126,10 +126,10 @@ export default function AlternativasIndex() {
                 href={`/alternativas/${alt.slug}`}
                 className="group block border border-[#DEDEDE] bg-white p-8 hover:border-[#121212] transition-colors duration-150"
               >
-                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#C41C1C] mb-3">
+                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-[#FF4F00] mb-3">
                   Nebbuler vs {alt.competitor}
                 </p>
-                <h2 className="font-serif text-[26px] md:text-[28px] font-bold text-[#121212] leading-[1.15] mb-4 tracking-[-0.01em] group-hover:text-[#C41C1C] transition-colors duration-150">
+                <h2 className="font-serif text-[26px] md:text-[28px] font-bold text-[#121212] leading-[1.15] mb-4 tracking-[-0.01em] group-hover:text-[#FF4F00] transition-colors duration-150">
                   {alt.h1}
                 </h2>
                 <p className="font-sans text-[14px] text-[#555] leading-[1.7] mb-5">
@@ -160,7 +160,7 @@ export default function AlternativasIndex() {
             </div>
             <div>
               <p className="font-serif text-[40px] font-bold text-[#121212] leading-none mb-2">
-                0<span className="text-[#C41C1C]">%</span>
+                0<span className="text-[#FF4F00]">%</span>
               </p>
               <p className="font-sans text-[12px] uppercase tracking-[0.1em] text-[#666] leading-[1.6]">
                 Comisión variable sobre tus ingresos. Te quedas con el 100%.
@@ -186,25 +186,25 @@ export default function AlternativasIndex() {
           <ul className="font-serif text-[18px] text-[#333] leading-[2] list-none">
             <li>
               ·{' '}
-              <Link href="/comparar" className="underline hover:text-[#C41C1C]">
+              <Link href="/comparar" className="underline hover:text-[#FF4F00]">
                 Comparativa general Nebbuler vs Substack vs Patreon
               </Link>
             </li>
             <li>
               ·{' '}
-              <Link href="/migrar-desde" className="underline hover:text-[#C41C1C]">
+              <Link href="/migrar-desde" className="underline hover:text-[#FF4F00]">
                 Guías paso a paso para migrar de cualquier plataforma
               </Link>
             </li>
             <li>
               ·{' '}
-              <Link href="/calculadora" className="underline hover:text-[#C41C1C]">
+              <Link href="/calculadora" className="underline hover:text-[#FF4F00]">
                 Calculadora: cuánto pierdes en comisiones cada mes
               </Link>
             </li>
             <li>
               ·{' '}
-              <Link href="/precios" className="underline hover:text-[#C41C1C]">
+              <Link href="/precios" className="underline hover:text-[#FF4F00]">
                 Precios de Nebbuler — un plan, US$19 fijos
               </Link>
             </li>

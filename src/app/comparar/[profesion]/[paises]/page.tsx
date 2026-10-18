@@ -157,7 +157,7 @@ export default async function CompararPage({ params }: PageProps) {
             <Link href="/comparar" className="hover:underline">Comparar</Link> ·{' '}
             <span>{prof.nombreMayus}</span>
           </nav>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#C41C1C] font-bold mb-3">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-[#FF4F00] font-bold mb-3">
             {prof.area} · 2026
           </p>
           <h1
@@ -166,7 +166,7 @@ export default async function CompararPage({ params }: PageProps) {
           >
             Salario de {prof.nombreMayus}:<br />
             <span aria-hidden className="mr-1">{a.pais.paisEmoji}</span>{a.pais.nombre}{' '}
-            <span className="text-[#C41C1C]">vs</span>{' '}
+            <span className="text-[#FF4F00]">vs</span>{' '}
             <span aria-hidden className="mr-1">{b.pais.paisEmoji}</span>{b.pais.nombre}
           </h1>
           <p className="mt-5 text-[16px] text-[#444] leading-relaxed max-w-2xl">
@@ -217,7 +217,7 @@ export default async function CompararPage({ params }: PageProps) {
                   </div>
                   <div>
                     <dt className="text-[11px] uppercase tracking-wider text-[#888]">Margen disponible</dt>
-                    <dd className={`font-semibold ${row.margenVida > 0 ? 'text-[#15803D]' : 'text-[#C41C1C]'}`}>
+                    <dd className={`font-semibold ${row.margenVida > 0 ? 'text-[#15803D]' : 'text-[#FF4F00]'}`}>
                       ${row.margenVida.toLocaleString('en-US')}/mes
                     </dd>
                   </div>
@@ -260,7 +260,7 @@ export default async function CompararPage({ params }: PageProps) {
 
       <section className="px-6 py-12 border-b border-[#DEDEDE] bg-[#FAFAF7]">
         <div className="max-w-3xl mx-auto">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#C41C1C] font-bold mb-3">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-[#FF4F00] font-bold mb-3">
             Oportunidad cross-border
           </p>
           <h2

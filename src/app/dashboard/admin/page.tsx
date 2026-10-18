@@ -74,7 +74,7 @@ export default async function AdminPage() {
         <div>
           <div className="flex items-center gap-3 mb-1">
             <h1 className="text-[22px] font-bold text-[#121212] font-serif">Panel de administración</h1>
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#C41C1C] text-white px-2 py-0.5">SUPERADMIN</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#FF4F00] text-white px-2 py-0.5">SUPERADMIN</span>
           </div>
           <p className="text-[13px] text-[#666] font-sans capitalize">{today}</p>
         </div>
@@ -146,7 +146,7 @@ export default async function AdminPage() {
               <span className="text-[12px] text-[#666] font-sans truncate">{c.specialty}</span>
               <span className={`inline-flex text-[10px] font-bold px-2 py-0.5 w-fit uppercase tracking-wide font-sans ${
                 c.plan === 'free' ? 'bg-[#F7F7F7] text-[#999]' :
-                c.plan === 'creator' ? 'bg-[#121212] text-white' : 'bg-[#C41C1C] text-white'
+                c.plan === 'creator' ? 'bg-[#121212] text-white' : 'bg-[#FF4F00] text-white'
               }`}>
                 {c.plan}
               </span>
@@ -176,7 +176,7 @@ export default async function AdminPage() {
                 {p.full_name && <p className="text-[11px] text-[#999] font-sans">{p.full_name}</p>}
               </div>
               <span className={`inline-flex text-[10px] font-bold px-2 py-0.5 w-fit uppercase tracking-wide font-sans ${
-                p.is_creator ? 'bg-[#C41C1C] text-white' : 'bg-[#DEDEDE] text-[#666]'
+                p.is_creator ? 'bg-[#FF4F00] text-white' : 'bg-[#DEDEDE] text-[#666]'
               }`}>
                 {p.is_creator ? 'Creador' : 'Lector'}
               </span>

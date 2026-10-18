@@ -24,7 +24,7 @@ export function PoweredByBadge({ variant = 'light' }: { variant?: 'light' | 'dar
       title="Crea tu membresía en Nebbuler — 0% comisión"
     >
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="shrink-0">
-        <rect x="2" y="4" width="4" height="16" fill="#C41C1C" />
+        <rect x="2" y="4" width="4" height="16" fill="#FF4F00" />
         <path d="M10 4h4l6 16h-4l-1.5-4h-5L8 20H4L10 4Z" fill="currentColor" />
       </svg>
       Powered by <span className="font-bold">Nebbuler</span>
@@ -42,7 +42,7 @@ export const EMBED_SNIPPET = `<!-- Powered by Nebbuler -->
    font-family:system-ui,sans-serif;color:rgba(0,0,0,0.4);background:rgba(0,0,0,0.03);
    border:1px solid rgba(0,0,0,0.06);text-decoration:none;letter-spacing:0.06em;">
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-    <rect x="2" y="4" width="4" height="16" fill="#C41C1C"/>
+    <rect x="2" y="4" width="4" height="16" fill="#FF4F00"/>
     <path d="M10 4h4l6 16h-4l-1.5-4h-5L8 20H4L10 4Z" fill="currentColor"/>
   </svg>
   Powered by <strong>Nebbuler</strong>

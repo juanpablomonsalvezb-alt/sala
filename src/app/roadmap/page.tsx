@@ -76,21 +76,21 @@ export default function RoadmapPage() {
   return (
     <div className="min-h-screen bg-white">
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-3xl mx-auto flex items-center justify-between">
             <Link href="/" className="font-serif text-[22px] font-bold">NEBBULER</Link>
-            <Link href="/abrir" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515]">Abrir mi sala →</Link>
+            <Link href="/abrir" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00]">Abrir mi sala →</Link>
           </div>
         </div>
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-12">
-        <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">Roadmap público</p>
+        <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">Roadmap público</p>
         <h1 className="font-serif text-[2.5rem] font-bold leading-[1.1] mb-4">Qué estamos construyendo</h1>
         <p className="font-sans text-[17px] text-[#444] leading-relaxed mb-12">
           Todo lo que pensamos hacer, en qué orden, y por qué. Sin promesas — solo dirección.
-          Si algo te interesa o te falta, escribinos a <a href="mailto:hola@nebbuler.com" className="text-[#C41C1C] underline">hola@nebbuler.com</a>.
+          Si algo te interesa o te falta, escribinos a <a href="mailto:hola@nebbuler.com" className="text-[#FF4F00] underline">hola@nebbuler.com</a>.
         </p>
 
         {(['shipped', 'in_progress', 'planned', 'considering'] as const).map((status) => (
@@ -122,7 +122,7 @@ export default function RoadmapPage() {
         <section className="mt-12 pt-8 border-t border-[#DEDEDE] text-center text-[14px] text-[#666]">
           <p>
             ¿Falta algo importante? ¿Tenés feedback sobre prioridades?{' '}
-            <a href="mailto:hola@nebbuler.com" className="text-[#C41C1C] underline">Escribinos</a>.
+            <a href="mailto:hola@nebbuler.com" className="text-[#FF4F00] underline">Escribinos</a>.
           </p>
         </section>
       </main>

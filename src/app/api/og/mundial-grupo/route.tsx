@@ -33,7 +33,7 @@ export async function GET(req: Request) {
             left: -100,
             width: 450,
             height: 450,
-            background: '#C41C1C',
+            background: '#FF4F00',
             filter: 'blur(140px)',
             opacity: 0.35,
             borderRadius: '50%',
@@ -50,7 +50,7 @@ export async function GET(req: Request) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ width: 14, height: 48, background: '#C41C1C' }} />
+            <div style={{ width: 14, height: 48, background: '#FF4F00' }} />
             <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: '0.08em' }}>NEBBULER</span>
           </div>
           <span style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }}>
@@ -79,7 +79,7 @@ export async function GET(req: Request) {
               marginBottom: 24,
             }}
           >
-            Grupo <span style={{ color: '#C41C1C', fontStyle: 'italic' }}>{grupo.id}</span>
+            Grupo <span style={{ color: '#FF4F00', fontStyle: 'italic' }}>{grupo.id}</span>
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             {grupo.selecciones.map((s) => (
@@ -110,7 +110,7 @@ export async function GET(req: Request) {
           <span style={{ fontSize: 20, color: 'rgba(255,255,255,0.5)' }}>
             nebbuler.com/mundial/grupo/{grupo.id.toLowerCase()}
           </span>
-          <span style={{ fontSize: 20, color: '#C41C1C', fontWeight: 700 }}>
+          <span style={{ fontSize: 20, color: '#FF4F00', fontWeight: 700 }}>
             0% COMISIÓN
           </span>
         </div>

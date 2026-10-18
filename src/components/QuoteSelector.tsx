@@ -186,7 +186,7 @@ export function QuoteSelector({
           <button
             type="button"
             onClick={handleOpen}
-            className="bg-[#121212] text-white px-4 py-2.5 shadow-2xl hover:bg-[#C41C1C] transition-colors font-sans text-[11px] font-bold tracking-[0.12em] uppercase whitespace-nowrap flex items-center gap-2"
+            className="bg-[#121212] text-white px-4 py-2.5 shadow-2xl hover:bg-[#FF4F00] transition-colors font-sans text-[11px] font-bold tracking-[0.12em] uppercase whitespace-nowrap flex items-center gap-2"
             aria-label="Convertir selección en imagen compartible"
           >
             <svg

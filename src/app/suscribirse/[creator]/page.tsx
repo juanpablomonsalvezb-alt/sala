@@ -6,6 +6,7 @@ import type { Creator } from '@/types/database'
 import CheckoutButton from './_components/CheckoutButton'
 import { creators as staticCreators } from '@/data/creators'
 import { PoweredByBadge } from '@/components/powered-by-badge'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -70,15 +71,11 @@ export async function generateMetadata({
 function Nav() {
   return (
     <header>
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
       <div className="border-b border-[#DEDEDE] py-3 px-6">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link
-            href="/"
-            className="font-serif text-[22px] font-bold text-[#121212] leading-none"
-            style={{ letterSpacing: '-0.01em' }}
-          >
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={22} />
           </Link>
           <Link
             href="/entrar"
@@ -188,7 +185,7 @@ function CheckoutForm({ creator }: { creator: Creator }) {
             'Cancela cuando quieras. Sin permanencia.',
           ].map((benefit) => (
             <div key={benefit} className="flex items-start gap-2">
-              <span className="font-serif text-[#C41C1C] mt-0.5 leading-none text-[14px]">—</span>
+              <span className="font-serif text-[#FF4F00] mt-0.5 leading-none text-[14px]">—</span>
               <span className="font-sans text-[13px] text-[#666666]">{benefit}</span>
             </div>
           ))}

@@ -27,7 +27,7 @@ export function CreatorStickyBar({ slug, price_clp, name }: CreatorStickyBarProp
       </span>
       <Link
         href={`/suscribirse/${slug}`}
-        className="bg-[#C41C1C] text-white font-sans text-xs font-bold tracking-[0.1em] uppercase px-6 py-2 hover:bg-[#a01515] transition-colors"
+        className="bg-[#FF4F00] text-white font-sans text-xs font-bold tracking-[0.1em] uppercase px-6 py-2 hover:bg-[#D43D00] transition-colors"
       >
         Suscribirse
       </Link>

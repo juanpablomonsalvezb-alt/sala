@@ -51,7 +51,7 @@ export function buildWelcomeEmail(
             <a href="${trackedUrl}" style="color:#121212;text-decoration:none;">${escapeHtml(p.title)}</a>
           </h3>
           ${p.excerpt ? `<p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#555555;line-height:1.65;">${escapeHtml(p.excerpt.slice(0, 180))}${p.excerpt.length > 180 ? '…' : ''}</p>` : ''}
-          <a href="${trackedUrl}" style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;color:#C41C1C;text-decoration:none;text-transform:uppercase;">Leer &rarr;</a>
+          <a href="${trackedUrl}" style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;color:#FF4F00;text-decoration:none;text-transform:uppercase;">Leer &rarr;</a>
         </td></tr>`
         })
         .join('')
@@ -60,7 +60,7 @@ export function buildWelcomeEmail(
   const subsLink = clickUrl(ctx.subscriptionId, stage, '/mis-suscripciones', 'my-subs')
 
   const inner = `
-    <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;color:#C41C1C;text-transform:uppercase;font-weight:bold;">Tu suscripción comenzó</p>
+    <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;color:#FF4F00;text-transform:uppercase;font-weight:bold;">Tu suscripción comenzó</p>
     <h1 style="margin:0 0 22px;font-family:Georgia,serif;font-size:30px;font-weight:bold;color:#121212;line-height:1.2;">Bienvenido a ${escapeHtml(ctx.creator.name)}</h1>
     <p style="margin:0 0 16px;font-family:Georgia,serif;font-size:17px;color:#333333;line-height:1.65;">${greeting}</p>
     <p style="margin:0 0 16px;font-family:Georgia,serif;font-size:17px;color:#333333;line-height:1.65;">Gracias por sumarte a <strong>${escapeHtml(ctx.creator.publicationName)}</strong>. Cada análisis llega directo a tu correo apenas se publica, sin algoritmos de por medio.</p>

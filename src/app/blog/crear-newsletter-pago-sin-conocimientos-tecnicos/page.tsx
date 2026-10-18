@@ -51,7 +51,7 @@ export default function Page() {
             Cómo crear una newsletter de pago sin conocimientos técnicos
           </h1>
 
-          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#C41C1C] pl-5">
+          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#FF4F00] pl-5">
             Crear una newsletter de pago sin conocimientos técnicos es completamente posible en 2026. Médicos, abogados, economistas y contadores están construyendo ingresos recurrentes con newsletters sin haber escrito una línea de código. La barrera técnica que existía hace cinco años ya no existe: las plataformas actuales manejan el cobro, la entrega y la gestión de suscriptores automáticamente.
           </p>
 
@@ -87,7 +87,7 @@ export default function Page() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
             <div className="bg-[#FFF5F5] border border-[#FFD0D0] p-5">
-              <p className="font-sans font-bold text-sm text-[#C41C1C] mb-3">❌ No necesitas</p>
+              <p className="font-sans font-bold text-sm text-[#FF4F00] mb-3">❌ No necesitas</p>
               <ul className="space-y-1.5 font-sans text-sm text-[#333]">
                 {['WordPress o CMS', 'Pasarela de pago propia', 'Diseñador gráfico', 'Programador', 'Miles de seguidores'].map((i) => (
                   <li key={i}>— {i}</li>
@@ -118,7 +118,7 @@ export default function Page() {
             </h3>
             <Link
               href="/para-creadores"
-              className="inline-block bg-[#C41C1C] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#A01515] transition-colors"
+              className="inline-block bg-[#FF4F00] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#D43D00] transition-colors"
             >
               Empezar en Nebbuler — es gratis →
             </Link>

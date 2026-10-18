@@ -2,7 +2,7 @@
 // Email template: Save Offer (anti-churn predictivo)
 //
 // Tono editorial NYT — Playfair Display + Georgia, fondo crema #FAFAF7, rojo
-// Nebbuler #C41C1C como acento. Tres CTAs:
+// Nebbuler #FF4F00 como acento. Tres CTAs:
 //   1. PRIMARIO   "Pausar 30 días gratis"  →  /api/subscription/pause?token=...
 //   2. SECUNDARIO "Mantener suscripción"   →  /[creatorSlug]
 //   3. DISCRETO   "Cancelar definitivamente" como link de texto (transparencia)
@@ -30,7 +30,7 @@ export interface ChurnSaveTemplateOutput {
   text: string
 }
 
-const ACCENT = '#C41C1C'
+const ACCENT = '#FF4F00'
 const INK = '#121212'
 const CREAM = '#FAFAF7'
 const RULE = '#DEDEDE'

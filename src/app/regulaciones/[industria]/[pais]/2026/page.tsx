@@ -89,11 +89,11 @@ export default async function RegulacionesPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
       <div className="min-h-screen bg-white">
         <header>
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="border-b border-[#DEDEDE] py-3 px-6">
             <div className="max-w-3xl mx-auto flex items-center justify-between">
               <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">NEBBULER</Link>
-              <Link href="/registro" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors">Crear cuenta</Link>
+              <Link href="/registro" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors">Crear cuenta</Link>
             </div>
           </div>
         </header>
@@ -108,7 +108,7 @@ export default async function RegulacionesPage({
           </nav>
 
           <div className="mb-10 pb-10 border-b border-[#DEDEDE]">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
               {pais.emoji} {pais.nombre} · {ANIO} · Regulación profesional
             </p>
             <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.15] mb-6">
@@ -130,7 +130,7 @@ export default async function RegulacionesPage({
             </h2>
             <div className="grid gap-4">
               {regPais.normasGenerales.map((norma, i) => (
-                <div key={i} className="border-l-4 border-[#C41C1C] bg-[#F7F7F7] p-5">
+                <div key={i} className="border-l-4 border-[#FF4F00] bg-[#F7F7F7] p-5">
                   <div className="flex items-baseline gap-3 mb-2">
                     <span className="font-sans text-[11px] font-bold tracking-[0.15em] uppercase text-[#999]">{norma.ano}</span>
                     <h3 className="font-serif text-[17px] font-bold text-[#121212]">{norma.nombre}</h3>
@@ -154,7 +154,7 @@ export default async function RegulacionesPage({
             </h2>
             <ul className="space-y-4">
               <li className="font-sans text-[15px] text-[#555] leading-relaxed flex gap-3">
-                <span className="text-[#C41C1C] font-bold flex-shrink-0">01</span>
+                <span className="text-[#FF4F00] font-bold flex-shrink-0">01</span>
                 <span>
                   <strong>Cumplimiento documental.</strong> Las nuevas normas en {pais.nombre} elevan los estándares
                   de registro y reporte para quienes operan en {ind.nombre}. Profesionales independientes deben revisar
@@ -162,14 +162,14 @@ export default async function RegulacionesPage({
                 </span>
               </li>
               <li className="font-sans text-[15px] text-[#555] leading-relaxed flex gap-3">
-                <span className="text-[#C41C1C] font-bold flex-shrink-0">02</span>
+                <span className="text-[#FF4F00] font-bold flex-shrink-0">02</span>
                 <span>
                   <strong>Oportunidad de consultoría.</strong> Cada cambio normativo genera demanda inmediata de asesoría.
                   Profesionales que dominen el nuevo marco pueden posicionarse como referentes y cobrar honorarios premium.
                 </span>
               </li>
               <li className="font-sans text-[15px] text-[#555] leading-relaxed flex gap-3">
-                <span className="text-[#C41C1C] font-bold flex-shrink-0">03</span>
+                <span className="text-[#FF4F00] font-bold flex-shrink-0">03</span>
                 <span>
                   <strong>Educación de clientes.</strong> La mayoría de los actores del sector {ind.nombre} en {pais.nombre}
                   no leen las normas originales. Necesitan que alguien las traduzca a acción concreta.
@@ -209,7 +209,7 @@ export default async function RegulacionesPage({
                 <Link
                   key={i.slug}
                   href={`/regulaciones/${i.slug}/${paisSlug}/2026`}
-                  className="border border-[#DEDEDE] px-5 py-4 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors"
+                  className="border border-[#DEDEDE] px-5 py-4 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors"
                 >
                   <span className="font-sans text-[14px] text-[#121212]">{i.nombreMayus}</span>
                 </Link>
@@ -226,7 +226,7 @@ export default async function RegulacionesPage({
                 <Link
                   key={p.slug}
                   href={`/regulaciones/${indSlug}/${p.slug}/2026`}
-                  className="border border-[#DEDEDE] px-5 py-4 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors"
+                  className="border border-[#DEDEDE] px-5 py-4 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors"
                 >
                   <span className="font-sans text-[14px] text-[#121212]">{p.emoji} {p.nombre}</span>
                 </Link>
@@ -235,7 +235,7 @@ export default async function RegulacionesPage({
           </section>
 
           <div className="bg-[#121212] p-8 text-center">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-4">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-4">
               Profesionales del sector {ind.nombre}
             </p>
             <h2 className="font-serif text-[28px] font-bold text-white mb-4">
@@ -245,7 +245,7 @@ export default async function RegulacionesPage({
               Tus clientes pagarían por leer tu interpretación de cada nueva ley. Abre una sala de suscripción
               y cóbrala mensualmente, en {pais.nombre} y todo LATAM.
             </p>
-            <Link href="/registro" className="inline-block font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors">
+            <Link href="/registro" className="inline-block font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors">
               Abrir mi sala
             </Link>
           </div>

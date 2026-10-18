@@ -31,7 +31,7 @@ export default async function RetentionCard({ creatorId }: Props) {
     <section className="bg-white border border-[#DEDEDE] px-8 py-7 flex items-center justify-between">
       <div>
         <p
-          className="text-[10px] font-sans font-bold tracking-[0.18em] uppercase text-[#C41C1C] mb-2"
+          className="text-[10px] font-sans font-bold tracking-[0.18em] uppercase text-[#FF4F00] mb-2"
           style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
         >
           Anti-Churn predictivo
@@ -40,7 +40,7 @@ export default async function RetentionCard({ creatorId }: Props) {
           className="text-[20px] font-bold text-[#121212]"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
-          <span className="text-[#C41C1C]">{atRisk}</span>{' '}
+          <span className="text-[#FF4F00]">{atRisk}</span>{' '}
           {atRisk === 1 ? 'suscriptor' : 'suscriptores'} en riesgo
         </h3>
         <p

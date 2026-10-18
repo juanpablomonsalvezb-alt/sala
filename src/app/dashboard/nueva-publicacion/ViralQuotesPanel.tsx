@@ -67,11 +67,11 @@ export function ViralQuotesPanel({
   if (!visible) return null
 
   return (
-    <div className="mt-8 border-t-2 border-[#C41C1C] bg-white p-6 shadow-sm">
+    <div className="mt-8 border-t-2 border-[#FF4F00] bg-white p-6 shadow-sm">
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div>
-          <p className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-1">
+          <p className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-1">
             Publicado con éxito
           </p>
           <h3 className="font-serif text-[20px] font-bold text-[#121212] leading-tight">
@@ -112,7 +112,7 @@ export function ViralQuotesPanel({
           {quotes.map((quote, index) => (
             <div
               key={index}
-              className="bg-[#F7F7F7] border-l-[3px] border-[#C41C1C] p-4"
+              className="bg-[#F7F7F7] border-l-[3px] border-[#FF4F00] p-4"
             >
               <p className="font-serif text-[15px] text-[#121212] leading-snug mb-3">
                 &ldquo;{quote.text}&rdquo;
@@ -151,7 +151,7 @@ export function ViralQuotesPanel({
         </p>
         <Link
           href={`/${creatorSlug}/${postSlug}`}
-          className="font-sans text-[12px] font-bold tracking-[0.08em] uppercase px-5 py-2 bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors"
+          className="font-sans text-[12px] font-bold tracking-[0.08em] uppercase px-5 py-2 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors"
         >
           Ver publicación →
         </Link>

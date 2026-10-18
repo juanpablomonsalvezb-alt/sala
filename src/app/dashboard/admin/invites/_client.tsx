@@ -113,7 +113,7 @@ export function InvitesAdminClient({ initialInvites }: { initialInvites: InviteR
             >
               Invitaciones VIP
             </h1>
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#C41C1C] text-white px-2 py-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#FF4F00] text-white px-2 py-0.5">
               SUPERADMIN
             </span>
           </div>
@@ -260,7 +260,7 @@ export function InvitesAdminClient({ initialInvites }: { initialInvites: InviteR
 
 function Stat({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
   return (
-    <div className={`bg-white p-5 ${accent ? 'border-l-2 border-[#C41C1C]' : ''}`}>
+    <div className={`bg-white p-5 ${accent ? 'border-l-2 border-[#FF4F00]' : ''}`}>
       <p className="text-[10px] uppercase tracking-[0.14em] text-[#888] font-medium">{label}</p>
       <p
         className="text-[28px] font-bold text-[#121212] mt-1 tabular-nums"
@@ -457,7 +457,7 @@ function CreateInviteModal({
             <div className="flex justify-end gap-3">
               <button
                 onClick={copyUrl}
-                className="text-[13px] text-white bg-[#C41C1C] px-4 py-2 hover:bg-[#A01515]"
+                className="text-[13px] text-white bg-[#FF4F00] px-4 py-2 hover:bg-[#D43D00]"
               >
                 Copiar link
               </button>

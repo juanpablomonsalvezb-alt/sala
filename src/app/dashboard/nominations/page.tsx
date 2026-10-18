@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { createBrowserClient } from '@supabase/ssr'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 interface Nomination {
   id: string
@@ -88,11 +89,11 @@ export default function NominationsDashboard() {
   return (
     <div className="min-h-screen bg-white">
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-6xl mx-auto flex items-center justify-between">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
             <div className="font-sans text-[12px] text-[#666]">
               Dashboard Administrativo
@@ -122,8 +123,8 @@ export default function NominationsDashboard() {
               }}
               className={`font-sans text-[12px] font-bold px-4 py-2 border transition-colors ${
                 filter === status
-                  ? 'bg-[#C41C1C] text-white border-[#C41C1C]'
-                  : 'border-[#DEDEDE] text-[#666] hover:border-[#C41C1C]'
+                  ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
+                  : 'border-[#DEDEDE] text-[#666] hover:border-[#FF4F00]'
               }`}
             >
               {status === 'all' ? 'Todas' : status === 'pending' ? 'Pendientes' : status === 'approved' ? 'Aprobadas' : 'Rechazadas'}
@@ -195,7 +196,7 @@ export default function NominationsDashboard() {
                     <td className="font-sans text-[12px] px-4 py-3 text-center">
                       <button
                         onClick={() => setSelectedId(selectedId === nomination.id ? null : nomination.id)}
-                        className="text-[#C41C1C] font-bold hover:underline"
+                        className="text-[#FF4F00] font-bold hover:underline"
                       >
                         {selectedId === nomination.id ? 'Cerrar' : 'Ver'}
                       </button>
@@ -255,7 +256,7 @@ export default function NominationsDashboard() {
                             href={nominations.find(n => n.id === selectedId)?.creator_linkedin!}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#C41C1C] hover:underline"
+                            className="text-[#FF4F00] hover:underline"
                           >
                             Ver perfil →
                           </a>
@@ -284,7 +285,7 @@ export default function NominationsDashboard() {
                       <textarea
                         value={notes}
                         onChange={e => setNotes(e.target.value)}
-                        className="w-full font-sans text-[14px] px-3 py-2 border border-[#DEDEDE] focus:border-[#C41C1C] focus:outline-none"
+                        className="w-full font-sans text-[14px] px-3 py-2 border border-[#DEDEDE] focus:border-[#FF4F00] focus:outline-none"
                         placeholder="Notas internas..."
                         rows={3}
                       />

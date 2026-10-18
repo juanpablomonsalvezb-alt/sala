@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { GUIDES } from '@/data/seo-guides'
 import { TOPICS } from '@/data/seo-topics'
 import { MARKETS } from '@/data/seo-matrix'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: 'Guías para creadores — Nebbuler',
@@ -16,15 +17,15 @@ export default function GuiasIndexPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
       <div className="border-b border-[#DEDEDE] py-3 px-6">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={22} />
           </Link>
           <Link
             href="/abrir"
-            className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+            className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
           >
             Abrir mi sala →
           </Link>
@@ -39,7 +40,7 @@ export default function GuiasIndexPage() {
         </nav>
 
         <div className="mb-12 pb-10 border-b border-[#DEDEDE]">
-          <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+          <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
             Nebbuler
           </p>
           <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.15] mb-4">
@@ -57,14 +58,14 @@ export default function GuiasIndexPage() {
             </h2>
             <div className="space-y-4">
               {professionalGuides.map(g => (
-                <Link key={g.slug} href={`/guia/${g.slug}`} className="flex items-start gap-4 group border border-[#DEDEDE] p-5 hover:border-[#C41C1C] transition-colors">
+                <Link key={g.slug} href={`/guia/${g.slug}`} className="flex items-start gap-4 group border border-[#DEDEDE] p-5 hover:border-[#FF4F00] transition-colors">
                   <div className="flex-1">
-                    <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors mb-1">
+                    <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors mb-1">
                       {g.title}
                     </p>
                     <p className="font-sans text-[13px] text-[#666] leading-snug">{g.description}</p>
                   </div>
-                  <span className="font-sans text-[#C41C1C] text-[13px] font-semibold flex-shrink-0 mt-0.5">→</span>
+                  <span className="font-sans text-[#FF4F00] text-[13px] font-semibold flex-shrink-0 mt-0.5">→</span>
                 </Link>
               ))}
             </div>
@@ -78,14 +79,14 @@ export default function GuiasIndexPage() {
             </h2>
             <div className="space-y-4">
               {generalGuides.map(g => (
-                <Link key={g.slug} href={`/guia/${g.slug}`} className="flex items-start gap-4 group border border-[#DEDEDE] p-5 hover:border-[#C41C1C] transition-colors">
+                <Link key={g.slug} href={`/guia/${g.slug}`} className="flex items-start gap-4 group border border-[#DEDEDE] p-5 hover:border-[#FF4F00] transition-colors">
                   <div className="flex-1">
-                    <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors mb-1">
+                    <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors mb-1">
                       {g.title}
                     </p>
                     <p className="font-sans text-[13px] text-[#666] leading-snug">{g.description}</p>
                   </div>
-                  <span className="font-sans text-[#C41C1C] text-[13px] font-semibold flex-shrink-0 mt-0.5">→</span>
+                  <span className="font-sans text-[#FF4F00] text-[13px] font-semibold flex-shrink-0 mt-0.5">→</span>
                 </Link>
               ))}
             </div>
@@ -102,9 +103,9 @@ export default function GuiasIndexPage() {
               <Link
                 key={topic.slug}
                 href={`/analisis/${topic.slug}/${MARKETS[0]?.slug || 'chile'}`}
-                className="border border-[#DEDEDE] p-5 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+                className="border border-[#DEDEDE] p-5 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
               >
-                <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                   {topic.label}
                 </p>
               </Link>
@@ -121,7 +122,7 @@ export default function GuiasIndexPage() {
           </p>
           <Link
             href="/abrir"
-            className="inline-flex items-center font-sans text-[13px] font-semibold bg-[#121212] text-white px-6 py-3 hover:bg-[#C41C1C] transition-colors"
+            className="inline-flex items-center font-sans text-[13px] font-semibold bg-[#121212] text-white px-6 py-3 hover:bg-[#FF4F00] transition-colors"
           >
             Abrir mi sala en Nebbuler →
           </Link>

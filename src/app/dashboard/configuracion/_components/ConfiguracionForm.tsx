@@ -336,7 +336,7 @@ export default function ConfiguracionForm({ creator }: { creator: Creator }) {
         <div>
           {errorMsg && (
             <p
-              className="text-[13px] text-[#C41C1C]"
+              className="text-[13px] text-[#FF4F00]"
               style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
             >
               {errorMsg}

@@ -70,7 +70,7 @@ export default async function EmbedSalarioPage({ searchParams }: Props) {
             href={`https://nebbuler.com/salario/${profesionSlug}/${paisSlug}?ref=embed`}
             target="_blank"
             rel="noopener"
-            className="text-[11px] text-[#C41C1C] font-medium hover:underline"
+            className="text-[11px] text-[#FF4F00] font-medium hover:underline"
           >
             Ver análisis completo →
           </a>

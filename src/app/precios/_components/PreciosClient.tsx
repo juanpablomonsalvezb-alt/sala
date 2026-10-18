@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
-import Nav from "@/components/nav";
 
 /* ─── Data ───────────────────────────────────────────────────────────────── */
 
@@ -87,7 +86,7 @@ function PlansGrid() {
             >
               {plan.highlight && (
                 <div className="absolute top-0 left-8 right-8">
-                  <div className="inline-flex items-center gap-2 bg-[#C41C1C] px-3 py-1">
+                  <div className="inline-flex items-center gap-2 bg-[#FF4F00] px-3 py-1">
                     <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-white">
                       MÁS POPULAR
                     </span>
@@ -105,7 +104,7 @@ function PlansGrid() {
                   </span>
                   <span className="font-sans text-[13px] text-[#666]">{plan.period}</span>
                 </div>
-                <p className="font-sans text-[12px] text-[#C41C1C] font-semibold uppercase tracking-[0.08em] mb-6">
+                <p className="font-sans text-[12px] text-[#FF4F00] font-semibold uppercase tracking-[0.08em] mb-6">
                   {plan.commission} {plan.commissionLabel}
                 </p>
 
@@ -136,7 +135,7 @@ function PlansGrid() {
                   href={plan.ctaHref}
                   className={`block font-sans text-[13px] font-medium py-3 text-center transition-colors duration-150 ${
                     plan.highlight
-                      ? "bg-[#121212] text-white hover:bg-[#C41C1C]"
+                      ? "bg-[#121212] text-white hover:bg-[#FF4F00]"
                       : "border border-[#121212] text-[#121212] hover:bg-[#121212] hover:text-white"
                   }`}
                 >
@@ -227,7 +226,7 @@ function Calculator() {
 
         {/* Resultado */}
         <div className="bg-white border border-[#DEDEDE] p-8">
-          <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C41C1C] mb-3">
+          <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FF4F00] mb-3">
             Con {subscribers} suscriptores a ${formatCLP(pricePerSub)}/mes
           </p>
           <p className="font-serif text-[52px] font-bold text-[#121212] leading-none tracking-[-0.02em] mb-1">
@@ -273,7 +272,7 @@ function FAQItem({ item }: { item: (typeof FAQ_ITEMS)[0] }) {
           {item.q}
         </span>
         {open
-          ? <ChevronUp size={14} className="shrink-0 text-[#C41C1C]" />
+          ? <ChevronUp size={14} className="shrink-0 text-[#FF4F00]" />
           : <ChevronDown size={14} className="shrink-0 text-[#666]" />
         }
       </button>
@@ -316,10 +315,10 @@ function FAQ() {
 
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 
-export default function PreciosPage() {
+export default function PreciosPage({ nav }: { nav: ReactNode }) {
   return (
-    <div className="min-h-screen bg-white">
-      <Nav />
+    <div className="min-h-screen bg-[#F6F4F1]">
+      {nav}
 
       {/* Hero */}
       <section className="border-b border-[#DEDEDE] py-16 px-6">
@@ -352,7 +351,7 @@ export default function PreciosPage() {
           </p>
           <Link
             href="/registro"
-            className="inline-block font-sans text-[13px] font-medium px-10 py-4 bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors duration-150"
+            className="inline-block font-sans text-[13px] font-medium px-10 py-4 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors duration-150"
           >
             Empezar gratis en Nebbuler →
           </Link>

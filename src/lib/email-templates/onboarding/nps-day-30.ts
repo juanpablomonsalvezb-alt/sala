@@ -56,7 +56,7 @@ export function buildNpsDay30Email(ctx: OnboardingContext): NpsEmail {
   )
 
   const inner = `
-    <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;color:#C41C1C;text-transform:uppercase;font-weight:bold;">Día 30 · Una pregunta honesta</p>
+    <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:3px;color:#FF4F00;text-transform:uppercase;font-weight:bold;">Día 30 · Una pregunta honesta</p>
     <h1 style="margin:0 0 22px;font-family:Georgia,serif;font-size:28px;font-weight:bold;color:#121212;line-height:1.25;">Un mes contigo — ¿cómo va?</h1>
     <p style="margin:0 0 18px;font-family:Georgia,serif;font-size:17px;color:#333333;line-height:1.7;">${greeting} llevas un mes suscrito a <strong>${escapeHtml(ctx.creator.publicationName)}</strong>. ¿Qué tan probable es que recomiendes esta suscripción a un colega?</p>
     <p style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#888888;line-height:1.6;">0 = Nada probable &nbsp;·&nbsp; 10 = Muy probable</p>

@@ -43,7 +43,7 @@ export default function Page() {
             Cómo cobrar por tus análisis financieros online en Latinoamérica
           </h1>
 
-          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#C41C1C] pl-5">
+          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#FF4F00] pl-5">
             Cobrar por tus análisis financieros online en Latinoamérica es hoy más viable que nunca, pero la mayoría de los economistas y analistas no saben cómo estructurar el modelo ni qué herramientas usar. El resultado es que regalan su conocimiento en LinkedIn o en grupos de WhatsApp mientras otros — muchas veces con menos rigor — monetizan audiencias similares en inglés.
           </p>
 
@@ -85,7 +85,7 @@ export default function Page() {
                 <span className="font-serif text-4xl font-bold text-[#DEDEDE] shrink-0 leading-none">{m.num}</span>
                 <div>
                   <h3 className="font-sans font-bold text-[#121212] mb-1">{m.modelo}</h3>
-                  <p className="text-xs font-sans text-[#C41C1C] font-bold mb-2">{m.precio}</p>
+                  <p className="text-xs font-sans text-[#FF4F00] font-bold mb-2">{m.precio}</p>
                   <p className="font-sans text-sm text-[#555] leading-relaxed">{m.desc}</p>
                 </div>
               </div>
@@ -115,7 +115,7 @@ export default function Page() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#DEDEDE]">
-                  <tr><td className="py-2 font-bold text-[#C41C1C]">Nebbuler</td><td className="py-2">Pesos locales</td><td className="py-2 font-bold">0%</td><td className="py-2">✅ Nativo</td></tr>
+                  <tr><td className="py-2 font-bold text-[#FF4F00]">Nebbuler</td><td className="py-2">Pesos locales</td><td className="py-2 font-bold">0%</td><td className="py-2">✅ Nativo</td></tr>
                   <tr><td className="py-2">Substack</td><td className="py-2">USD</td><td className="py-2">10%</td><td className="py-2">❌ No</td></tr>
                   <tr><td className="py-2">Beehiiv</td><td className="py-2">USD</td><td className="py-2">0-9%</td><td className="py-2">❌ No</td></tr>
                   <tr><td className="py-2">Patreon</td><td className="py-2">USD</td><td className="py-2">8-12%</td><td className="py-2">❌ No</td></tr>
@@ -131,7 +131,7 @@ export default function Page() {
             </h3>
             <Link
               href="/para-creadores"
-              className="inline-block bg-[#C41C1C] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#A01515] transition-colors"
+              className="inline-block bg-[#FF4F00] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#D43D00] transition-colors"
             >
               Crear mi newsletter en Nebbuler →
             </Link>

@@ -2,13 +2,13 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Nebbuler — Expertos de LATAM, sin filtros',
+    name: 'Nebbuler — Startups de LATAM, sin filtros',
     short_name: 'Nebbuler',
-    description: 'Contenido experto de América Latina: economía, derecho, impuestos, negocios y salud, escrito por profesionales. Sello Sin IA para autores verificados.',
+    description: 'La revista digital de startups de América Latina: rondas, fundadores y research del ecosistema de venture capital de la región.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FFFFFF',
-    theme_color: '#0A0A0A',
+    background_color: '#F6F4F1',
+    theme_color: '#F6F4F1',
     orientation: 'portrait',
     categories: ['news', 'education', 'business'],
     lang: 'es',

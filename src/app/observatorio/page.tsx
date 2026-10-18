@@ -62,7 +62,7 @@ export default function ObservatorioPage() {
       <div className="max-w-3xl mx-auto px-6 py-16">
         {/* Header */}
         <div className="mb-12">
-          <p className="font-sans text-[11px] font-semibold tracking-[0.15em] uppercase text-[#C41C1C] mb-3">
+          <p className="font-sans text-[11px] font-semibold tracking-[0.15em] uppercase text-[#FF4F00] mb-3">
             ÍNDICE
           </p>
           <h1 className="font-serif text-[36px] sm:text-[44px] font-bold text-[#121212] leading-tight mb-4">
@@ -86,11 +86,11 @@ export default function ObservatorioPage() {
                   className="group block"
                 >
                   <div className="flex gap-4 items-start">
-                    <span className="font-serif text-[13px] text-[#C41C1C] font-bold mt-1 tabular-nums w-4 shrink-0">
+                    <span className="font-serif text-[13px] text-[#FF4F00] font-bold mt-1 tabular-nums w-4 shrink-0">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <h2 className="font-serif text-[19px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors leading-snug mb-1">
+                      <h2 className="font-serif text-[19px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors leading-snug mb-1">
                         {pillar.title}
                       </h2>
                       <p className="font-sans text-[12px] font-semibold text-[#888] uppercase tracking-wider mb-2">
@@ -111,7 +111,7 @@ export default function ObservatorioPage() {
         </nav>
 
         {/* Bottom CTA */}
-        <div className="mt-14 bg-[#FAFAFA] border-l-2 border-[#C41C1C] p-6">
+        <div className="mt-14 bg-[#FAFAFA] border-l-2 border-[#FF4F00] p-6">
           <p className="font-serif text-[17px] font-bold text-[#121212] mb-2">
             ¿Eres profesional con criterio que cobrar?
           </p>
@@ -120,7 +120,7 @@ export default function ObservatorioPage() {
           </p>
           <Link
             href="/para-creadores"
-            className="inline-block bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors px-6 py-3 text-xs font-bold tracking-[0.1em] uppercase"
+            className="inline-block bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors px-6 py-3 text-xs font-bold tracking-[0.1em] uppercase"
           >
             Abrir mi newsletter →
           </Link>

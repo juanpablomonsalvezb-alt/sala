@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/client'
 import { AlreadySignedInNotice } from '@/components/auth-nav-actions'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 function safeNext(raw: string | null, fallback: string): string {
   if (!raw) return fallback
@@ -69,14 +70,14 @@ function EmailFallbackForm({ path, nextDest, onSuccess }: { path: Path; nextDest
   return (
     <div className="mt-6">
       <hr className="border-[#DEDEDE] mb-6" />
-      {authError && <div className="mb-4 border-l-2 border-[#C41C1C] pl-3 py-1"><p className="font-sans text-[13px] text-[#C41C1C]">{authError}</p></div>}
+      {authError && <div className="mb-4 border-l-2 border-[#FF4F00] pl-3 py-1"><p className="font-sans text-[13px] text-[#FF4F00]">{authError}</p></div>}
       <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         {([['name','Nombre completo','text','Tu nombre'],['email','Email','email','tu@email.com'],['password','Contraseña','password','Mínimo 8 caracteres']] as const).map(([field, label, type, placeholder]) => (
           <div key={field} className="flex flex-col gap-1.5">
             <label htmlFor={field} className="font-sans text-[12px] font-medium text-[#121212] uppercase tracking-wide">{label}</label>
             <input id={field} type={type} placeholder={placeholder} {...register(field)}
               className="w-full border-b border-[#DEDEDE] px-0 py-2.5 font-sans text-[14px] text-[#121212] placeholder:text-[#AAAAAA] bg-white focus:outline-none focus:border-[#121212]" />
-            {errors[field] && <p className="font-sans text-[12px] text-[#C41C1C]">{errors[field]?.message}</p>}
+            {errors[field] && <p className="font-sans text-[12px] text-[#FF4F00]">{errors[field]?.message}</p>}
           </div>
         ))}
         <button type="submit" disabled={loading}
@@ -134,7 +135,11 @@ function RegistroInner() {
     const dest = isInviteFlow ? creatorDest : readerDest
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(dest)}` },
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(dest)}`,
+        // Mismo motivo que en /entrar: dejar elegir la cuenta siempre.
+        queryParams: { prompt: 'select_account' },
+      },
     })
     if (error) { setAuthError(error.message); setGoogleLoading(false) }
   }
@@ -143,11 +148,11 @@ function RegistroInner() {
 
   return (
     <div className="min-h-dvh bg-white flex flex-col">
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
 
       <header className="pt-10 pb-0 text-center px-6">
-        <Link href="/" className="font-serif text-[38px] font-bold tracking-tight text-[#121212] leading-none inline-block" style={{ letterSpacing: '-0.01em' }}>
-          NEBBULER
+        <Link href="/" className="inline-block">
+          <NebbulerWordmark size={38} />
         </Link>
         <hr className="mt-5 border-t border-[#121212]" />
       </header>
@@ -165,7 +170,7 @@ function RegistroInner() {
           {/* ── Banner VIP si viene con invite ── */}
           {isInviteFlow && (
             <div className="mb-6 bg-[#FFFBEA] border border-[#EAB308] px-4 py-3 text-[12px] text-[#7A5900] text-center">
-              <strong className="text-[#C41C1C]">Invitación VIP activa</strong> · Código <code className="font-mono">{inviteCode}</code>
+              <strong className="text-[#FF4F00]">Invitación VIP activa</strong> · Código <code className="font-mono">{inviteCode}</code>
             </div>
           )}
 
@@ -185,7 +190,7 @@ function RegistroInner() {
                 <span className="font-sans text-[11px] font-medium text-[#666666] uppercase tracking-widest mb-2 inline-block">CREADOR</span>
                 <p className="font-serif text-[20px] text-[#121212] mb-3 leading-tight" style={{ fontWeight: 700 }}>Soy creador</p>
                 <p className="font-sans text-[13px] text-[#666666] leading-relaxed mb-5">Abre tu sala en Nebbuler y cobra por lo que sabes</p>
-                <span className="font-sans text-[12px] font-medium text-[#C41C1C] group-hover:underline underline-offset-2">Empezar en Nebbuler →</span>
+                <span className="font-sans text-[12px] font-medium text-[#FF4F00] group-hover:underline underline-offset-2">Empezar en Nebbuler →</span>
               </button>
             </div>
           )}
@@ -197,13 +202,13 @@ function RegistroInner() {
                 ← Volver
               </button>
 
-              <div className="mb-7 pl-4 border-l-[3px] border-[#C41C1C]">
+              <div className="mb-7 pl-4 border-l-[3px] border-[#FF4F00]">
                 <p className="font-sans text-[13px] text-[#666666] leading-relaxed">
                   En Nebbuler los lectores saben exactamente con quién están hablando. Por eso los creadores se verifican con LinkedIn.
                 </p>
               </div>
 
-              {authError && <div className="mb-5 border-l-2 border-[#C41C1C] pl-3 py-1"><p className="font-sans text-[13px] text-[#C41C1C]">{authError}</p></div>}
+              {authError && <div className="mb-5 border-l-2 border-[#FF4F00] pl-3 py-1"><p className="font-sans text-[13px] text-[#FF4F00]">{authError}</p></div>}
 
               <button type="button" onClick={handleLinkedIn} disabled={linkedinLoading}
                 className="w-full bg-[#0A66C2] text-white font-sans text-[13px] font-semibold py-4 hover:bg-[#004182] transition-colors flex items-center justify-center gap-2.5 disabled:opacity-50">
@@ -240,7 +245,7 @@ function RegistroInner() {
                 ← Volver
               </button>
 
-              {authError && <div className="mb-5 border-l-2 border-[#C41C1C] pl-3 py-1"><p className="font-sans text-[13px] text-[#C41C1C]">{authError}</p></div>}
+              {authError && <div className="mb-5 border-l-2 border-[#FF4F00] pl-3 py-1"><p className="font-sans text-[13px] text-[#FF4F00]">{authError}</p></div>}
 
               <button type="button" onClick={handleGoogle} disabled={googleLoading}
                 className="w-full border border-[#DEDEDE] bg-white text-[#121212] font-sans text-[13px] font-medium py-4 hover:border-[#121212] hover:bg-[#F7F7F7] transition-colors flex items-center justify-center gap-2.5 disabled:opacity-50">

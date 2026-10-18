@@ -72,11 +72,11 @@ function FaqItem({ q, a }: { q: string; a: string }) {
       onClick={() => setOpen(!open)}
     >
       <div className="flex items-center justify-between gap-4">
-        <span className="text-[15px] font-semibold text-[#111] group-hover:text-[#B31C1C] transition-colors">
+        <span className="text-[15px] font-semibold text-[#111] group-hover:text-[#FF4F00] transition-colors">
           {q}
         </span>
         {open ? (
-          <IconChevronUp size={15} className="text-[#B31C1C] shrink-0" />
+          <IconChevronUp size={15} className="text-[#FF4F00] shrink-0" />
         ) : (
           <IconChevronDown size={15} className="text-[#767676] shrink-0" />
         )}
@@ -98,12 +98,12 @@ export function HeroSpinningBadge() {
           <SpinningText
             radius={4.2}
             duration={12}
-            className="text-[10px] font-bold uppercase tracking-widest text-[#B31C1C]"
+            className="text-[10px] font-bold uppercase tracking-widest text-[#FF4F00]"
           >
             {"COBRA · LO · QUE · SABES · "}
           </SpinningText>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-10 h-10 bg-[#B31C1C] flex items-center justify-center">
+            <div className="w-10 h-10 bg-[#FF4F00] flex items-center justify-center">
               <span className="text-white font-black text-[18px]">→</span>
             </div>
           </div>
@@ -134,7 +134,7 @@ export function HeroAnimations({ featuredCreators }: HeroAnimationsProps) {
             href={c.href}
             className="group flex items-center gap-0 border-b border-[#EBEBEB] py-5 hover:bg-[#FAFAFA] -mx-6 px-6 transition-all duration-200 relative"
           >
-            <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#B31C1C] scale-y-0 group-hover:scale-y-100 transition-transform duration-200 origin-center" />
+            <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#FF4F00] scale-y-0 group-hover:scale-y-100 transition-transform duration-200 origin-center" />
             <span className="font-serif text-[13px] text-[#B0B0B0] w-9 shrink-0 font-bold">
               {String(i + 1).padStart(2, "0")}.
             </span>
@@ -145,10 +145,10 @@ export function HeroAnimations({ featuredCreators }: HeroAnimationsProps) {
               {c.initial}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-serif font-bold text-[clamp(15px,1.8vw,20px)] tracking-[-0.01em] group-hover:text-[#B31C1C] transition-colors">
+              <p className="font-serif font-bold text-[clamp(15px,1.8vw,20px)] tracking-[-0.01em] group-hover:text-[#FF4F00] transition-colors">
                 {c.name}
               </p>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#B31C1C] mt-0.5">
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#FF4F00] mt-0.5">
                 {c.specialty} · {c.subscribers.toLocaleString()} suscriptores · {c.posts} pub. · desde {c.since}
               </p>
             </div>
@@ -160,7 +160,7 @@ export function HeroAnimations({ featuredCreators }: HeroAnimationsProps) {
             </div>
             <IconArrowRight
               size={14}
-              className="text-[#C0C0C0] ml-4 shrink-0 group-hover:text-[#B31C1C] transition-colors"
+              className="text-[#C0C0C0] ml-4 shrink-0 group-hover:text-[#FF4F00] transition-colors"
             />
           </Link>
         </BlurFade>
@@ -185,9 +185,9 @@ export function PlatformStats() {
           ].map(({ value, pre, suf, label }) => (
             <div key={label} className="px-5 first:pl-0 last:pr-0 text-center">
               <p className="font-serif font-bold text-[clamp(18px,2.5vw,32px)] leading-[1.2] tracking-[-0.02em] flex items-baseline justify-center gap-0.5">
-                {pre && <span className="text-[#B31C1C] font-serif">{pre}</span>}
+                {pre && <span className="text-[#FF4F00] font-serif">{pre}</span>}
                 <NumberTicker value={value} className="text-[#111]" />
-                {suf && <span className="text-[#B31C1C] font-serif">{suf}</span>}
+                {suf && <span className="text-[#FF4F00] font-serif">{suf}</span>}
               </p>
               <p className="text-[8px] uppercase tracking-[0.18em] text-[#A0A0A0] mt-1.5 font-bold">
                 {label}
@@ -202,19 +202,29 @@ export function PlatformStats() {
 
 /* ─── CategoryMarquee ────────────────────────────────────────────────────── */
 
+const SECTOR_TICKER = [
+  { label: "FINTECH",        delta: "1.3k", up: true },
+  { label: "AI",              delta: "0.3k", up: true },
+  { label: "VENTURE CAPITAL", delta: "0.8k", up: false },
+  { label: "SEED ROUNDS",     delta: "1.2k", up: false },
+  { label: "EDTECH",          delta: "8.5k", up: true },
+  { label: "LATAM DEALS",     delta: "0.5k", up: false },
+  { label: "SAAS",            delta: "2.1k", up: true },
+  { label: "PROPTECH",        delta: "0.6k", up: true },
+];
+
 export function CategoryMarquee() {
   return (
     <div className="bg-[#111] border-y border-[#111] py-3 overflow-hidden">
       <Marquee duration={40} pauseOnHover>
-        {[
-          "ECONOMÍA","DERECHO","MEDICINA","ARQUITECTURA","FINANZAS",
-          "EDUCACIÓN","TECNOLOGÍA","MARKETING","CIENCIA POLÍTICA",
-          "NUTRICIÓN","PSICOLOGÍA","INGENIERÍA",
-        ].map((tag) => (
-          <div key={tag} className="shrink-0 mx-4">
-            <span className="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors cursor-default">
-              <span className="w-1 h-1 bg-[#B31C1C] inline-block" />
-              {tag}
+        {SECTOR_TICKER.map((item) => (
+          <div key={item.label} className="shrink-0 mx-4">
+            <span className="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white/70 hover:text-white transition-colors cursor-default">
+              <span className="w-1 h-1 bg-[#FF4F00] inline-block" />
+              {item.label}
+              <span className={item.up ? "text-[#22C55E]" : "text-[#EF4444]"}>
+                {item.up ? "↗" : "↘"} {item.delta}
+              </span>
             </span>
           </div>
         ))}
@@ -235,13 +245,13 @@ export function LiveActivity({ liveEvents }: LiveActivityProps) {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <BlurFade delay={0}>
-            <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#B31C1C] mb-4">
+            <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#FF4F00] mb-4">
               En este momento
             </p>
             <h2 className="font-serif font-bold text-[clamp(28px,4vw,52px)] leading-[1.12] tracking-[-0.02em] mb-5">
               Cada minuto,<br />
               alguien descubre<br />
-              <span className="text-[#B31C1C]">que su conocimiento</span><br />
+              <span className="text-[#FF4F00]">que su conocimiento</span><br />
               vale.
             </h2>
             <p className="text-[15px] leading-[1.8] text-[#555]">
@@ -255,7 +265,7 @@ export function LiveActivity({ liveEvents }: LiveActivityProps) {
                 {liveEvents.map((ev) => (
                   <div
                     key={ev.name}
-                    className="w-full bg-white border border-[#EBEBEB] p-4 flex items-center gap-3 hover:border-[#B31C1C]/30 transition-colors"
+                    className="w-full bg-white border border-[#EBEBEB] p-4 flex items-center gap-3 hover:border-[#FF4F00]/30 transition-colors"
                   >
                     <div
                       className="w-8 h-8 flex items-center justify-center shrink-0 text-[10px] font-bold text-white"
@@ -267,10 +277,10 @@ export function LiveActivity({ liveEvents }: LiveActivityProps) {
                       <p className="text-[13px] font-semibold text-[#111]">
                         {ev.name}{" "}
                         <span className="font-normal text-[#555]">se suscribió a</span>{" "}
-                        <span className="text-[#B31C1C]">{ev.creator}</span>
+                        <span className="text-[#FF4F00]">{ev.creator}</span>
                       </p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[8px] font-bold uppercase tracking-[0.1em] text-[#B31C1C] bg-[#FFF5F5] px-1.5 py-0.5">
+                        <span className="text-[8px] font-bold uppercase tracking-[0.1em] text-[#FF4F00] bg-[#FFF5F5] px-1.5 py-0.5">
                           {ev.tag}
                         </span>
                         <span className="text-[11px] font-bold text-[#111]">{ev.price}</span>
@@ -316,7 +326,7 @@ export function FeaturesSection({ features }: FeaturesSectionProps) {
                   <span className="font-serif font-bold text-[36px] leading-none text-[#EBEBEB] group-hover:text-[#F5C5C5] transition-colors duration-200 block mb-4">
                     {num}
                   </span>
-                  <h3 className="text-[15px] font-bold text-[#111] mb-2 group-hover:text-[#B31C1C] transition-colors duration-200">
+                  <h3 className="text-[15px] font-bold text-[#111] mb-2 group-hover:text-[#FF4F00] transition-colors duration-200">
                     {title}
                   </h3>
                   <p className="text-[13px] leading-[1.75] text-[#666]">{body}</p>
@@ -339,20 +349,20 @@ export function ParaQuienes() {
         <div className="grid lg:grid-cols-2 gap-0 lg:divide-x divide-[#E0E0E0]">
           <BlurFade delay={0}>
             <div className="lg:pr-16 pb-10 lg:pb-0">
-              <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#B31C1C] mb-6">
+              <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#FF4F00] mb-6">
                 Para quienes tienen algo real
               </p>
               <h2 className="font-serif font-bold text-[clamp(28px,4vw,52px)] leading-[1.12] tracking-[-0.02em] mb-6">
                 Para quienes tienen<br />
                 algo real que<br />
-                <span className="text-[#B31C1C]">cobrar.</span>
+                <span className="text-[#FF4F00]">cobrar.</span>
               </h2>
               <p className="text-[15px] leading-[1.8] text-[#555] mb-8 max-w-md">
                 Nebbuler es para el profesional que ha pasado años construyendo expertise y todavía no cobra por compartirlo.
               </p>
               <Link
                 href="/abrir"
-                className="inline-flex items-center gap-2 bg-[#111] text-white px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.05em] hover:bg-[#B31C1C] transition-colors duration-200"
+                className="inline-flex items-center gap-2 bg-[#111] text-white px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.05em] hover:bg-[#FF4F00] transition-colors duration-200"
               >
                 Registrarse gratis <IconArrowRight size={13} />
               </Link>
@@ -366,9 +376,9 @@ export function ParaQuienes() {
             ].map(({ title, body }, i) => (
               <BlurFade key={title} delay={i * 0.08}>
                 <div className="flex items-start gap-5 py-6 group">
-                  <div className="w-1 h-1 bg-[#B31C1C] shrink-0 mt-2.5" />
+                  <div className="w-1 h-1 bg-[#FF4F00] shrink-0 mt-2.5" />
                   <div>
-                    <p className="text-[14px] font-bold text-[#111] mb-1.5 group-hover:text-[#B31C1C] transition-colors">
+                    <p className="text-[14px] font-bold text-[#111] mb-1.5 group-hover:text-[#FF4F00] transition-colors">
                       {title}
                     </p>
                     <p className="text-[13px] text-[#666] leading-[1.7]">{body}</p>
@@ -407,7 +417,7 @@ export function PricingSection({ plans }: PricingSectionProps) {
           {/* Columna izquierda: card del plan */}
           {featuredPlan && (
             <BlurFade delay={0.04}>
-              <div className="relative flex flex-col h-full p-10 border border-[#E0E0E0] bg-[#B31C1C]">
+              <div className="relative flex flex-col h-full p-10 border border-[#E0E0E0] bg-[#FF4F00]">
                 <span className="absolute -top-3 left-8 bg-[#111] text-white text-[8px] font-black uppercase tracking-[0.15em] px-3 py-1">
                   Recomendado
                 </span>
@@ -435,7 +445,7 @@ export function PricingSection({ plans }: PricingSectionProps) {
                 </div>
                 <Link
                   href="/abrir"
-                  className="block text-center py-3 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors bg-white text-[#B31C1C] hover:bg-white/90"
+                  className="block text-center py-3 text-[11px] font-bold uppercase tracking-[0.12em] transition-colors bg-white text-[#FF4F00] hover:bg-white/90"
                 >
                   {featuredPlan.cta}
                 </Link>
@@ -466,12 +476,12 @@ export function FaqSection({ faqs }: FaqSectionProps) {
         <div className="grid lg:grid-cols-[360px_1fr] gap-16">
           <BlurFade delay={0}>
             <div className="lg:sticky lg:top-28">
-              <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#B31C1C] mb-4">
+              <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#FF4F00] mb-4">
                 Preguntas
               </p>
               <h2 className="font-serif font-bold text-[clamp(28px,4vw,44px)] leading-[1.12] tracking-[-0.02em]">
                 ¿Tienes<br />preguntas?<br />
-                <span className="text-[#B31C1C]">Tenemos<br />respuestas.</span>
+                <span className="text-[#FF4F00]">Tenemos<br />respuestas.</span>
               </h2>
             </div>
           </BlurFade>
@@ -493,7 +503,7 @@ export function FaqSection({ faqs }: FaqSectionProps) {
 export function CtaFinalAnimated() {
   return (
     <BlurFade delay={0}>
-      <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#B31C1C] mb-8">
+      <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-8">
         Para creadores
       </p>
       <h2 className="font-serif font-bold text-[clamp(36px,6vw,76px)] leading-[1.32] tracking-[-0.03em] text-white mb-6">

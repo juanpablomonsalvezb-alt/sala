@@ -8,7 +8,7 @@ interface Props {
 export default function EmbedCodeCard({ slug }: Props) {
   const scriptSnippet = `<script src="https://nebbuler.com/embed.js" data-nebbuler-creator="${slug}" async></script>`
   const iframeSnippet = `<iframe src="https://nebbuler.com/embed/iframe/${slug}?size=standard" width="100%" height="600" frameborder="0" scrolling="no" style="max-width:480px;border:0" title="Mi sala en Nebbuler" loading="lazy"></iframe>`
-  const buttonSnippet = `<a href="https://nebbuler.com/suscribirse/${slug}" style="display:inline-block;background:#C41C1C;color:#fff;padding:12px 22px;font-family:Inter,sans-serif;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.06em;text-transform:uppercase">Suscribirme en Nebbuler</a>`
+  const buttonSnippet = `<a href="https://nebbuler.com/suscribirse/${slug}" style="display:inline-block;background:#FF4F00;color:#fff;padding:12px 22px;font-family:Inter,sans-serif;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.06em;text-transform:uppercase">Suscribirme en Nebbuler</a>`
 
   const formats = [
     {
@@ -55,7 +55,7 @@ export default function EmbedCodeCard({ slug }: Props) {
           href={`/embed/iframe/${slug}?size=expanded`}
           target="_blank"
           rel="noopener"
-          className="text-[12px] text-[#C41C1C] hover:underline font-medium"
+          className="text-[12px] text-[#FF4F00] hover:underline font-medium"
           style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
         >
           Ver vista previa →
@@ -103,7 +103,7 @@ export default function EmbedCodeCard({ slug }: Props) {
       <div className="px-6 py-3 border-t border-[#DEDEDE] bg-[#FAFAF7]">
         <Link
           href="/embed"
-          className="text-[12px] text-[#666] hover:text-[#C41C1C] transition-colors"
+          className="text-[12px] text-[#666] hover:text-[#FF4F00] transition-colors"
           style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
         >
           Documentación completa de embeds →

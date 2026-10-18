@@ -71,7 +71,7 @@ export default function ShareCard({
         <button
           type="button"
           onClick={nativeShare}
-          className="hidden sm:flex items-center gap-2 text-[12px] font-medium text-[#666] hover:text-[#C41C1C] transition-colors"
+          className="hidden sm:flex items-center gap-2 text-[12px] font-medium text-[#666] hover:text-[#FF4F00] transition-colors"
         >
           <Share2 size={14} />
           Compartir
@@ -89,7 +89,7 @@ export default function ShareCard({
           className={`flex items-center justify-center gap-2 px-5 py-3 text-[13px] font-bold uppercase tracking-[0.08em] transition-all ${
             copied
               ? 'bg-[#0A7A3B] text-white'
-              : 'bg-[#121212] text-white hover:bg-[#C41C1C] active:scale-[0.98]'
+              : 'bg-[#121212] text-white hover:bg-[#FF4F00] active:scale-[0.98]'
           }`}
         >
           {copied ? (
@@ -134,7 +134,7 @@ export default function ShareCard({
         </a>
         <a
           href={mailHref}
-          className="flex items-center justify-center gap-2 border border-[#E5E5E5] bg-white px-3 py-2.5 text-[12px] font-medium text-[#121212] transition-all hover:border-[#C41C1C] hover:text-[#C41C1C]"
+          className="flex items-center justify-center gap-2 border border-[#E5E5E5] bg-white px-3 py-2.5 text-[12px] font-medium text-[#121212] transition-all hover:border-[#FF4F00] hover:text-[#FF4F00]"
         >
           Email
         </a>

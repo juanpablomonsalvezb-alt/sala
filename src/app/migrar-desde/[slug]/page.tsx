@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { MIGRATIONS } from '@/data/migrations'
 import { safeJsonLd } from '@/lib/rateLimit'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = false
 
@@ -111,15 +112,15 @@ export default async function MigrarDesdePage({
 
       <div className="min-h-screen bg-white">
         <header>
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="border-b border-[#DEDEDE] py-3 px-6">
             <div className="max-w-3xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} />
               </Link>
               <Link
                 href="/abrir"
-                className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+                className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
               >
                 Abrir mi sala →
               </Link>
@@ -137,7 +138,7 @@ export default async function MigrarDesdePage({
           </nav>
 
           <div className="mb-10 pb-10 border-b border-[#DEDEDE]">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
               Guía paso a paso · ~{totalMinutes} min
             </p>
             <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.1] mb-4">
@@ -151,7 +152,7 @@ export default async function MigrarDesdePage({
           </div>
 
           {/* Comparativa de pricing real */}
-          <section className="mb-12 bg-[#FFFBE6] p-8 border-l-4 border-[#C41C1C]">
+          <section className="mb-12 bg-[#FFFBE6] p-8 border-l-4 border-[#FF4F00]">
             <h2 className="font-serif text-[1.4rem] font-bold mb-4">
               Con {m.pricingExample.subscribers} suscriptores a ${m.pricingExample.monthlyPriceUSD} USD/mes
             </h2>
@@ -178,7 +179,7 @@ export default async function MigrarDesdePage({
             <ol className="space-y-8">
               {m.steps.map((step, i) => (
                 <li key={i} className="flex gap-5">
-                  <span className="flex-shrink-0 font-serif text-[2rem] font-bold text-[#C41C1C] leading-none">
+                  <span className="flex-shrink-0 font-serif text-[2rem] font-bold text-[#FF4F00] leading-none">
                     {i + 1}
                   </span>
                   <div className="flex-1">
@@ -209,11 +210,11 @@ export default async function MigrarDesdePage({
               </ul>
             </div>
             <div>
-              <h3 className="font-serif text-[1.2rem] font-bold mb-3 text-[#C41C1C]">Qué pierdes si no migras</h3>
+              <h3 className="font-serif text-[1.2rem] font-bold mb-3 text-[#FF4F00]">Qué pierdes si no migras</h3>
               <ul className="space-y-2 text-[14px] text-[#444]">
                 {m.losesIfYouDont.map((l, i) => (
                   <li key={i} className="flex gap-2">
-                    <span className="text-[#C41C1C]">·</span>
+                    <span className="text-[#FF4F00]">·</span>
                     <span>{l}</span>
                   </li>
                 ))}
@@ -244,7 +245,7 @@ export default async function MigrarDesdePage({
             </p>
             <Link
               href="/abrir"
-              className="inline-block font-sans text-[14px] font-medium px-8 py-3 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+              className="inline-block font-sans text-[14px] font-medium px-8 py-3 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
             >
               Empezar →
             </Link>
@@ -256,7 +257,7 @@ export default async function MigrarDesdePage({
             <ul className="grid grid-cols-2 gap-2 text-[14px]">
               {MIGRATIONS.filter((x) => x.slug !== slug).map((x) => (
                 <li key={x.slug}>
-                  <Link href={`/migrar-desde/${x.slug}`} className="text-[#C41C1C] hover:underline">
+                  <Link href={`/migrar-desde/${x.slug}`} className="text-[#FF4F00] hover:underline">
                     Migrar desde {x.source} →
                   </Link>
                 </li>

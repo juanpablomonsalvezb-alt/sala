@@ -184,7 +184,7 @@ export function FinalCta({
         </p>
         <Link
           href="/registro"
-          className="inline-block font-sans text-[13px] font-medium px-10 py-4 bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors duration-150 uppercase tracking-[0.08em]"
+          className="inline-block font-sans text-[13px] font-medium px-10 py-4 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors duration-150 uppercase tracking-[0.08em]"
         >
           Probar Nebbuler gratis 30 días →
         </Link>
@@ -214,7 +214,7 @@ export function RelatedAlternatives({
               href={`/alternativas/${alt.slug}`}
               className="block border border-[#DEDEDE] bg-white p-5 hover:border-[#121212] transition-colors duration-150"
             >
-              <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#C41C1C] mb-2">
+              <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#FF4F00] mb-2">
                 vs {alt.competitor}
               </p>
               <h3 className="font-serif text-[18px] font-bold text-[#121212] leading-[1.2]">
@@ -225,11 +225,11 @@ export function RelatedAlternatives({
         </div>
         <p className="mt-8 font-sans text-[12px] text-[#666]">
           ¿Buscas algo más específico?{' '}
-          <Link href="/comparar" className="underline hover:text-[#C41C1C]">
+          <Link href="/comparar" className="underline hover:text-[#FF4F00]">
             Ver comparativa general
           </Link>{' '}
           ·{' '}
-          <Link href="/migrar-desde" className="underline hover:text-[#C41C1C]">
+          <Link href="/migrar-desde" className="underline hover:text-[#FF4F00]">
             Guías de migración
           </Link>
         </p>

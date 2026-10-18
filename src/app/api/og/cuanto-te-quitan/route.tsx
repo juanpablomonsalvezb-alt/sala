@@ -35,7 +35,7 @@ export async function GET(req: Request) {
         >
           {/* Header */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 40 }}>
-            <div style={{ width: 14, height: 48, background: '#C41C1C' }} />
+            <div style={{ width: 14, height: 48, background: '#FF4F00' }} />
             <span style={{ fontSize: 32, fontWeight: 700, letterSpacing: '0.08em' }}>
               NEBBULER
             </span>
@@ -43,7 +43,7 @@ export async function GET(req: Request) {
               style={{
                 marginLeft: 'auto',
                 fontSize: 18,
-                color: '#C41C1C',
+                color: '#FF4F00',
                 fontWeight: 700,
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
@@ -75,7 +75,7 @@ export async function GET(req: Request) {
               style={{
                 fontSize: 120,
                 fontWeight: 900,
-                color: '#C41C1C',
+                color: '#FF4F00',
                 lineHeight: 1,
                 marginBottom: 20,
                 letterSpacing: '-0.03em',
@@ -120,7 +120,7 @@ export async function GET(req: Request) {
             <span style={{ fontSize: 22, color: 'rgba(255,255,255,0.5)' }}>
               nebbuler.com/cuanto-te-quitan
             </span>
-            <span style={{ fontSize: 22, color: '#C41C1C', fontWeight: 700 }}>
+            <span style={{ fontSize: 22, color: '#FF4F00', fontWeight: 700 }}>
               Calcula el tuyo gratis →
             </span>
           </div>
@@ -146,7 +146,7 @@ export async function GET(req: Request) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 48 }}>
-          <div style={{ width: 14, height: 48, background: '#C41C1C' }} />
+          <div style={{ width: 14, height: 48, background: '#FF4F00' }} />
           <span style={{ fontSize: 32, fontWeight: 700, letterSpacing: '0.08em' }}>
             NEBBULER
           </span>
@@ -154,7 +154,7 @@ export async function GET(req: Request) {
             style={{
               marginLeft: 'auto',
               fontSize: 18,
-              color: '#C41C1C',
+              color: '#FF4F00',
               fontWeight: 700,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
@@ -191,11 +191,11 @@ export async function GET(req: Request) {
               letterSpacing: '-0.02em',
             }}
           >
-            <span style={{ fontStyle: 'italic', color: '#C41C1C' }}>Substack</span>
+            <span style={{ fontStyle: 'italic', color: '#FF4F00' }}>Substack</span>
             <span style={{ color: 'rgba(255,255,255,0.4)' }}>, </span>
-            <span style={{ fontStyle: 'italic', color: '#C41C1C' }}>Patreon</span>
+            <span style={{ fontStyle: 'italic', color: '#FF4F00' }}>Patreon</span>
             <span style={{ color: 'rgba(255,255,255,0.4)' }}> o </span>
-            <span style={{ fontStyle: 'italic', color: '#C41C1C' }}>Beehiiv</span>
+            <span style={{ fontStyle: 'italic', color: '#FF4F00' }}>Beehiiv</span>
             <span>?</span>
           </span>
           <span
@@ -224,7 +224,7 @@ export async function GET(req: Request) {
           <span style={{ fontSize: 22, color: 'rgba(255,255,255,0.5)' }}>
             nebbuler.com/cuanto-te-quitan
           </span>
-          <span style={{ fontSize: 22, color: '#C41C1C', fontWeight: 700 }}>
+          <span style={{ fontSize: 22, color: '#FF4F00', fontWeight: 700 }}>
             Gratis · Sin registro
           </span>
         </div>

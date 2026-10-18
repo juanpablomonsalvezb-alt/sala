@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { glossaryTerms, disciplineLabels, disciplineColors } from '@/data/glossary'
 import { creators } from '@/data/creators'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 interface PageProps {
   params: Promise<{ term: string }>
@@ -98,10 +99,10 @@ export default async function GlossaryTermPage({ params }: PageProps) {
       <div className="min-h-screen bg-white text-[#121212]">
         {/* Header editorial */}
         <header className="border-b border-[#121212]/10">
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-            <Link href="/" className="font-serif text-xl font-bold tracking-widest text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={20} />
             </Link>
             <nav className="hidden md:flex items-center gap-6 text-sm font-sans text-[#121212]/60">
               <Link href="/directorio" className="hover:text-[#121212] transition-colors">Directorio</Link>
@@ -137,7 +138,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
           </h1>
 
           {/* Definición corta destacada */}
-          <div className="bg-[#FAFAFA] border-l-2 border-[#C41C1C] p-5 mb-8">
+          <div className="bg-[#FAFAFA] border-l-2 border-[#FF4F00] p-5 mb-8">
             <p className="font-sans text-base md:text-lg text-[#121212]/80 leading-relaxed">
               {termData.shortDef}
             </p>
@@ -162,20 +163,20 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                       <Link
                         key={creator.slug}
                         href={`/c/${creator.slug}`}
-                        className="group flex items-start gap-3 p-3 rounded-lg border border-[#121212]/10 hover:border-[#C41C1C]/30 hover:bg-[#FAFAFA] transition-all"
+                        className="group flex items-start gap-3 p-3 rounded-lg border border-[#121212]/10 hover:border-[#FF4F00]/30 hover:bg-[#FAFAFA] transition-all"
                       >
                         <div className="shrink-0 w-9 h-9 rounded-full bg-[#121212] flex items-center justify-center text-white font-serif text-sm font-bold">
                           {creator.name.charAt(0)}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-sans font-medium text-sm text-[#121212] group-hover:text-[#C41C1C] transition-colors leading-snug">
+                          <p className="font-sans font-medium text-sm text-[#121212] group-hover:text-[#FF4F00] transition-colors leading-snug">
                             {creator.name}
                           </p>
                           <p className="font-sans text-xs text-[#121212]/50 uppercase tracking-wide mt-0.5">
                             {creator.specialty}
                           </p>
                         </div>
-                        <span className="ml-auto text-[#C41C1C] opacity-0 group-hover:opacity-100 transition-opacity text-sm">
+                        <span className="ml-auto text-[#FF4F00] opacity-0 group-hover:opacity-100 transition-opacity text-sm">
                           →
                         </span>
                       </Link>
@@ -197,9 +198,9 @@ export default async function GlossaryTermPage({ params }: PageProps) {
                       <Link
                         key={rt.slug}
                         href={`/glosario/${rt.slug}`}
-                        className="group flex items-center gap-2 p-3 rounded-lg border border-[#121212]/10 hover:border-[#C41C1C]/30 hover:bg-[#FAFAFA] transition-all"
+                        className="group flex items-center gap-2 p-3 rounded-lg border border-[#121212]/10 hover:border-[#FF4F00]/30 hover:bg-[#FAFAFA] transition-all"
                       >
-                        <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-[#C41C1C] opacity-50 group-hover:opacity-100 transition-opacity" />
+                        <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-[#FF4F00] opacity-50 group-hover:opacity-100 transition-opacity" />
                         <span className="font-sans text-sm text-[#121212]/70 group-hover:text-[#121212] transition-colors">
                           {rt.term}
                         </span>
@@ -248,7 +249,7 @@ export default async function GlossaryTermPage({ params }: PageProps) {
               </div>
               <Link
                 href="/para-creadores"
-                className="shrink-0 inline-flex items-center gap-2 bg-[#C41C1C] text-white font-sans font-medium text-sm px-5 py-2.5 rounded hover:bg-[#a01515] transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 bg-[#FF4F00] text-white font-sans font-medium text-sm px-5 py-2.5 rounded hover:bg-[#D43D00] transition-colors"
               >
                 Comenzar <span aria-hidden="true">→</span>
               </Link>

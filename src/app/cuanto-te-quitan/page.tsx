@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { CuantoTeQuitanClient } from './_client'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -135,11 +136,11 @@ export default function CuantoTeQuitanPage() {
       />
       <div className="min-h-screen bg-[#0A0A0A] text-white">
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="py-3 px-6">
             <div className="max-w-5xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link
                 href="/abrir"
@@ -153,12 +154,12 @@ export default function CuantoTeQuitanPage() {
 
         <main className="max-w-5xl mx-auto px-6 py-12 md:py-20">
           <div className="max-w-3xl mb-12">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Calculadora honesta · Mayo 2026
             </p>
             <h1 className="font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight mb-6">
               ¿Cuánto te está quitando{' '}
-              <span className="italic text-[#C41C1C]">Substack, Patreon o Beehiiv</span> por
+              <span className="italic text-[#FF4F00]">Substack, Patreon o Beehiiv</span> por
               ser de LATAM?
             </h1>
             <p className="text-white/70 text-lg md:text-xl leading-relaxed">
@@ -203,8 +204,8 @@ export default function CuantoTeQuitanPage() {
           </section>
 
           <section className="mt-16 pt-16 border-t border-white/10">
-            <div className="bg-gradient-to-br from-[#C41C1C]/20 to-transparent border border-[#C41C1C]/30 p-8 md:p-12">
-              <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <div className="bg-gradient-to-br from-[#FF4F00]/20 to-transparent border border-[#FF4F00]/30 p-8 md:p-12">
+              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
                 La alternativa
               </p>
               <h3 className="font-serif text-3xl md:text-4xl mb-4 tracking-tight">

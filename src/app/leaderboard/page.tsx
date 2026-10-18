@@ -54,7 +54,7 @@ function getBand(idx: number): string {
 }
 
 function bandColor(idx: number): string {
-  if (idx < 10) return '#C41C1C'
+  if (idx < 10) return '#FF4F00'
   if (idx < 25) return '#121212'
   if (idx < 50) return '#666666'
   return '#999999'
@@ -138,7 +138,7 @@ export default async function LeaderboardPage() {
         {/* Hero editorial */}
         <section className="border-b border-[#DEDEDE]">
           <div className="max-w-5xl mx-auto px-6 py-20">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-6">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-6">
               Leaderboard · 2026
             </p>
             <h1 className="font-serif text-5xl md:text-7xl font-bold leading-[0.95] tracking-[-0.02em] text-[#121212] max-w-4xl mb-8">
@@ -151,7 +151,7 @@ export default async function LeaderboardPage() {
 
             <div className="flex flex-wrap items-center gap-6 text-[12px] uppercase tracking-[0.2em] text-[#666]">
               <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#C41C1C] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#FF4F00] animate-pulse" />
                 En vivo
               </span>
               <span>·</span>
@@ -199,7 +199,7 @@ export default async function LeaderboardPage() {
                       {c.name}
                       {c.verified && (
                         <span
-                          className="inline-block ml-2 w-2.5 h-2.5 rounded-full bg-[#C41C1C] align-middle"
+                          className="inline-block ml-2 w-2.5 h-2.5 rounded-full bg-[#FF4F00] align-middle"
                           aria-label="Verificado"
                         />
                       )}
@@ -241,7 +241,7 @@ export default async function LeaderboardPage() {
                   ) : (
                     <Link
                       href={`/${c.slug}`}
-                      className="block focus:outline-none focus:ring-2 focus:ring-[#C41C1C]"
+                      className="block focus:outline-none focus:ring-2 focus:ring-[#FF4F00]"
                     >
                       {inner}
                     </Link>
@@ -255,7 +255,7 @@ export default async function LeaderboardPage() {
         {/* CTA + share */}
         <section className="border-t-2 border-[#121212] bg-[#FAFAF7]">
           <div className="max-w-5xl mx-auto px-6 py-20 text-center">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-6">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-6">
               ¿Por qué no tu nombre acá?
             </p>
             <h2 className="font-serif text-4xl md:text-6xl font-bold leading-[1.05] tracking-[-0.02em] text-[#121212] max-w-3xl mx-auto mb-8">
@@ -269,7 +269,7 @@ export default async function LeaderboardPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mb-12">
               <Link
                 href="/registro"
-                className="inline-block px-8 py-4 bg-[#C41C1C] text-white text-[12px] uppercase tracking-[0.25em] font-medium hover:bg-[#A01818] transition-colors"
+                className="inline-block px-8 py-4 bg-[#FF4F00] text-white text-[12px] uppercase tracking-[0.25em] font-medium hover:bg-[#A01818] transition-colors"
               >
                 Abrir mi sala
               </Link>

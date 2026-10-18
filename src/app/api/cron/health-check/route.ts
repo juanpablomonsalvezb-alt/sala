@@ -66,7 +66,7 @@ function buildEmailHtml(failedChecks: string[], details: Record<string, CheckRes
     return `
       <tr>
         <td style="padding:12px 16px;border-bottom:1px solid #f0f0f0;vertical-align:top;">
-          <strong style="color:#C41C1C;">❌ ${label}</strong>${errorMsg}
+          <strong style="color:#FF4F00;">❌ ${label}</strong>${errorMsg}
         </td>
         <td style="padding:12px 16px;border-bottom:1px solid #f0f0f0;color:#444;font-size:14px;vertical-align:top;">
           ${fix}
@@ -94,10 +94,10 @@ function buildEmailHtml(failedChecks: string[], details: Record<string, CheckRes
     </thead>
     <tbody>${rows}</tbody>
   </table>
-  <div style="margin-top:24px;padding:16px;background:#f9f9f9;border-left:3px solid #C41C1C;">
+  <div style="margin-top:24px;padding:16px;background:#f9f9f9;border-left:3px solid #FF4F00;">
     <p style="margin:0;font-size:13px;color:#666;">
       Ver panel completo en:
-      <a href="https://nebbuler.com/dashboard/salud" style="color:#C41C1C;">nebbuler.com/dashboard/salud</a>
+      <a href="https://nebbuler.com/dashboard/salud" style="color:#FF4F00;">nebbuler.com/dashboard/salud</a>
     </p>
   </div>
   <p style="margin-top:24px;font-size:12px;color:#999;">

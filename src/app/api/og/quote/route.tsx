@@ -18,7 +18,7 @@ import { ImageResponse } from '@vercel/og'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const BRAND_RED = '#C41C1C'
+const BRAND_RED = '#FF4F00'
 const BRAND_BLACK = '#121212'
 const BRAND_CREAM = '#FAFAF7'
 const BRAND_MUTED = '#6B6B68'

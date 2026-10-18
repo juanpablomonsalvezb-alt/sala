@@ -74,14 +74,14 @@ export default async function ConfiguracionPage({
                 style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
               >
                 nebbuler.com/
-                <span className="text-[#C41C1C]">{creator.slug}</span>
+                <span className="text-[#FF4F00]">{creator.slug}</span>
               </p>
             </div>
             <a
               href={`/${creator.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[12px] font-medium text-[#C41C1C] hover:underline"
+              className="text-[12px] font-medium text-[#FF4F00] hover:underline"
               style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
             >
               Ver sala →

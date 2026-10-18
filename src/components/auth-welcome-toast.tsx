@@ -41,7 +41,7 @@ export function AuthWelcomeToast() {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[360px] z-[100] bg-[#121212] text-white border-l-4 border-[#B31C1C] shadow-lg px-5 py-4"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[360px] z-[100] bg-[#121212] text-white border-l-4 border-[#FF4F00] shadow-lg px-5 py-4"
     >
       <div className="flex items-start justify-between gap-3">
         <div>

@@ -64,12 +64,12 @@ export default function SubscribeWidget({
           placeholder={placeholder}
           required
           disabled={status === 'loading' || status === 'success'}
-          className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-[#C41C1C] focus:outline-none focus:ring-1 focus:ring-[#C41C1C]"
+          className="flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-[#FF4F00] focus:outline-none focus:ring-1 focus:ring-[#FF4F00]"
         />
         <button
           type="submit"
           disabled={status === 'loading' || status === 'success'}
-          className="shrink-0 rounded-lg bg-[#C41C1C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#a81717] disabled:opacity-50 transition-colors"
+          className="shrink-0 rounded-lg bg-[#FF4F00] px-4 py-2 text-sm font-semibold text-white hover:bg-[#a81717] disabled:opacity-50 transition-colors"
         >
           {status === 'loading' ? '...' : ctaLabel}
         </button>
@@ -105,7 +105,7 @@ export default function SubscribeWidget({
           onChange={(e) => setName(e.target.value)}
           placeholder="Tu nombre (opcional)"
           disabled={status === 'loading'}
-          className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:border-[#C41C1C] focus:outline-none focus:ring-1 focus:ring-[#C41C1C]"
+          className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:border-[#FF4F00] focus:outline-none focus:ring-1 focus:ring-[#FF4F00]"
         />
         <input
           type="email"
@@ -114,7 +114,7 @@ export default function SubscribeWidget({
           placeholder={placeholder}
           required
           disabled={status === 'loading'}
-          className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:border-[#C41C1C] focus:outline-none focus:ring-1 focus:ring-[#C41C1C]"
+          className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm focus:border-[#FF4F00] focus:outline-none focus:ring-1 focus:ring-[#FF4F00]"
         />
 
         {status === 'error' && (
@@ -124,7 +124,7 @@ export default function SubscribeWidget({
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="w-full rounded-lg bg-[#C41C1C] py-2.5 text-sm font-bold text-white hover:bg-[#a81717] disabled:opacity-50 transition-colors"
+          className="w-full rounded-lg bg-[#FF4F00] py-2.5 text-sm font-bold text-white hover:bg-[#a81717] disabled:opacity-50 transition-colors"
         >
           {status === 'loading' ? 'Suscribiendo...' : ctaLabel}
         </button>

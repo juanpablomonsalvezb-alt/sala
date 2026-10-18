@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { safeJsonLd } from '@/lib/rateLimit'
 import mundialData from '@/data/mundial-2026.json'
 import partidosData from '@/data/mundial-partidos.json'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 300 // 5 min cache
 
@@ -167,11 +168,11 @@ export default async function EstadisticasPage() {
       <div className="min-h-screen bg-[#050505] text-white">
         {/* Header */}
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-6xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
                 ← La Sombra · Mundial 2026
@@ -190,7 +191,7 @@ export default async function EstadisticasPage() {
 
           {/* Hero */}
           <div className="mb-12">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               Mundial FIFA 2026 · En vivo desde el 11 de junio
             </p>
             <h1 className="font-serif text-6xl md:text-8xl leading-[0.95] tracking-tight mb-6">
@@ -213,13 +214,13 @@ export default async function EstadisticasPage() {
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {gruposEspn.map((grupo) => (
                   <div key={grupo.abbreviation} className="border border-white/10">
-                    <div className="bg-[#C41C1C]/10 border-b border-white/10 px-4 py-2 flex items-center justify-between">
+                    <div className="bg-[#FF4F00]/10 border-b border-white/10 px-4 py-2 flex items-center justify-between">
                       <span className="font-serif text-lg font-bold">
                         Grupo {grupo.abbreviation.replace(/^Group\s*/i, '')}
                       </span>
                       <Link
                         href={`/mundial/grupo/${grupo.abbreviation.replace(/^Group\s*/i, '').toLowerCase()}`}
-                        className="text-[#C41C1C] text-xs hover:underline"
+                        className="text-[#FF4F00] text-xs hover:underline"
                       >
                         Ver grupo →
                       </Link>
@@ -242,7 +243,7 @@ export default async function EstadisticasPage() {
                           return (
                             <tr
                               key={entry.team?.id ?? idx}
-                              className={`border-b border-white/5 ${isLatam ? 'bg-[#C41C1C]/5' : ''}`}
+                              className={`border-b border-white/5 ${isLatam ? 'bg-[#FF4F00]/5' : ''}`}
                             >
                               <td className="px-4 py-2">
                                 <span className={isLatam ? 'text-white font-medium' : 'text-white/70'}>
@@ -267,11 +268,11 @@ export default async function EstadisticasPage() {
               <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {GRUPOS.map((grupo) => (
                   <div key={grupo.id} className="border border-white/10">
-                    <div className="bg-[#C41C1C]/10 border-b border-white/10 px-4 py-2 flex items-center justify-between">
+                    <div className="bg-[#FF4F00]/10 border-b border-white/10 px-4 py-2 flex items-center justify-between">
                       <span className="font-serif text-lg font-bold">Grupo {grupo.id}</span>
                       <Link
                         href={`/mundial/grupo/${grupo.id.toLowerCase()}`}
-                        className="text-[#C41C1C] text-xs hover:underline"
+                        className="text-[#FF4F00] text-xs hover:underline"
                       >
                         Ver grupo →
                       </Link>
@@ -291,7 +292,7 @@ export default async function EstadisticasPage() {
                         {grupo.selecciones.map((sel) => {
                           const isLatam = LATAM_SET.has(sel)
                           return (
-                            <tr key={sel} className={`border-b border-white/5 ${isLatam ? 'bg-[#C41C1C]/5' : ''}`}>
+                            <tr key={sel} className={`border-b border-white/5 ${isLatam ? 'bg-[#FF4F00]/5' : ''}`}>
                               <td className="px-4 py-2">
                                 <span className={isLatam ? 'text-white font-medium' : 'text-white/70'}>
                                   {sel}
@@ -327,7 +328,7 @@ export default async function EstadisticasPage() {
                     key={p.slug}
                     href={`/mundial/partido/${p.slug}`}
                     className={`border p-4 hover:bg-white/[0.03] transition-colors group ${
-                      hasLatam ? 'border-[#C41C1C]/30' : 'border-white/10'
+                      hasLatam ? 'border-[#FF4F00]/30' : 'border-white/10'
                     }`}
                   >
                     <p className="text-white/30 text-xs uppercase tracking-widest mb-2">
@@ -337,7 +338,7 @@ export default async function EstadisticasPage() {
                       <span className={LATAM_SET.has(p.equipo1) ? 'text-white' : 'text-white/70'}>
                         {p.equipo1}
                       </span>
-                      {' '}<span className="text-[#C41C1C]">vs</span>{' '}
+                      {' '}<span className="text-[#FF4F00]">vs</span>{' '}
                       <span className={LATAM_SET.has(p.equipo2) ? 'text-white' : 'text-white/70'}>
                         {p.equipo2}
                       </span>
@@ -349,7 +350,7 @@ export default async function EstadisticasPage() {
             <div className="mt-6">
               <Link
                 href="/mundial/partido/mexico-vs-sudafrica-grupo-a-mundial-2026"
-                className="text-[#C41C1C] text-sm hover:underline"
+                className="text-[#FF4F00] text-sm hover:underline"
               >
                 Ver todos los 104 partidos →
               </Link>
@@ -405,8 +406,8 @@ export default async function EstadisticasPage() {
           )}
 
           {/* CTA La Sombra */}
-          <section className="mb-16 border border-[#C41C1C]/30 p-8 bg-[#C41C1C]/5">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+          <section className="mb-16 border border-[#FF4F00]/30 p-8 bg-[#FF4F00]/5">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               Programa La Sombra · Nebbuler
             </p>
             <h2 className="font-serif text-3xl mb-4">

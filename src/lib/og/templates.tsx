@@ -19,7 +19,7 @@ export interface OGCreatorData {
   price?: number
 }
 
-const BRAND_RED = '#C41C1C'
+const BRAND_RED = '#FF4F00'
 const BRAND_BLACK = '#121212'
 
 export function buildPostOGResponse(data: OGPostData): ImageResponse {

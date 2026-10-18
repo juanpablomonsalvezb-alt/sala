@@ -65,15 +65,15 @@ export function ExitIntentPopup() {
         </button>
 
         {/* Red accent bar */}
-        <div className="h-[3px] w-16 bg-[#C41C1C] mb-6" />
+        <div className="h-[3px] w-16 bg-[#FF4F00] mb-6" />
 
-        <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+        <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
           Antes de irte
         </p>
 
         <h3 className="font-serif text-2xl md:text-3xl font-bold leading-tight mb-3 text-white">
           ¿Sabías que pierdes hasta{' '}
-          <span className="text-[#C41C1C]">22% de cada pago</span> en plataformas gringas?
+          <span className="text-[#FF4F00]">22% de cada pago</span> en plataformas gringas?
         </h3>
 
         <p className="text-white/60 text-sm leading-relaxed mb-6">
@@ -83,7 +83,7 @@ export function ExitIntentPopup() {
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
             href="/cuanto-te-quitan"
-            className="inline-flex items-center justify-center gap-2 bg-[#C41C1C] text-white px-6 py-3 text-sm font-semibold hover:bg-[#A51616] transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-[#FF4F00] text-white px-6 py-3 text-sm font-semibold hover:bg-[#A51616] transition-colors"
             onClick={() => setShow(false)}
           >
             Calcular mi pérdida →

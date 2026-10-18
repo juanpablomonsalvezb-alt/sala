@@ -41,13 +41,13 @@ export default function CheckoutButton({
         type="button"
         onClick={handleClick}
         disabled={isPending}
-        className="w-full font-sans text-[14px] font-semibold py-4 bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors duration-150 mb-3 disabled:opacity-60"
+        className="w-full font-sans text-[14px] font-semibold py-4 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors duration-150 mb-3 disabled:opacity-60"
       >
         {isPending ? 'Conectando con MercadoPago…' : `Suscribirme · ${priceLabel}`}
       </button>
       {error && (
-        <div className="border-l-2 border-[#C41C1C] pl-3 py-1 mb-3">
-          <p className="font-sans text-[13px] text-[#C41C1C]">{error}</p>
+        <div className="border-l-2 border-[#FF4F00] pl-3 py-1 mb-3">
+          <p className="font-sans text-[13px] text-[#FF4F00]">{error}</p>
         </div>
       )}
       <p className="font-sans text-[11px] text-[#666666] text-center">

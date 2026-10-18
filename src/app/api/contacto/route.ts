@@ -105,7 +105,7 @@ function emailHtml(data: {
 <head><meta charset="UTF-8"><title>Contacto Nebbuler</title></head>
 <body style="margin:0;padding:40px 20px;background:#F7F7F7;font-family:Arial,sans-serif;">
   <div style="background:#FFFFFF;max-width:600px;margin:0 auto;">
-    <div style="height:4px;background:#C41C1C;"></div>
+    <div style="height:4px;background:#FF4F00;"></div>
     <div style="padding:40px;">
       <p style="margin:0 0 32px;font-family:Georgia,serif;font-size:11px;font-weight:bold;letter-spacing:3px;color:#999;text-transform:uppercase;">NEBBULER · CONTACTO</p>
 
@@ -116,7 +116,7 @@ function emailHtml(data: {
         </tr>
         <tr>
           <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:12px;color:#999;font-family:Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">Email</td>
-          <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:15px;color:#C41C1C;font-family:Arial,sans-serif;"><a href="mailto:${data.email}" style="color:#C41C1C;text-decoration:none;">${data.email}</a></td>
+          <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:15px;color:#FF4F00;font-family:Arial,sans-serif;"><a href="mailto:${data.email}" style="color:#FF4F00;text-decoration:none;">${data.email}</a></td>
         </tr>
         <tr>
           <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:12px;color:#999;font-family:Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">Consulta</td>
@@ -125,7 +125,7 @@ function emailHtml(data: {
       </table>
 
       <p style="margin:0 0 12px;font-size:12px;color:#999;letter-spacing:1px;text-transform:uppercase;font-family:Arial,sans-serif;">Mensaje</p>
-      <div style="background:#FAFAFA;border-left:3px solid #C41C1C;padding:20px 24px;">
+      <div style="background:#FAFAFA;border-left:3px solid #FF4F00;padding:20px 24px;">
         <p style="margin:0;font-size:15px;color:#333;line-height:1.7;font-family:Georgia,serif;white-space:pre-wrap;">${data.mensaje.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
       </div>
 
@@ -144,7 +144,7 @@ function confirmationHtml(nombre: string): string {
 <head><meta charset="UTF-8"><title>Nebbuler</title></head>
 <body style="margin:0;padding:40px 20px;background:#F7F7F7;font-family:Arial,sans-serif;">
   <div style="background:#FFFFFF;max-width:560px;margin:0 auto;">
-    <div style="height:4px;background:#C41C1C;"></div>
+    <div style="height:4px;background:#FF4F00;"></div>
     <div style="padding:48px 40px;">
       <p style="margin:0 0 32px;font-family:Georgia,serif;font-size:11px;font-weight:bold;letter-spacing:3px;color:#999;text-transform:uppercase;">NEBBULER</p>
       <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#121212;">Recibimos tu mensaje, ${nombre.split(' ')[0]}.</h1>

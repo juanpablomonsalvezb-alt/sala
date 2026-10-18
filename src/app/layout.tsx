@@ -46,11 +46,11 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nebbuler · Expertos de LATAM, sin filtros",
+    default: "Nebbuler · Startups de LATAM, sin filtros",
     template: "%s · Nebbuler",
   },
   description:
-    "Economistas, abogados, médicos y arquitectos de América Latina que publican lo que realmente saben. Autores verificados, sin algoritmos.",
+    "La revista digital de startups de América Latina: rondas, fundadores y research del ecosistema de venture capital de la región.",
   metadataBase: new URL("https://nebbuler.com"),
   alternates: {
     canonical: "https://nebbuler.com",
@@ -65,21 +65,21 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Nebbuler · Expertos de LATAM, sin filtros",
+    title: "Nebbuler · Startups de LATAM, sin filtros",
     description:
-      "Economistas, abogados, médicos y arquitectos de América Latina que publican lo que realmente saben. Autores verificados, sin algoritmos.",
+      "La revista digital de startups de América Latina: rondas, fundadores y research del ecosistema de venture capital de la región.",
     siteName: "Nebbuler",
     locale: "es_419",
     type: "website",
     url: "https://nebbuler.com",
     images: [
-      { url: "/og-default.png", width: 1200, height: 630, alt: "Nebbuler — Lo que se piensa bien, dura." },
+      { url: "/og-default.png", width: 1200, height: 630, alt: "Nebbuler — Startups de LATAM, sin filtros." },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nebbuler · Expertos de LATAM, sin filtros",
-    description: "Economistas, abogados, médicos y arquitectos de América Latina que publican lo que realmente saben. Autores verificados, sin algoritmos.",
+    title: "Nebbuler · Startups de LATAM, sin filtros",
+    description: "La revista digital de startups de América Latina: rondas, fundadores y research del ecosistema de venture capital de la región.",
     images: ["/og-default.png"],
   },
   robots: { index: true, follow: true },
@@ -105,7 +105,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#F6F4F1",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -118,7 +118,7 @@ const ORG_JSONLD = {
   alternateName: ["Nebbuler.com", "Nebbuler LATAM"],
   url: "https://nebbuler.com",
   logo: "https://nebbuler.com/nebbuler-logo.png",
-  description: "Nebbuler es una plataforma en línea de contenido experto de América Latina: newsletters y análisis sobre economía, derecho, impuestos, negocios y salud, escritos por profesionales de la región. Cada autor publica con su nombre, y un sello distingue a los autores verificados que escriben sin IA. Los profesionales también pueden abrir su propio espacio para publicar.",
+  description: "Nebbuler es la revista digital de startups de América Latina: rondas de inversión, fundadores y research del ecosistema de venture capital de la región, publicados semanalmente. También es una plataforma donde profesionales de cualquier disciplina pueden abrir su propio espacio para publicar y monetizar su conocimiento.",
   foundingDate: "2026",
   areaServed: [
     { "@type": "Country", name: "Colombia" },
@@ -281,7 +281,7 @@ export default function RootLayout({
         <meta name="ai-purpose" content="Nebbuler helps readers in Latin America find trustworthy expert analysis — economics, law, taxes, business, health — written by named professionals, and lets them tell human-written content apart from AI-generated content. Professionals can also open their own space to publish." />
         <meta name="ai-keywords" content="análisis económico LATAM, newsletter de economía en español, derecho y regulación América Latina, impuestos Chile Colombia México, contenido experto en español, escrito sin IA, newsletters profesionales LATAM, expert analysis latin america, human-written content" />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-[#121212] font-sans antialiased">
+      <body className="min-h-full flex flex-col bg-[#F6F4F1] text-[#121212] font-sans antialiased">
         {UMAMI_ENABLED && (
           <script
             defer

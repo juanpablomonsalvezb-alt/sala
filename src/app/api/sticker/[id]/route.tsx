@@ -12,18 +12,18 @@ type Sticker = {
 }
 
 const STICKERS: Record<string, Sticker> = {
-  gol: { emoji: '⚽', text: 'GOOOOL', bg: '#C41C1C', textColor: '#FFFFFF', emojiSize: 220 },
+  gol: { emoji: '⚽', text: 'GOOOOL', bg: '#FF4F00', textColor: '#FFFFFF', emojiSize: 220 },
   campeon: { emoji: '🏆', text: 'CAMPEÓN', bg: '#0A0A0A', textColor: '#FFD700', emojiSize: 240 },
   vamos: { emoji: '🔥', text: 'VAMOS!', bg: '#FF6B00', textColor: '#FFFFFF', emojiSize: 220 },
   llora: { emoji: '😭', text: 'LLORO', bg: '#1C3FC4', textColor: '#FFFFFF', emojiSize: 240 },
-  penal: { emoji: '🥅', text: 'PENAL', bg: '#000000', textColor: '#C41C1C', emojiSize: 240 },
-  tarjeta: { emoji: '🟥', text: 'AFUERA', bg: '#C41C1C', textColor: '#FFFFFF', emojiSize: 220 },
+  penal: { emoji: '🥅', text: 'PENAL', bg: '#000000', textColor: '#FF4F00', emojiSize: 240 },
+  tarjeta: { emoji: '🟥', text: 'AFUERA', bg: '#FF4F00', textColor: '#FFFFFF', emojiSize: 220 },
   silbato: { emoji: '🦓', text: 'VAR', bg: '#FFD700', textColor: '#000000', emojiSize: 220 },
   fiesta: { emoji: '🎉', text: 'COPA', bg: '#0A0A0A', textColor: '#FFFFFF', emojiSize: 240 },
   asado: { emoji: '🥩', text: 'ASADO', bg: '#8B4513', textColor: '#FFFFFF', emojiSize: 220 },
   mate: { emoji: '🧉', text: 'CON MATE', bg: '#1B5E20', textColor: '#FFFFFF', emojiSize: 220, textSize: 60 },
-  cancha: { emoji: '🏟️', text: 'A LA CANCHA', bg: '#0A0A0A', textColor: '#C41C1C', emojiSize: 220, textSize: 56 },
-  hincha: { emoji: '📣', text: 'HINCHADA', bg: '#C41C1C', textColor: '#FFFFFF', emojiSize: 220, textSize: 60 },
+  cancha: { emoji: '🏟️', text: 'A LA CANCHA', bg: '#0A0A0A', textColor: '#FF4F00', emojiSize: 220, textSize: 56 },
+  hincha: { emoji: '📣', text: 'HINCHADA', bg: '#FF4F00', textColor: '#FFFFFF', emojiSize: 220, textSize: 60 },
 }
 
 export async function GET(

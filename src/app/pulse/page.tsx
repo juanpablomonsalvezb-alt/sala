@@ -159,7 +159,7 @@ function MiniSparkline({ growth }: { growth: number }) {
     .map((y, i) => `${i === 0 ? 'M' : 'L'}${(i * 70) / 6},${y.toFixed(1)}`)
     .join(' ')
   return (
-    <svg width="70" height="32" viewBox="0 0 70 40" className="text-[#C41C1C]">
+    <svg width="70" height="32" viewBox="0 0 70 40" className="text-[#FF4F00]">
       <path d={path} fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   )
@@ -185,7 +185,7 @@ export default async function PulsePage() {
         <section className="border-b border-[#DEDEDE] bg-[#121212] text-[#FAFAF7]">
           <div className="max-w-6xl mx-auto px-6 py-16">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold">
                 Pulse · Semana del {semanaLabel}
               </p>
               <PulseCountdown />
@@ -206,7 +206,7 @@ export default async function PulsePage() {
             {/* COL 1 — Keywords */}
             <div>
               <div className="border-b-2 border-[#121212] pb-3 mb-6">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-2">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-2">
                   Columna 01
                 </p>
                 <h2 className="font-serif text-2xl font-bold">
@@ -219,7 +219,7 @@ export default async function PulsePage() {
                     key={k.id}
                     className="flex items-center gap-3 pb-3 border-b border-[#DEDEDE]"
                   >
-                    <span className="font-serif text-lg font-bold text-[#C41C1C] tabular-nums w-6">
+                    <span className="font-serif text-lg font-bold text-[#FF4F00] tabular-nums w-6">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div className="flex-1 min-w-0">
@@ -237,7 +237,7 @@ export default async function PulsePage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <MiniSparkline growth={k.monthly_growth ?? 10} />
-                      <span className="text-[11px] font-bold text-[#C41C1C] tabular-nums">
+                      <span className="text-[11px] font-bold text-[#FF4F00] tabular-nums">
                         +{Math.round(k.monthly_growth ?? 0)}%
                       </span>
                     </div>
@@ -249,7 +249,7 @@ export default async function PulsePage() {
             {/* COL 2 — Posts virales */}
             <div>
               <div className="border-b-2 border-[#121212] pb-3 mb-6">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-2">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-2">
                   Columna 02
                 </p>
                 <h2 className="font-serif text-2xl font-bold">
@@ -269,7 +269,7 @@ export default async function PulsePage() {
                   return (
                     <li key={p.id} className="border-b border-[#DEDEDE] pb-4">
                       <Link href={href} className="block group">
-                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#C41C1C] font-semibold mb-2">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#FF4F00] font-semibold mb-2">
                           {String(i + 1).padStart(2, '0')} ·{' '}
                           {author?.specialty ?? 'Editorial'}
                         </p>
@@ -292,7 +292,7 @@ export default async function PulsePage() {
             {/* COL 3 — Nuevos creators */}
             <div>
               <div className="border-b-2 border-[#121212] pb-3 mb-6">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-2">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-2">
                   Columna 03
                 </p>
                 <h2 className="font-serif text-2xl font-bold">
@@ -306,7 +306,7 @@ export default async function PulsePage() {
                     todavía. Sé el primero —{' '}
                     <Link
                       href="/registro"
-                      className="text-[#C41C1C] underline hover:no-underline"
+                      className="text-[#FF4F00] underline hover:no-underline"
                     >
                       abrir mi sala
                     </Link>
@@ -316,7 +316,7 @@ export default async function PulsePage() {
                 {creators.slice(0, 5).map((c, i) => (
                   <li key={c.id} className="border-b border-[#DEDEDE] pb-4">
                     <Link href={`/${c.slug}`} className="flex items-center gap-3 group">
-                      <span className="font-serif text-lg font-bold text-[#C41C1C] tabular-nums w-6">
+                      <span className="font-serif text-lg font-bold text-[#FF4F00] tabular-nums w-6">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <div className="flex-1 min-w-0">
@@ -339,7 +339,7 @@ export default async function PulsePage() {
         <section className="border-t border-[#121212] bg-[#FAFAF7]">
           <div className="max-w-6xl mx-auto px-6 py-16">
             <div className="border-b-2 border-[#121212] pb-3 mb-6">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-2">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-2">
                 Cambios week-over-week
               </p>
               <h2 className="font-serif text-3xl md:text-4xl font-bold">
@@ -362,7 +362,7 @@ export default async function PulsePage() {
                   const estado =
                     growth >= 50 ? 'NUEVO' : growth >= 20 ? 'SUBIÓ' : growth >= 0 ? 'ESTABLE' : 'BAJÓ'
                   const estadoColor =
-                    estado === 'NUEVO' ? '#C41C1C' : estado === 'SUBIÓ' ? '#121212' : '#666'
+                    estado === 'NUEVO' ? '#FF4F00' : estado === 'SUBIÓ' ? '#121212' : '#666'
                   return (
                     <tr key={`row-${k.id}-${i}`} className="border-b border-[#DEDEDE]">
                       <td className="py-3 capitalize text-[#121212] font-medium">
@@ -374,7 +374,7 @@ export default async function PulsePage() {
                       <td className="py-3 text-right text-[#121212] tabular-nums">
                         {k.search_volume?.toLocaleString('es-CL') ?? '—'}
                       </td>
-                      <td className="py-3 text-right font-bold text-[#C41C1C] tabular-nums">
+                      <td className="py-3 text-right font-bold text-[#FF4F00] tabular-nums">
                         +{Math.round(growth)}%
                       </td>
                       <td className="py-3 text-right">
@@ -396,7 +396,7 @@ export default async function PulsePage() {
         {/* Share + CTA */}
         <section className="border-t-2 border-[#121212]">
           <div className="max-w-4xl mx-auto px-6 py-20 text-center">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-6">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-6">
               Comparte el Pulse
             </p>
             <h2 className="font-serif text-4xl md:text-6xl font-bold leading-[1.05] tracking-[-0.02em] max-w-3xl mx-auto mb-10">
@@ -418,7 +418,7 @@ export default async function PulsePage() {
               </Link>
               <Link
                 href="/registro"
-                className="inline-block px-8 py-4 bg-[#C41C1C] text-white text-[12px] uppercase tracking-[0.25em] font-medium hover:bg-[#A01818] transition-colors"
+                className="inline-block px-8 py-4 bg-[#FF4F00] text-white text-[12px] uppercase tracking-[0.25em] font-medium hover:bg-[#A01818] transition-colors"
               >
                 Abrir mi sala
               </Link>

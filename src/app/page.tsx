@@ -20,9 +20,11 @@ import {
 } from "@/components/home-animations";
 import { featuredCreators as featuredCreatorsData } from "@/data/creators"
 import SubscribeWidget from "@/components/newsletter/SubscribeWidget"
-import { ToolsDropdown, CreatorsDropdown, ExploreDropdown } from "@/components/tools-dropdown"
-import { getOfficialPosts } from "@/lib/official-content"
-import { HomeAuthActions, HeroAuthButtons } from "@/components/auth-nav-actions"
+import Nav from "@/components/nav"
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
+import { getOfficialPosts, getRevistaEditions } from "@/lib/official-content"
+import { getRadarDeals } from "@/lib/radar"
+import { HeroAuthButtons } from "@/components/auth-nav-actions"
 import { HumanBadge, DemoProfileLabel } from "@/components/human-badge"
 
 /* ─── Data estática — permanece en el servidor ──────────────────────────── */
@@ -52,53 +54,26 @@ const faqs = [
 
 export default async function Home() {
   const officialPosts = await getOfficialPosts(4)
+  const radarDeals = await getRadarDeals(4)
+  const revistaEditions = await getRevistaEditions(500)
+  const latestEdition = revistaEditions[0] ?? null
+  const editionNumber = revistaEditions.length
 
   return (
-    <div className="min-h-screen bg-white text-[#111]">
+    <div className="min-h-screen bg-[#F6F4F1] text-[#111]">
 
       {/* ── TOP TICKER — Client Island (useState + setInterval) ─────────── */}
       <HomeTicker />
 
-      {/* ── NAV — estático, se sirve desde el servidor ──────────────────── */}
-      <header className="sticky top-0 z-50 bg-white/98 backdrop-blur-sm border-b border-[#111]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-0 flex items-stretch justify-between h-14">
-
-          {/* Logo — texto oculto en móvil muy pequeño para dar espacio al login */}
-          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 border-r border-[#E0E0E0] pr-3 sm:pr-6 mr-0 shrink-0">
-            <Image src="/nebbuler-logo.png" alt="Nebbuler" width={36} height={36} className="h-8 sm:h-9 w-auto" priority />
-            <span className="hidden xs:inline text-[14px] sm:text-[17px] font-black uppercase tracking-[0.04em] text-[#111] font-serif">NEBBULER</span>
-            <span className="xs:hidden text-[13px] font-black uppercase tracking-[0.03em] text-[#111] font-serif">NB</span>
-          </Link>
-
-          {/* Nav links */}
-          <nav className="hidden md:flex items-center gap-0 flex-1 pl-0">
-            <ExploreDropdown />
-            {[
-              { label: "Demo",            href: "/demo" },
-            ].map(({ label, href }) => (
-              <Link
-                key={label}
-                href={href}
-                className="h-full flex items-center px-5 text-[12px] font-medium tracking-[0.04em] text-[#555] hover:text-[#111] hover:bg-[#F8F7F5] border-r border-[#F0F0F0] transition-colors"
-              >
-                {label}
-              </Link>
-            ))}
-            <CreatorsDropdown />
-            <ToolsDropdown />
-          </nav>
-
-          {/* CTA — isla cliente: muestra la sesión si el usuario ya entró */}
-          <HomeAuthActions />
-        </div>
-      </header>
+      {/* ── NAV — compartido con el resto del sitio ──────────────────────── */}
+      <Nav />
 
       {/* ── PRIMERA PLANA — último contenido de Nebbuler Oficial ─────────── */}
       {officialPosts.length > 0 && (
         <section className="border-b border-[#E0E0E0] bg-[#FAFAFA]">
           <div className="max-w-7xl mx-auto px-6 py-10">
-            <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#C41C1C] mb-5">
-              Nebbuler Oficial · Primera plana
+            <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-5">
+              Nebbuler Oficial · Startups
             </p>
             <div className="grid md:grid-cols-[1.6fr_1fr] gap-10">
               {/* Historia principal */}
@@ -106,7 +81,19 @@ export default async function Home() {
                 href={`/${officialPosts[0].creatorSlug}/${officialPosts[0].slug}`}
                 className="group"
               >
-                <h2 className="font-serif font-bold text-[clamp(26px,4vw,44px)] leading-[1.1] tracking-[-0.01em] text-[#111] group-hover:text-[#B31C1C] transition-colors">
+                {officialPosts[0].coverImageUrl && (
+                  <div className="relative aspect-[16/9] mb-5 overflow-hidden border border-[#E0E0E0]">
+                    <Image
+                      src={officialPosts[0].coverImageUrl}
+                      alt={officialPosts[0].title}
+                      fill
+                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 60vw"
+                      priority
+                    />
+                  </div>
+                )}
+                <h2 className="font-serif font-bold text-[clamp(26px,4vw,44px)] leading-[1.1] tracking-[-0.01em] text-[#111] group-hover:text-[#FF4F00] transition-colors">
                   {officialPosts[0].title}
                 </h2>
                 {officialPosts[0].excerpt && (
@@ -131,7 +118,7 @@ export default async function Home() {
                       href={`/${post.creatorSlug}/${post.slug}`}
                       className="group py-4 first:pt-0"
                     >
-                      <h3 className="font-serif font-bold text-[17px] leading-tight text-[#111] group-hover:text-[#B31C1C] transition-colors">
+                      <h3 className="font-serif font-bold text-[17px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
                         {post.title}
                       </h3>
                       <p className="mt-1.5 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
@@ -147,55 +134,120 @@ export default async function Home() {
         </section>
       )}
 
-      {/* ── HERO — portada editorial: primero el lector ─────────────────── */}
-      <section className="border-b border-[#E0E0E0]">
-        <div className="max-w-7xl mx-auto px-6 pt-12 pb-0">
+      {/* ── HERO — La Semana en Startups LATAM + Radar + Revista ─────────── */}
+      <section className="border-b border-[#111]">
+        <div className="max-w-7xl mx-auto px-6 py-10 grid lg:grid-cols-[1.4fr_1fr] gap-12">
 
-          {/* Cabecera de portada — H1 en el servidor para LCP óptimo */}
-          <div className="flex items-end justify-between pb-5 border-b-[3px] border-[#111]">
-            <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#767676] mb-2">
-                Conocimiento profesional · América Latina
-              </p>
-              <h1 className="font-serif font-bold text-[clamp(36px,5.5vw,80px)] leading-[1.12] tracking-[-0.02em]">
-                Expertos de LATAM,<br />
-                sin{" "}
-                <span style={{ backgroundColor: '#C41C1C', color: '#fff', padding: '0 6px 2px', display: 'inline' }}>
-                  filtros.
-                </span>
-              </h1>
-            </div>
-          </div>
+          {/* Columna izquierda — titular, radar, CTAs */}
+          <div>
+            <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-3 flex items-center gap-1.5">
+              🔖 Nebbuler Oficial
+            </p>
+            <h1 className="font-serif font-bold text-[clamp(32px,4.8vw,64px)] leading-[1.08] tracking-[-0.02em] mb-5">
+              La Semana en Startups{" "}
+              <span style={{ backgroundColor: '#FF4F00', color: '#fff', padding: '0 6px 2px', display: 'inline' }}>
+                LATAM
+              </span>
+            </h1>
+            <p className="text-[16px] text-[#444] leading-relaxed max-w-lg mb-7">
+              Rondas, movimientos y análisis de las startups que están transformando la región.
+            </p>
 
-          {/* Subtítulo + CTA: explorar primero; registro / abrir espacio como secundarios */}
-          <div className="py-8 flex flex-col sm:flex-row items-start sm:items-center gap-6 border-b-[3px] border-[#111]">
-            <div className="flex-1">
-              <p className="text-[16px] font-semibold text-[#111] leading-[1.5]">
-                Economistas, abogados, médicos y arquitectos{" "}
-                <span className="text-[#767676] font-normal">
-                  que publican lo que realmente saben.
-                </span>
-              </p>
-              <p className="mt-3 text-[11px] text-[#767676] flex flex-wrap items-center gap-x-1.5 gap-y-1">
-                Busca el sello
-                <HumanBadge className="border border-[#DEDEDE] px-1.5 py-0.5" />
-                en los autores verificados.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
+            {radarDeals.length > 0 && (
+              <div className="grid grid-cols-2 border border-[#111] mb-6">
+                {radarDeals.map((deal, i) => (
+                  <div
+                    key={deal.id}
+                    className={`p-4 ${i % 2 === 0 ? 'border-r' : ''} ${i < radarDeals.length - 2 ? 'border-b' : ''} border-[#111]`}
+                  >
+                    <p className="text-[14px] font-bold text-[#111]">
+                      {deal.flagEmoji} {deal.countryName} · {deal.amountLabel}
+                    </p>
+                    <p className="mt-1 text-[11px] uppercase tracking-[0.06em] text-[#767676]">
+                      {deal.stage} · {deal.startupName}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-3 mb-5">
               <Link
-                href="/directorio"
-                className="bg-[#B31C1C] text-white px-5 py-3 text-[12px] font-bold uppercase tracking-[0.04em] hover:bg-[#8E1515] transition-colors"
+                href="/noticias"
+                className="bg-[#FF4F00] text-white px-5 py-3 text-[12px] font-bold uppercase tracking-[0.04em] hover:bg-[#D43D00] transition-colors"
               >
-                Explorar creadores →
+                Explorar el Radar →
               </Link>
               <HeroAuthButtons />
             </div>
+
+            <Link
+              href="/para-creadores"
+              className="flex items-center justify-between border border-[#111] px-5 py-3.5 text-[13px] font-semibold text-[#111] hover:bg-[#111] hover:text-white transition-colors"
+            >
+              Únete a la red: Abre tu espacio premium para fundadores y expertos
+              <span>→</span>
+            </Link>
+
+            <p className="mt-4 text-[11px] text-[#767676] flex flex-wrap items-center gap-x-1.5 gap-y-1">
+              Busca el sello
+              <HumanBadge className="border border-[#DEDEDE] px-1.5 py-0.5" />
+              en los autores verificados.
+            </p>
+
+            <div className="mt-4 flex">
+              <SocialProofCounter />
+            </div>
           </div>
 
-          {/* Social proof — pulsing dot + counter */}
-          <div className="mt-4 flex justify-center">
-            <SocialProofCounter />
+          {/* Columna derecha — última edición de la Revista */}
+          <div>
+            {latestEdition ? (
+              <Link href={`/${latestEdition.creatorSlug}/${latestEdition.slug}`} className="group block border border-[#111]">
+                <div className="px-4 py-2.5 bg-[#111] text-white text-[11px] font-bold uppercase tracking-[0.1em] text-center">
+                  Edición #{String(editionNumber).padStart(2, '0')}
+                </div>
+                <div className="relative aspect-[4/5] bg-[#FAFAFA] overflow-hidden">
+                  {latestEdition.coverImageUrl ? (
+                    <Image
+                      src={latestEdition.coverImageUrl}
+                      alt={latestEdition.title}
+                      fill
+                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      priority
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
+                      <span className="font-serif font-bold text-[28px] leading-tight text-[#111]">
+                        {latestEdition.title}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div className="p-4">
+                  {latestEdition.excerpt && (
+                    <p className="text-[13px] text-[#555] leading-relaxed line-clamp-3 mb-4">
+                      {latestEdition.excerpt}
+                    </p>
+                  )}
+                  <div className="flex gap-2">
+                    <span className="flex-1 text-center bg-[#111] text-white text-[11px] font-bold uppercase tracking-[0.06em] py-2.5 group-hover:bg-[#333] transition-colors">
+                      Leer en web →
+                    </span>
+                    <span className="flex-1 text-center bg-[#FF4F00] text-white text-[11px] font-bold uppercase tracking-[0.06em] py-2.5 group-hover:bg-[#D43D00] transition-colors">
+                      Modo Revista 📖
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ) : (
+              <div className="border border-[#111] p-8 text-center">
+                <p className="text-[13px] text-[#767676]">
+                  La primera edición de la Revista llega este fin de semana.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -214,15 +266,15 @@ export default async function Home() {
               <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#999] mb-1">Nebbuler · Mayo 2026</p>
               <h2 className="font-serif text-2xl font-bold text-[#121212]">Los creadores más buscados este mes</h2>
             </div>
-            <Link href="/directorio" className="text-xs font-sans font-bold tracking-[0.1em] uppercase text-[#C41C1C] hover:underline">
+            <Link href="/directorio" className="text-xs font-sans font-bold tracking-[0.1em] uppercase text-[#FF4F00] hover:underline">
               Ver todos →
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#DEDEDE]">
             {featuredCreatorsData.map((creator) => (
               <div key={creator.slug} className="bg-white p-6">
-                <p className="text-[10px] font-sans font-bold tracking-[0.15em] uppercase text-[#C41C1C] mb-2">{creator.specialty}</p>
-                <h3 className="font-serif text-lg font-bold text-[#121212] mb-2 leading-tight group-hover:text-[#C41C1C] transition-colors">{creator.name}</h3>
+                <p className="text-[10px] font-sans font-bold tracking-[0.15em] uppercase text-[#FF4F00] mb-2">{creator.specialty}</p>
+                <h3 className="font-serif text-lg font-bold text-[#121212] mb-2 leading-tight group-hover:text-[#FF4F00] transition-colors">{creator.name}</h3>
                 <p className="text-xs font-sans text-[#666] leading-relaxed mb-4 line-clamp-2">{creator.bio}</p>
                 {/* Datos de src/data/creators: son perfiles de ejemplo, no verificados */}
                 <DemoProfileLabel className="mb-4" />
@@ -247,8 +299,8 @@ export default async function Home() {
       <section className="bg-white py-16 border-t border-gray-100">
         <div className="max-w-xl mx-auto px-6">
           <SubscribeWidget
-            title="Análisis profesional cada semana"
-            description="Economistas, abogados y médicos explicando LATAM. Sin spam. Baja cuando quieras."
+            title="Startups LATAM, cada semana"
+            description="Rondas, research y fundadores que deberías conocer. Sin spam. Baja cuando quieras."
             ctaLabel="Suscribirme gratis"
           />
         </div>
@@ -259,7 +311,7 @@ export default async function Home() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-baseline justify-between mb-10">
             <div>
-              <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-1">Acceso libre</p>
+              <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-1">Acceso libre</p>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#121212]">Herramientas gratuitas</h2>
             </div>
           </div>
@@ -297,7 +349,7 @@ export default async function Home() {
               },
             ] as { tag: string; title: string; desc: string; href: string; cta: string; external?: boolean }[]).map((tool) => (
               <div key={tool.title} className="bg-white p-6 flex flex-col">
-                <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#C41C1C] mb-3">{tool.tag}</p>
+                <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#FF4F00] mb-3">{tool.tag}</p>
                 <h3 className="font-serif text-lg font-bold text-[#121212] mb-2 leading-tight">{tool.title}</h3>
                 <p className="text-[12px] text-[#666] leading-relaxed mb-5 flex-1">{tool.desc}</p>
                 {tool.external ? (
@@ -305,14 +357,14 @@ export default async function Home() {
                     href={tool.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#B31C1C] hover:text-[#8E1515] transition-colors border-t border-[#DEDEDE] pt-4"
+                    className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#FF4F00] hover:text-[#D43D00] transition-colors border-t border-[#DEDEDE] pt-4"
                   >
                     {tool.cta}
                   </a>
                 ) : (
                   <Link
                     href={tool.href}
-                    className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#B31C1C] hover:text-[#8E1515] transition-colors border-t border-[#DEDEDE] pt-4"
+                    className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#FF4F00] hover:text-[#D43D00] transition-colors border-t border-[#DEDEDE] pt-4"
                   >
                     {tool.cta}
                   </Link>
@@ -338,7 +390,7 @@ export default async function Home() {
 
             {/* Texto + instrucciones */}
             <div className="flex-1 text-center sm:text-left">
-              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#B31C1C] mb-3">Acceso instantáneo</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#FF4F00] mb-3">Acceso instantáneo</p>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111] mb-4">
                 Nebbuler en tu pantalla de inicio
               </h2>
@@ -353,7 +405,7 @@ export default async function Home() {
                   <ol className="space-y-2">
                     {["Abre nebbuler.com en Safari", "Toca el ícono compartir ⎙", "Selecciona «Agregar a inicio»", "Toca «Agregar»"].map((step, i) => (
                       <li key={i} className="flex items-start gap-2 text-[11px] text-[#444]">
-                        <span className="font-bold text-[#B31C1C] shrink-0">{i + 1}.</span>
+                        <span className="font-bold text-[#FF4F00] shrink-0">{i + 1}.</span>
                         {step}
                       </li>
                     ))}
@@ -366,7 +418,7 @@ export default async function Home() {
                   <ol className="space-y-2">
                     {["Abre nebbuler.com en Chrome", "Toca el menú ⋮ arriba a la derecha", "Selecciona «Agregar a pantalla»", "Confirma tocando «Instalar»"].map((step, i) => (
                       <li key={i} className="flex items-start gap-2 text-[11px] text-[#444]">
-                        <span className="font-bold text-[#B31C1C] shrink-0">{i + 1}.</span>
+                        <span className="font-bold text-[#FF4F00] shrink-0">{i + 1}.</span>
                         {step}
                       </li>
                     ))}
@@ -388,7 +440,7 @@ export default async function Home() {
       {/* ── POSTERS ──────────────────── manifiesto visual ──────────────── */}
       <section className="border-t border-[#E0E0E0] py-12 bg-white overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-8 text-center">
+          <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-8 text-center">
             Por qué Nebbuler
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -434,7 +486,7 @@ export default async function Home() {
       {/* ── CTA FINAL ───────────────────────────────────────────────────── */}
       <section className="bg-[#111] py-36 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#B31C1C]/12 rounded-full blur-[100px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#FF4F00]/12 rounded-full blur-[100px]" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <CtaFinalAnimated />
@@ -447,11 +499,10 @@ export default async function Home() {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-10 mb-12">
             <div className="col-span-2 md:col-span-1">
               <div className="flex items-center gap-2 mb-4">
-                <Image src="/nebbuler-logo.png" alt="Nebbuler" width={24} height={24} className="h-6 w-auto brightness-0 invert" />
-                <span className="text-[15px] font-bold uppercase tracking-[0.04em] text-white font-serif">NEBBULER</span>
+                <NebbulerWordmark size={18} variant="light" />
               </div>
               <p className="text-[12px] text-white/35 leading-[1.75] max-w-[160px]">
-                El conocimiento que antes no se vendía.
+                El venture capital que antes no se contaba.
               </p>
             </div>
             {([
@@ -468,17 +519,18 @@ export default async function Home() {
                 { label: "Abre tu sala",  href: "/abrir" },
               ]},
               { title: "Explorar", links: [
+                { label: "Columnas de Founders", href: "/columnas" },
+                { label: "La Revista",    href: "/revista" },
+                { label: "Noticias recientes", href: "/noticias" },
                 { label: "Directorio",    href: "/directorio" },
                 { label: "Observatorio",  href: "/observatorio" },
                 { label: "Glosario",      href: "/glosario" },
-                { label: "Trending",      href: "/trending" },
-                { label: "Pregunta",      href: "/pregunta" },
               ]},
               { title: "Herramientas", links: [
                 { label: "¿Cuánto te quitan?",   href: "/cuanto-te-quitan" },
+                { label: "Pulse",                 href: "/pulse" },
+                { label: "Ranking",               href: "/leaderboard" },
                 { label: "Mundial 2026",          href: "/mundial" },
-                { label: "Calendario partidos",   href: "https://fifa2026.nebbuler.com/calendario" },
-                { label: "Predictor bracket",     href: "https://fifa2026.nebbuler.com" },
                 { label: "Salarios LATAM",        href: "/salario" },
               ]},
               { title: "Empresa", links: [

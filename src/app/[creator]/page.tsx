@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { safeJsonLd } from '@/lib/rateLimit'
 import type { Creator, Post } from '@/types/database'
@@ -10,6 +9,7 @@ import { creators as staticCreators } from '@/data/creators'
 import { ProfileShare } from '@/components/profile-share'
 import { creatorProfilePageSchema } from '@/lib/json-ld'
 import { AlsoReading } from '@/components/also-reading'
+import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
 import { HumanBadge, DemoProfileLabel } from '@/components/human-badge'
 
 // Forzado a dinámico: la página necesita auth.getUser() (cookies()) por
@@ -217,14 +217,8 @@ function SiteNav() {
     <header>
       <div className="border-b border-[#DEDEDE] py-3 px-6">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Image src="/nebbuler-logo.png" alt="Nebbuler" width={32} height={32} className="h-8 w-auto" priority />
-            <span
-              className="font-serif text-[20px] font-bold text-[#121212] leading-none"
-              style={{ letterSpacing: '-0.01em' }}
-            >
-              NEBBULER
-            </span>
+          <Link href="/">
+            <NebbulerWordmark size={20} />
           </Link>
           <Link
             href="/entrar"
@@ -263,7 +257,7 @@ function HeroSection({
 
       <div className="max-w-5xl mx-auto px-6 pt-10 pb-8 border-b border-[#DEDEDE]">
         {/* Specialty */}
-        <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+        <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
           {creator.specialty}
         </p>
 
@@ -276,7 +270,7 @@ function HeroSection({
             {creator.publication_name ?? creator.name}
           </h1>
           {creator.is_official && (
-            <span className="inline-flex items-center px-1.5 py-0.5 bg-[#C41C1C] rounded text-white font-sans text-[9px] uppercase tracking-[0.08em] font-semibold flex-shrink-0">
+            <span className="inline-flex items-center px-1.5 py-0.5 bg-[#FF4F00] rounded text-white font-sans text-[9px] uppercase tracking-[0.08em] font-semibold flex-shrink-0">
               Oficial
             </span>
           )}
@@ -305,7 +299,7 @@ function HeroSection({
 
         {/* Pull quote */}
         {creator.pull_quote && (
-          <blockquote className="border-l-[3px] border-[#C41C1C] pl-5 my-6 max-w-2xl">
+          <blockquote className="border-l-[3px] border-[#FF4F00] pl-5 my-6 max-w-2xl">
             <p className="font-serif text-[20px] italic text-[#121212] leading-snug">
               &ldquo;{creator.pull_quote}&rdquo;
             </p>
@@ -337,7 +331,7 @@ function HeroSection({
             {!isSubscribed && (
               <Link
                 href={`/suscribirse/${creator.slug}`}
-                className="bg-[#121212] text-white font-sans text-xs font-bold tracking-[0.1em] uppercase px-6 py-2.5 hover:bg-[#C41C1C] transition-colors"
+                className="bg-[#121212] text-white font-sans text-xs font-bold tracking-[0.1em] uppercase px-6 py-2.5 hover:bg-[#FF4F00] transition-colors"
               >
                 Suscribirse · {formatPriceCLP(creator.price_clp)}/mes
               </Link>
@@ -388,7 +382,7 @@ function ArticlesSection({
                   </p>
                 </div>
                 {!post.is_free && !isSubscribed && (
-                  <div className="absolute top-3 right-3 bg-[#C41C1C] text-white text-[9px] font-sans font-bold tracking-[0.1em] uppercase px-2 py-1">
+                  <div className="absolute top-3 right-3 bg-[#FF4F00] text-white text-[9px] font-sans font-bold tracking-[0.1em] uppercase px-2 py-1">
                     Suscriptores
                   </div>
                 )}
@@ -397,7 +391,7 @@ function ArticlesSection({
               {/* Info */}
               <div className="p-5">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[9px] font-sans font-bold tracking-[0.15em] uppercase text-[#C41C1C]">
+                  <span className="text-[9px] font-sans font-bold tracking-[0.15em] uppercase text-[#FF4F00]">
                     {creator.specialty}
                   </span>
                   <time className="text-[10px] font-sans text-[#999]">
@@ -412,7 +406,7 @@ function ArticlesSection({
 
                 {canRead ? (
                   <Link href={`/${creator.slug}/${post.slug}`}>
-                    <h3 className="font-serif text-[18px] font-bold text-[#121212] leading-tight mb-2 group-hover:text-[#C41C1C] transition-colors line-clamp-2">
+                    <h3 className="font-serif text-[18px] font-bold text-[#121212] leading-tight mb-2 group-hover:text-[#FF4F00] transition-colors line-clamp-2">
                       {post.title}
                     </h3>
                   </Link>
@@ -435,14 +429,14 @@ function ArticlesSection({
                   {canRead ? (
                     <Link
                       href={`/${creator.slug}/${post.slug}`}
-                      className="text-[10px] font-sans font-bold tracking-[0.1em] uppercase text-[#121212] hover:text-[#C41C1C] transition-colors"
+                      className="text-[10px] font-sans font-bold tracking-[0.1em] uppercase text-[#121212] hover:text-[#FF4F00] transition-colors"
                     >
                       Leer →
                     </Link>
                   ) : (
                     <Link
                       href={`/suscribirse/${creator.slug}`}
-                      className="text-[10px] font-sans font-bold tracking-[0.1em] uppercase text-[#C41C1C]"
+                      className="text-[10px] font-sans font-bold tracking-[0.1em] uppercase text-[#FF4F00]"
                     >
                       Suscribirse →
                     </Link>
@@ -461,7 +455,7 @@ function ArticlesSection({
           </p>
           <Link
             href={`/suscribirse/${creator.slug}`}
-            className="font-sans text-[13px] font-medium px-8 py-3 bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors inline-block"
+            className="font-sans text-[13px] font-medium px-8 py-3 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors inline-block"
           >
             Suscribirse · {formatPriceCLP(creator.price_clp)}/mes
           </Link>
@@ -478,7 +472,7 @@ function AboutSection({ creator }: { creator: Creator }) {
         <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#999] mb-3">
           SOBRE EL AUTOR
         </p>
-        <div className="w-6 h-[2px] bg-[#C41C1C] mb-8" />
+        <div className="w-6 h-[2px] bg-[#FF4F00] mb-8" />
         <div className="grid md:grid-cols-2 gap-10 md:gap-16">
           <div>
             <h2
@@ -497,12 +491,12 @@ function AboutSection({ creator }: { creator: Creator }) {
             </p>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
-                <span className="font-serif text-[#C41C1C] mt-0.5 leading-none">—</span>
+                <span className="font-serif text-[#FF4F00] mt-0.5 leading-none">—</span>
                 <span className="font-sans text-[14px] text-[#121212]">{creator.specialty}</span>
               </li>
               {creator.publish_frequency && (
                 <li className="flex items-start gap-3">
-                  <span className="font-serif text-[#C41C1C] mt-0.5 leading-none">—</span>
+                  <span className="font-serif text-[#FF4F00] mt-0.5 leading-none">—</span>
                   <span className="font-sans text-[14px] text-[#121212]">
                     {creator.publish_frequency}
                   </span>
@@ -510,12 +504,12 @@ function AboutSection({ creator }: { creator: Creator }) {
               )}
               {creator.linkedin_url && (
                 <li className="flex items-start gap-3">
-                  <span className="font-serif text-[#C41C1C] mt-0.5 leading-none">—</span>
+                  <span className="font-serif text-[#FF4F00] mt-0.5 leading-none">—</span>
                   <a
                     href={creator.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-sans text-[14px] text-[#C41C1C] hover:underline"
+                    className="font-sans text-[14px] text-[#FF4F00] hover:underline"
                   >
                     LinkedIn
                   </a>
@@ -658,7 +652,7 @@ export default async function CreatorPage({
   }
 
   return (
-    <main className="min-h-screen bg-white pb-16">
+    <main className="min-h-screen bg-[#F6F4F1] pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(profileJsonLd) }}

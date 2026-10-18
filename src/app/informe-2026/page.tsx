@@ -77,11 +77,11 @@ export default function Informe2026() {
 
       <div className="min-h-screen bg-white">
         <header>
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="border-b border-[#DEDEDE] py-3 px-6">
             <div className="max-w-3xl mx-auto flex items-center justify-between">
               <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">NEBBULER</Link>
-              <Link href="/abrir" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors">
+              <Link href="/abrir" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors">
                 Abrir mi sala →
               </Link>
             </div>
@@ -89,7 +89,7 @@ export default function Informe2026() {
         </header>
 
         <main className="max-w-3xl mx-auto px-6 py-12">
-          <p className="font-sans text-[11px] font-bold tracking-[0.25em] uppercase text-[#C41C1C] mb-3">
+          <p className="font-sans text-[11px] font-bold tracking-[0.25em] uppercase text-[#FF4F00] mb-3">
             Informe Nebbuler · Mayo 2026
           </p>
           <h1 className="font-serif text-[3rem] font-bold text-[#121212] leading-[1.05] mb-6">
@@ -209,7 +209,7 @@ export default function Informe2026() {
               Este informe se publica bajo licencia Creative Commons Attribution 4.0. Las cifras,
               tablas y análisis pueden ser citados libremente con atribución a Nebbuler. Si requieres
               acceso a la base de datos de creadores, casos de uso específicos o entrevistas con el
-              fundador para reportería: <a href="mailto:prensa@nebbuler.com" className="text-[#C41C1C] underline">prensa@nebbuler.com</a>.
+              fundador para reportería: <a href="mailto:prensa@nebbuler.com" className="text-[#FF4F00] underline">prensa@nebbuler.com</a>.
             </p>
 
             <h2 className="font-serif text-[1.8rem] font-bold mb-4 mt-12">Referencias</h2>
@@ -227,7 +227,7 @@ export default function Informe2026() {
             <p className="text-[12px] uppercase tracking-wider text-[#666] mb-2">Licencia</p>
             <p className="text-[14px] text-[#444]">
               Este informe está publicado bajo{' '}
-              <a href="https://creativecommons.org/licenses/by/4.0/" className="text-[#C41C1C] underline">Creative Commons Attribution 4.0</a>.
+              <a href="https://creativecommons.org/licenses/by/4.0/" className="text-[#FF4F00] underline">Creative Commons Attribution 4.0</a>.
               Cita sugerida: <em>Nebbuler (2026). Estado de la Creator Economy en América Latina. https://nebbuler.com/informe-2026</em>
             </p>
           </section>

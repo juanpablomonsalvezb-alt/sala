@@ -54,6 +54,8 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: '*.ufs.sh' },
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' }, // Google avatar
       { protocol: 'https', hostname: 'media.licdn.com' },           // LinkedIn avatar
+      { protocol: 'https', hostname: '*.canva.com' },                // portadas exportadas de Canva
+      { protocol: 'https', hostname: '*.supabase.co' },              // storage propio (bucket media)
     ],
   },
 

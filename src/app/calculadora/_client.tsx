@@ -71,7 +71,7 @@ export function CalculadoraClient() {
             max={100000}
             value={subs}
             onChange={(e) => setSubs(Math.max(1, parseInt(e.target.value) || 0))}
-            className="w-full font-serif text-[2rem] font-bold border-b-2 border-[#121212] py-2 focus:outline-none focus:border-[#C41C1C]"
+            className="w-full font-serif text-[2rem] font-bold border-b-2 border-[#121212] py-2 focus:outline-none focus:border-[#FF4F00]"
           />
           <input
             type="range"
@@ -79,7 +79,7 @@ export function CalculadoraClient() {
             max={2000}
             value={subs}
             onChange={(e) => setSubs(parseInt(e.target.value))}
-            className="w-full mt-2 accent-[#C41C1C]"
+            className="w-full mt-2 accent-[#FF4F00]"
           />
         </div>
         <div>
@@ -91,7 +91,7 @@ export function CalculadoraClient() {
             min={100}
             value={precio}
             onChange={(e) => setPrecio(Math.max(100, parseInt(e.target.value) || 0))}
-            className="w-full font-serif text-[2rem] font-bold border-b-2 border-[#121212] py-2 focus:outline-none focus:border-[#C41C1C]"
+            className="w-full font-serif text-[2rem] font-bold border-b-2 border-[#121212] py-2 focus:outline-none focus:border-[#FF4F00]"
           />
           <input
             type="range"
@@ -100,7 +100,7 @@ export function CalculadoraClient() {
             step={moneda.code === 'USD' ? 1 : 500}
             value={precio}
             onChange={(e) => setPrecio(parseInt(e.target.value))}
-            className="w-full mt-2 accent-[#C41C1C]"
+            className="w-full mt-2 accent-[#FF4F00]"
           />
         </div>
         <div>
@@ -110,7 +110,7 @@ export function CalculadoraClient() {
           <select
             value={monedaCode}
             onChange={(e) => setMonedaCode(e.target.value)}
-            className="w-full font-sans text-[15px] border-b-2 border-[#121212] py-3 bg-transparent focus:outline-none focus:border-[#C41C1C]"
+            className="w-full font-sans text-[15px] border-b-2 border-[#121212] py-3 bg-transparent focus:outline-none focus:border-[#FF4F00]"
           >
             {MONEDAS.map((m) => (
               <option key={m.code} value={m.code}>{m.label}</option>
@@ -191,7 +191,7 @@ function PlatformRow({
   return (
     <div
       className={`flex items-center justify-between p-4 border ${
-        highlight ? 'bg-[#FFFBE6] border-[#C41C1C]' : 'border-[#DEDEDE]'
+        highlight ? 'bg-[#FFFBE6] border-[#FF4F00]' : 'border-[#DEDEDE]'
       }`}
     >
       <div className="flex-1">

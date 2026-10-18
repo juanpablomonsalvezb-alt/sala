@@ -96,19 +96,19 @@ export default function LiveActivityBanner() {
 
   const inner = (
     <span className="flex items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-[12px] font-serif italic text-[#666]">
-      <span aria-hidden className="inline-block h-[6px] w-[6px] rounded-full bg-[#C41C1C] animate-pulse" />
+      <span aria-hidden className="inline-block h-[6px] w-[6px] rounded-full bg-[#FF4F00] animate-pulse" />
       {flag && (
         <span aria-hidden className="text-[14px] not-italic leading-none">
           {flag}
         </span>
       )}
       <span className="truncate">{copy}</span>
-      <span className="hidden sm:inline text-[#C41C1C] not-italic">·</span>
+      <span className="hidden sm:inline text-[#FF4F00] not-italic">·</span>
       <span className="hidden sm:inline text-[#999] text-[10px] uppercase tracking-[0.1em] not-italic">
         {current.age_text}
       </span>
       {href && (
-        <span className="hidden sm:inline text-[#C41C1C] not-italic font-bold" aria-hidden>
+        <span className="hidden sm:inline text-[#FF4F00] not-italic font-bold" aria-hidden>
           {'→'}
         </span>
       )}

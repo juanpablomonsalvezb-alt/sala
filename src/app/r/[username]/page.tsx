@@ -131,13 +131,13 @@ export default async function ReferralLandingPage({ params }: Props) {
         <div className="mb-12 text-center">
           <Link
             href="/"
-            className="inline-block text-[12px] font-bold uppercase tracking-[0.24em] text-[#121212] hover:text-[#C41C1C] transition-colors"
+            className="inline-block text-[12px] font-bold uppercase tracking-[0.24em] text-[#121212] hover:text-[#FF4F00] transition-colors"
             style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
           >
             NEBBULER
           </Link>
-          <div className="mt-3 inline-block border border-[#C41C1C]/30 bg-[#FFF0F0] px-3 py-1">
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C41C1C]">
+          <div className="mt-3 inline-block border border-[#FF4F00]/30 bg-[#FFF0F0] px-3 py-1">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF4F00]">
               Invitación personal
             </span>
           </div>
@@ -194,7 +194,7 @@ export default async function ReferralLandingPage({ params }: Props) {
             <div className="mb-8 max-w-md border-t border-b border-[#E5E5E5] py-6">
               <p className="text-[15px] leading-relaxed text-[#121212]">
                 Crea tu sala desde este link y obtén{' '}
-                <strong className="text-[#C41C1C]">1 mes gratis</strong>.
+                <strong className="text-[#FF4F00]">1 mes gratis</strong>.
                 <br />
                 <span className="text-[14px] text-[#666]">
                   {referrer.name.split(' ')[0]} también.
@@ -206,7 +206,7 @@ export default async function ReferralLandingPage({ params }: Props) {
             <div className="flex w-full max-w-sm flex-col gap-3">
               <a
                 href={claimHref}
-                className="flex items-center justify-center gap-2 bg-[#C41C1C] px-6 py-4 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-all hover:bg-[#A01515] active:scale-[0.98]"
+                className="flex items-center justify-center gap-2 bg-[#FF4F00] px-6 py-4 text-[14px] font-bold uppercase tracking-[0.1em] text-white transition-all hover:bg-[#D43D00] active:scale-[0.98]"
               >
                 Crear mi sala gratis
                 <span aria-hidden>→</span>
@@ -234,7 +234,7 @@ export default async function ReferralLandingPage({ params }: Props) {
           ].map((s) => (
             <div key={s.n} className="border border-[#E5E5E5] bg-white p-5">
               <p
-                className="mb-2 text-[11px] font-bold tracking-[0.18em] text-[#C41C1C]"
+                className="mb-2 text-[11px] font-bold tracking-[0.18em] text-[#FF4F00]"
                 style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
               >
                 {s.n}

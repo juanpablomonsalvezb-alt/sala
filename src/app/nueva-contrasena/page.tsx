@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export default function NuevaContrasenaPage() {
   const router = useRouter()
@@ -43,11 +44,11 @@ export default function NuevaContrasenaPage() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <header>
-        <div className="h-[3px] bg-[#B31C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-4xl mx-auto">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
           </div>
         </div>
@@ -102,7 +103,7 @@ export default function NuevaContrasenaPage() {
               </div>
 
               {error && (
-                <p className="font-sans text-[13px] text-[#B31C1C]">{error}</p>
+                <p className="font-sans text-[13px] text-[#FF4F00]">{error}</p>
               )}
 
               <button

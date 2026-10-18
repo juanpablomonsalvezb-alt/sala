@@ -57,7 +57,7 @@ export default function HerramientasPage() {
 
           {/* Header */}
           <div className="mb-12">
-            <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#FF4F00] mb-3">
               Recursos gratuitos
             </p>
             <h1 className="font-serif text-[2rem] md:text-[2.5rem] font-bold text-[#121212] leading-tight mb-4">
@@ -74,12 +74,12 @@ export default function HerramientasPage() {
               <Link
                 key={tool.slug}
                 href={`/herramientas/${tool.slug}`}
-                className="block border border-[#DEDEDE] bg-white p-6 hover:border-[#C41C1C] transition-colors group"
+                className="block border border-[#DEDEDE] bg-white p-6 hover:border-[#FF4F00] transition-colors group"
               >
                 <div className="flex items-start gap-4">
                   <span className="text-3xl flex-shrink-0">{tool.icon}</span>
                   <div className="flex-1">
-                    <h2 className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors mb-2 leading-snug">
+                    <h2 className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors mb-2 leading-snug">
                       {tool.title}
                     </h2>
                     <p className="font-sans text-[14px] text-[#666] leading-relaxed mb-3">
@@ -92,7 +92,7 @@ export default function HerramientasPage() {
                         </span>
                       ))}
                     </div>
-                    <span className="font-sans text-[13px] font-semibold text-[#C41C1C]">
+                    <span className="font-sans text-[13px] font-semibold text-[#FF4F00]">
                       {tool.cta} →
                     </span>
                   </div>

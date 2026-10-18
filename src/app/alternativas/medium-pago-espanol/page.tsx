@@ -37,7 +37,7 @@ export default function MediumAlternativa() {
           <p className="section-label mb-3">EL PROBLEMA DE MEDIUM</p>
           <hr className="nyt-rule mb-8" />
           <div className="space-y-5 text-[15px] text-[#444] leading-[1.7]">
-            <p>El Medium Partner Program no fue diseñado para escritores en español. La mediana de ingresos para escritores hispanohablantes es <strong className="text-[#C41C1C]">US$10-50/mes</strong>, sin importar la calidad del contenido. El algoritmo prioriza lectores Medium membership en EE.UU. — y la mayoría de tu audiencia no es member.</p>
+            <p>El Medium Partner Program no fue diseñado para escritores en español. La mediana de ingresos para escritores hispanohablantes es <strong className="text-[#FF4F00]">US$10-50/mes</strong>, sin importar la calidad del contenido. El algoritmo prioriza lectores Medium membership en EE.UU. — y la mayoría de tu audiencia no es member.</p>
             <p>El cálculo de pago es opaco: depende del "tiempo leído por miembros pagos", una métrica que tú no controlas. Un post que recibe 10.000 visitas orgánicas puede pagarte US$3 si los visitantes no son members.</p>
             <p>Nebbuler invierte el modelo: <strong className="text-[#121212]">tus lectores te pagan directamente a ti</strong>. Sin algoritmo intermediando. Sin distribución basada en métricas opacas. 100 lectores a US$10/mes = US$1.000/mes predecibles.</p>
           </div>

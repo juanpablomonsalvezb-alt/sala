@@ -4,7 +4,7 @@
  * PreferencesPanel — gestiona canal de notificación (email / whatsapp / both)
  * y verificación de teléfono por WhatsApp.
  *
- * Diseño NYT editorial: serif Playfair Display + paleta #121212 / #C41C1C / #FAFAF7.
+ * Diseño NYT editorial: serif Playfair Display + paleta #121212 / #FF4F00 / #FAFAF7.
  * Stub-safe: si el endpoint devuelve dev_code, lo muestra en development.
  */
 
@@ -251,7 +251,7 @@ export default function PreferencesPanel({
                   value={opt.value}
                   checked={active}
                   onChange={() => savePreference(opt.value)}
-                  className="mt-1 accent-[#C41C1C]"
+                  className="mt-1 accent-[#FF4F00]"
                 />
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
@@ -262,7 +262,7 @@ export default function PreferencesPanel({
                       {opt.title}
                     </span>
                     {opt.value === 'both' && (
-                      <span className="text-[9px] uppercase tracking-[0.15em] bg-[#C41C1C] text-white px-1.5 py-0.5">
+                      <span className="text-[9px] uppercase tracking-[0.15em] bg-[#FF4F00] text-white px-1.5 py-0.5">
                         Recomendado
                       </span>
                     )}
@@ -314,8 +314,8 @@ export default function PreferencesPanel({
                 placeholder="+56 9 1234 5678"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\s/g, ''))}
-                className={`w-full bg-white border px-3 py-2.5 text-[15px] font-mono outline-none focus:ring-2 focus:ring-[#C41C1C]/30 ${
-                  phoneError ? 'border-[#C41C1C]' : 'border-[#DEDEDE]'
+                className={`w-full bg-white border px-3 py-2.5 text-[15px] font-mono outline-none focus:ring-2 focus:ring-[#FF4F00]/30 ${
+                  phoneError ? 'border-[#FF4F00]' : 'border-[#DEDEDE]'
                 }`}
                 aria-invalid={!!phoneError}
                 aria-describedby={phoneError ? `phone-err-${subscriptionId}` : undefined}
@@ -323,7 +323,7 @@ export default function PreferencesPanel({
               {phoneError && (
                 <p
                   id={`phone-err-${subscriptionId}`}
-                  className="text-[12px] text-[#C41C1C] mt-1.5"
+                  className="text-[12px] text-[#FF4F00] mt-1.5"
                 >
                   {phoneError}
                 </p>
@@ -348,7 +348,7 @@ export default function PreferencesPanel({
           aria-live="polite"
           className={`mt-5 px-4 py-3 text-[13px] border ${
             statusKind === 'err'
-              ? 'border-[#C41C1C] bg-[#FFF5F5] text-[#7A1414]'
+              ? 'border-[#FF4F00] bg-[#FFF5F5] text-[#7A1414]'
               : 'border-[#1A7A3A] bg-[#F2FAF4] text-[#0F4D24]'
           }`}
         >
@@ -395,7 +395,7 @@ export default function PreferencesPanel({
               placeholder="000000"
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-              className="w-full bg-white border border-[#DEDEDE] px-4 py-3 text-[22px] font-mono tracking-[0.3em] text-center outline-none focus:ring-2 focus:ring-[#C41C1C]/30"
+              className="w-full bg-white border border-[#DEDEDE] px-4 py-3 text-[22px] font-mono tracking-[0.3em] text-center outline-none focus:ring-2 focus:ring-[#FF4F00]/30"
               autoFocus
             />
 
@@ -414,7 +414,7 @@ export default function PreferencesPanel({
                 type="button"
                 onClick={verifyCode}
                 disabled={verifyingCode || code.length !== 6}
-                className="bg-[#C41C1C] text-white text-[12px] font-medium tracking-wider uppercase px-6 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#A11616]"
+                className="bg-[#FF4F00] text-white text-[12px] font-medium tracking-wider uppercase px-6 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#A11616]"
               >
                 {verifyingCode ? 'Verificando…' : 'Verificar'}
               </button>

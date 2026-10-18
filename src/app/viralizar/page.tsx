@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 type Audience =
   | 'colegas'
@@ -103,14 +104,11 @@ export default function ViralizarPage() {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <header>
-        <div className="h-[3px] bg-[#C41C1C]" />
+        <div className="h-[3px] bg-[#FF4F00]" />
         <div className="border-b border-[#DEDEDE] py-4 px-6">
           <div className="max-w-2xl mx-auto flex items-center justify-between">
-            <Link
-              href="/"
-              className="font-serif text-[20px] font-bold text-[#121212] tracking-[-0.01em]"
-            >
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={20} />
             </Link>
             <Link
               href="/dashboard"
@@ -125,7 +123,7 @@ export default function ViralizarPage() {
       <main className="max-w-2xl mx-auto px-6 py-12">
         {/* Títulos */}
         <div className="mb-10">
-          <p className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-2">
+          <p className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-2">
             Herramienta de crecimiento
           </p>
           <h1 className="font-serif text-[32px] font-bold text-[#121212] leading-tight tracking-[-0.02em] mb-3">
@@ -253,7 +251,7 @@ export default function ViralizarPage() {
           <ul className="space-y-3">
             {TIPS.map((tip, i) => (
               <li key={i} className="flex items-start gap-3">
-                <span className="font-serif text-[#C41C1C] mt-0.5 leading-none flex-shrink-0">—</span>
+                <span className="font-serif text-[#FF4F00] mt-0.5 leading-none flex-shrink-0">—</span>
                 <span className="font-sans text-[14px] text-[#444] leading-relaxed">{tip}</span>
               </li>
             ))}
@@ -276,7 +274,7 @@ export default function ViralizarPage() {
               href={`/widget/${url.trim().replace(/.*nebbuler\.com\//, '')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-sans text-[12px] font-bold tracking-[0.08em] uppercase px-5 py-2.5 bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors inline-block"
+              className="font-sans text-[12px] font-bold tracking-[0.08em] uppercase px-5 py-2.5 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors inline-block"
             >
               Ver mi widget →
             </a>

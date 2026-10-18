@@ -48,7 +48,7 @@ export default function OnboardingBarChart({
             labelFormatter={(v) => String(v ?? '')}
             formatter={(v) => [String(v ?? 0), 'Emails']}
           />
-          <Bar dataKey="emails" fill="#C41C1C" radius={[2, 2, 0, 0]} />
+          <Bar dataKey="emails" fill="#FF4F00" radius={[2, 2, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

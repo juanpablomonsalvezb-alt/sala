@@ -80,7 +80,7 @@ export const PALETAS: Record<string, PaletaSeleccion> = {
 
 export const PALETA_DEFAULT: PaletaSeleccion = {
   primary: '#1a1a1a',
-  secondary: '#C41C1C',
+  secondary: '#FF4F00',
   text: 'light',
 }
 

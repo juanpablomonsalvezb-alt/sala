@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 // ─── Contenido de ejemplo ─────────────────────────────────────────────────────
 
@@ -78,7 +79,7 @@ function EditorView() {
           {/* Título */}
           <div className="mb-6">
             <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#999] mb-3">TÍTULO</p>
-            <div className="text-[28px] font-serif font-bold text-[#121212] leading-tight border-b-2 border-[#C41C1C] pb-2">
+            <div className="text-[28px] font-serif font-bold text-[#121212] leading-tight border-b-2 border-[#FF4F00] pb-2">
               {DEMO_TITLE}
             </div>
           </div>
@@ -109,7 +110,7 @@ function EditorView() {
               prose-h2:text-[20px] prose-h2:mt-8 prose-h2:mb-3
               prose-p:text-[16px] prose-p:leading-[1.75] prose-p:text-[#121212] prose-p:mb-4
               prose-strong:font-bold prose-strong:text-[#121212]
-              prose-blockquote:border-l-[3px] prose-blockquote:border-[#C41C1C] prose-blockquote:pl-4
+              prose-blockquote:border-l-[3px] prose-blockquote:border-[#FF4F00] prose-blockquote:pl-4
               prose-blockquote:italic prose-blockquote:text-[#444]"
             style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
             dangerouslySetInnerHTML={{ __html: DEMO_CONTENT_HTML }}
@@ -141,7 +142,7 @@ function ReaderView({ showPaywall }: { showPaywall: boolean }) {
       {/* Nav del post */}
       <div className="border-b border-[#DEDEDE] px-6 py-3 flex items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-3">
-          <div className="h-[3px] w-6 bg-[#C41C1C]" />
+          <div className="h-[3px] w-6 bg-[#FF4F00]" />
           <span className="font-serif text-[14px] font-bold text-[#121212]">NEBBULER</span>
         </div>
         <span className="text-[11px] font-sans text-[#999] uppercase tracking-wide">{DEMO_SPECIALTY}</span>
@@ -151,7 +152,7 @@ function ReaderView({ showPaywall }: { showPaywall: boolean }) {
 
         {/* Header del post */}
         <header className="mb-8">
-          <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#C41C1C] mb-3">{DEMO_SPECIALTY}</p>
+          <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-[#FF4F00] mb-3">{DEMO_SPECIALTY}</p>
           <h1 className="font-serif text-[28px] font-bold text-[#121212] leading-tight mb-4" style={{ letterSpacing: '-0.01em' }}>
             {DEMO_TITLE}
           </h1>
@@ -174,7 +175,7 @@ function ReaderView({ showPaywall }: { showPaywall: boolean }) {
               prose-h2:text-[22px] prose-h2:mt-10 prose-h2:mb-4
               prose-p:text-[18px] prose-p:leading-[1.8] prose-p:text-[#121212] prose-p:mb-6
               prose-strong:font-bold
-              prose-blockquote:border-l-[3px] prose-blockquote:border-[#C41C1C] prose-blockquote:pl-6
+              prose-blockquote:border-l-[3px] prose-blockquote:border-[#FF4F00] prose-blockquote:pl-6
               prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:text-[#444] prose-blockquote:text-[18px]"
             style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
             dangerouslySetInnerHTML={{ __html: DEMO_CONTENT_HTML }}
@@ -195,7 +196,7 @@ function ReaderView({ showPaywall }: { showPaywall: boolean }) {
 
             {/* Paywall */}
             <div className="border border-[#DEDEDE] bg-white p-8 text-center">
-              <div className="h-[3px] bg-[#C41C1C] w-12 mx-auto mb-6" />
+              <div className="h-[3px] bg-[#FF4F00] w-12 mx-auto mb-6" />
               <p className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#999] mb-3">
                 Contenido exclusivo para suscriptores
               </p>
@@ -225,16 +226,16 @@ export default function DemoClient() {
 
   return (
     <div className="min-h-dvh bg-[#F7F7F5]">
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
 
       {/* Header */}
       <header className="bg-white border-b border-[#DEDEDE] px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="font-serif text-[20px] font-bold text-[#121212]" style={{ letterSpacing: '-0.01em' }}>
-          NEBBULER
+        <Link href="/">
+          <NebbulerWordmark size={20} />
         </Link>
         <div className="flex items-center gap-3">
           <span className="text-[11px] font-sans font-bold uppercase tracking-[0.15em] text-[#999]">Cómo funciona</span>
-          <Link href="/registro" className="bg-[#C41C1C] text-white font-sans text-[12px] font-semibold px-4 py-2 hover:bg-[#a01515] transition-colors">
+          <Link href="/registro" className="bg-[#FF4F00] text-white font-sans text-[12px] font-semibold px-4 py-2 hover:bg-[#D43D00] transition-colors">
             Abrir mi sala →
           </Link>
         </div>
@@ -242,7 +243,7 @@ export default function DemoClient() {
 
       {/* Intro */}
       <div className="max-w-5xl mx-auto px-6 py-10 text-center">
-        <p className="text-[10px] font-sans font-bold uppercase tracking-[0.25em] text-[#C41C1C] mb-3">Demo interactiva</p>
+        <p className="text-[10px] font-sans font-bold uppercase tracking-[0.25em] text-[#FF4F00] mb-3">Demo interactiva</p>
         <h1 className="font-serif text-[36px] font-bold text-[#121212] mb-4 leading-tight" style={{ letterSpacing: '-0.02em' }}>
           Así funciona Nebbuler
         </h1>
@@ -262,7 +263,7 @@ export default function DemoClient() {
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
               className={`px-6 py-3 font-sans text-[13px] font-medium transition-colors border-b-2 -mb-px ${
                 activeTab === tab.id
-                  ? 'border-[#C41C1C] text-[#121212]'
+                  ? 'border-[#FF4F00] text-[#121212]'
                   : 'border-transparent text-[#999] hover:text-[#666]'
               }`}>
               {tab.label}
@@ -308,7 +309,7 @@ export default function DemoClient() {
             <Link href="/directorio" className="font-sans text-[13px] font-medium text-[#666] hover:text-[#121212] transition-colors">
               Ver creadores →
             </Link>
-            <Link href="/registro" className="bg-[#C41C1C] text-white font-sans text-[13px] font-semibold px-6 py-3 hover:bg-[#a01515] transition-colors">
+            <Link href="/registro" className="bg-[#FF4F00] text-white font-sans text-[13px] font-semibold px-6 py-3 hover:bg-[#D43D00] transition-colors">
               Abrir mi sala gratis →
             </Link>
           </div>

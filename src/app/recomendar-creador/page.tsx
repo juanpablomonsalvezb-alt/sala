@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 const DISCIPLINES_LIST = [
   { id: 'economia', name: 'Economía' },
@@ -68,7 +69,7 @@ export default function RecomendarCreadorPage() {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center px-6">
         <div className="max-w-md text-center">
-          <div className="w-16 h-16 bg-[#C41C1C] rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-16 h-16 bg-[#FF4F00] rounded-full flex items-center justify-center mx-auto mb-6">
             <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
@@ -94,11 +95,11 @@ export default function RecomendarCreadorPage() {
   return (
     <div className="min-h-screen bg-white">
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
             <Link
               href="/directorio"
@@ -120,7 +121,7 @@ export default function RecomendarCreadorPage() {
         </nav>
 
         <div className="mb-12 pb-10 border-b border-[#DEDEDE]">
-          <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+          <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
             Comunidad
           </p>
           <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.15] mb-4">
@@ -146,7 +147,7 @@ export default function RecomendarCreadorPage() {
                 required
                 value={formData.creatorName}
                 onChange={e => setFormData({ ...formData, creatorName: e.target.value })}
-                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#C41C1C] focus:outline-none"
+                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#FF4F00] focus:outline-none"
                 placeholder="Juan Pérez"
               />
             </div>
@@ -160,7 +161,7 @@ export default function RecomendarCreadorPage() {
                 required
                 value={formData.creatorSpecialty}
                 onChange={e => setFormData({ ...formData, creatorSpecialty: e.target.value })}
-                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#C41C1C] focus:outline-none"
+                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#FF4F00] focus:outline-none"
                 placeholder="p.ej., Derecho Laboral, Macroeconomía"
               />
             </div>
@@ -173,7 +174,7 @@ export default function RecomendarCreadorPage() {
                 required
                 value={formData.discipline}
                 onChange={e => setFormData({ ...formData, discipline: e.target.value })}
-                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#C41C1C] focus:outline-none"
+                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#FF4F00] focus:outline-none"
               >
                 <option value="">Selecciona una disciplina</option>
                 {DISCIPLINES_LIST.map(d => (
@@ -191,7 +192,7 @@ export default function RecomendarCreadorPage() {
               <textarea
                 value={formData.creatorBio}
                 onChange={e => setFormData({ ...formData, creatorBio: e.target.value })}
-                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#C41C1C] focus:outline-none"
+                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#FF4F00] focus:outline-none"
                 placeholder="Cuéntanos sobre su experiencia y logros profesionales..."
                 rows={4}
               />
@@ -205,7 +206,7 @@ export default function RecomendarCreadorPage() {
                 type="url"
                 value={formData.creatorLinkedIn}
                 onChange={e => setFormData({ ...formData, creatorLinkedIn: e.target.value })}
-                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#C41C1C] focus:outline-none"
+                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#FF4F00] focus:outline-none"
                 placeholder="https://linkedin.com/in/..."
               />
             </div>
@@ -225,7 +226,7 @@ export default function RecomendarCreadorPage() {
                 required
                 value={formData.nominatorEmail}
                 onChange={e => setFormData({ ...formData, nominatorEmail: e.target.value })}
-                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#C41C1C] focus:outline-none"
+                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#FF4F00] focus:outline-none"
                 placeholder="tu@email.com"
               />
               <p className="font-sans text-[11px] text-[#999] mt-2">
@@ -241,7 +242,7 @@ export default function RecomendarCreadorPage() {
                 required
                 value={formData.whyNominate}
                 onChange={e => setFormData({ ...formData, whyNominate: e.target.value })}
-                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#C41C1C] focus:outline-none"
+                className="w-full font-sans text-[14px] px-4 py-3 border border-[#DEDEDE] focus:border-[#FF4F00] focus:outline-none"
                 placeholder="Cuéntanos qué lo hace especial y por qué crees que sería un gran aporte para Nebbuler..."
                 rows={4}
               />
@@ -251,7 +252,7 @@ export default function RecomendarCreadorPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#C41C1C] text-white hover:bg-[#a01515] disabled:bg-[#999] transition-colors"
+            className="w-full font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#FF4F00] text-white hover:bg-[#D43D00] disabled:bg-[#999] transition-colors"
           >
             {loading ? 'Enviando...' : 'Enviar nominación →'}
           </button>

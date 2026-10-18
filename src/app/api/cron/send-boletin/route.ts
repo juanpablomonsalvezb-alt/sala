@@ -69,7 +69,7 @@ function buildEmailHtml(params: {
         <table cellpadding="0" cellspacing="0" border="0" width="100%">
           <tr>
             <td style="width:28px;padding:0 14px 0 0;vertical-align:top;">
-              <div style="width:28px;height:28px;background:#C41C1C;border-radius:50%;text-align:center;line-height:28px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;color:#FFFFFF;">${i + 1}</div>
+              <div style="width:28px;height:28px;background:#FF4F00;border-radius:50%;text-align:center;line-height:28px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;color:#FFFFFF;">${i + 1}</div>
             </td>
             <td style="vertical-align:top;">
               <p style="margin:0 0 4px;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:bold;color:#121212;text-transform:capitalize;">${t.keyword}</p>
@@ -91,7 +91,7 @@ function buildEmailHtml(params: {
     <tr>
       <td style="padding:32px 0 0 0;">
         <div style="height:1px;background:#EBEBEB;margin-bottom:32px;"></div>
-        <p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:3px;color:#C41C1C;text-transform:uppercase;">Creador Destacado</p>
+        <p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:3px;color:#FF4F00;text-transform:uppercase;">Creador Destacado</p>
         <h2 style="margin:0 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:normal;color:#121212;">${creator.name}</h2>
         ${creator.specialty ? `<p style="margin:0 0 12px;font-family:Arial,sans-serif;font-size:12px;color:#888888;text-transform:uppercase;letter-spacing:1px;">${creator.specialty}</p>` : ''}
         ${creator.bio ? `<p style="margin:0 0 20px;font-family:Arial,sans-serif;font-size:14px;color:#444444;line-height:1.7;">${creator.bio}</p>` : ''}
@@ -118,7 +118,7 @@ function buildEmailHtml(params: {
 
           <!-- Barra superior roja -->
           <tr>
-            <td style="height:4px;background:#C41C1C;"></td>
+            <td style="height:4px;background:#FF4F00;"></td>
           </tr>
 
           <!-- Header -->
@@ -155,7 +155,7 @@ function buildEmailHtml(params: {
           <!-- Tendencias -->
           <tr>
             <td style="padding:0 48px 0;">
-              <p style="margin:0 0 20px;font-family:Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:3px;color:#C41C1C;text-transform:uppercase;">Tendencias de la Semana</p>
+              <p style="margin:0 0 20px;font-family:Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:3px;color:#FF4F00;text-transform:uppercase;">Tendencias de la Semana</p>
               <table cellpadding="0" cellspacing="0" border="0" width="100%">
                 ${trendsHtml}
               </table>
@@ -172,7 +172,7 @@ function buildEmailHtml(params: {
                 Descubre el conocimiento profesional de los mejores expertos de Latinoamérica. Análisis, tendencias y perspectivas directo a tu correo.
               </p>
               <a href="https://nebbuler.com"
-                 style="display:inline-block;background:#C41C1C;color:#FFFFFF;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;text-decoration:none;">
+                 style="display:inline-block;background:#FF4F00;color:#FFFFFF;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;text-decoration:none;">
                 Explorar Nebbuler &rarr;
               </a>
             </td>

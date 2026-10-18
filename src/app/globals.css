@@ -10,13 +10,16 @@
 
 @theme inline {
   --color-sala-white:   #FFFFFF;
+  --color-sala-cream:   #F6F4F1;
   --color-sala-ink:     #121212;
   --color-sala-gray:    #666666;
-  --color-sala-red:     #C41C1C;
+  --color-sala-red:     #FF4F00;
+  --color-sala-orange:      #FF4F00;
+  --color-sala-orange-dark: #D43D00;
   --color-sala-rule:    #DEDEDE;
   --color-sala-alt:     #F7F7F7;
 
-  --color-background:   #FFFFFF;
+  --color-background:   #F6F4F1;
   --color-foreground:   #121212;
   --color-border:       #DEDEDE;
   --color-muted:        #F7F7F7;
@@ -93,7 +96,7 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #FFFFFF;
+    background-color: #F6F4F1;
     color: #121212;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -102,15 +105,15 @@
   }
 
   body {
-    background-color: #FFFFFF;
+    background-color: #F6F4F1;
     color: #121212;
     line-height: 1.6;
     min-height: 100dvh;
   }
 
   ::selection {
-    background-color: #C41C1C18;
-    color: #C41C1C;
+    background-color: #FF4F0018;
+    color: #FF4F00;
   }
 
   :focus-visible {
@@ -180,7 +183,7 @@
     font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #C41C1C;
+    color: #FF4F00;
     display: block;
   }
 
@@ -227,7 +230,7 @@
   margin: 1.5rem 0 0.5rem;
 }
 .ProseMirror blockquote {
-  border-left: 3px solid #C41C1C;
+  border-left: 3px solid #FF4F00;
   padding-left: 1.25rem;
   margin: 1.5rem 0;
   color: #555;
@@ -259,7 +262,7 @@
 }
 .ProseMirror strong { font-weight: 700; }
 .ProseMirror em { font-style: italic; }
-.ProseMirror a { color: #C41C1C; text-decoration: underline; }
+.ProseMirror a { color: #FF4F00; text-decoration: underline; }
 .ProseMirror p { margin: 0 0 1rem; }
 .ProseMirror > * + * { margin-top: 0; }
 
@@ -365,15 +368,15 @@ div[data-pdf-embed] {
 .nebbuler-pdf-download {
   font-family: var(--font-sans, sans-serif);
   font-size: 12px;
-  color: #C41C1C;
+  color: #FF4F00;
   text-decoration: none;
-  border: 1px solid #C41C1C;
+  border: 1px solid #FF4F00;
   padding: 4px 12px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 .nebbuler-pdf-download:hover {
-  background: #C41C1C;
+  background: #FF4F00;
   color: #fff;
 }
 .nebbuler-pdf-frame {
@@ -440,20 +443,20 @@ input[type='range'].pricing-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 20px;
   height: 20px;
-  background: #C41C1C;
+  background: #FF4F00;
   border-radius: 50%;
   cursor: pointer;
   border: 3px solid white;
-  box-shadow: 0 0 0 1px #C41C1C;
+  box-shadow: 0 0 0 1px #FF4F00;
 }
 input[type='range'].pricing-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  background: #C41C1C;
+  background: #FF4F00;
   border-radius: 50%;
   cursor: pointer;
   border: 3px solid white;
-  box-shadow: 0 0 0 1px #C41C1C;
+  box-shadow: 0 0 0 1px #FF4F00;
 }
 }
 

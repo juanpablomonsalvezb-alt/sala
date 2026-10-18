@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 interface ReferralStats {
   count: number
@@ -83,7 +84,7 @@ export default function InvitarPage() {
   if (loading) {
     return (
       <main className="min-h-screen bg-white text-[#121212]">
-        <div className="h-[3px] w-full bg-[#C41C1C]" />
+        <div className="h-[3px] w-full bg-[#FF4F00]" />
         <div className="max-w-2xl mx-auto px-6 py-24 flex items-center justify-center">
           <div className="w-5 h-5 border-2 border-[#121212] border-t-transparent rounded-full animate-spin" />
         </div>
@@ -94,16 +95,13 @@ export default function InvitarPage() {
   return (
     <main className="min-h-screen bg-white text-[#121212]">
       {/* Barra roja top */}
-      <div className="h-[3px] w-full bg-[#C41C1C]" />
+      <div className="h-[3px] w-full bg-[#FF4F00]" />
 
       {/* Header */}
       <header className="border-b border-[#F0F0F0] px-6 py-5">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
-          <Link
-            href="/"
-            className="font-serif font-bold text-lg tracking-widest text-[#121212] hover:text-[#C41C1C] transition-colors"
-          >
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={18} />
           </Link>
           <Link
             href="/directorio"
@@ -118,7 +116,7 @@ export default function InvitarPage() {
 
         {/* Título */}
         <div className="mb-12">
-          <p className="font-sans text-xs uppercase tracking-widest text-[#C41C1C] mb-3">
+          <p className="font-sans text-xs uppercase tracking-widest text-[#FF4F00] mb-3">
             Programa de referidos
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl text-[#121212] mb-4 leading-tight">
@@ -140,7 +138,7 @@ export default function InvitarPage() {
             </p>
             <Link
               href="/registro"
-              className="inline-block bg-[#121212] text-white font-sans text-sm px-6 py-3 hover:bg-[#C41C1C] transition-colors"
+              className="inline-block bg-[#121212] text-white font-sans text-sm px-6 py-3 hover:bg-[#FF4F00] transition-colors"
             >
               Crear cuenta gratis
             </Link>
@@ -165,7 +163,7 @@ export default function InvitarPage() {
                 </p>
               </div>
               <div className="flex-1 bg-[#F7F7F7] border border-[#E8E8E8] p-6 text-center">
-                <p className="font-serif text-4xl font-bold text-[#C41C1C] mb-1">{refCode}</p>
+                <p className="font-serif text-4xl font-bold text-[#FF4F00] mb-1">{refCode}</p>
                 <p className="font-sans text-xs uppercase tracking-widest text-[#999]">
                   Tu código
                 </p>
@@ -288,8 +286,8 @@ export default function InvitarPage() {
               },
             ].map((item) => (
               <div key={item.step} className="flex gap-6">
-                <div className="w-10 h-10 border border-[#C41C1C] flex items-center justify-center flex-shrink-0">
-                  <span className="font-sans text-xs text-[#C41C1C] font-bold">{item.step}</span>
+                <div className="w-10 h-10 border border-[#FF4F00] flex items-center justify-center flex-shrink-0">
+                  <span className="font-sans text-xs text-[#FF4F00] font-bold">{item.step}</span>
                 </div>
                 <div>
                   <h3 className="font-serif text-base text-[#121212] mb-1">{item.title}</h3>
@@ -308,7 +306,7 @@ export default function InvitarPage() {
           >
             ¿Qué gana tu referido?
           </h2>
-          <div className="border-l-2 border-[#C41C1C] pl-6">
+          <div className="border-l-2 border-[#FF4F00] pl-6">
             <p className="font-serif text-lg text-[#121212] mb-4">
               Acceso al directorio completo de profesionales
             </p>
@@ -320,7 +318,7 @@ export default function InvitarPage() {
                 'Suscribirse directamente al profesional que más les aporta',
               ].map((benefit) => (
                 <li key={benefit} className="flex items-start gap-3 font-sans text-sm text-[#444]">
-                  <span className="mt-0.5 w-1.5 h-1.5 rounded-full bg-[#C41C1C] flex-shrink-0" />
+                  <span className="mt-0.5 w-1.5 h-1.5 rounded-full bg-[#FF4F00] flex-shrink-0" />
                   {benefit}
                 </li>
               ))}

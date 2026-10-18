@@ -382,14 +382,14 @@ function buildSimpleEmailHtml(params: {
 }): string {
   const accessBadge = params.isFree
     ? '<span style="display:inline-block;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;background:#121212;color:#FFFFFF;padding:4px 10px;">ACCESO LIBRE</span>'
-    : '<span style="display:inline-block;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;background:#C41C1C;color:#FFFFFF;padding:4px 10px;">EXCLUSIVO SUSCRIPTORES</span>'
+    : '<span style="display:inline-block;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;background:#FF4F00;color:#FFFFFF;padding:4px 10px;">EXCLUSIVO SUSCRIPTORES</span>'
 
   return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${params.postTitle}</title></head>
 <body style="margin:0;padding:0;background:#FAFAF7;font-family:Georgia,serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#FAFAF7;padding:36px 16px;">
     <tr><td>
       <table width="600" cellpadding="0" cellspacing="0" align="center" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #E8E8E8;">
-        <tr><td style="background:#C41C1C;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="background:#FF4F00;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
         <tr><td style="padding:24px 36px 16px;border-bottom:1px solid #EEE;">
           <p style="margin:0;font-family:Arial,sans-serif;font-size:10px;letter-spacing:3px;color:#888;text-transform:uppercase;">${params.publicationName}</p>
         </td></tr>
@@ -402,7 +402,7 @@ function buildSimpleEmailHtml(params: {
         <tr><td style="padding:20px 36px;border-top:1px solid #EEE;background:#FAFAFA;">
           <p style="margin:0 0 8px;font-family:Arial,sans-serif;font-size:11px;color:#999;line-height:1.6;">${params.viralFooter.replace(/\n/g, '<br>')}</p>
           <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#BBB;">
-            <a href="${params.unsubUrl}" style="color:#C41C1C;text-decoration:underline;">Cancelar suscripción</a>
+            <a href="${params.unsubUrl}" style="color:#FF4F00;text-decoration:underline;">Cancelar suscripción</a>
             &middot; <a href="https://nebbuler.com/dashboard/preferencias" style="color:#999;text-decoration:underline;">Preferencias de notificación</a>
           </p>
         </td></tr>

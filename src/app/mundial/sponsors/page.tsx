@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { SPONSORS, TOTALES, COMPARATIVA } from '@/data/mundial-sponsors-bootstrap'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -56,11 +57,11 @@ export default function SponsorsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(ARTICLE_LD) }} />
       <div className="min-h-screen bg-[#050505] text-white">
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-4xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
                 ← La Sombra
@@ -74,12 +75,12 @@ export default function SponsorsPage() {
             <Link href="/mundial" className="hover:text-white">Mundial 2026</Link> / <span>Sponsors</span>
           </nav>
 
-          <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             Análisis · Mayo 2026
           </p>
           <h1 className="font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight mb-8">
             Los sponsors del Mundial 2026 pagaron{' '}
-            <span className="italic text-[#C41C1C]">{fmtMillones(TOTALES.monto_total_estimado_usd)}</span>.
+            <span className="italic text-[#FF4F00]">{fmtMillones(TOTALES.monto_total_estimado_usd)}</span>.
             <br />
             Vos pagás 10% a Substack.
           </h1>
@@ -94,8 +95,8 @@ export default function SponsorsPage() {
           </p>
 
           {/* DATO GIGANTE */}
-          <section className="bg-gradient-to-br from-[#C41C1C]/30 to-transparent border border-[#C41C1C]/30 p-8 md:p-12 mb-16">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">El cálculo absurdo</p>
+          <section className="bg-gradient-to-br from-[#FF4F00]/30 to-transparent border border-[#FF4F00]/30 p-8 md:p-12 mb-16">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">El cálculo absurdo</p>
             <p className="font-serif text-3xl md:text-5xl leading-[1.05] tracking-tight mb-4">
               Substack necesita parasitar a{' '}
               <span className="italic">{creadoresNecesarios.toLocaleString('es-CL')} creadores</span>{' '}
@@ -204,7 +205,7 @@ function SponsorRow({ sponsor: s }: { sponsor: (typeof SPONSORS)[number] }) {
         {s.notas && <p className="text-xs text-white/40 mt-1 italic">{s.notas}</p>}
       </div>
       <div className="text-right">
-        <p className="font-mono text-sm text-[#C41C1C]">
+        <p className="font-mono text-sm text-[#FF4F00]">
           {s.monto_estimado_usd ? fmtMillones(s.monto_estimado_usd) : 'no público'}
         </p>
         <p className="text-[10px] text-white/40 tracking-wide uppercase">estimado</p>

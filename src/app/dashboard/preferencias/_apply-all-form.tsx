@@ -65,7 +65,7 @@ export default function ApplyToAllForm() {
       {msg && (
         <p
           className={`mt-3 text-[13px] ${
-            msg.kind === 'err' ? 'text-[#C41C1C]' : 'text-[#1A7A3A]'
+            msg.kind === 'err' ? 'text-[#FF4F00]' : 'text-[#1A7A3A]'
           }`}
           role="status"
         >

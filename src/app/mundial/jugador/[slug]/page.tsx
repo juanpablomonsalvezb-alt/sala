@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { SELECCIONES_LATAM } from '@/data/mundial-bootstrap'
 import jugadoresData from '@/data/mundial-jugadores.json'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -114,11 +115,11 @@ export default async function JugadorPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }} />
       <div className="min-h-screen bg-[#050505] text-white">
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-5xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
                 ← La Sombra
@@ -139,7 +140,7 @@ export default async function JugadorPage({
           </nav>
 
           <div className="mb-12">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               Jugador · Mundial 2026
             </p>
             <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight mb-4">
@@ -164,8 +165,8 @@ export default async function JugadorPage({
           </div>
 
           {j.caso_especial && (
-            <section className="bg-gradient-to-br from-[#C41C1C]/20 to-transparent border border-[#C41C1C]/30 p-6 md:p-8 mb-12">
-              <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <section className="bg-gradient-to-br from-[#FF4F00]/20 to-transparent border border-[#FF4F00]/30 p-6 md:p-8 mb-12">
+              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
                 Caso especial
               </p>
               <p className="text-xl md:text-2xl leading-tight">{j.caso_especial}</p>
@@ -178,7 +179,7 @@ export default async function JugadorPage({
               <ul className="space-y-3">
                 {j.highlights_2024_2026.map((h, i) => (
                   <li key={i} className="flex gap-3 text-white/80">
-                    <span className="text-[#C41C1C] font-bold">→</span>
+                    <span className="text-[#FF4F00] font-bold">→</span>
                     <span>{h}</span>
                   </li>
                 ))}

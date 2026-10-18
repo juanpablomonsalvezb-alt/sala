@@ -2,6 +2,7 @@ import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PROFESSIONS, MARKETS } from '@/data/seo-matrix'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: 'Newsletters Profesionales de Pago — Directorio por Profesión y País | Nebbuler',
@@ -33,11 +34,11 @@ export default function NewsletterIndexPage() {
 
       <div className="min-h-screen bg-white">
         {/* Banda roja superior */}
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-5xl mx-auto flex items-center justify-between">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
             <Link href="/directorio" className="font-sans text-[12px] text-[#666] hover:text-[#121212]">
               Ver directorio →
@@ -54,7 +55,7 @@ export default function NewsletterIndexPage() {
           </nav>
 
           {/* Hero */}
-          <p className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+          <p className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
             DIRECTORIO · AMÉRICA LATINA · 2026
           </p>
           <h1 className="font-serif text-[38px] md:text-[52px] font-bold text-[#121212] leading-tight mb-5">
@@ -109,7 +110,7 @@ export default function NewsletterIndexPage() {
                         className="flex flex-col items-center gap-1 group"
                         title={`Newsletter de ${prof.label} en ${m.label}`}
                       >
-                        <span className="font-sans text-[11px] text-[#666] group-hover:text-[#C41C1C] transition-colors text-center leading-tight">
+                        <span className="font-sans text-[11px] text-[#666] group-hover:text-[#FF4F00] transition-colors text-center leading-tight">
                           {m.label === 'Latinoamérica' ? 'Latinoamérica' : m.label}
                         </span>
                       </Link>
@@ -121,7 +122,7 @@ export default function NewsletterIndexPage() {
                       <Link
                         key={m.slug}
                         href={`/newsletter/${prof.slug}/${m.slug}`}
-                        className="inline-flex items-center gap-1 border border-[#DEDEDE] px-2 py-1 font-sans text-[11px] text-[#666] hover:border-[#C41C1C] hover:text-[#C41C1C] transition-colors"
+                        className="inline-flex items-center gap-1 border border-[#DEDEDE] px-2 py-1 font-sans text-[11px] text-[#666] hover:border-[#FF4F00] hover:text-[#FF4F00] transition-colors"
                       >
                         <span>{m.flag}</span>
                         <span>{m.label === 'Latinoamérica' ? 'Latinoamérica' : m.label}</span>
@@ -155,7 +156,7 @@ export default function NewsletterIndexPage() {
                       <Link
                         key={m.slug}
                         href={`/newsletter/${prof.slug}/${m.slug}`}
-                        className="inline-flex items-center gap-1 font-sans text-[11px] text-[#666] border border-[#DEDEDE] px-2 py-1 hover:border-[#C41C1C] hover:text-[#C41C1C] transition-colors"
+                        className="inline-flex items-center gap-1 font-sans text-[11px] text-[#666] border border-[#DEDEDE] px-2 py-1 hover:border-[#FF4F00] hover:text-[#FF4F00] transition-colors"
                       >
                         {m.flag} {m.label === 'Latinoamérica' ? 'Latinoamérica' : m.label}
                       </Link>
@@ -167,7 +168,7 @@ export default function NewsletterIndexPage() {
           </section>
 
           {/* CTA */}
-          <section className="bg-[#F7F7F7] border-l-2 border-[#C41C1C] p-8 mb-12">
+          <section className="bg-[#F7F7F7] border-l-2 border-[#FF4F00] p-8 mb-12">
             <div className="flex flex-col md:flex-row gap-6 items-start">
               <div className="flex-1">
                 <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-2">
@@ -180,13 +181,13 @@ export default function NewsletterIndexPage() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/abrir"
-                    className="inline-block bg-[#C41C1C] text-white font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#121212] transition-colors"
+                    className="inline-block bg-[#FF4F00] text-white font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#121212] transition-colors"
                   >
                     Abrir mi sala →
                   </Link>
                   <Link
                     href="/para-creadores"
-                    className="inline-block border border-[#121212] text-[#121212] font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:border-[#C41C1C] hover:text-[#C41C1C] transition-colors"
+                    className="inline-block border border-[#121212] text-[#121212] font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:border-[#FF4F00] hover:text-[#FF4F00] transition-colors"
                   >
                     Ver condiciones →
                   </Link>
@@ -201,7 +202,7 @@ export default function NewsletterIndexPage() {
                 </p>
                 <Link
                   href="/directorio"
-                  className="inline-block bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#C41C1C] transition-colors"
+                  className="inline-block bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#FF4F00] transition-colors"
                 >
                   Ver directorio →
                 </Link>

@@ -11,7 +11,7 @@ export default function SinIaPage() {
   return (
     <div className="min-h-screen bg-white">
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-3xl mx-auto flex items-center justify-between">
             <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">NEBBULER</Link>
@@ -25,7 +25,7 @@ export default function SinIaPage() {
 
         <div className="font-sans text-[15px] text-[#333] leading-relaxed space-y-10">
           <section>
-            <p className="bg-[#FAFAFA] border-l-2 border-[#C41C1C] p-4 text-[14px]">
+            <p className="bg-[#FAFAFA] border-l-2 border-[#FF4F00] p-4 text-[14px]">
               En Nebbuler quieres saber quién escribió lo que lees o pagas. El sello
               «Escrito por un profesional verificado · Sin IA» existe para que puedas distinguirlo de un vistazo.
             </p>
@@ -53,7 +53,7 @@ export default function SinIaPage() {
             <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-4">¿Eres autor?</h2>
             <p>
               Si publicas en Nebbuler y quieres el sello, escríbenos a{' '}
-              <a href="mailto:hello@nebbuler.com" className="underline hover:text-[#C41C1C]">hello@nebbuler.com</a>.
+              <a href="mailto:hello@nebbuler.com" className="underline hover:text-[#FF4F00]">hello@nebbuler.com</a>.
             </p>
           </section>
         </div>

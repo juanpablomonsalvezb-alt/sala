@@ -57,7 +57,7 @@ export async function GET() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ width: 12, height: 44, background: '#C41C1C' }} />
+            <div style={{ width: 12, height: 44, background: '#FF4F00' }} />
             <span
               style={{
                 fontSize: 28,
@@ -72,7 +72,7 @@ export async function GET() {
           <span
             style={{
               fontSize: 16,
-              color: '#C41C1C',
+              color: '#FF4F00',
               textTransform: 'uppercase',
               letterSpacing: '0.28em',
               fontWeight: 700,
@@ -121,7 +121,7 @@ export async function GET() {
                 style={{
                   fontSize: 30,
                   fontWeight: 700,
-                  color: '#C41C1C',
+                  color: '#FF4F00',
                   width: 60,
                 }}
               >
@@ -163,7 +163,7 @@ export async function GET() {
           }}
         >
           <span>Ranking en vivo — actualizado cada hora</span>
-          <span style={{ color: '#C41C1C', fontWeight: 700 }}>nebbuler.com/leaderboard</span>
+          <span style={{ color: '#FF4F00', fontWeight: 700 }}>nebbuler.com/leaderboard</span>
         </div>
       </div>
     ),

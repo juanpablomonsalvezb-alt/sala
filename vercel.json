@@ -89,10 +89,6 @@
       "schedule": "0 15 * * *"
     },
     {
-      "path": "/api/cron/news-digest",
-      "schedule": "45 9 * * *"
-    },
-    {
       "path": "/api/cron/content-draft",
       "schedule": "15 10 * * *"
     }

@@ -5,6 +5,7 @@ import { safeJsonLd } from '@/lib/rateLimit'
 import { SELECCIONES_LATAM, MUNDIAL } from '@/data/mundial-bootstrap'
 import mundialData from '@/data/mundial-2026.json'
 import partidosData from '@/data/mundial-partidos.json'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -141,11 +142,11 @@ export default async function GrupoPage({
       />
       <div className="min-h-screen bg-[#050505] text-white">
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-5xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
                 ← La Sombra · Mundial 2026
@@ -162,11 +163,11 @@ export default async function GrupoPage({
           </nav>
 
           <div className="mb-12">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               Fase de Grupos · Mundial 2026
             </p>
             <h1 className="font-serif text-6xl md:text-8xl leading-[0.95] tracking-tight mb-6">
-              Grupo <span className="italic text-[#C41C1C]">{grupo.id}</span>
+              Grupo <span className="italic text-[#FF4F00]">{grupo.id}</span>
             </h1>
             <p className="text-2xl text-white/80 mb-2">
               {grupo.selecciones.join(' · ')}
@@ -187,7 +188,7 @@ export default async function GrupoPage({
                   <div
                     key={s}
                     className={`border p-5 ${
-                      sel ? 'border-[#C41C1C]/40 bg-[#C41C1C]/5' : 'border-white/10'
+                      sel ? 'border-[#FF4F00]/40 bg-[#FF4F00]/5' : 'border-white/10'
                     }`}
                   >
                     {sel && <p className="text-3xl mb-2">{sel.bandera}</p>}
@@ -195,7 +196,7 @@ export default async function GrupoPage({
                     {sel && (
                       <Link
                         href={`/mundial/${sel.slug}`}
-                        className="text-[#C41C1C] text-xs mt-2 inline-block hover:underline"
+                        className="text-[#FF4F00] text-xs mt-2 inline-block hover:underline"
                       >
                         Creadores destacados →
                       </Link>
@@ -253,7 +254,7 @@ export default async function GrupoPage({
                     Jornada {p.jornada}
                   </p>
                   <p className="font-medium text-sm group-hover:text-white transition-colors">
-                    {p.equipo1} <span className="text-[#C41C1C]">vs</span> {p.equipo2}
+                    {p.equipo1} <span className="text-[#FF4F00]">vs</span> {p.equipo2}
                   </p>
                   <p className="text-white/40 text-xs mt-1">{p.fecha}</p>
                 </Link>

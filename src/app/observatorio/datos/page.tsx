@@ -115,7 +115,7 @@ export default function ObservatorioDatosPage() {
       />
 
       {/* ─── Header ─────────────────────────────────────────────────────────── */}
-      <div className="border-t-[3px] border-[#C41C1C]">
+      <div className="border-t-[3px] border-[#FF4F00]">
         <div className="max-w-5xl mx-auto px-6 py-5 flex items-center justify-between">
           <Link
             href="/"
@@ -124,7 +124,7 @@ export default function ObservatorioDatosPage() {
             NEBBULER
           </Link>
           <nav className="flex items-center gap-2 text-[12px] font-sans text-[#999]">
-            <Link href="/observatorio" className="hover:text-[#C41C1C] transition-colors">
+            <Link href="/observatorio" className="hover:text-[#FF4F00] transition-colors">
               ← Observatorio
             </Link>
             <span>/</span>
@@ -137,7 +137,7 @@ export default function ObservatorioDatosPage() {
         {/* ─── Intro ──────────────────────────────────────────────────────────── */}
         <div className="mb-12 max-w-2xl">
           <div className="flex items-center gap-3 mb-4">
-            <p className="font-sans text-[11px] font-bold tracking-[0.15em] uppercase text-[#C41C1C]">
+            <p className="font-sans text-[11px] font-bold tracking-[0.15em] uppercase text-[#FF4F00]">
               OBSERVATORIO NEBBULER
             </p>
             <span className="bg-[#121212] text-white font-sans text-[10px] font-bold tracking-wider uppercase px-2 py-0.5">
@@ -207,7 +207,7 @@ export default function ObservatorioDatosPage() {
 
         {/* ─── Analistas relevantes ───────────────────────────────────────────── */}
         <div className="mb-16">
-          <p className="font-sans text-[11px] font-bold tracking-[0.15em] uppercase text-[#C41C1C] mb-2">
+          <p className="font-sans text-[11px] font-bold tracking-[0.15em] uppercase text-[#FF4F00] mb-2">
             EN NEBBULER
           </p>
           <h2 className="font-serif text-[26px] font-bold text-[#121212] mb-3">
@@ -225,12 +225,12 @@ export default function ObservatorioDatosPage() {
                 href={`/sala/${creator.slug}`}
                 className="group flex items-start gap-5 py-5 border-b border-[#F0F0F0] hover:bg-[#FAFAFA] -mx-2 px-2 transition-colors"
               >
-                <span className="font-serif text-[12px] text-[#C41C1C] font-bold tabular-nums w-5 shrink-0 mt-0.5">
+                <span className="font-serif text-[12px] text-[#FF4F00] font-bold tabular-nums w-5 shrink-0 mt-0.5">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline gap-3 flex-wrap mb-1">
-                    <span className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                    <span className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                       {creator.name}
                     </span>
                     <span className="font-sans text-[10px] font-bold tracking-[0.15em] uppercase text-[#999]">
@@ -246,7 +246,7 @@ export default function ObservatorioDatosPage() {
                     ${creator.price_clp.toLocaleString('es-CL')}
                     <span className="text-[#999] font-normal">/mes</span>
                   </p>
-                  <p className="font-sans text-[11px] text-[#C41C1C] font-bold mt-0.5">
+                  <p className="font-sans text-[11px] text-[#FF4F00] font-bold mt-0.5">
                     {creator.trend}
                   </p>
                 </div>
@@ -256,7 +256,7 @@ export default function ObservatorioDatosPage() {
         </div>
 
         {/* ─── CTA ────────────────────────────────────────────────────────────── */}
-        <div className="bg-[#FAFAFA] border-l-2 border-[#C41C1C] p-6">
+        <div className="bg-[#FAFAFA] border-l-2 border-[#FF4F00] p-6">
           <p className="font-serif text-[17px] font-bold text-[#121212] mb-2">
             ¿Analizas economía o finanzas y quieres cobrar por ello?
           </p>
@@ -266,7 +266,7 @@ export default function ObservatorioDatosPage() {
           </p>
           <Link
             href="/para-creadores"
-            className="inline-block bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors px-6 py-3 text-xs font-bold tracking-[0.1em] uppercase"
+            className="inline-block bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors px-6 py-3 text-xs font-bold tracking-[0.1em] uppercase"
           >
             Abrir mi newsletter →
           </Link>

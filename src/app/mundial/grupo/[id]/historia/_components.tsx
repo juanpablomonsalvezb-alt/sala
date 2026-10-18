@@ -42,7 +42,7 @@ export function SeleccionCard({ s }: { s: SeleccionHistoria }) {
             <span className="text-white/80"><strong>{r.ganados}</strong>G</span>
             <span className="text-white/60"><strong>{r.empatados}</strong>E</span>
             <span className="text-white/60"><strong>{r.perdidos}</strong>P</span>
-            <span className="text-[#C41C1C] ml-auto">{r.porcentaje_avance_a_8vos}% 8vos</span>
+            <span className="text-[#FF4F00] ml-auto">{r.porcentaje_avance_a_8vos}% 8vos</span>
           </div>
         </div>
       )}
@@ -87,7 +87,7 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
   return (
     <div className="border border-white/10 p-3">
       <p className="text-[9px] tracking-[0.2em] uppercase text-white/40 mb-1">{label}</p>
-      <p className={`font-serif text-xl ${accent ? 'text-[#C41C1C]' : ''}`}>{value}</p>
+      <p className={`font-serif text-xl ${accent ? 'text-[#FF4F00]' : ''}`}>{value}</p>
     </div>
   )
 }
@@ -149,7 +149,7 @@ export function EnfrentamientoCard({ e, banderaMap }: {
       )}
 
       {e.dato_curioso && (
-        <p className="text-sm text-[#C41C1C] italic mt-2 leading-relaxed">
+        <p className="text-sm text-[#FF4F00] italic mt-2 leading-relaxed">
           → {e.dato_curioso}
         </p>
       )}
@@ -182,8 +182,8 @@ function PartidoCard({ m }: { m: PartidoMundialista }) {
 export function NarrativaSection({ grupo }: { grupo: GrupoHistoria }) {
   const { narrativa } = grupo
   return (
-    <section className="bg-gradient-to-br from-[#C41C1C]/15 via-transparent to-transparent border border-white/10 p-8 md:p-10">
-      <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+    <section className="bg-gradient-to-br from-[#FF4F00]/15 via-transparent to-transparent border border-white/10 p-8 md:p-10">
+      <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
         El grupo en una historia
       </p>
       <p className="text-lg text-white/85 leading-relaxed mb-8 italic">
@@ -215,7 +215,7 @@ export function NarrativaSection({ grupo }: { grupo: GrupoHistoria }) {
           <ul className="space-y-2">
             {narrativa.datos_curiosos_grupo.map((d, i) => (
               <li key={i} className="flex gap-3 text-white/75">
-                <span className="text-[#C41C1C] font-bold">→</span>
+                <span className="text-[#FF4F00] font-bold">→</span>
                 <span>{d}</span>
               </li>
             ))}
@@ -230,7 +230,7 @@ function NarrativaPill({ label, value, accent }: { label: string; value: string;
   return (
     <div className="border border-white/10 p-4">
       <p className="text-[9px] tracking-[0.2em] uppercase text-white/40 mb-2">{label}</p>
-      <p className={`font-serif text-base ${accent ? 'text-[#C41C1C]' : 'text-white'}`}>{value}</p>
+      <p className={`font-serif text-base ${accent ? 'text-[#FF4F00]' : 'text-white'}`}>{value}</p>
     </div>
   )
 }
@@ -238,7 +238,7 @@ function NarrativaPill({ label, value, accent }: { label: string; value: string;
 export function CTACoverGroup({ grupoId }: { grupoId: string }) {
   return (
     <section className="border-t border-white/10 pt-12 mt-12">
-      <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+      <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
         ¿Cubrís este grupo en tu newsletter o podcast?
       </p>
       <h3 className="font-serif text-3xl md:text-4xl mb-4 tracking-tight">

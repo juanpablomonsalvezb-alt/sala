@@ -43,13 +43,13 @@ export default function Page() {
             La mejor plataforma de newsletter de pago en español para profesionales
           </h1>
 
-          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#C41C1C] pl-5">
+          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#FF4F00] pl-5">
             Si buscas una plataforma de newsletter de pago en español que entienda cómo trabajan los profesionales en Latinoamérica, la mayoría de las opciones disponibles te van a decepcionar. Substack está en inglés, cobra en dólares y fue diseñado para escritores estadounidenses. Beehiiv tampoco tiene soporte regional. Nebbuler nació específicamente para que economistas, abogados, médicos y contadores en Chile, México, Colombia y Argentina puedan cobrar por su conocimiento, en su moneda, sin complicaciones técnicas.
           </p>
 
           <div className="bg-[#F7F7F7] border border-[#DEDEDE] p-6 mb-10 text-center">
             <p className="font-sans text-sm text-[#666] mb-1">Un profesional con 100 suscriptores genera:</p>
-            <p className="font-serif text-4xl font-bold text-[#C41C1C]">$2.999.000</p>
+            <p className="font-serif text-4xl font-bold text-[#FF4F00]">$2.999.000</p>
             <p className="font-sans text-sm text-[#666]">CLP mensuales recurrentes · 0% comisión</p>
           </div>
 
@@ -74,7 +74,7 @@ export default function Page() {
               'Soporte en español y comunidad de creadores LATAM',
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3 font-sans text-base text-[#333]">
-                <span className="text-[#C41C1C] font-bold mt-0.5">→</span>
+                <span className="text-[#FF4F00] font-bold mt-0.5">→</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -122,7 +122,7 @@ export default function Page() {
             </h3>
             <Link
               href="/para-creadores"
-              className="inline-block bg-[#C41C1C] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#A01515] transition-colors"
+              className="inline-block bg-[#FF4F00] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#D43D00] transition-colors"
             >
               Empezar en Nebbuler →
             </Link>

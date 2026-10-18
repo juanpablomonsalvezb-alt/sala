@@ -237,7 +237,7 @@ export async function GET(req: Request) {
           subject: `[Nebbuler] ${drafts.length} nuevo${drafts.length > 1 ? 's' : ''} PR draft listo${drafts.length > 1 ? 's' : ''}`,
           html: `<div style="font-family:Georgia,serif;background:#F7F7F7;padding:40px 20px;">
             <table width="600" cellpadding="0" cellspacing="0" align="center" style="background:#FFFFFF;border:1px solid #E8E8E8;">
-              <tr><td style="background:#C41C1C;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
+              <tr><td style="background:#FF4F00;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
               <tr><td style="padding:28px 36px 6px;">
                 <p style="margin:0;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;color:#999;letter-spacing:3px;text-transform:uppercase;">Press Releases · Drafts</p>
                 <h1 style="margin:8px 0 14px;font-family:Georgia,serif;font-size:22px;color:#121212;">${drafts.length} draft${drafts.length > 1 ? 's' : ''} esperando revisión</h1>

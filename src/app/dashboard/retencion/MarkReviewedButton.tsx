@@ -53,7 +53,7 @@ export default function MarkReviewedButton({ signalId }: Props) {
         {pending ? 'Procesando…' : 'Marcar revisado'}
       </button>
       {error && (
-        <span className="text-[10px] font-sans text-[#C41C1C]">Error: {error}</span>
+        <span className="text-[10px] font-sans text-[#FF4F00]">Error: {error}</span>
       )}
     </div>
   )

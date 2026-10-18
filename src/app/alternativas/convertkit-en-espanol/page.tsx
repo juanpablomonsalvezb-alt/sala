@@ -51,9 +51,9 @@ export default function ConvertKitAlternativa() {
               <tbody className="text-[#444]">
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Comisión por suscripción</td><td className="py-3 px-4 text-[#15803D] font-semibold">0%</td><td className="py-3 px-4">3.5%</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Tarifa fija mensual</td><td className="py-3 px-4">US$19/mes</td><td className="py-3 px-4">US$29/mes (Creator)</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#C41C1C]">Solo USD</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#FF4F00]">Solo USD</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Procesador de pago</td><td className="py-3 px-4">MercadoPago + Stripe</td><td className="py-3 px-4">Solo Stripe</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#C41C1C]">Solo inglés</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#FF4F00]">Solo inglés</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Automatización email</td><td className="py-3 px-4">Básica</td><td className="py-3 px-4 text-[#15803D]">Avanzada (sequences, visual automations)</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Membresía editorial</td><td className="py-3 px-4 text-[#15803D]">Nativo (paywall + editor)</td><td className="py-3 px-4">Commerce add-on</td></tr>
               </tbody>
@@ -77,7 +77,7 @@ export default function ConvertKitAlternativa() {
             ].map((row) => (
               <div key={row.subs} className="grid grid-cols-4 items-center bg-white border border-[#DEDEDE] px-5 py-4">
                 <div className="font-serif text-[18px] font-bold text-[#121212]">{row.subs} subs</div>
-                <div className="text-[#666]">ConvertKit: <span className="font-semibold text-[#C41C1C]">US${row.ck}/mes</span></div>
+                <div className="text-[#666]">ConvertKit: <span className="font-semibold text-[#FF4F00]">US${row.ck}/mes</span></div>
                 <div className="text-[#666]">Nebbuler: <span className="font-semibold text-[#15803D]">US${row.nebbuler}/mes</span></div>
                 <div className="text-right font-semibold text-[#15803D]">Ahorras US${row.ck - row.nebbuler}/mes</div>
               </div>

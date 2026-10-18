@@ -1,0 +1,214 @@
+'use client'
+
+import { useState, useTransition } from 'react'
+import Link from 'next/link'
+import { createRadarDeal, updateRadarDeal, deleteRadarDeal, type RadarDealInput } from './_actions'
+
+type Deal = {
+  id: string
+  country_name: string
+  flag_emoji: string
+  amount_label: string
+  startup_name: string
+  stage: string
+  sort_order: number
+  is_active: boolean
+}
+
+const EMPTY: RadarDealInput = {
+  countryName: '',
+  flagEmoji: '',
+  amountLabel: '',
+  startupName: '',
+  stage: '',
+  sortOrder: 0,
+  isActive: true,
+}
+
+export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) {
+  const [deals, setDeals] = useState(initialDeals)
+  const [form, setForm] = useState<RadarDealInput>(EMPTY)
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [error, setError] = useState('')
+  const [isPending, startTransition] = useTransition()
+
+  function resetForm() {
+    setForm(EMPTY)
+    setEditingId(null)
+  }
+
+  function edit(deal: Deal) {
+    setEditingId(deal.id)
+    setForm({
+      countryName: deal.country_name,
+      flagEmoji: deal.flag_emoji,
+      amountLabel: deal.amount_label,
+      startupName: deal.startup_name,
+      stage: deal.stage,
+      sortOrder: deal.sort_order,
+      isActive: deal.is_active,
+    })
+  }
+
+  function save() {
+    if (!form.countryName.trim() || !form.amountLabel.trim() || !form.startupName.trim()) {
+      setError('País, monto y startup son obligatorios.')
+      return
+    }
+    setError('')
+    startTransition(async () => {
+      const result = editingId
+        ? await updateRadarDeal(editingId, form)
+        : await createRadarDeal(form)
+      if (result.error) {
+        setError(result.error)
+        return
+      }
+      if (editingId) {
+        setDeals((prev) => prev.map((d) => (d.id === editingId ? { ...d, ...toRow(form) } : d)))
+      } else {
+        setDeals((prev) => [...prev, { id: crypto.randomUUID(), ...toRow(form) }])
+      }
+      resetForm()
+    })
+  }
+
+  function remove(id: string) {
+    startTransition(async () => {
+      const result = await deleteRadarDeal(id)
+      if (result.error) {
+        setError(result.error)
+        return
+      }
+      setDeals((prev) => prev.filter((d) => d.id !== id))
+    })
+  }
+
+  return (
+    <main style={{ maxWidth: '760px', margin: '0 auto', padding: '48px 24px', fontFamily: 'var(--font-sans, sans-serif)' }}>
+      <Link href="/dashboard" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>
+        ← Dashboard
+      </Link>
+
+      <h1 style={{ fontFamily: "'Libre Baskerville', Georgia, serif", fontSize: '32px', fontWeight: 700, margin: '20px 0 8px' }}>
+        Radar de funding
+      </h1>
+      <p style={{ fontSize: '13px', color: '#666', marginBottom: '32px' }}>
+        Las rondas destacadas que se muestran en el home. Hasta 4 se ven en la grilla principal.
+      </p>
+
+      {error && (
+        <p style={{ fontSize: '13px', color: '#FF4F00', marginBottom: '16px' }}>{error}</p>
+      )}
+
+      <div style={{ border: '1px solid #DEDEDE', padding: '20px', marginBottom: '32px' }}>
+        <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#666', marginBottom: '16px' }}>
+          {editingId ? 'Editar ronda' : 'Agregar ronda'}
+        </p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
+          <Field label="País" value={form.countryName} onChange={(v) => setForm({ ...form, countryName: v })} placeholder="Chile" />
+          <Field label="Bandera (emoji)" value={form.flagEmoji} onChange={(v) => setForm({ ...form, flagEmoji: v })} placeholder="🇨🇱" />
+          <Field label="Monto" value={form.amountLabel} onChange={(v) => setForm({ ...form, amountLabel: v })} placeholder="$12M" />
+          <Field label="Etapa" value={form.stage} onChange={(v) => setForm({ ...form, stage: v })} placeholder="Serie A" />
+          <Field label="Startup" value={form.startupName} onChange={(v) => setForm({ ...form, startupName: v })} placeholder="Fintoc" />
+          <Field
+            label="Orden"
+            value={String(form.sortOrder)}
+            onChange={(v) => setForm({ ...form, sortOrder: Number(v) || 0 })}
+            placeholder="0"
+          />
+        </div>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#333', marginBottom: '16px' }}>
+          <input
+            type="checkbox"
+            checked={form.isActive}
+            onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
+          />
+          Visible en el home
+        </label>
+        <div style={{ display: 'flex', gap: '12px' }}>
+          <button
+            onClick={save}
+            disabled={isPending}
+            style={{
+              fontSize: '13px', fontWeight: 600, color: '#fff', background: '#121212',
+              border: '1px solid #121212', padding: '8px 20px', cursor: 'pointer',
+              opacity: isPending ? 0.5 : 1,
+            }}
+          >
+            {editingId ? 'Guardar cambios' : 'Agregar'}
+          </button>
+          {editingId && (
+            <button
+              onClick={resetForm}
+              style={{ fontSize: '13px', color: '#666', background: 'transparent', border: '1px solid #DEDEDE', padding: '8px 20px', cursor: 'pointer' }}
+            >
+              Cancelar
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: '#DEDEDE' }}>
+        {deals.length === 0 && (
+          <p style={{ fontSize: '13px', color: '#999', padding: '16px', background: '#fff' }}>
+            Sin rondas todavía.
+          </p>
+        )}
+        {deals.map((deal) => (
+          <div key={deal.id} style={{ background: '#fff', padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+            <div style={{ fontSize: '13px', color: '#121212' }}>
+              {deal.flag_emoji} <strong>{deal.country_name}</strong> · {deal.amount_label} · {deal.startup_name} · {deal.stage}
+              {!deal.is_active && <span style={{ color: '#999', marginLeft: '8px' }}>(oculto)</span>}
+            </div>
+            <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
+              <button onClick={() => edit(deal)} style={{ fontSize: '12px', color: '#666', background: 'none', border: 'none', cursor: 'pointer' }}>
+                Editar
+              </button>
+              <button onClick={() => remove(deal.id)} style={{ fontSize: '12px', color: '#FF4F00', background: 'none', border: 'none', cursor: 'pointer' }}>
+                Eliminar
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </main>
+  )
+}
+
+function toRow(form: RadarDealInput): Omit<Deal, 'id'> {
+  return {
+    country_name: form.countryName,
+    flag_emoji: form.flagEmoji,
+    amount_label: form.amountLabel,
+    startup_name: form.startupName,
+    stage: form.stage,
+    sort_order: form.sortOrder,
+    is_active: form.isActive,
+  }
+}
+
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string
+  value: string
+  onChange: (v: string) => void
+  placeholder: string
+}) {
+  return (
+    <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+      <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#999' }}>{label}</span>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        style={{ fontSize: '13px', border: '1px solid #DEDEDE', padding: '8px 10px', outline: 'none' }}
+      />
+    </label>
+  )
+}

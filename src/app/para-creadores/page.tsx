@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Nav from '@/components/nav'
 import ParaCreadoresClient from './_components/ParaCreadoresClient'
 
 export const metadata: Metadata = {
@@ -21,5 +22,5 @@ export const metadata: Metadata = {
 }
 
 export default function ParaCreadoresPage() {
-  return <ParaCreadoresClient />
+  return <ParaCreadoresClient nav={<Nav />} />
 }

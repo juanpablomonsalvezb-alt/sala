@@ -2,7 +2,9 @@ import { safeJsonLd } from "@/lib/rateLimit"
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
+import Image from 'next/image'
+import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
+import { createClient, createServiceClient } from '@/lib/supabase/server'
 import type { Creator, Post } from '@/types/database'
 import PaywallGate from '@/components/paywall-gate'
 import { PostViewTracker } from '@/components/post-view-tracker'
@@ -228,12 +230,8 @@ function Nav({ creatorSlug, creatorName }: { creatorSlug: string; creatorName: s
     <header>
       <div className="border-b border-[#DEDEDE] py-4 px-6">
         <div className="max-w-5xl mx-auto flex flex-col items-center gap-3">
-          <Link
-            href="/"
-            className="font-serif text-[38px] font-bold tracking-tight text-[#121212] leading-none"
-            style={{ letterSpacing: '-0.01em' }}
-          >
-            NEBBULER
+          <Link href="/" className="flex items-center">
+            <NebbulerWordmark size={28} />
           </Link>
           <hr className="nyt-rule w-full" />
           <nav className="flex items-center gap-1 text-[12px] font-sans text-[#666666]">
@@ -280,7 +278,7 @@ function CreatorSidebar({ creator }: { creator: Creator }) {
         </h3>
         <span
           className="font-sans text-[10px] font-semibold uppercase tracking-widest mb-3 block"
-          style={{ color: '#C41C1C' }}
+          style={{ color: '#FF4F00' }}
         >
           {creator.specialty}
         </span>
@@ -299,6 +297,62 @@ function CreatorSidebar({ creator }: { creator: Creator }) {
         </Link>
       </div>
     </aside>
+  )
+}
+
+async function signRevistaPdf(path: string): Promise<string | null> {
+  try {
+    const service = createServiceClient()
+    const { data, error } = await service.storage
+      .from('revistas')
+      // 6 h: la página es dinámica (se firma en cada request), pero una
+      // revista se lee de a ratos y no queremos cortar a nadie a mitad.
+      .createSignedUrl(path, 6 * 60 * 60)
+    if (error || !data) {
+      console.error('[revista] no se pudo firmar el PDF:', error)
+      return null
+    }
+    return data.signedUrl
+  } catch (err) {
+    console.error('[revista] error firmando el PDF:', err)
+    return null
+  }
+}
+
+function RevistaReader({ url, name }: { url: string; name: string | null }) {
+  return (
+    <figure className="mb-10">
+      <div className="border border-[#DEDEDE] bg-[#FAFAFA]">
+        <object data={url} type="application/pdf" className="block w-full h-[80vh]">
+          {/* Fallback: navegadores (sobre todo móviles) que no incrustan PDF */}
+          <div className="p-10 text-center">
+            <p className="font-sans text-[14px] text-[#666666] mb-4">
+              Tu navegador no puede mostrar el PDF acá.
+            </p>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-sans text-[13px] font-semibold text-[#FF4F00] underline"
+            >
+              Abrir la edición en una pestaña nueva →
+            </a>
+          </div>
+        </object>
+      </div>
+      <figcaption className="mt-3 flex items-center justify-between flex-wrap gap-2">
+        <span className="font-sans text-[12px] text-[#666666]">
+          Edición completa en PDF
+        </span>
+        <a
+          href={url}
+          download={name ?? 'revista-nebbuler.pdf'}
+          className="font-sans text-[12px] font-semibold text-[#121212] underline underline-offset-2 hover:text-[#FF4F00]"
+        >
+          Descargar PDF
+        </a>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -331,8 +385,8 @@ function ArticleContent({
           prose-p:text-[18px] prose-p:leading-[1.8] prose-p:text-[#121212] prose-p:mb-6
           prose-strong:font-bold prose-strong:text-[#121212]
           prose-em:italic
-          prose-a:text-[#C41C1C] prose-a:underline hover:prose-a:text-[#a01515]
-          prose-blockquote:border-l-[3px] prose-blockquote:border-[#C41C1C] prose-blockquote:pl-6
+          prose-a:text-[#FF4F00] prose-a:underline hover:prose-a:text-[#D43D00]
+          prose-blockquote:border-l-[3px] prose-blockquote:border-[#FF4F00] prose-blockquote:pl-6
           prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:text-[#121212]
           prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6
           prose-li:text-[18px] prose-li:leading-[1.8] prose-li:text-[#121212]
@@ -462,6 +516,14 @@ export default async function PostPage({
 
   const showQuoteHighlighter = post.is_free || isSubscribed
 
+  // La edición en PDF vive en un bucket privado. Firmamos un acceso temporal
+  // solo para quien tiene derecho a leerla — si está detrás del paywall y el
+  // lector no está suscrito, la URL ni siquiera llega al HTML.
+  const revistaPdfUrl =
+    post.post_type === 'revista' && post.revista_pdf_path && (post.is_free || isSubscribed)
+      ? await signRevistaPdf(post.revista_pdf_path)
+      : null
+
   const breadcrumbsJsonLd = breadcrumbListSchema([
     { name: 'Nebbuler', url: 'https://nebbuler.com' },
     { name: 'Directorio', url: 'https://nebbuler.com/directorio' },
@@ -486,10 +548,22 @@ export default async function PostPage({
         <div className="max-w-5xl mx-auto flex gap-12 items-start">
           {/* Columna principal */}
           <div className="flex-1 min-w-0">
+            {post.cover_image_url && (
+              <div className="relative w-full aspect-[16/9] mb-8 overflow-hidden">
+                <Image
+                  src={post.cover_image_url}
+                  alt={post.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 680px"
+                  priority
+                />
+              </div>
+            )}
             <header className="mb-8">
               <span
                 className="font-sans text-[11px] font-semibold uppercase tracking-widest mb-4 block"
-                style={{ color: '#C41C1C' }}
+                style={{ color: '#FF4F00' }}
               >
                 {creator.specialty}
               </span>
@@ -538,6 +612,10 @@ export default async function PostPage({
             </header>
 
             {/* Cuerpo del artículo */}
+            {revistaPdfUrl && (
+              <RevistaReader url={revistaPdfUrl} name={post.revista_pdf_name ?? null} />
+            )}
+
             <div style={{ maxWidth: '680px' }}>
               <ArticleContent
                 post={post}

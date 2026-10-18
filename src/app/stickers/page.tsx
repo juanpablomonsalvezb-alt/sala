@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { safeJsonLd } from '@/lib/rateLimit'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -56,11 +57,11 @@ export default function StickersPage() {
       />
       <div className="min-h-screen bg-[#050505] text-white">
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-5xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link
                 href="/mundial"
@@ -74,7 +75,7 @@ export default function StickersPage() {
 
         <main className="max-w-5xl mx-auto px-6 py-12 md:py-16">
           <div className="mb-10">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               Pack de stickers · WhatsApp · Telegram
             </p>
             <h1 className="font-serif text-5xl md:text-6xl leading-[1] tracking-tight mb-4">
@@ -108,7 +109,7 @@ export default function StickersPage() {
                 </div>
                 <div className="p-3 flex items-center justify-between">
                   <span className="text-sm">{s.label}</span>
-                  <span className="text-[10px] text-white/40 group-hover:text-[#C41C1C] tracking-wider uppercase">
+                  <span className="text-[10px] text-white/40 group-hover:text-[#FF4F00] tracking-wider uppercase">
                     Descargar →
                   </span>
                 </div>
@@ -128,7 +129,7 @@ export default function StickersPage() {
           </section>
 
           <section className="mt-16 pt-12 border-t border-white/10">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               ¿Eres creador deportivo LATAM?
             </p>
             <h2 className="font-serif text-3xl mb-4">

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { MundialClient } from './_client'
 import { SELECCIONES_LATAM, MUNDIAL, PROGRAMA_LA_SOMBRA } from '@/data/mundial-bootstrap'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -159,16 +160,16 @@ export default function MundialPage() {
       <div className="min-h-screen bg-[#050505] text-white relative overflow-hidden">
         {/* Gradient mesh background */}
         <div className="absolute inset-0 opacity-30 pointer-events-none">
-          <div className="absolute top-0 -left-40 w-[600px] h-[600px] bg-[#C41C1C] rounded-full blur-[180px]" />
+          <div className="absolute top-0 -left-40 w-[600px] h-[600px] bg-[#FF4F00] rounded-full blur-[180px]" />
           <div className="absolute top-1/2 -right-40 w-[500px] h-[500px] bg-[#1C3FC4] rounded-full blur-[180px]" />
         </div>
 
         <header className="relative border-b border-white/10 backdrop-blur-md bg-black/40 z-10">
-          <div className="h-[3px] bg-gradient-to-r from-[#C41C1C] via-white to-[#1C3FC4]" />
+          <div className="h-[3px] bg-gradient-to-r from-[#FF4F00] via-white to-[#1C3FC4]" />
           <div className="py-3 px-6">
             <div className="max-w-6xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <div className="flex items-center gap-4">
                 <span className="hidden md:inline text-xs text-white/60 tracking-[0.2em] uppercase">
@@ -189,7 +190,7 @@ export default function MundialPage() {
           {/* HERO */}
           <div className="max-w-4xl mb-16">
             <div className="flex items-center gap-3 mb-6">
-              <span className="px-3 py-1 bg-[#C41C1C] text-white text-[10px] font-bold tracking-[0.2em] uppercase">
+              <span className="px-3 py-1 bg-[#FF4F00] text-white text-[10px] font-bold tracking-[0.2em] uppercase">
                 Programa especial
               </span>
               <span className="text-white/50 text-xs tracking-[0.15em] uppercase">
@@ -230,7 +231,7 @@ export default function MundialPage() {
 
           {/* QUÉ INCLUYE */}
           <section className="mb-20 pt-12 border-t border-white/10">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Qué incluye el programa
             </p>
             <h2 className="font-serif text-3xl md:text-4xl mb-12 tracking-tight">
@@ -250,7 +251,7 @@ export default function MundialPage() {
 
           {/* SELECCIONES LATAM */}
           <section className="mb-20 pt-12 border-t border-white/10">
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
               Selecciones LATAM
             </p>
             <h2 className="font-serif text-3xl md:text-4xl mb-12 tracking-tight">
@@ -272,7 +273,7 @@ export default function MundialPage() {
                   <p className="text-white/60 text-xs">
                     ~{s.creadores_potenciales} creadores potenciales
                   </p>
-                  <p className="text-[#C41C1C] text-xs mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <p className="text-[#FF4F00] text-xs mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
                     Ver creadores destacados →
                   </p>
                 </Link>
@@ -285,7 +286,7 @@ export default function MundialPage() {
             id="aplicar"
             className="pt-12 border-t border-white/10"
           >
-            <div className="bg-gradient-to-br from-[#C41C1C]/30 via-[#1C3FC4]/20 to-transparent border border-white/20 p-8 md:p-14">
+            <div className="bg-gradient-to-br from-[#FF4F00]/30 via-[#1C3FC4]/20 to-transparent border border-white/20 p-8 md:p-14">
               <p className="text-white/80 text-xs font-bold tracking-[0.2em] uppercase mb-4">
                 Aplicar al programa
               </p>

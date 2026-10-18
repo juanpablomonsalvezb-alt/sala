@@ -83,8 +83,8 @@ function renderNotFound(): string {
   .brand{font-family:'Playfair Display',Georgia,serif;font-size:11px;letter-spacing:.18em;color:#999;text-transform:uppercase;margin-bottom:14px}
   h1{font-family:'Playfair Display',Georgia,serif;font-size:22px;color:#121212;font-weight:700;margin-bottom:8px;line-height:1.25}
   p{font-size:13px;color:#666;margin-bottom:18px;max-width:280px;line-height:1.5}
-  a{display:inline-block;background:#C41C1C;color:#fff;text-decoration:none;font-size:12px;font-weight:600;padding:10px 18px;letter-spacing:.04em;text-transform:uppercase}
-  a:hover{background:#a01515}
+  a{display:inline-block;background:#FF4F00;color:#fff;text-decoration:none;font-size:12px;font-weight:600;padding:10px 18px;letter-spacing:.04em;text-transform:uppercase}
+  a:hover{background:#D43D00}
 </style>
 </head>
 <body>
@@ -133,7 +133,7 @@ function renderCard(
 
   const avatarBlock = creator.cover_image_url
     ? `<img src="${escapeHtml(creator.cover_image_url)}" alt="${escapeHtml(displayName)}" loading="lazy" decoding="async" style="width:${sv.avatar};height:${sv.avatar};border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid #ECECE6" />`
-    : `<div aria-hidden="true" style="width:${sv.avatar};height:${sv.avatar};border-radius:50%;background:#C41C1C;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:'Playfair Display',Georgia,serif;font-size:calc(${sv.avatar} / 2.4);font-weight:700;color:#fff;line-height:1">${escapeHtml(initial)}</span></div>`
+    : `<div aria-hidden="true" style="width:${sv.avatar};height:${sv.avatar};border-radius:50%;background:#FF4F00;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:'Playfair Display',Georgia,serif;font-size:calc(${sv.avatar} / 2.4);font-weight:700;color:#fff;line-height:1">${escapeHtml(initial)}</span></div>`
 
   const postsBlock = hasPosts
     ? posts
@@ -149,7 +149,7 @@ function renderCard(
     : `<div style="padding:10px 0;border-top:1px solid #ECECE6;font-size:12px;color:#888;font-style:italic">Sin publicaciones aún.</div>`
 
   const ctaBlock = hasPosts || creator.price_clp > 0
-    ? `<a href="${escapeHtml(subscribeUrl)}" target="_top" rel="noopener" data-nbb-cta="subscribe" style="display:block;background:#C41C1C;color:#fff;text-align:center;padding:12px 14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .15s">Suscribirme · $${escapeHtml(price)} CLP/mes</a>`
+    ? `<a href="${escapeHtml(subscribeUrl)}" target="_top" rel="noopener" data-nbb-cta="subscribe" style="display:block;background:#FF4F00;color:#fff;text-align:center;padding:12px 14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .15s">Suscribirme · $${escapeHtml(price)} CLP/mes</a>`
     : `<a href="${escapeHtml(profileUrl)}" target="_top" rel="noopener" data-nbb-cta="profile" style="display:block;background:#121212;color:#fff;text-align:center;padding:12px 14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px">Visitar la sala</a>`
 
   return `<!DOCTYPE html>
@@ -172,11 +172,11 @@ function renderCard(
   .nbb-name{font-family:'Playfair Display',Georgia,serif;font-size:${sv.nameSize};font-weight:700;color:#121212;line-height:1.15}
   .nbb-bio{font-size:${sv.bioSize};color:#555;line-height:1.55;margin-top:4px}
   .nbb-posts{display:flex;flex-direction:column}
-  .nbb-posts a:hover .nbb-post-title{color:#C41C1C}
+  .nbb-posts a:hover .nbb-post-title{color:#FF4F00}
   .nbb-footer{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#999;padding-top:6px;border-top:1px solid #ECECE6;letter-spacing:.04em}
   .nbb-footer a{color:#666;text-decoration:none;font-weight:500}
-  .nbb-footer a:hover{color:#C41C1C}
-  a[data-nbb-cta="subscribe"]:hover{background:#a01515 !important}
+  .nbb-footer a:hover{color:#FF4F00}
+  a[data-nbb-cta="subscribe"]:hover{background:#D43D00 !important}
   a[data-nbb-cta="profile"]:hover{background:#2a2a2a !important}
   noscript{display:block;font-size:11px;color:#888;text-align:center;padding:6px}
 </style>
@@ -201,10 +201,10 @@ function renderCard(
   ${ctaBlock}
   <div class="nbb-footer">
     <a href="https://nebbuler.com?ref=embed" target="_top" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;background:#0A1628;color:#fff;padding:4px 8px;border-radius:2px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="6" height="24" fill="#C41C1C"/><text x="14" y="19" font-family="Georgia,serif" font-size="18" font-weight="700" fill="white" text-anchor="middle">N</text></svg>
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="6" height="24" fill="#FF4F00"/><text x="14" y="19" font-family="Georgia,serif" font-size="18" font-weight="700" fill="white" text-anchor="middle">N</text></svg>
       Nebbuler
     </a>
-    <a href="https://nebbuler.com/abrir?ref=embed-widget" target="_top" rel="noopener" style="color:#C41C1C;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Abre tu sala →</a>
+    <a href="https://nebbuler.com/abrir?ref=embed-widget" target="_top" rel="noopener" style="color:#FF4F00;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Abre tu sala →</a>
   </div>
 </div>
 <script>

@@ -91,7 +91,7 @@ function CheckRow({ name, result }: { name: string; result: CheckResult }) {
               {CHECK_LABELS[name] ?? name}
             </span>
             {isCritical && (
-              <span className="text-[9px] font-bold uppercase tracking-[0.12em] bg-[#C41C1C] text-white px-1.5 py-0.5">
+              <span className="text-[9px] font-bold uppercase tracking-[0.12em] bg-[#FF4F00] text-white px-1.5 py-0.5">
                 CRÍTICO
               </span>
             )}
@@ -115,7 +115,7 @@ function CheckRow({ name, result }: { name: string; result: CheckResult }) {
             {CHECK_DESCRIPTIONS[name] ?? ''}
           </p>
           {result.error && (
-            <p className="text-[12px] text-[#C41C1C] mt-1 font-mono bg-[#FFF5F5] px-2 py-1 rounded">
+            <p className="text-[12px] text-[#FF4F00] mt-1 font-mono bg-[#FFF5F5] px-2 py-1 rounded">
               {result.error}
             </p>
           )}
@@ -229,7 +229,7 @@ export default function SaludClient({ initialHistory }: { initialHistory: Histor
                   <div>
                     <p className="text-[13px] font-semibold text-[#121212]" style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>
                       {CHECK_LABELS[key] ?? key}
-                      {isCritical && <span className="ml-2 text-[9px] font-bold uppercase tracking-[0.12em] bg-[#C41C1C] text-white px-1.5 py-0.5">CRÍTICO</span>}
+                      {isCritical && <span className="ml-2 text-[9px] font-bold uppercase tracking-[0.12em] bg-[#FF4F00] text-white px-1.5 py-0.5">CRÍTICO</span>}
                     </p>
                     <p className="text-[13px] text-[#444] mt-0.5" style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>
                       {FIX_INSTRUCTIONS[key] ?? 'Revisar logs en Vercel.'}

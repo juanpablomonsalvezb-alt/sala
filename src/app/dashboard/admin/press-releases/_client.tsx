@@ -233,7 +233,7 @@ export function PressReleasesAdminClient({
             >
               Press Releases
             </h1>
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#C41C1C] text-white px-2 py-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#FF4F00] text-white px-2 py-0.5">
               SUPERADMIN
             </span>
           </div>
@@ -406,7 +406,7 @@ export function PressReleasesAdminClient({
                         className="w-full text-[13px] italic text-[#222] bg-[#FAFAF7] border border-[#EEEEEE] px-3 py-2 focus:outline-none focus:border-[#121212] resize-none font-serif"
                       />
                     ) : (
-                      <p className="text-[13px] italic text-[#444] leading-relaxed font-serif border-l-2 border-[#C41C1C] pl-3">
+                      <p className="text-[13px] italic text-[#444] leading-relaxed font-serif border-l-2 border-[#FF4F00] pl-3">
                         {r.pr_quote ?? '(sin quote)'}
                       </p>
                     )}
@@ -562,7 +562,7 @@ export function PressReleasesAdminClient({
                 <button
                   disabled={busyId === previewOpenId}
                   onClick={() => sendNow(previewOpenId!)}
-                  className="text-[12px] px-4 py-2 bg-[#C41C1C] text-white hover:bg-[#A01818] disabled:opacity-50"
+                  className="text-[12px] px-4 py-2 bg-[#FF4F00] text-white hover:bg-[#A01818] disabled:opacity-50"
                 >
                   Enviar a {previewInfo.would_send_to} medios
                 </button>
@@ -587,7 +587,7 @@ function Stat({
   isText?: boolean
 }) {
   return (
-    <div className={`bg-white p-5 ${accent ? 'border-l-2 border-[#C41C1C]' : ''}`}>
+    <div className={`bg-white p-5 ${accent ? 'border-l-2 border-[#FF4F00]' : ''}`}>
       <p className="text-[10px] uppercase tracking-[0.14em] text-[#888] font-medium">{label}</p>
       <p
         className="text-[28px] font-bold text-[#121212] mt-1 tabular-nums"

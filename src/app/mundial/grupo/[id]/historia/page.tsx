@@ -18,6 +18,7 @@ import {
   CuriosidadesSection,
   CTAV2,
 } from './_components-v2'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -121,11 +122,11 @@ export default async function GrupoHistoriaPage({
       />
       <div className="min-h-screen bg-[#050505] text-white">
         <header className="border-b border-white/10 sticky top-0 z-50 bg-[#050505]/90 backdrop-blur">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-6xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link
                 href="/mundial"
@@ -159,11 +160,11 @@ export default async function GrupoHistoriaPage({
             </nav>
 
             <div className="mb-12">
-              <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
                 Análisis histórico · Fase de grupos
               </p>
               <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight mb-4">
-                Grupo <span className="italic text-[#C41C1C]">{g.id}</span>: historia.
+                Grupo <span className="italic text-[#FF4F00]">{g.id}</span>: historia.
               </h1>
               <p className="text-xl text-white/70 leading-relaxed mb-6">
                 {g.selecciones.map((s) => `${s.bandera} ${s.pais}`).join(' · ')}

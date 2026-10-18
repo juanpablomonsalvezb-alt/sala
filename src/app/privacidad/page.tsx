@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
 
 export const metadata: Metadata = {
   title: 'Política de Privacidad',
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#F6F4F1]">
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-3xl mx-auto flex items-center justify-between">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">NEBBULER</Link>
+            <Link href="/" className="flex items-center"><NebbulerWordmark size={20} /></Link>
           </div>
         </div>
       </header>
@@ -27,7 +28,7 @@ export default function PrivacidadPage() {
         <div className="max-w-none font-sans text-[15px] text-[#333] leading-relaxed space-y-10">
 
           <section>
-            <p className="bg-[#FAFAFA] border-l-2 border-[#C41C1C] p-4 text-[14px]">
+            <p className="bg-[#FAFAFA] border-l-2 border-[#FF4F00] p-4 text-[14px]">
               Esta política explica qué datos personales recopilamos, por qué los usamos, con quién los compartimos y qué derechos tienes sobre ellos.
               Si solo quieres saber lo esencial: <strong>no vendemos tus datos, no los usamos para publicidad de terceros, puedes pedir copia o eliminación cuando quieras.</strong>
             </p>
@@ -35,7 +36,7 @@ export default function PrivacidadPage() {
 
           <section>
             <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-4">1. Responsable del tratamiento</h2>
-            <p>El responsable del tratamiento de tus datos personales es <strong>Nebbuler</strong>, operador de la plataforma nebbuler.com. Para cualquier consulta relacionada con privacidad o ejercicio de derechos, contáctanos en <a href="mailto:hello@nebbuler.com" className="text-[#C41C1C] underline">hello@nebbuler.com</a>.</p>
+            <p>El responsable del tratamiento de tus datos personales es <strong>Nebbuler</strong>, operador de la plataforma nebbuler.com. Para cualquier consulta relacionada con privacidad o ejercicio de derechos, contáctanos en <a href="mailto:hello@nebbuler.com" className="text-[#FF4F00] underline">hello@nebbuler.com</a>.</p>
           </section>
 
           <section>
@@ -120,7 +121,7 @@ export default function PrivacidadPage() {
               <li><strong>Limitación:</strong> pedir que restrinjamos el tratamiento mientras se resuelve una disputa.</li>
               <li><strong>Retiro del consentimiento</strong> en cualquier momento, sin afectar la legalidad del tratamiento previo.</li>
             </ul>
-            <p className="mt-3">Para ejercer cualquiera de estos derechos, escríbenos a <a href="mailto:hello@nebbuler.com" className="text-[#C41C1C] underline">hello@nebbuler.com</a> identificándote y especificando tu solicitud. Responderemos dentro de 15 días hábiles.</p>
+            <p className="mt-3">Para ejercer cualquiera de estos derechos, escríbenos a <a href="mailto:hello@nebbuler.com" className="text-[#FF4F00] underline">hello@nebbuler.com</a> identificándote y especificando tu solicitud. Responderemos dentro de 15 días hábiles.</p>
           </section>
 
           <section>
@@ -161,7 +162,7 @@ export default function PrivacidadPage() {
 
           <section>
             <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-4">15. Contacto</h2>
-            <p>Para cualquier consulta de privacidad: <a href="mailto:hello@nebbuler.com" className="text-[#C41C1C] underline">hello@nebbuler.com</a></p>
+            <p>Para cualquier consulta de privacidad: <a href="mailto:hello@nebbuler.com" className="text-[#FF4F00] underline">hello@nebbuler.com</a></p>
           </section>
         </div>
 

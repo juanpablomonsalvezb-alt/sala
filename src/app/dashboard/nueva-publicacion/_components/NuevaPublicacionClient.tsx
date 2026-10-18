@@ -4,6 +4,8 @@ import { useState, useCallback, useTransition } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { createPost, updatePost } from '../_actions'
+import { UPLOAD_CATEGORIES, formatMB } from '@/lib/upload-client'
+import { useFileUpload } from '@/components/use-file-upload'
 
 type PostInitial = {
   id: string
@@ -11,7 +13,16 @@ type PostInitial = {
   content: string
   isFree: boolean
   isPublished: boolean
+  postType: 'post' | 'revista'
+  coverImageUrl: string | null
+  revistaPdfPath: string | null
+  revistaPdfName: string | null
+  revistaPdfSize: number | null
 }
+
+// Guardamos el path dentro del bucket privado, no una URL: la URL se firma
+// por lector en el momento de mostrar la edición.
+type RevistaPdf = { path: string; name: string; size: number } | null
 
 const NebbulerEditor = dynamic(() => import('@/components/nebbuler-editor'), {
   ssr: false,
@@ -33,14 +44,32 @@ const NebbulerEditor = dynamic(() => import('@/components/nebbuler-editor'), {
 })
 
 type Visibility = 'gratuita' | 'suscriptores'
+type PostType = 'post' | 'revista'
 
-export default function NuevaPublicacionClient({ initial }: { initial: PostInitial | null }) {
+export default function NuevaPublicacionClient({
+  initial,
+  isOfficial = false,
+}: {
+  initial: PostInitial | null
+  isOfficial?: boolean
+}) {
   const isEditing = !!initial
   const [title, setTitle] = useState(initial?.title ?? '')
   const [visibility, setVisibility] = useState<Visibility>(
     initial?.isFree ? 'gratuita' : 'suscriptores'
   )
   const [content, setContent] = useState(initial?.content ?? '')
+  const [postType, setPostType] = useState<PostType>(initial?.postType ?? 'post')
+  const [coverImageUrl, setCoverImageUrl] = useState(initial?.coverImageUrl ?? '')
+  const [revistaPdf, setRevistaPdf] = useState<RevistaPdf>(
+    initial?.revistaPdfPath
+      ? {
+          path: initial.revistaPdfPath,
+          name: initial.revistaPdfName ?? 'edicion.pdf',
+          size: initial.revistaPdfSize ?? 0,
+        }
+      : null
+  )
   const [savedMsg, setSavedMsg] = useState('')
   const [error, setError] = useState('')
   const [isPending, startTransition] = useTransition()
@@ -59,12 +88,18 @@ export default function NuevaPublicacionClient({ initial }: { initial: PostIniti
             content,
             isFree: visibility === 'gratuita',
             publish: false,
+            postType,
+            coverImageUrl,
+            revistaPdf,
           })
         : await createPost({
             title: title.trim(),
             content,
             isFree: visibility === 'gratuita',
             publish: false,
+            postType,
+            coverImageUrl,
+            revistaPdf,
           })
 
       if (result.error) setError(result.error)
@@ -73,12 +108,18 @@ export default function NuevaPublicacionClient({ initial }: { initial: PostIniti
         setTimeout(() => setSavedMsg(''), 3000)
       }
     })
-  }, [title, content, visibility, isEditing, initial])
+  }, [title, content, visibility, isEditing, initial, postType, coverImageUrl, revistaPdf])
 
   const handlePublish = useCallback(() => {
     const plainText = content.replace(/<[^>]*>/g, '').trim()
-    if (!title.trim() || !plainText) {
-      setError('El título y el contenido son obligatorios para publicar.')
+    // En una edición de la Revista el PDF ES el contenido: no exigimos cuerpo.
+    const hasBody = postType === 'revista' ? !!revistaPdf || !!plainText : !!plainText
+    if (!title.trim() || !hasBody) {
+      setError(
+        postType === 'revista'
+          ? 'Para publicar una edición necesitás un título y el PDF (o texto en el cuerpo).'
+          : 'El título y el contenido son obligatorios para publicar.'
+      )
       return
     }
     setError('')
@@ -90,17 +131,23 @@ export default function NuevaPublicacionClient({ initial }: { initial: PostIniti
             content,
             isFree: visibility === 'gratuita',
             publish: true,
+            postType,
+            coverImageUrl,
+            revistaPdf,
           })
         : await createPost({
             title: title.trim(),
             content,
             isFree: visibility === 'gratuita',
             publish: true,
+            postType,
+            coverImageUrl,
+            revistaPdf,
           })
 
       if (result.error) setError(result.error)
     })
-  }, [title, content, visibility, isEditing, initial])
+  }, [title, content, visibility, isEditing, initial, postType, coverImageUrl, revistaPdf])
 
   return (
     <main
@@ -142,7 +189,7 @@ export default function NuevaPublicacionClient({ initial }: { initial: PostIniti
               style={{
                 fontSize: '11px',
                 fontWeight: 600,
-                color: '#C41C1C',
+                color: '#FF4F00',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
                 fontFamily: 'var(--font-sans, sans-serif)',
@@ -152,7 +199,7 @@ export default function NuevaPublicacionClient({ initial }: { initial: PostIniti
             </span>
           )}
           {error && (
-            <span style={{ fontSize: '12px', color: '#C41C1C', fontFamily: 'var(--font-sans, sans-serif)' }}>
+            <span style={{ fontSize: '12px', color: '#FF4F00', fontFamily: 'var(--font-sans, sans-serif)' }}>
               {error}
             </span>
           )}
@@ -295,6 +342,81 @@ export default function NuevaPublicacionClient({ initial }: { initial: PostIniti
             </div>
           </div>
 
+          {isOfficial && (
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '14px',
+                padding: '20px 0',
+                borderBottom: '1px solid #DEDEDE',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.12em',
+                    color: '#666',
+                    fontWeight: 600,
+                    fontFamily: 'var(--font-sans, sans-serif)',
+                  }}
+                >
+                  Tipo
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+                  {(
+                    [
+                      { value: 'post', label: 'Columna' },
+                      { value: 'revista', label: 'Edición de Revista' },
+                    ] as { value: PostType; label: string }[]
+                  ).map((opt) => (
+                    <label
+                      key={opt.value}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        cursor: 'pointer',
+                        fontFamily: 'var(--font-sans, sans-serif)',
+                        fontSize: '13px',
+                        color: postType === opt.value ? '#121212' : '#666',
+                        fontWeight: postType === opt.value ? 600 : 400,
+                      }}
+                      onClick={() => setPostType(opt.value)}
+                    >
+                      <div
+                        style={{
+                          width: '16px',
+                          height: '16px',
+                          borderRadius: '50%',
+                          border: `1px solid ${postType === opt.value ? '#121212' : '#DEDEDE'}`,
+                          background: postType === opt.value ? '#121212' : '#fff',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {postType === opt.value && (
+                          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#fff' }} />
+                        )}
+                      </div>
+                      {opt.label}
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <CoverImageField value={coverImageUrl} onChange={setCoverImageUrl} />
+
+              {postType === 'revista' && (
+                <RevistaPdfField value={revistaPdf} onChange={setRevistaPdf} />
+              )}
+            </div>
+          )}
+
           <NebbulerEditor
             content={content}
             onChange={setContent}
@@ -303,5 +425,276 @@ export default function NuevaPublicacionClient({ initial }: { initial: PostIniti
         </div>
       </div>
     </main>
+  )
+}
+
+// ─── Portada ──────────────────────────────────────────────────────────────────
+// Antes era solo un input de URL (había que exportar de Canva y pegar el link).
+// Ahora se sube el archivo directo a nuestro storage; el campo de URL queda
+// como opción secundaria para portadas que ya viven en otro lado.
+
+function CoverImageField({
+  value,
+  onChange,
+}: {
+  value: string
+  onChange: (url: string) => void
+}) {
+  const [showUrlField, setShowUrlField] = useState(false)
+  const { input, open, uploading, error: uploadError, setError: setUploadError } =
+    useFileUpload('image', useCallback((r) => {
+      onChange(r.url)
+      setShowUrlField(false)
+    }, [onChange]))
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      {input}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          onClick={open}
+          disabled={uploading}
+          style={{
+            fontFamily: 'var(--font-sans, sans-serif)',
+            fontSize: '13px',
+            fontWeight: 500,
+            color: '#121212',
+            background: '#fff',
+            border: '1px solid #121212',
+            padding: '9px 16px',
+            cursor: uploading ? 'wait' : 'pointer',
+            opacity: uploading ? 0.6 : 1,
+          }}
+        >
+          {uploading ? 'Subiendo…' : value ? 'Cambiar portada' : 'Subir imagen de portada'}
+        </button>
+
+        {value && !uploading && (
+          <button
+            type="button"
+            onClick={() => { onChange(''); setUploadError('') }}
+            style={{
+              fontFamily: 'var(--font-sans, sans-serif)',
+              fontSize: '13px',
+              color: '#999',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              textDecoration: 'underline',
+            }}
+          >
+            Quitar
+          </button>
+        )}
+
+        {!value && !uploading && (
+          <button
+            type="button"
+            onClick={() => setShowUrlField((v) => !v)}
+            style={{
+              fontFamily: 'var(--font-sans, sans-serif)',
+              fontSize: '12px',
+              color: '#999',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              textDecoration: 'underline',
+            }}
+          >
+            o pegar una URL
+          </button>
+        )}
+
+        <span
+          style={{
+            fontFamily: 'var(--font-sans, sans-serif)',
+            fontSize: '11px',
+            color: '#BBB',
+          }}
+        >
+          JPG, PNG o WebP · hasta 8 MB · opcional
+        </span>
+      </div>
+
+      {showUrlField && !value && (
+        <input
+          type="url"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="https://… (ej. exportada desde Canva)"
+          style={{
+            width: '100%',
+            fontFamily: 'var(--font-sans, sans-serif)',
+            fontSize: '13px',
+            color: '#121212',
+            background: '#FAFAFA',
+            border: '1px solid #DEDEDE',
+            padding: '10px 12px',
+            outline: 'none',
+          }}
+          className="placeholder:text-[#999]"
+        />
+      )}
+
+      {uploadError && (
+        <p
+          style={{
+            fontFamily: 'var(--font-sans, sans-serif)',
+            fontSize: '12px',
+            color: '#C0392B',
+            margin: 0,
+          }}
+        >
+          {uploadError}
+        </p>
+      )}
+
+      {value && (
+        // <img> y no next/image: la URL puede venir de cualquier host pegado a mano.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={value}
+          alt="Vista previa de la portada"
+          style={{
+            width: '100%',
+            maxHeight: '220px',
+            objectFit: 'cover',
+            border: '1px solid #DEDEDE',
+            background: '#FAFAFA',
+            display: 'block',
+          }}
+          onError={() => setUploadError('No se pudo cargar esa imagen. Revisá la URL.')}
+        />
+      )}
+    </div>
+  )
+}
+
+// ─── Edición de la Revista en PDF ─────────────────────────────────────────────
+// La Revista se diseña como una revista de verdad y se exporta a PDF. Sube
+// directo a Storage con URL firmada, así que el techo real es el del bucket
+// (50 MB), no los 4.5 MB que admite una función de Vercel.
+
+function RevistaPdfField({
+  value,
+  onChange,
+}: {
+  value: { path: string; name: string; size: number } | null
+  onChange: (pdf: { path: string; name: string; size: number } | null) => void
+}) {
+  const { input, open, uploading, error: uploadError, setError: setUploadError } =
+    useFileUpload('revista', useCallback((r) => {
+      onChange({ path: r.path, name: r.name, size: r.size })
+    }, [onChange]))
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '10px',
+        padding: '14px',
+        background: '#FAFAFA',
+        border: '1px solid #DEDEDE',
+      }}
+    >
+      {input}
+      <span
+        style={{
+          fontSize: '11px',
+          textTransform: 'uppercase',
+          letterSpacing: '0.12em',
+          color: '#666',
+          fontWeight: 600,
+          fontFamily: 'var(--font-sans, sans-serif)',
+        }}
+      >
+        Edición en PDF
+      </span>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          onClick={open}
+          disabled={uploading}
+          style={{
+            fontFamily: 'var(--font-sans, sans-serif)',
+            fontSize: '13px',
+            fontWeight: 500,
+            color: '#fff',
+            background: '#121212',
+            border: '1px solid #121212',
+            padding: '9px 16px',
+            cursor: uploading ? 'wait' : 'pointer',
+            opacity: uploading ? 0.6 : 1,
+          }}
+        >
+          {uploading ? 'Subiendo…' : value ? 'Reemplazar PDF' : 'Subir la revista en PDF'}
+        </button>
+
+        {value && !uploading && (
+          <button
+            type="button"
+            onClick={() => { onChange(null); setUploadError('') }}
+            style={{
+              fontFamily: 'var(--font-sans, sans-serif)',
+              fontSize: '13px',
+              color: '#999',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              textDecoration: 'underline',
+            }}
+          >
+            Quitar
+          </button>
+        )}
+
+        <span style={{ fontFamily: 'var(--font-sans, sans-serif)', fontSize: '11px', color: '#BBB' }}>
+          PDF · hasta {formatMB(UPLOAD_CATEGORIES.revista.maxSize)}
+        </span>
+      </div>
+
+      {value && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            fontFamily: 'var(--font-sans, sans-serif)',
+            fontSize: '13px',
+            color: '#121212',
+          }}
+        >
+          <span style={{ color: '#FF4F00', fontWeight: 600 }}>✓</span>
+          <span>{value.name}</span>
+          {value.size > 0 && <span style={{ color: '#999' }}>{formatMB(value.size)}</span>}
+        </div>
+      )}
+
+      {uploadError && (
+        <p style={{ fontFamily: 'var(--font-sans, sans-serif)', fontSize: '12px', color: '#C0392B', margin: 0 }}>
+          {uploadError}
+        </p>
+      )}
+
+      <p
+        style={{
+          fontFamily: 'var(--font-sans, sans-serif)',
+          fontSize: '11px',
+          color: '#999',
+          margin: 0,
+          lineHeight: 1.5,
+        }}
+      >
+        El PDF se muestra incrustado en la página de la edición, con opción de
+        descargarlo. El cuerpo de texto de abajo es opcional: sirve como resumen
+        y es lo que leen Google y las redes.
+      </p>
+    </div>
   )
 }

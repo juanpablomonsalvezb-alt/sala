@@ -54,7 +54,7 @@ export function PlanBanner({ plan }: PlanBannerProps) {
       {!activado && (
         <div className="flex items-center gap-3 flex-shrink-0">
           {error && (
-            <span className="text-[12px] text-[#C41C1C]" style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>
+            <span className="text-[12px] text-[#FF4F00]" style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>
               {error}
             </span>
           )}

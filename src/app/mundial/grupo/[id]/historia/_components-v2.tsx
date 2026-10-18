@@ -22,14 +22,14 @@ export function GrupoHero({ grupo }: { grupo: GrupoHistoria }) {
         {/* Título */}
         <div className="flex items-start gap-6 mb-10">
           <div
-            className="font-serif font-bold text-[#C41C1C] leading-none select-none hidden sm:block"
+            className="font-serif font-bold text-[#FF4F00] leading-none select-none hidden sm:block"
             style={{ fontSize: 'clamp(5rem, 12vw, 8rem)' }}
           >
             {grupo.id}
           </div>
           <div className="pt-2">
             <h1 className="font-serif text-3xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight mb-2">
-              Grupo <span className="text-[#C41C1C]">{grupo.id}</span>: historia y datos
+              Grupo <span className="text-[#FF4F00]">{grupo.id}</span>: historia y datos
             </h1>
             <p className="text-gray-500 text-sm md:text-base leading-relaxed">
               Todo lo que necesitás saber para cubrir este grupo en el Mundial 2026
@@ -76,12 +76,12 @@ export function StorylineSection({ grupo }: { grupo: GrupoHistoria }) {
   return (
     <section className="bg-gray-50 border-b border-gray-200 py-12 md:py-16 px-6">
       <div className="max-w-5xl mx-auto">
-        <p className="text-[11px] text-[#C41C1C] font-bold tracking-[0.25em] uppercase mb-4">
+        <p className="text-[11px] text-[#FF4F00] font-bold tracking-[0.25em] uppercase mb-4">
           El grupo en una historia
         </p>
 
         {/* Cita editorial grande */}
-        <blockquote className="font-serif text-xl md:text-2xl lg:text-3xl text-gray-800 leading-snug mb-10 border-l-4 border-[#C41C1C] pl-6">
+        <blockquote className="font-serif text-xl md:text-2xl lg:text-3xl text-gray-800 leading-snug mb-10 border-l-4 border-[#FF4F00] pl-6">
           {narrativa.storyline_narrativo}
         </blockquote>
 
@@ -103,7 +103,7 @@ export function StorylineSection({ grupo }: { grupo: GrupoHistoria }) {
         {/* Partido clave */}
         {narrativa.partido_clave_a_cubrir && (
           <div className="bg-white border border-gray-200 p-4 flex items-center gap-4">
-            <div className="text-[#C41C1C] font-bold text-xs tracking-[0.2em] uppercase shrink-0">
+            <div className="text-[#FF4F00] font-bold text-xs tracking-[0.2em] uppercase shrink-0">
               Partido<br />clave
             </div>
             <div className="w-px h-8 bg-gray-200 shrink-0" />
@@ -119,9 +119,9 @@ export function StorylineSection({ grupo }: { grupo: GrupoHistoria }) {
 
 function AnalisisPill({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className={`p-4 border ${accent ? 'border-[#C41C1C] bg-[#C41C1C]/5' : 'border-gray-200 bg-white'}`}>
+    <div className={`p-4 border ${accent ? 'border-[#FF4F00] bg-[#FF4F00]/5' : 'border-gray-200 bg-white'}`}>
       <p className="text-[10px] tracking-[0.2em] uppercase text-gray-400 mb-1">{label}</p>
-      <p className={`font-serif text-sm font-semibold leading-snug ${accent ? 'text-[#C41C1C]' : 'text-gray-800'}`}>
+      <p className={`font-serif text-sm font-semibold leading-snug ${accent ? 'text-[#FF4F00]' : 'text-gray-800'}`}>
         {value}
       </p>
     </div>
@@ -197,7 +197,7 @@ function SeleccionRow({ s }: { s: SeleccionHistoria }) {
               <span className="text-gray-500">{r.empatados}E</span>
               <span className="text-red-600">{r.perdidos}P</span>
             </div>
-            <p className="text-[10px] text-[#C41C1C] font-bold mt-1">
+            <p className="text-[10px] text-[#FF4F00] font-bold mt-1">
               {r.porcentaje_avance_a_8vos}% pasó a 8vos
             </p>
           </div>
@@ -271,7 +271,7 @@ function StatCell({
       <p
         className={`font-serif font-bold leading-tight ${
           small ? 'text-sm text-gray-700' : 'text-2xl'
-        } ${highlight ? 'text-[#C41C1C]' : 'text-gray-900'}`}
+        } ${highlight ? 'text-[#FF4F00]' : 'text-gray-900'}`}
       >
         {value}
       </p>
@@ -369,7 +369,7 @@ function MatchupCard({
 
         {/* Partidos en mundiales */}
         <div className="mt-3 text-center">
-          <span className={`text-[10px] font-bold tracking-[0.2em] uppercase ${hasMundialHistory ? 'text-[#C41C1C]' : 'text-gray-400'}`}>
+          <span className={`text-[10px] font-bold tracking-[0.2em] uppercase ${hasMundialHistory ? 'text-[#FF4F00]' : 'text-gray-400'}`}>
             {hasMundialHistory
               ? `${e.h2h_en_mundiales_count} ${e.h2h_en_mundiales_count === 1 ? 'partido' : 'partidos'} en Mundiales`
               : 'Nunca se enfrentaron en un Mundial'
@@ -408,7 +408,7 @@ function MatchupCard({
           )}
           {e.dato_curioso && (
             <div className="flex gap-2 items-start">
-              <span className="text-[#C41C1C] font-bold text-sm shrink-0">→</span>
+              <span className="text-[#FF4F00] font-bold text-sm shrink-0">→</span>
               <p className="text-sm text-gray-700 italic leading-snug">{e.dato_curioso}</p>
             </div>
           )}
@@ -422,7 +422,7 @@ function PartidoRow({ m }: { m: PartidoMundialista }) {
   return (
     <div className="px-4 py-3 flex items-start gap-4 hover:bg-gray-50 transition-colors">
       <div className="shrink-0 text-center">
-        <p className="font-mono text-sm font-bold text-[#C41C1C]">{m.año}</p>
+        <p className="font-mono text-sm font-bold text-[#FF4F00]">{m.año}</p>
       </div>
       <div className="flex-1 min-w-0">
         <p className="font-serif font-semibold text-sm text-gray-900">{m.resultado}</p>
@@ -446,7 +446,7 @@ export function CuriosidadesSection({ datos }: { datos: string[] }) {
   return (
     <section className="bg-white border-b border-gray-200 py-12 md:py-16 px-6">
       <div className="max-w-5xl mx-auto">
-        <p className="text-[11px] text-[#C41C1C] font-bold tracking-[0.25em] uppercase mb-2">
+        <p className="text-[11px] text-[#FF4F00] font-bold tracking-[0.25em] uppercase mb-2">
           Datos curiosos
         </p>
         <h2 className="font-serif text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-10">
@@ -476,7 +476,7 @@ export function CuriosidadesSection({ datos }: { datos: string[] }) {
 // ─────────────────────────────────────────────────────────────────────────
 export function CTAV2({ grupoId }: { grupoId: string }) {
   return (
-    <section className="bg-[#C41C1C] py-14 md:py-20 px-6">
+    <section className="bg-[#FF4F00] py-14 md:py-20 px-6">
       <div className="max-w-5xl mx-auto">
         <p className="text-white/70 text-[11px] font-bold tracking-[0.3em] uppercase mb-4">
           Programa La Sombra · Nebbuler
@@ -496,7 +496,7 @@ export function CTAV2({ grupoId }: { grupoId: string }) {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-white text-[#C41C1C] px-7 py-3.5 font-bold text-sm hover:bg-gray-100 transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-white text-[#FF4F00] px-7 py-3.5 font-bold text-sm hover:bg-gray-100 transition-colors"
           >
             Aplicar por WhatsApp →
           </a>

@@ -54,7 +54,7 @@ export function InviteRedeemButton({ code }: { code: string }) {
         type="button"
         onClick={handleRedeem}
         disabled={loading}
-        className="w-full bg-[#C41C1C] hover:bg-[#A01515] text-white font-medium text-[14px] py-4 transition-colors disabled:opacity-60"
+        className="w-full bg-[#FF4F00] hover:bg-[#D43D00] text-white font-medium text-[14px] py-4 transition-colors disabled:opacity-60"
       >
         {loading ? 'Activando…' : 'Activar mi sala gratis →'}
       </button>

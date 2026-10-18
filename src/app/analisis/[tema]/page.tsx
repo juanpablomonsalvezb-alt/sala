@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { TOPICS } from '@/data/seo-topics'
 import { MARKETS } from '@/data/seo-matrix'
 import { safeJsonLd } from '@/lib/rateLimit'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = false
 
@@ -61,11 +62,11 @@ export default async function AnalisisTemaPage({
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <div className="min-h-screen bg-white">
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
             <Link
               href="/directorio"
@@ -86,7 +87,7 @@ export default async function AnalisisTemaPage({
           </nav>
 
           <div className="mb-12 pb-10 border-b border-[#DEDEDE]">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
               {topic.discipline} · América Latina
             </p>
             <h1 className="font-serif text-[2.8rem] font-bold text-[#121212] leading-[1.1] mb-5">
@@ -107,11 +108,11 @@ export default async function AnalisisTemaPage({
                 <Link
                   key={m.slug}
                   href={`/analisis/${tema}/${m.slug}`}
-                  className="border border-[#DEDEDE] p-4 hover:border-[#C41C1C] transition-colors group flex items-center gap-3"
+                  className="border border-[#DEDEDE] p-4 hover:border-[#FF4F00] transition-colors group flex items-center gap-3"
                 >
                   <span className="text-2xl">{m.flag}</span>
                   <div>
-                    <p className="font-serif text-[15px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                    <p className="font-serif text-[15px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                       {m.label}
                     </p>
                     <p className="font-sans text-[11px] text-[#999]">{m.currency}</p>
@@ -130,7 +131,7 @@ export default async function AnalisisTemaPage({
               <div className="space-y-3">
                 {topic.questions.map((q, i) => (
                   <div key={i} className="flex items-start gap-4 p-4 border border-[#DEDEDE]">
-                    <span className="font-serif text-[#C41C1C] text-lg leading-none mt-0.5 flex-shrink-0">?</span>
+                    <span className="font-serif text-[#FF4F00] text-lg leading-none mt-0.5 flex-shrink-0">?</span>
                     <p className="font-sans text-[15px] text-[#333]">{q}</p>
                   </div>
                 ))}
@@ -149,7 +150,7 @@ export default async function AnalisisTemaPage({
                   <Link
                     key={t.slug}
                     href={`/analisis/${t.slug}`}
-                    className="font-sans text-[12px] px-3 py-1.5 border border-[#DEDEDE] text-[#666] hover:border-[#C41C1C] hover:text-[#C41C1C] transition-colors"
+                    className="font-sans text-[12px] px-3 py-1.5 border border-[#DEDEDE] text-[#666] hover:border-[#FF4F00] hover:text-[#FF4F00] transition-colors"
                   >
                     {t.label}
                   </Link>
@@ -160,7 +161,7 @@ export default async function AnalisisTemaPage({
 
           {/* CTA */}
           <div className="bg-[#121212] text-white p-8">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
               Nebbuler
             </p>
             <h2 className="font-serif text-[1.8rem] font-bold mb-3">
@@ -171,7 +172,7 @@ export default async function AnalisisTemaPage({
             </p>
             <Link
               href="/abrir"
-              className="inline-flex items-center font-sans text-[13px] font-semibold bg-[#C41C1C] text-white px-6 py-3 hover:bg-[#a01515] transition-colors"
+              className="inline-flex items-center font-sans text-[13px] font-semibold bg-[#FF4F00] text-white px-6 py-3 hover:bg-[#D43D00] transition-colors"
             >
               Abrir mi sala →
             </Link>

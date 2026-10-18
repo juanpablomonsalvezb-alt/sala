@@ -45,7 +45,7 @@ export default function TarifaHoraPage() {
 
           {/* Header */}
           <div className="mb-10">
-            <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#FF4F00] mb-3">
               Calculadora gratuita
             </p>
             <h1 className="font-serif text-[2rem] md:text-[2.4rem] font-bold text-[#121212] leading-tight mb-4">
@@ -106,10 +106,10 @@ export default function TarifaHoraPage() {
           <div className="mt-8">
             <Link
               href="/herramientas/contrato-simple"
-              className="block border border-[#DEDEDE] p-4 hover:border-[#C41C1C] transition-colors group"
+              className="block border border-[#DEDEDE] p-4 hover:border-[#FF4F00] transition-colors group"
             >
               <span className="font-sans text-[11px] uppercase tracking-[0.08em] text-[#999] block mb-1">Otra herramienta</span>
-              <span className="font-serif text-[15px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+              <span className="font-serif text-[15px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                 Generador de contrato de servicios →
               </span>
             </Link>

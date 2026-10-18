@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { COMPETITORS } from '@/data/competitors'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { RelatedLinks } from '@/components/related-links'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = false
 
@@ -135,15 +136,15 @@ export default async function VsPage({
 
       <div className="min-h-screen bg-white">
         <header>
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="border-b border-[#DEDEDE] py-3 px-6">
             <div className="max-w-3xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} />
               </Link>
               <Link
                 href="/abrir"
-                className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+                className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
               >
                 Abrir mi sala →
               </Link>
@@ -161,7 +162,7 @@ export default async function VsPage({
           </nav>
 
           <div className="mb-10 pb-10 border-b border-[#DEDEDE]">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
               Comparativa
             </p>
             <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.15] mb-4">
@@ -240,7 +241,7 @@ export default async function VsPage({
             <ul className="space-y-2 text-[15px] text-[#444]">
               {c.latamLimitations.map((lim, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="text-[#C41C1C] font-bold">·</span>
+                  <span className="text-[#FF4F00] font-bold">·</span>
                   <span>{lim}</span>
                 </li>
               ))}
@@ -248,7 +249,7 @@ export default async function VsPage({
           </section>
 
           {/* Breakeven */}
-          <section className="mb-12 bg-[#FFFBE6] p-6 border-l-4 border-[#C41C1C]">
+          <section className="mb-12 bg-[#FFFBE6] p-6 border-l-4 border-[#FF4F00]">
             <h3 className="font-serif text-[1.2rem] font-bold mb-2">¿Cuándo conviene migrar?</h3>
             <p className="text-[15px] text-[#222] leading-relaxed">{c.breakeven}.</p>
           </section>
@@ -263,7 +264,7 @@ export default async function VsPage({
             </p>
             <Link
               href="/abrir"
-              className="inline-block font-sans text-[14px] font-medium px-8 py-3 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+              className="inline-block font-sans text-[14px] font-medium px-8 py-3 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
             >
               Abrir mi sala →
             </Link>
@@ -278,7 +279,7 @@ export default async function VsPage({
             <ul className="grid grid-cols-2 gap-2 text-[14px]">
               {COMPETITORS.filter((x) => x.slug !== slug).map((x) => (
                 <li key={x.slug}>
-                  <Link href={`/vs/${x.slug}`} className="text-[#C41C1C] hover:underline">
+                  <Link href={`/vs/${x.slug}`} className="text-[#FF4F00] hover:underline">
                     Nebbuler vs {x.name}
                   </Link>
                 </li>

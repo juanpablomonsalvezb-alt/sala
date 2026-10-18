@@ -59,7 +59,7 @@ export async function GET(req: Request) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ width: 12, height: 44, background: '#C41C1C' }} />
+            <div style={{ width: 12, height: 44, background: '#FF4F00' }} />
             <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: '0.08em' }}>NEBBULER</span>
           </div>
           <span style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }}>Sede · Mundial 2026</span>
@@ -92,7 +92,7 @@ export async function GET(req: Request) {
             <span style={{ fontSize: 22, color: 'rgba(255,255,255,0.6)' }}>
               {s.capacidad_mundial.toLocaleString('en-US')} espectadores
             </span>
-            <span style={{ fontSize: 22, color: '#C41C1C', fontWeight: 700 }}>
+            <span style={{ fontSize: 22, color: '#FF4F00', fontWeight: 700 }}>
               {s.partidos_asignados} partido{s.partidos_asignados > 1 ? 's' : ''}
             </span>
           </div>
@@ -110,7 +110,7 @@ export async function GET(req: Request) {
           <span style={{ fontSize: 18, color: 'rgba(255,255,255,0.5)' }}>
             nebbuler.com/mundial/sede/{s.slug}
           </span>
-          <span style={{ fontSize: 18, color: '#C41C1C', fontWeight: 700 }}>LA SOMBRA</span>
+          <span style={{ fontSize: 18, color: '#FF4F00', fontWeight: 700 }}>LA SOMBRA</span>
         </div>
       </div>
     ),

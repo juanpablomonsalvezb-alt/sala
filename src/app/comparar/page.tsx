@@ -1,6 +1,7 @@
 import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: "Nebbuler vs Substack vs Patreon — Comparación para profesionales LATAM",
@@ -207,16 +208,13 @@ export default function CompararPage() {
 
       <main className="min-h-screen bg-white text-[#121212]">
         {/* Barra roja */}
-        <div className="h-[3px] w-full bg-[#C41C1C]" />
+        <div className="h-[3px] w-full bg-[#FF4F00]" />
 
         {/* Nav mínimo */}
         <header className="border-b border-[#DEDEDE]">
           <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-            <Link
-              href="/"
-              className="font-serif font-bold text-[22px] tracking-[-0.02em] text-[#121212] hover:text-[#C41C1C] transition-colors"
-            >
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
             <nav className="hidden sm:flex items-center gap-1 text-[11px] font-sans text-[#666]">
               {[
@@ -254,7 +252,7 @@ export default function CompararPage() {
           </nav>
 
           {/* Eyebrow */}
-          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#C41C1C] mb-5">
+          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#FF4F00] mb-5">
             Comparativa · Actualizado mayo 2026
           </p>
 
@@ -263,7 +261,7 @@ export default function CompararPage() {
             Nebbuler vs Substack vs Patreon: ¿Cuál plataforma te conviene si eres profesional en LATAM?
           </h1>
 
-          <div className="w-10 h-[2px] bg-[#C41C1C] mb-6" />
+          <div className="w-10 h-[2px] bg-[#FF4F00] mb-6" />
 
           <p className="font-sans text-base sm:text-lg text-[#555] leading-relaxed max-w-2xl mb-10">
             Comparamos comisiones, pagos locales y soporte en español para que elijas con información real. No todas las plataformas son iguales cuando cobras en pesos.
@@ -272,7 +270,7 @@ export default function CompararPage() {
           {/* CTA hero */}
           <Link
             href="/registro"
-            className="inline-flex items-center gap-2 bg-[#121212] text-white font-sans text-sm px-8 py-3.5 hover:bg-[#C41C1C] transition-colors duration-200"
+            className="inline-flex items-center gap-2 bg-[#121212] text-white font-sans text-sm px-8 py-3.5 hover:bg-[#FF4F00] transition-colors duration-200"
           >
             Crear mi portal gratis
             <span aria-hidden="true">→</span>
@@ -369,7 +367,7 @@ export default function CompararPage() {
 
         {/* ── 3. PROBLEMA CON LAS PLATAFORMAS GRINGAS ─────────────────────── */}
         <section className="max-w-4xl mx-auto px-6 py-14 sm:py-20">
-          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#C41C1C] mb-4">
+          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#FF4F00] mb-4">
             El problema
           </p>
           <h2 className="font-serif text-2xl sm:text-3xl text-[#121212] mb-10 tracking-[-0.01em]">
@@ -380,7 +378,7 @@ export default function CompararPage() {
             {/* Card 1 */}
             <div className="border border-[#E8E8E8] p-6 bg-white">
               <div className="w-8 h-8 flex items-center justify-center bg-[#FFF5F5] border border-[#FECACA] mb-4">
-                <span className="font-serif text-lg text-[#C41C1C]" aria-hidden="true">$</span>
+                <span className="font-serif text-lg text-[#FF4F00]" aria-hidden="true">$</span>
               </div>
               <h3 className="font-serif text-lg text-[#121212] mb-3 leading-snug">
                 Cobran en dólares
@@ -393,7 +391,7 @@ export default function CompararPage() {
             {/* Card 2 */}
             <div className="border border-[#E8E8E8] p-6 bg-white">
               <div className="w-8 h-8 flex items-center justify-center bg-[#FFF5F5] border border-[#FECACA] mb-4">
-                <span className="font-serif text-lg text-[#C41C1C]" aria-hidden="true">%</span>
+                <span className="font-serif text-lg text-[#FF4F00]" aria-hidden="true">%</span>
               </div>
               <h3 className="font-serif text-lg text-[#121212] mb-3 leading-snug">
                 Se quedan con el 10%
@@ -425,7 +423,7 @@ export default function CompararPage() {
 
         {/* ── 4. CALCULADORA DE AHORRO (estática) ─────────────────────────── */}
         <section className="max-w-4xl mx-auto px-6 py-14 sm:py-20">
-          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#C41C1C] mb-4">
+          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#FF4F00] mb-4">
             Ejemplo concreto
           </p>
           <h2 className="font-serif text-2xl sm:text-3xl text-[#121212] mb-3 tracking-[-0.01em]">
@@ -438,7 +436,7 @@ export default function CompararPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
             {/* Con Substack */}
             <div className="border border-[#FECACA] bg-[#FFF5F5] p-6">
-              <p className="font-sans text-[10px] uppercase tracking-[0.12em] text-[#C41C1C] mb-3">
+              <p className="font-sans text-[10px] uppercase tracking-[0.12em] text-[#FF4F00] mb-3">
                 Con Substack (10% comisión)
               </p>
               <div className="space-y-2 font-sans text-sm text-[#444]">
@@ -446,11 +444,11 @@ export default function CompararPage() {
                   <span>Ingresos brutos</span>
                   <span className="font-medium text-[#121212]">$1.000.000 CLP</span>
                 </div>
-                <div className="flex justify-between text-[#C41C1C]">
+                <div className="flex justify-between text-[#FF4F00]">
                   <span>Comisión Substack (10%)</span>
                   <span className="font-medium">−$100.000 CLP</span>
                 </div>
-                <div className="flex justify-between text-[#C41C1C]">
+                <div className="flex justify-between text-[#FF4F00]">
                   <span>Comisión procesador (~3%)</span>
                   <span className="font-medium">−$30.000 CLP</span>
                 </div>
@@ -459,7 +457,7 @@ export default function CompararPage() {
                   <span>Lo que recibes</span>
                   <span>$870.000 CLP</span>
                 </div>
-                <div className="flex justify-between font-bold text-[#C41C1C] text-base pt-1">
+                <div className="flex justify-between font-bold text-[#FF4F00] text-base pt-1">
                   <span>Costo mensual real</span>
                   <span>$130.000 CLP</span>
                 </div>
@@ -535,7 +533,7 @@ export default function CompararPage() {
 
         {/* ── 5. FAQ ───────────────────────────────────────────────────────── */}
         <section className="max-w-3xl mx-auto px-6 py-14 sm:py-20">
-          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#C41C1C] mb-4">
+          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#FF4F00] mb-4">
             Preguntas frecuentes
           </p>
           <h2 className="font-serif text-2xl sm:text-3xl text-[#121212] mb-10 tracking-[-0.01em]">
@@ -584,13 +582,13 @@ export default function CompararPage() {
 
         {/* ── 6. CTA FINAL ─────────────────────────────────────────────────── */}
         <section className="max-w-4xl mx-auto px-6 py-16 sm:py-24 text-center">
-          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#C41C1C] mb-5">
+          <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#FF4F00] mb-5">
             Da el paso
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl text-[#121212] mb-4 tracking-[-0.02em]">
             Empieza gratis.
             <br />
-            <span className="text-[#C41C1C]">Sin comisión. Sin letra chica.</span>
+            <span className="text-[#FF4F00]">Sin comisión. Sin letra chica.</span>
           </h2>
           <p className="font-sans text-base text-[#666] mb-10 max-w-lg mx-auto leading-relaxed">
             Abre tu portal profesional en Nebbuler hoy. 0% de comisión, pagos en pesos, soporte en español. Tu conocimiento vale —&nbsp;y ahora también cobra.
@@ -598,7 +596,7 @@ export default function CompararPage() {
           <div className="flex flex-col sm:flex-row gap-3 items-center justify-center">
             <Link
               href="/registro"
-              className="inline-flex items-center gap-2 bg-[#121212] text-white font-sans text-sm px-10 py-4 hover:bg-[#C41C1C] transition-colors duration-200"
+              className="inline-flex items-center gap-2 bg-[#121212] text-white font-sans text-sm px-10 py-4 hover:bg-[#FF4F00] transition-colors duration-200"
             >
               Crear mi portal gratis
               <span aria-hidden="true">→</span>

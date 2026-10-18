@@ -91,15 +91,15 @@ export default function AnalyticsDashboard({ posts, monthlyData, activeSubs, mrr
               <AreaChart data={monthlyData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorSubs" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#C41C1C" stopOpacity={0.15}/>
-                    <stop offset="95%" stopColor="#C41C1C" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#FF4F00" stopOpacity={0.15}/>
+                    <stop offset="95%" stopColor="#FF4F00" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F0" />
                 <XAxis dataKey="mes" tick={{ fontSize: 11, fontFamily: 'Inter, sans-serif', fill: '#999' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fontFamily: 'Inter, sans-serif', fill: '#999' }} axisLine={false} tickLine={false} allowDecimals={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ stroke: '#DEDEDE' }} />
-                <Area type="monotone" dataKey="acumulado" name="Suscriptores" stroke="#C41C1C" strokeWidth={2} fill="url(#colorSubs)" />
+                <Area type="monotone" dataKey="acumulado" name="Suscriptores" stroke="#FF4F00" strokeWidth={2} fill="url(#colorSubs)" />
               </AreaChart>
             </ResponsiveContainer>
           )}
@@ -125,7 +125,7 @@ export default function AnalyticsDashboard({ posts, monthlyData, activeSubs, mrr
                 <YAxis tick={{ fontSize: 11, fontFamily: 'Inter, sans-serif', fill: '#999' }} axisLine={false} tickLine={false} allowDecimals={false} />
                 <Tooltip contentStyle={TOOLTIP_STYLE} />
                 <Bar dataKey="nuevos" name="Nuevos" fill="#121212" radius={[2,2,0,0]} />
-                <Bar dataKey="cancelados" name="Cancelados" fill="#C41C1C" radius={[2,2,0,0]} />
+                <Bar dataKey="cancelados" name="Cancelados" fill="#FF4F00" radius={[2,2,0,0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -173,7 +173,7 @@ export default function AnalyticsDashboard({ posts, monthlyData, activeSubs, mrr
                   </span>
                   <div className="flex items-center gap-2">
                     <div className="flex-1 h-1.5 bg-[#F0F0F0] max-w-[60px]">
-                      <div className="h-full bg-[#C41C1C]" style={{ width: `${barWidth}%` }} />
+                      <div className="h-full bg-[#FF4F00]" style={{ width: `${barWidth}%` }} />
                     </div>
                     <span className="text-[13px] font-semibold text-[#121212] font-sans w-8 text-right">{views}</span>
                   </div>
@@ -212,7 +212,7 @@ export default function AnalyticsDashboard({ posts, monthlyData, activeSubs, mrr
             const retention = Math.round(((total - cancelled) / total) * 100)
             return (
               <div className="text-right">
-                <span className={`text-[2.5rem] font-bold font-serif ${retention >= 80 ? 'text-[#065F46]' : retention >= 60 ? 'text-[#121212]' : 'text-[#C41C1C]'}`}>
+                <span className={`text-[2.5rem] font-bold font-serif ${retention >= 80 ? 'text-[#065F46]' : retention >= 60 ? 'text-[#121212]' : 'text-[#FF4F00]'}`}>
                   {retention}%
                 </span>
               </div>

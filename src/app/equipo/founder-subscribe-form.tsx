@@ -51,17 +51,17 @@ export function FounderSubscribeForm() {
         placeholder="tu@correo.com"
         required
         disabled={status === 'loading'}
-        className="flex-1 px-4 py-2.5 border border-[#DEDEDE] rounded font-sans text-[13px] text-[#121212] placeholder-[#BBBBBB] focus:outline-none focus:border-[#C41C1C] transition-colors duration-150 disabled:opacity-60"
+        className="flex-1 px-4 py-2.5 border border-[#DEDEDE] rounded font-sans text-[13px] text-[#121212] placeholder-[#BBBBBB] focus:outline-none focus:border-[#FF4F00] transition-colors duration-150 disabled:opacity-60"
       />
       <button
         type="submit"
         disabled={status === 'loading' || !email}
-        className="px-5 py-2.5 bg-[#C41C1C] text-white rounded font-sans text-[12px] font-semibold uppercase tracking-[0.06em] hover:bg-[#a01717] transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+        className="px-5 py-2.5 bg-[#FF4F00] text-white rounded font-sans text-[12px] font-semibold uppercase tracking-[0.06em] hover:bg-[#a01717] transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
       >
         {status === 'loading' ? 'Enviando...' : 'Recibir Boletín Profesional'}
       </button>
       {status === 'error' && (
-        <p className="w-full font-sans text-[12px] text-[#C41C1C] mt-1">{errorMsg}</p>
+        <p className="w-full font-sans text-[12px] text-[#FF4F00] mt-1">{errorMsg}</p>
       )}
     </form>
   )

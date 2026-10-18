@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Nav from '@/components/nav'
 import PreciosClient from './_components/PreciosClient'
 
 export const metadata: Metadata = {
@@ -21,5 +22,5 @@ export const metadata: Metadata = {
 }
 
 export default function PreciosPage() {
-  return <PreciosClient />
+  return <PreciosClient nav={<Nav />} />
 }

@@ -46,19 +46,10 @@ const TOOLS: NavItem[] = [
   },
 ];
 
-// Orden fijo: primero las disciplinas que publica Nebbuler Oficial, luego
-// el resto del directorio. Los ids deben calzar con DISCIPLINES en
-// src/app/directorio/page.tsx (quedan sincronizados a mano por ahora).
 const EXPLORE_LINKS: NavItem[] = [
-  { label: 'Negocios', href: '/directorio?discipline=negocios', desc: 'Estrategia, gestión y mercados' },
-  { label: 'Tecnología', href: '/directorio?discipline=tecnologia', desc: 'Software, producto e innovación' },
-  { label: 'Economía', href: '/directorio?discipline=economia', desc: 'Macroeconomía y política monetaria' },
-  { label: 'Derecho', href: '/directorio?discipline=derecho', desc: 'Legal, tributario y regulatorio' },
-  { label: 'Medicina', href: '/directorio?discipline=medicina', desc: 'Salud y bienestar' },
-  { label: 'Finanzas', href: '/directorio?discipline=finanzas', desc: 'Inversión y finanzas personales' },
-  { label: 'Arquitectura', href: '/directorio?discipline=arquitectura', desc: 'Diseño urbano y construcción' },
-  { label: 'Ingeniería', href: '/directorio?discipline=ingenieria', desc: 'Industria y procesos' },
-  { label: 'Ver todo el directorio →', href: '/directorio', desc: 'Todos los profesionales verificados' },
+  { label: 'Columnas de Founders', href: '/columnas', desc: 'Análisis y opinión de fundadores sobre startups LATAM' },
+  { label: 'Glosario', href: '/glosario', desc: 'Términos de venture capital y startups explicados' },
+  { label: 'Noticias recientes', href: '/noticias', desc: 'El feed completo de Nebbuler Oficial' },
 ];
 
 const CREATOR_LINKS: NavItem[] = [
@@ -142,7 +133,7 @@ function NavDropdown({ label, title, items }: { label: string; title: string; it
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-[12px] font-semibold text-[#222] group-hover:text-[#B31C1C] transition-colors">
+                    <span className="text-[12px] font-semibold text-[#222] group-hover:text-[#FF4F00] transition-colors">
                       {item.label}
                     </span>
                     {item.external && (
@@ -152,7 +143,7 @@ function NavDropdown({ label, title, items }: { label: string; title: string; it
                   <p className="text-[11px] text-[#888] mt-0.5">{item.desc}</p>
                 </div>
                 {item.tag && (
-                  <span className="text-[8px] font-bold uppercase tracking-[0.15em] text-[#B31C1C]/60 bg-[#B31C1C]/5 px-1.5 py-0.5 shrink-0 mt-0.5">
+                  <span className="text-[8px] font-bold uppercase tracking-[0.15em] text-[#FF4F00]/60 bg-[#FF4F00]/5 px-1.5 py-0.5 shrink-0 mt-0.5">
                     {item.tag}
                   </span>
                 )}

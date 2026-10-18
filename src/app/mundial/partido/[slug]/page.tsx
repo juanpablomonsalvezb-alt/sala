@@ -5,6 +5,7 @@ import { safeJsonLd } from '@/lib/rateLimit'
 import { SELECCIONES_LATAM, MUNDIAL } from '@/data/mundial-bootstrap'
 import partidos from '@/data/mundial-partidos.json'
 import { PARTIDOS_EDITORIAL, GRUPOS_EDITORIAL } from '@/data/mundial-editorial'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -201,11 +202,11 @@ export default async function PartidoPage({
       <div className="min-h-screen bg-[#050505] text-white">
         {/* Header */}
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-5xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
                 ← La Sombra · Mundial 2026
@@ -233,7 +234,7 @@ export default async function PartidoPage({
           </nav>
 
           {/* Eyebrow */}
-          <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             {faseLabel}
             {partido.grupo && ` · Grupo ${partido.grupo}`}
             {' · Mundial FIFA 2026'}
@@ -247,7 +248,7 @@ export default async function PartidoPage({
           ) : (
             <h1 className="font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight mb-6">
               <span className={sel1 ? 'text-white' : 'text-white/80'}>{partido.equipo1}</span>
-              <span className="text-[#C41C1C] mx-4">vs</span>
+              <span className="text-[#FF4F00] mx-4">vs</span>
               <span className={sel2 ? 'text-white' : 'text-white/80'}>{partido.equipo2}</span>
             </h1>
           )}
@@ -278,19 +279,19 @@ export default async function PartidoPage({
                       key={equipo}
                       className={`border p-6 ${
                         LATAM_SET.has(equipo)
-                          ? 'border-[#C41C1C]/40 bg-[#C41C1C]/5'
+                          ? 'border-[#FF4F00]/40 bg-[#FF4F00]/5'
                           : 'border-white/10'
                       }`}
                     >
                       {sel && <p className="text-4xl mb-3">{sel.bandera}</p>}
                       <h2 className="font-serif text-2xl mb-2">{equipo}</h2>
                       {LATAM_SET.has(equipo) && (
-                        <p className="text-[#C41C1C] text-xs mb-3">Selección de LATAM</p>
+                        <p className="text-[#FF4F00] text-xs mb-3">Selección de LATAM</p>
                       )}
                       {sel && (
                         <Link
                           href={`/mundial/${sel.slug}`}
-                          className="text-[#C41C1C] text-xs hover:underline"
+                          className="text-[#FF4F00] text-xs hover:underline"
                         >
                           Creadores que cubren a {equipo} →
                         </Link>
@@ -306,7 +307,7 @@ export default async function PartidoPage({
           {editorial && (
             <section className="mb-16">
               <div className="border-t-[3px] border-white pt-8 mb-8">
-                <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+                <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
                   Análisis del partido
                 </p>
                 <p className="text-white/80 leading-relaxed text-lg mb-6 font-serif">
@@ -316,15 +317,15 @@ export default async function PartidoPage({
 
               <div className="grid sm:grid-cols-3 gap-6">
                 <div className="border border-white/10 p-5">
-                  <p className="text-[#C41C1C] text-xs font-bold tracking-[0.15em] uppercase mb-3">Contexto</p>
+                  <p className="text-[#FF4F00] text-xs font-bold tracking-[0.15em] uppercase mb-3">Contexto</p>
                   <p className="text-white/70 text-sm leading-relaxed">{editorial.contexto}</p>
                 </div>
                 <div className="border border-white/10 p-5">
-                  <p className="text-[#C41C1C] text-xs font-bold tracking-[0.15em] uppercase mb-3">Dato histórico</p>
+                  <p className="text-[#FF4F00] text-xs font-bold tracking-[0.15em] uppercase mb-3">Dato histórico</p>
                   <p className="text-white/70 text-sm leading-relaxed">{editorial.dato_historico}</p>
                 </div>
-                <div className="border border-[#C41C1C]/30 bg-[#C41C1C]/5 p-5">
-                  <p className="text-[#C41C1C] text-xs font-bold tracking-[0.15em] uppercase mb-3">Para creadores</p>
+                <div className="border border-[#FF4F00]/30 bg-[#FF4F00]/5 p-5">
+                  <p className="text-[#FF4F00] text-xs font-bold tracking-[0.15em] uppercase mb-3">Para creadores</p>
                   <p className="text-white/70 text-sm leading-relaxed">{editorial.angulo_creador}</p>
                 </div>
               </div>
@@ -334,12 +335,12 @@ export default async function PartidoPage({
           {/* Contexto del grupo sin editorial específico */}
           {!editorial && grupoEditorial && !isPlaceholder && (
             <section className="mb-16 border-t border-white/10 pt-10">
-              <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
                 Grupo {partido.grupo} · Mundial 2026
               </p>
               <p className="text-white/70 leading-relaxed mb-4">{grupoEditorial.descripcion}</p>
               {grupoEditorial.latam_contexto && (
-                <p className="text-white/60 leading-relaxed text-sm border-l-2 border-[#C41C1C] pl-4">
+                <p className="text-white/60 leading-relaxed text-sm border-l-2 border-[#FF4F00] pl-4">
                   {grupoEditorial.latam_contexto}
                 </p>
               )}
@@ -348,8 +349,8 @@ export default async function PartidoPage({
 
           {/* Bloque La Sombra — CTA */}
           {latamEnPartido.length > 0 && (
-            <section className="mb-16 border border-[#C41C1C]/30 p-8 bg-[#C41C1C]/5">
-              <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <section className="mb-16 border border-[#FF4F00]/30 p-8 bg-[#FF4F00]/5">
+              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
                 Programa La Sombra · Nebbuler
               </p>
               <h2 className="font-serif text-3xl mb-4">
@@ -383,7 +384,7 @@ export default async function PartidoPage({
                 El Programa La Sombra de Nebbuler permite a periodistas y creadores deportivos
                 de toda Latinoamérica monetizar su cobertura del Mundial con 0% de comisión variable.
               </p>
-              <Link href="/mundial" className="text-[#C41C1C] text-sm hover:underline">
+              <Link href="/mundial" className="text-[#FF4F00] text-sm hover:underline">
                 Conocer el Programa La Sombra →
               </Link>
             </section>
@@ -403,7 +404,7 @@ export default async function PartidoPage({
                     className="border border-white/10 p-4 hover:border-white/30 hover:bg-white/[0.02] transition-colors"
                   >
                     <p className="font-medium text-sm">
-                      {p.equipo1} <span className="text-[#C41C1C]">vs</span> {p.equipo2}
+                      {p.equipo1} <span className="text-[#FF4F00]">vs</span> {p.equipo2}
                     </p>
                     <p className="text-white/40 text-xs mt-1">
                       Jornada {p.jornada} · {formatFecha(p.fecha)}

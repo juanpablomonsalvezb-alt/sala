@@ -42,7 +42,7 @@ export default async function SaludPage() {
             >
               Estado del sistema
             </h1>
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#C41C1C] text-white px-2 py-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#FF4F00] text-white px-2 py-0.5">
               SUPERADMIN
             </span>
           </div>

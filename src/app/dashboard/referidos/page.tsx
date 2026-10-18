@@ -40,7 +40,7 @@ const STATUS_LABELS: Record<ReferralStatus, { label: string; cls: string }> = {
   signup: { label: 'Registrado', cls: 'bg-[#FFF9E6] text-[#8B6B00] border-[#F2D98C]' },
   subscribed: { label: 'Suscrito', cls: 'bg-[#E8F4FE] text-[#0A66C2] border-[#9CC9F0]' },
   converted: { label: 'Convertido', cls: 'bg-[#F0FAF5] text-[#0A7A3B] border-[#A8DCBC]' },
-  rewarded: { label: 'Premiado', cls: 'bg-[#FFF0F0] text-[#C41C1C] border-[#F0B4B4]' },
+  rewarded: { label: 'Premiado', cls: 'bg-[#FFF0F0] text-[#FF4F00] border-[#F0B4B4]' },
   expired: { label: 'Expirado', cls: 'bg-[#F7F7F7] text-[#999] border-[#E5E5E5]' },
 }
 
@@ -139,7 +139,7 @@ export default async function ReferidosPage() {
       <div className="mx-auto max-w-5xl px-6 py-10 sm:px-10 sm:py-14">
         {/* Cabecera editorial */}
         <header className="mb-10 border-b border-[#DEDEDE] pb-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#C41C1C]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#FF4F00]">
             Programa de referidos
           </p>
           <h1
@@ -288,7 +288,7 @@ export default async function ReferidosPage() {
             ].map((s) => (
               <li key={s.n} className="border border-[#E5E5E5] bg-white p-6">
                 <p
-                  className="mb-3 text-[12px] font-bold tracking-[0.18em] text-[#C41C1C]"
+                  className="mb-3 text-[12px] font-bold tracking-[0.18em] text-[#FF4F00]"
                   style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
                 >
                   {s.n}

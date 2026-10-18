@@ -71,7 +71,7 @@ function formatDate(iso: string | null): string {
 }
 
 function riskColor(score: number): { bg: string; fg: string; label: string } {
-  if (score >= 0.75) return { bg: '#FBE9E9', fg: '#C41C1C', label: 'Crítico' }
+  if (score >= 0.75) return { bg: '#FBE9E9', fg: '#FF4F00', label: 'Crítico' }
   if (score >= 0.5) return { bg: '#FFF4E0', fg: '#A66800', label: 'Medio' }
   return { bg: '#E8F2EA', fg: '#1F6B3A', label: 'Bajo' }
 }
@@ -97,7 +97,7 @@ function signalBreakdown(detail: SignalDetail): string[] {
 const STATUS_BADGES: Record<string, { label: string; bg: string; fg: string }> = {
   pending: { label: 'Pendiente', bg: '#F7F7F7', fg: '#666666' },
   retained: { label: 'Retenido', bg: '#E8F2EA', fg: '#1F6B3A' },
-  churned: { label: 'Cancelado', bg: '#FBE9E9', fg: '#C41C1C' },
+  churned: { label: 'Cancelado', bg: '#FBE9E9', fg: '#FF4F00' },
   responded: { label: 'Respondió', bg: '#E6EFFB', fg: '#0E4A8F' },
   snoozed: { label: 'Revisado', bg: '#F0EAF8', fg: '#5A2E91' },
 }

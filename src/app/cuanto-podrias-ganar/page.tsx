@@ -37,7 +37,7 @@ export default function CuantoPodriasGanarPage() {
       <main className="min-h-screen bg-white text-[#121212]">
         <section className="border-b border-[#DEDEDE]">
           <div className="max-w-5xl mx-auto px-6 py-16">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-6">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-6">
               Calculadora · ingresos LATAM 2026
             </p>
             <h1 className="font-serif text-5xl md:text-7xl font-bold leading-[0.95] tracking-[-0.02em] text-[#121212] max-w-4xl mb-6">
@@ -55,7 +55,7 @@ export default function CuantoPodriasGanarPage() {
 
         <section className="border-t-2 border-[#121212] bg-[#FAFAF7]">
           <div className="max-w-3xl mx-auto px-6 py-16 text-center">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-4">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-4">
               Sobre estos cálculos
             </p>
             <p className="font-serif text-base text-[#666] italic leading-relaxed">

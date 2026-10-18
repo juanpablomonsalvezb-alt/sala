@@ -2,6 +2,7 @@ import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { glossaryTerms, disciplineLabels, disciplineColors } from '@/data/glossary'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: 'Glosario Profesional · Economía, Derecho y Finanzas | Nebbuler',
@@ -79,16 +80,16 @@ export default function GlosarioPage() {
       <div className="min-h-screen bg-white text-[#121212]">
         {/* Header editorial */}
         <header className="border-b border-[#121212]/10">
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-            <Link href="/" className="font-serif text-xl font-bold tracking-widest text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={20} />
             </Link>
             <nav className="hidden md:flex items-center gap-6 text-sm font-sans text-[#121212]/60">
               <Link href="/directorio" className="hover:text-[#121212] transition-colors">Directorio</Link>
               <Link href="/observatorio" className="hover:text-[#121212] transition-colors">Observatorio</Link>
               <Link href="/pregunta" className="hover:text-[#121212] transition-colors">Pregunta</Link>
-              <Link href="/para-creadores" className="hover:text-[#C41C1C] font-medium transition-colors">Para creadores</Link>
+              <Link href="/para-creadores" className="hover:text-[#FF4F00] font-medium transition-colors">Para creadores</Link>
             </nav>
           </div>
         </header>
@@ -97,7 +98,7 @@ export default function GlosarioPage() {
           {/* Hero */}
           <section className="max-w-6xl mx-auto px-6 pt-16 pb-10">
             <div className="max-w-3xl">
-              <p className="font-sans text-xs tracking-[0.2em] uppercase text-[#C41C1C] mb-4">
+              <p className="font-sans text-xs tracking-[0.2em] uppercase text-[#FF4F00] mb-4">
                 Referencia profesional
               </p>
               <h1 className="font-serif text-4xl md:text-5xl font-bold leading-tight text-[#121212] mb-6">
@@ -137,7 +138,7 @@ export default function GlosarioPage() {
                   <a
                     key={letter}
                     href={`#letra-${letter}`}
-                    className="w-8 h-8 flex items-center justify-center text-sm font-sans font-medium text-[#121212]/50 hover:text-[#C41C1C] hover:bg-[#C41C1C]/5 rounded transition-colors"
+                    className="w-8 h-8 flex items-center justify-center text-sm font-sans font-medium text-[#121212]/50 hover:text-[#FF4F00] hover:bg-[#FF4F00]/5 rounded transition-colors"
                   >
                     {letter}
                   </a>
@@ -155,7 +156,7 @@ export default function GlosarioPage() {
                   <div className="flex items-center gap-4 mb-6">
                     <span
                       id={letter}
-                      className="font-serif text-3xl font-bold text-[#C41C1C] leading-none"
+                      className="font-serif text-3xl font-bold text-[#FF4F00] leading-none"
                     >
                       {letter}
                     </span>
@@ -167,10 +168,10 @@ export default function GlosarioPage() {
                       .map((t) => (
                         <article
                           key={t.slug}
-                          className="border border-[#121212]/10 rounded-lg p-5 hover:border-[#C41C1C]/40 hover:shadow-sm transition-all group bg-white"
+                          className="border border-[#121212]/10 rounded-lg p-5 hover:border-[#FF4F00]/40 hover:shadow-sm transition-all group bg-white"
                         >
                           <div className="flex items-start justify-between gap-3 mb-3">
-                            <h2 className="font-serif text-base font-bold leading-snug text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                            <h2 className="font-serif text-base font-bold leading-snug text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                               {t.term}
                             </h2>
                             <span
@@ -184,7 +185,7 @@ export default function GlosarioPage() {
                           </p>
                           <Link
                             href={`/glosario/${t.slug}`}
-                            className="inline-flex items-center gap-1 text-sm font-sans font-medium text-[#C41C1C] hover:gap-2 transition-all"
+                            className="inline-flex items-center gap-1 text-sm font-sans font-medium text-[#FF4F00] hover:gap-2 transition-all"
                           >
                             Ver definición <span aria-hidden="true">→</span>
                           </Link>
@@ -198,7 +199,7 @@ export default function GlosarioPage() {
           {/* CTA final */}
           <section className="border-t border-[#121212]/10 bg-[#FAFAFA]">
             <div className="max-w-6xl mx-auto px-6 py-16 text-center">
-              <p className="font-sans text-xs tracking-[0.2em] uppercase text-[#C41C1C] mb-4">
+              <p className="font-sans text-xs tracking-[0.2em] uppercase text-[#FF4F00] mb-4">
                 ¿Eres profesional?
               </p>
               <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#121212] mb-4">
@@ -209,7 +210,7 @@ export default function GlosarioPage() {
               </p>
               <Link
                 href="/para-creadores"
-                className="inline-flex items-center gap-2 bg-[#C41C1C] text-white font-sans font-medium px-6 py-3 rounded hover:bg-[#a01515] transition-colors"
+                className="inline-flex items-center gap-2 bg-[#FF4F00] text-white font-sans font-medium px-6 py-3 rounded hover:bg-[#D43D00] transition-colors"
               >
                 Comenzar como creador <span aria-hidden="true">→</span>
               </Link>

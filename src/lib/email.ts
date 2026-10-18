@@ -37,7 +37,7 @@ function buildEmailHtml(params: {
 
   const accessBadge = params.isFree
     ? `<span style="display:inline-block;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;background:#121212;color:#ffffff;padding:4px 10px;">ACCESO LIBRE</span>`
-    : `<div style="background:#FAFAFA;border-left:3px solid #C41C1C;padding:14px 18px;margin:0 0 20px;">
+    : `<div style="background:#FAFAFA;border-left:3px solid #FF4F00;padding:14px 18px;margin:0 0 20px;">
         <p style="margin:0;font-family:Arial,sans-serif;font-size:13px;color:#555555;line-height:1.5;">Análisis exclusivo para suscriptores &nbsp;·&nbsp; <strong>$${params.price_clp.toLocaleString('es-CL')} CLP/mes</strong></p>
        </div>`
 
@@ -57,7 +57,7 @@ function buildEmailHtml(params: {
              style="background:#FFFFFF;max-width:600px;width:100%;border:1px solid #E8E8E8;">
 
         <!-- Barra roja top -->
-        <tr><td style="background:#C41C1C;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="background:#FF4F00;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
 
         <!-- Header -->
         <tr><td style="padding:22px 40px 18px;border-bottom:1px solid #EEEEEE;">
@@ -101,7 +101,7 @@ function buildEmailHtml(params: {
             Recibes este correo porque estás suscrito a <strong>${params.publicationName}</strong> en Nebbuler.
           </p>
           <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#BBBBBB;">
-            <a href="${unsubscribeUrl}" style="color:#C41C1C;text-decoration:underline;">Cancelar suscripción</a>
+            <a href="${unsubscribeUrl}" style="color:#FF4F00;text-decoration:underline;">Cancelar suscripción</a>
             &nbsp;&middot;&nbsp;
             <a href="${BASE_URL}" style="color:#AAAAAA;text-decoration:none;">nebbuler.com</a>
           </p>

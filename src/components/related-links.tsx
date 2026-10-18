@@ -241,10 +241,10 @@ export function RelatedLinks({ currentPath, profession, country }: RelatedLinksP
           <Link
             key={link.href}
             href={link.href}
-            className="group flex items-start gap-3 border border-[#EDEDED] px-4 py-3 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors"
+            className="group flex items-start gap-3 border border-[#EDEDED] px-4 py-3 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors"
           >
-            <span className="shrink-0 mt-0.5 w-1.5 h-1.5 rounded-full bg-[#C41C1C] opacity-60 group-hover:opacity-100 transition-opacity" />
-            <span className="font-sans text-[13px] text-[#333] group-hover:text-[#C41C1C] leading-snug transition-colors">
+            <span className="shrink-0 mt-0.5 w-1.5 h-1.5 rounded-full bg-[#FF4F00] opacity-60 group-hover:opacity-100 transition-opacity" />
+            <span className="font-sans text-[13px] text-[#333] group-hover:text-[#FF4F00] leading-snug transition-colors">
               {link.label}
             </span>
           </Link>

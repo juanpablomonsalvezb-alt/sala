@@ -109,7 +109,7 @@ export default async function ExpertosPage({ params }: PageProps) {
             <Link href="/directorio" className="hover:underline">Directorio</Link> ·{' '}
             <span>Expertos {n.nombreMayus}</span>
           </nav>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#C41C1C] font-bold mb-3">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-[#FF4F00] font-bold mb-3">
             Directorio público
           </p>
           <h1
@@ -128,7 +128,7 @@ export default async function ExpertosPage({ params }: PageProps) {
       {creadoresNebbuler.length > 0 && (
         <section className="px-6 py-12 border-b border-[#DEDEDE] bg-[#FAFAF7]">
           <div className="max-w-3xl mx-auto">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#C41C1C] font-bold mb-5">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-[#FF4F00] font-bold mb-5">
               En Nebbuler
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -146,7 +146,7 @@ export default async function ExpertosPage({ params }: PageProps) {
                   {c.bio && (
                     <p className="text-[13px] text-[#444] mt-2 line-clamp-2">{c.bio}</p>
                   )}
-                  <p className="text-[12px] text-[#C41C1C] mt-3">Suscribirse →</p>
+                  <p className="text-[12px] text-[#FF4F00] mt-3">Suscribirse →</p>
                 </Link>
               ))}
             </div>
@@ -173,7 +173,7 @@ export default async function ExpertosPage({ params }: PageProps) {
                   <div className="flex-1">
                     <h3 className="text-[16px] font-medium text-[#121212]">{a.nombre}</h3>
                     <p className="text-[13px] text-[#666] mt-1">{a.bio}</p>
-                    <a href={a.url} target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#C41C1C] underline underline-offset-2 hover:no-underline mt-2 inline-block">
+                    <a href={a.url} target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#FF4F00] underline underline-offset-2 hover:no-underline mt-2 inline-block">
                       Ver perfiles en {a.red} →
                     </a>
                   </div>
@@ -186,7 +186,7 @@ export default async function ExpertosPage({ params }: PageProps) {
 
       <section className="px-6 py-12 bg-[#FAFAF7]">
         <div className="max-w-3xl mx-auto">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#C41C1C] font-bold mb-3">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-[#FF4F00] font-bold mb-3">
             ¿Tú también creas contenido de {n.nombre}?
           </p>
           <h2

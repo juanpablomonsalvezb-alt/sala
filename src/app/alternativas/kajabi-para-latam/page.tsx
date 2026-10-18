@@ -51,8 +51,8 @@ export default function KajabiAlternativa() {
               <tbody className="text-[#444]">
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Precio mensual</td><td className="py-3 px-4 text-[#15803D] font-semibold">US$19/mes</td><td className="py-3 px-4">US$149/mes mínimo</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Comisión por suscripción</td><td className="py-3 px-4 text-[#15803D] font-semibold">0%</td><td className="py-3 px-4">0% (incluido en el plan)</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#C41C1C]">Solo USD</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#C41C1C]">Solo inglés</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#FF4F00]">Solo USD</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#FF4F00]">Solo inglés</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Pipeline builder</td><td className="py-3 px-4">No</td><td className="py-3 px-4 text-[#15803D]">Sí</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Editor editorial</td><td className="py-3 px-4 text-[#15803D]">Tiptap (profesional)</td><td className="py-3 px-4">Sí</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Costo anual mínimo</td><td className="py-3 px-4 text-[#15803D] font-semibold">US$228/año</td><td className="py-3 px-4">US$1,788/año</td></tr>
@@ -71,7 +71,7 @@ export default function KajabiAlternativa() {
             <div className="grid md:grid-cols-2 gap-8">
               <div>
                 <p className="text-[12px] uppercase tracking-wider text-[#666] mb-2">Con Kajabi pagas</p>
-                <p className="font-serif text-[2.5rem] font-bold text-[#C41C1C]">US$149<span className="text-[1rem] text-[#888]">/mes</span></p>
+                <p className="font-serif text-[2.5rem] font-bold text-[#FF4F00]">US$149<span className="text-[1rem] text-[#888]">/mes</span></p>
                 <p className="text-[13px] text-[#666] mt-1">Antes de cobrar un solo suscriptor</p>
               </div>
               <div>

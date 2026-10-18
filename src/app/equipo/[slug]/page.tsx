@@ -62,7 +62,7 @@ export default async function NebbulerPostPage({
           {/* Header */}
           <header className="mb-10">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-full bg-[#C41C1C] flex items-center justify-center flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#FF4F00] flex items-center justify-center flex-shrink-0">
                 <span className="font-serif text-[13px] font-bold text-white leading-none">N</span>
               </div>
               <div>
@@ -80,7 +80,7 @@ export default async function NebbulerPostPage({
               {post.title}
             </h1>
 
-            <p className="font-sans text-[15px] text-[#555] leading-relaxed border-l-2 border-[#C41C1C] pl-4">
+            <p className="font-sans text-[15px] text-[#555] leading-relaxed border-l-2 border-[#FF4F00] pl-4">
               {post.excerpt}
             </p>
           </header>
@@ -94,7 +94,7 @@ export default async function NebbulerPostPage({
               prose-h2:text-[22px] prose-h2:mt-10 prose-h2:mb-4
               prose-p:font-sans prose-p:text-[15px] prose-p:text-[#333] prose-p:leading-[1.7] prose-p:mb-5
               prose-strong:text-[#121212] prose-strong:font-semibold
-              prose-a:text-[#C41C1C] prose-a:no-underline hover:prose-a:underline"
+              prose-a:text-[#FF4F00] prose-a:no-underline hover:prose-a:underline"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
@@ -111,9 +111,9 @@ export default async function NebbulerPostPage({
                   <Link
                     key={p.slug}
                     href={`/equipo/${p.slug}`}
-                    className="block border border-[#DEDEDE] bg-white p-4 hover:border-[#C41C1C] transition-colors group"
+                    className="block border border-[#DEDEDE] bg-white p-4 hover:border-[#FF4F00] transition-colors group"
                   >
-                    <h3 className="font-serif text-[15px] font-bold text-[#121212] leading-snug group-hover:text-[#C41C1C] transition-colors mb-1">
+                    <h3 className="font-serif text-[15px] font-bold text-[#121212] leading-snug group-hover:text-[#FF4F00] transition-colors mb-1">
                       {p.title}
                     </h3>
                     <p className="font-sans text-[12px] text-[#999]">{p.date} · {p.readingTime} min</p>

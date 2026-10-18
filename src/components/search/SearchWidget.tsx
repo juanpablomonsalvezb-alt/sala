@@ -88,7 +88,7 @@ export default function SearchWidget({ placeholder = 'Buscar contenido y creador
           onFocus={() => results.length > 0 && setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 200)}
           placeholder={placeholder}
-          className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-[#C41C1C] focus:outline-none focus:ring-1 focus:ring-[#C41C1C]"
+          className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 pr-10 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-[#FF4F00] focus:outline-none focus:ring-1 focus:ring-[#FF4F00]"
         />
         <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
           {loading ? (
@@ -114,7 +114,7 @@ export default function SearchWidget({ placeholder = 'Buscar contenido y creador
                   className="flex items-start gap-3 px-4 py-3 hover:bg-gray-50 transition-colors"
                 >
                   <span className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
-                    r.type === 'creator' ? 'bg-red-50 text-[#C41C1C]' : 'bg-gray-100 text-gray-500'
+                    r.type === 'creator' ? 'bg-red-50 text-[#FF4F00]' : 'bg-gray-100 text-gray-500'
                   }`}>
                     {r.type === 'creator' ? 'Creador' : 'Post'}
                   </span>

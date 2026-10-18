@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { creators } from '@/data/creators'
 import { WidgetInstaller } from './widget-installer'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 interface Props {
   params: Promise<{ creator: string }>
@@ -26,11 +27,11 @@ export default async function WidgetPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-[#F7F7F7]">
       {/* Header mínimo */}
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
       <div className="border-b border-[#DEDEDE] bg-white">
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <a href="/" className="font-serif text-[22px] font-bold tracking-[-0.02em] text-[#121212]">
-            NEBBULER
+          <a href="/">
+            <NebbulerWordmark size={22} />
           </a>
           <span className="font-sans text-[12px] text-[#666] uppercase tracking-[0.06em]">
             Instalar widget
@@ -41,7 +42,7 @@ export default async function WidgetPage({ params }: Props) {
       <div className="max-w-4xl mx-auto px-6 py-12">
         {/* Encabezado */}
         <div className="mb-10">
-          <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-[#C41C1C] mb-2">
+          <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-[#FF4F00] mb-2">
             Tu widget de suscripción
           </p>
           <h1 className="font-serif text-[28px] font-bold text-[#121212] leading-tight mb-3">

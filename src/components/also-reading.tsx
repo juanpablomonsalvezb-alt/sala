@@ -32,7 +32,7 @@ export function AlsoReading({ currentSlug }: AlsoReadingProps) {
               {c.name.charAt(0)}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-serif text-[13px] font-bold text-[#121212] truncate group-hover:text-[#C41C1C] transition-colors">
+              <p className="font-serif text-[13px] font-bold text-[#121212] truncate group-hover:text-[#FF4F00] transition-colors">
                 {c.name}
               </p>
               <p className="font-sans text-[11px] text-[#999] uppercase tracking-wide truncate">

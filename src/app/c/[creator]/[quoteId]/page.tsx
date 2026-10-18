@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { createServiceClient } from '@/lib/supabase/server'
 import { safeJsonLd } from '@/lib/rateLimit'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = false
 
@@ -127,11 +128,11 @@ export default async function QuotePage({
       />
       <div className="min-h-screen bg-white flex flex-col">
         <header>
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="border-b border-[#DEDEDE] py-3 px-6">
             <div className="max-w-4xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} />
               </Link>
               <Link
                 href="/directorio"
@@ -159,10 +160,10 @@ export default async function QuotePage({
           <article className="space-y-8">
             <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
               <div className="flex-1">
-                <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-4">
+                <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-4">
                   Cita destacada
                 </p>
-                <blockquote className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.2] mb-8 border-l-4 border-[#C41C1C] pl-6">
+                <blockquote className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.2] mb-8 border-l-4 border-[#FF4F00] pl-6">
                   {quote.text}
                 </blockquote>
                 <div className="flex items-start gap-4 p-5 bg-[#F7F7F7] border border-[#E0E0E0]">
@@ -177,7 +178,7 @@ export default async function QuotePage({
                 </div>
                 <p className="font-sans text-[13px] text-[#666] mt-6">
                   Publicado en{' '}
-                  <Link href={`/${creator}/${post.slug}`} className="font-bold text-[#121212] hover:text-[#C41C1C]">
+                  <Link href={`/${creator}/${post.slug}`} className="font-bold text-[#121212] hover:text-[#FF4F00]">
                     {post.title}
                   </Link>
                 </p>
@@ -233,7 +234,7 @@ export default async function QuotePage({
               </p>
               <Link
                 href={`/${creator}`}
-                className="inline-block font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+                className="inline-block font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
               >
                 Ver sala de {creatorData.name.split(' ')[0]} →
               </Link>

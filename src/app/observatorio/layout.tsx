@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: {
@@ -25,13 +26,10 @@ export default function ObservatorioLayout({
     <div className="min-h-screen bg-white">
       {/* Header */}
       <header className="border-b border-[#E5E5E5]">
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="font-serif text-[20px] font-bold tracking-tight text-[#121212] hover:text-[#C41C1C] transition-colors"
-          >
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={20} />
           </Link>
           <Link
             href="/observatorio"
@@ -50,7 +48,7 @@ export default function ObservatorioLayout({
         <div className="max-w-3xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <Link
             href="/"
-            className="font-serif text-[15px] font-bold text-[#121212] hover:text-[#C41C1C] transition-colors"
+            className="font-serif text-[15px] font-bold text-[#121212] hover:text-[#FF4F00] transition-colors"
           >
             NEBBULER
           </Link>
@@ -75,7 +73,7 @@ export default function ObservatorioLayout({
             </Link>
             <Link
               href="/observatorio"
-              className="font-sans text-[12px] text-[#C41C1C] font-semibold"
+              className="font-sans text-[12px] text-[#FF4F00] font-semibold"
             >
               Observatorio
             </Link>

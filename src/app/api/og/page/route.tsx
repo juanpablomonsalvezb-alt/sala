@@ -30,7 +30,7 @@ export async function GET(req: Request) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ width: 14, height: 48, background: '#C41C1C' }} />
+            <div style={{ width: 14, height: 48, background: '#FF4F00' }} />
             <span style={{ fontSize: 32, fontWeight: 700, letterSpacing: '0.08em' }}>
               NEBBULER
             </span>
@@ -39,7 +39,7 @@ export async function GET(req: Request) {
             <span
               style={{
                 fontSize: 18,
-                color: '#C41C1C',
+                color: '#FF4F00',
                 textTransform: 'uppercase',
                 letterSpacing: '0.25em',
                 fontWeight: 700,
@@ -72,7 +72,7 @@ export async function GET(req: Request) {
               marginTop: 32,
               padding: '16px 24px',
               background: '#FFFBE6',
-              borderLeft: '6px solid #C41C1C',
+              borderLeft: '6px solid #FF4F00',
               fontSize: 26,
               color: '#222',
               maxWidth: 1040,
@@ -93,7 +93,7 @@ export async function GET(req: Request) {
           }}
         >
           <span>Lo que se piensa bien, dura.</span>
-          <span style={{ color: '#C41C1C', fontWeight: 700 }}>nebbuler.com</span>
+          <span style={{ color: '#FF4F00', fontWeight: 700 }}>nebbuler.com</span>
         </div>
       </div>
     ),

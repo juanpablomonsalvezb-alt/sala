@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PROFESSIONS, MARKETS } from '@/data/seo-matrix'
 import { creators } from '@/data/creators'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = false // SSG puro
 
@@ -94,11 +95,11 @@ export default async function NewsletterProfessionMarketPage({
 
       <div className="min-h-screen bg-white">
         {/* Banda roja superior */}
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
             <Link href="/directorio" className="font-sans text-[12px] text-[#666] hover:text-[#121212]">
               Ver directorio →
@@ -131,7 +132,7 @@ export default async function NewsletterProfessionMarketPage({
           </p>
 
           {/* Qué encontrarás */}
-          <div className="bg-[#FAFAFA] border-l-2 border-[#C41C1C] p-6 mb-12">
+          <div className="bg-[#FAFAFA] border-l-2 border-[#FF4F00] p-6 mb-12">
             <h2 className="font-serif text-[18px] font-bold text-[#121212] mb-3">
               ¿Qué es un newsletter de {prof.label.toLowerCase()}?
             </h2>
@@ -161,14 +162,14 @@ export default async function NewsletterProfessionMarketPage({
                   <Link
                     key={c.slug}
                     href={`/${c.slug}`}
-                    className="border border-[#DEDEDE] p-5 hover:border-[#C41C1C] transition-colors group"
+                    className="border border-[#DEDEDE] p-5 hover:border-[#FF4F00] transition-colors group"
                   >
                     <div className="flex items-start gap-3">
                       <div className="flex-shrink-0 w-10 h-10 bg-[#F7F7F7] border border-[#DEDEDE] flex items-center justify-center font-serif font-bold text-[14px] text-[#121212]">
                         {c.name.charAt(0)}
                       </div>
                       <div>
-                        <p className="font-serif text-[14px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                        <p className="font-serif text-[14px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                           {c.name}
                         </p>
                         <p className="font-sans text-[11px] text-[#999] uppercase tracking-wide mb-2">
@@ -213,7 +214,7 @@ export default async function NewsletterProfessionMarketPage({
                   desc: 'Todos los creadores son profesionales con credenciales verificadas. No hay contenido anónimo.',
                 },
               ].map(item => (
-                <div key={item.title} className="border-t-2 border-[#C41C1C] pt-4">
+                <div key={item.title} className="border-t-2 border-[#FF4F00] pt-4">
                   <p className="font-serif text-[15px] font-bold text-[#121212] mb-2">{item.title}</p>
                   <p className="font-sans text-[13px] text-[#666] leading-relaxed">{item.desc}</p>
                 </div>
@@ -233,7 +234,7 @@ export default async function NewsletterProfessionMarketPage({
                 </p>
                 <Link
                   href="/abrir"
-                  className="inline-block bg-[#C41C1C] text-white font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#121212] transition-colors"
+                  className="inline-block bg-[#FF4F00] text-white font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#121212] transition-colors"
                 >
                   Abrir mi sala →
                 </Link>
@@ -247,7 +248,7 @@ export default async function NewsletterProfessionMarketPage({
                 </p>
                 <Link
                   href="/directorio"
-                  className="inline-block bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#C41C1C] transition-colors"
+                  className="inline-block bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-6 py-3 hover:bg-[#FF4F00] transition-colors"
                 >
                   Ver directorio →
                 </Link>
@@ -265,7 +266,7 @@ export default async function NewsletterProfessionMarketPage({
                 <Link
                   key={p.slug}
                   href={`/newsletter/${p.slug}/${market.slug}`}
-                  className="font-sans text-[12px] text-[#666] border border-[#DEDEDE] px-3 py-1 hover:border-[#C41C1C] hover:text-[#C41C1C] transition-colors"
+                  className="font-sans text-[12px] text-[#666] border border-[#DEDEDE] px-3 py-1 hover:border-[#FF4F00] hover:text-[#FF4F00] transition-colors"
                 >
                   {p.label} en {market.label}
                 </Link>
@@ -282,7 +283,7 @@ export default async function NewsletterProfessionMarketPage({
                 <Link
                   key={m.slug}
                   href={`/newsletter/${prof.slug}/${m.slug}`}
-                  className="font-sans text-[12px] text-[#666] border border-[#DEDEDE] px-3 py-1 hover:border-[#C41C1C] hover:text-[#C41C1C] transition-colors"
+                  className="font-sans text-[12px] text-[#666] border border-[#DEDEDE] px-3 py-1 hover:border-[#FF4F00] hover:text-[#FF4F00] transition-colors"
                 >
                   {m.flag ?? ''} {prof.label} en {m.label}
                 </Link>

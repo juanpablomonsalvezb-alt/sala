@@ -31,7 +31,7 @@ export default async function WidgetMundialSeleccion({
           .widget { padding: 20px; max-width: 100%; overflow: hidden; }
           .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; }
           .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; color: rgba(255,255,255,0.6); }
-          .countdown { font-size: 11px; color: #C41C1C; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+          .countdown { font-size: 11px; color: #FF4F00; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
           .hero { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
           .flag { font-size: 56px; line-height: 1; }
           .info p { line-height: 1.2; }
@@ -42,7 +42,7 @@ export default async function WidgetMundialSeleccion({
           .stat-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
           .stat-value { font-size: 18px; font-weight: 700; }
           .footer { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: rgba(255,255,255,0.5); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; }
-          .footer a { color: #C41C1C; text-decoration: none; font-weight: 600; }
+          .footer a { color: #FF4F00; text-decoration: none; font-weight: 600; }
           .footer a:hover { text-decoration: underline; }
         `}</style>
       </head>
@@ -72,7 +72,7 @@ export default async function WidgetMundialSeleccion({
             </div>
             <div className="stat">
               <p className="stat-label">Comisión</p>
-              <p className="stat-value" style={{ color: '#C41C1C' }}>
+              <p className="stat-value" style={{ color: '#FF4F00' }}>
                 0%
               </p>
             </div>

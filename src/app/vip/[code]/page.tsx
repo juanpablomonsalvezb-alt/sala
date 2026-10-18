@@ -77,7 +77,7 @@ export default async function VipInvitePage({ params }: PageProps) {
     return (
       <main className="min-h-screen bg-[#FAFAF7] flex items-center justify-center px-4 py-12">
         <div className="max-w-md w-full bg-white border border-[#DEDEDE] p-8 text-center">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#C41C1C] font-medium mb-3">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-[#FF4F00] font-medium mb-3">
             Invitación inválida
           </p>
           <h1
@@ -107,7 +107,7 @@ export default async function VipInvitePage({ params }: PageProps) {
     <main className="min-h-screen bg-[#FAFAF7] flex items-center justify-center px-4 py-12">
       <div className="max-w-xl w-full bg-white border border-[#121212] p-10">
         <div className="text-center mb-8">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#C41C1C] font-bold mb-3">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-[#FF4F00] font-bold mb-3">
             Invitación VIP · Nebbuler
           </p>
           <h1
@@ -118,7 +118,7 @@ export default async function VipInvitePage({ params }: PageProps) {
               ? `${result.displayName}, has sido invitado/a`
               : 'Has sido invitado/a'}
             <br />
-            <span className="text-[#C41C1C]">a Nebbuler</span>
+            <span className="text-[#FF4F00]">a Nebbuler</span>
           </h1>
           <p className="text-[15px] text-[#444] mt-4 leading-relaxed max-w-md mx-auto">
             Tu invitación te da acceso completo a la plataforma <strong>sin pagar la tarifa
@@ -132,19 +132,19 @@ export default async function VipInvitePage({ params }: PageProps) {
           </p>
           <ul className="space-y-2 text-[14px] text-[#121212]">
             <li className="flex items-start gap-2">
-              <span className="text-[#C41C1C] font-bold">✓</span>
+              <span className="text-[#FF4F00] font-bold">✓</span>
               <span>Sala de membresías propia (nebbuler.com/tu-nombre)</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#C41C1C] font-bold">✓</span>
+              <span className="text-[#FF4F00] font-bold">✓</span>
               <span>0% de comisión sobre tus suscripciones</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#C41C1C] font-bold">✓</span>
+              <span className="text-[#FF4F00] font-bold">✓</span>
               <span>Editor premium · Analytics completo · Soporte prioritario</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-[#C41C1C] font-bold">✓</span>
+              <span className="text-[#FF4F00] font-bold">✓</span>
               <span>Sin pagar la tarifa de plataforma (mientras tu invitación esté activa)</span>
             </li>
           </ul>

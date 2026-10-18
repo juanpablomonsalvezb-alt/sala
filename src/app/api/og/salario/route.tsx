@@ -65,7 +65,7 @@ export async function GET(req: Request) {
               style={{
                 width: 12,
                 height: 40,
-                background: '#C41C1C',
+                background: '#FF4F00',
               }}
             />
             <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: '0.1em' }}>
@@ -131,7 +131,7 @@ export async function GET(req: Request) {
           }}
         >
           <span>Rango: {fmt(salario.min)} → {fmt(salario.max)}</span>
-          <span style={{ color: '#C41C1C', fontWeight: 600 }}>nebbuler.com</span>
+          <span style={{ color: '#FF4F00', fontWeight: 600 }}>nebbuler.com</span>
         </div>
       </div>
     ),

@@ -79,7 +79,7 @@ export default async function EmbedDocsPage() {
   title="Sala de ${previewSlug} en Nebbuler"
   loading="lazy"></iframe>`
   const buttonSnippet = `<a href="https://nebbuler.com/suscribirse/${previewSlug}"
-   style="display:inline-block;background:#C41C1C;color:#fff;padding:12px 22px;font-family:Inter,sans-serif;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.06em;text-transform:uppercase">
+   style="display:inline-block;background:#FF4F00;color:#fff;padding:12px 22px;font-family:Inter,sans-serif;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.06em;text-transform:uppercase">
   Suscribirme en Nebbuler
 </a>`
 
@@ -102,7 +102,7 @@ export default async function EmbedDocsPage() {
         {/* ── Hero ── */}
         <header className="mb-14 lg:mb-20 max-w-3xl">
           <p
-            className="text-[11px] uppercase tracking-[0.22em] text-[#C41C1C] font-semibold mb-5"
+            className="text-[11px] uppercase tracking-[0.22em] text-[#FF4F00] font-semibold mb-5"
             style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
           >
             Embed widget · Para creadores Nebbuler
@@ -133,7 +133,7 @@ export default async function EmbedDocsPage() {
                   className="text-[18px] font-bold text-[#121212]"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
-                  1 · Script tag <span className="text-[#C41C1C] text-[12px] uppercase tracking-[0.14em] font-semibold ml-2">Recomendado</span>
+                  1 · Script tag <span className="text-[#FF4F00] text-[12px] uppercase tracking-[0.14em] font-semibold ml-2">Recomendado</span>
                 </h2>
               </div>
               <p
@@ -293,7 +293,7 @@ export default async function EmbedDocsPage() {
             </Link>
             <Link
               href="/abrir"
-              className="inline-flex items-center gap-2 bg-[#C41C1C] text-white text-[13px] font-semibold px-6 py-3.5 hover:bg-[#a01515] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#FF4F00] text-white text-[13px] font-semibold px-6 py-3.5 hover:bg-[#D43D00] transition-colors"
               style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
             >
               Abrir mi sala →

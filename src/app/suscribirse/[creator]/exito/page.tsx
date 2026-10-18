@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: 'Suscripción confirmada — Nebbuler',
@@ -17,15 +18,11 @@ export default async function ExitoPage({
     <div className="min-h-screen bg-white flex flex-col">
       {/* Header */}
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-4xl mx-auto">
-            <Link
-              href="/"
-              className="font-serif text-[22px] font-bold text-[#121212] leading-none"
-              style={{ letterSpacing: '-0.01em' }}
-            >
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
           </div>
         </div>
@@ -88,7 +85,7 @@ export default async function ExitoPage({
           </p>
           <Link
             href="/abrir"
-            className="font-sans text-[12px] font-medium text-[#C41C1C] hover:underline block mb-4"
+            className="font-sans text-[12px] font-medium text-[#FF4F00] hover:underline block mb-4"
           >
             Empezar gratis →
           </Link>

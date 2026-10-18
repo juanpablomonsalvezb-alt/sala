@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 
 const tickerItems = [
-  "Nuevos análisis de economía, derecho y salud cada semana",
+  "Nuevas rondas, fundadores y análisis de startups LATAM cada semana",
 ];
 
 export function HomeTicker() {
@@ -34,12 +34,10 @@ export function HomeTicker() {
     <div className="bg-[#111] text-white h-8 flex items-center overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 w-full flex items-center justify-between gap-6">
         <div className="hidden sm:flex items-center gap-3 shrink-0">
-          <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/40">Nebbuler</span>
-          <span className="text-white/20">·</span>
           <span className="text-[9px] uppercase tracking-[0.12em] text-white/40 capitalize">{dateStr}</span>
         </div>
         <div className="flex items-center gap-2 flex-1 min-w-0 justify-end sm:justify-center">
-          <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#B31C1C] shrink-0">EN VIVO</span>
+          <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#FF4F00] shrink-0">EN VIVO</span>
           <div
             className="text-[10px] text-white/70 truncate transition-all duration-400"
             style={{

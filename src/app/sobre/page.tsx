@@ -1,6 +1,7 @@
 import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
 
 export const metadata: Metadata = {
   title: 'Sobre Nebbuler · Plataforma de newsletters profesionales de pago',
@@ -192,18 +193,15 @@ export default function SobrePage() {
         dangerouslySetInnerHTML={{ __html: safeJsonLd(FOUNDER_JSONLD) }}
       />
 
-      <main className="min-h-screen bg-white text-[#121212]">
+      <main className="min-h-screen bg-[#F6F4F1] text-[#121212]">
         {/* Barra roja top */}
-        <div className="h-[3px] w-full bg-[#C41C1C]" />
+        <div className="h-[3px] w-full bg-[#FF4F00]" />
 
         {/* Header */}
         <header className="border-b border-[#F0F0F0] px-6 py-5">
           <div className="max-w-2xl mx-auto">
-            <Link
-              href="/"
-              className="font-serif font-bold text-lg tracking-widest text-[#121212] hover:text-[#C41C1C] transition-colors"
-            >
-              NEBBULER
+            <Link href="/" className="flex items-center">
+              <NebbulerWordmark size={20} />
             </Link>
           </div>
         </header>
@@ -222,7 +220,7 @@ export default function SobrePage() {
           </div>
 
           {/* Separador */}
-          <div className="w-12 h-[2px] bg-[#C41C1C] mb-16" />
+          <div className="w-12 h-[2px] bg-[#FF4F00] mb-16" />
 
           {/* Misión */}
           <section className="mb-14" aria-labelledby="mision-heading">
@@ -232,7 +230,7 @@ export default function SobrePage() {
             >
               Misión
             </h2>
-            <div className="border-l-2 border-[#C41C1C] pl-6">
+            <div className="border-l-2 border-[#FF4F00] pl-6">
               <p className="font-serif text-lg leading-relaxed text-[#121212]">
                 Nebbuler existe porque el conocimiento profesional serio merece ser remunerado. Los economistas, abogados, médicos y arquitectos más rigurosos de América Latina publican aquí y cobran directamente por sus análisis.
               </p>
@@ -248,7 +246,7 @@ export default function SobrePage() {
               El modelo
             </h2>
             <div className="bg-[#F7F7F7] border border-[#E8E8E8] p-6 mb-6">
-              <p className="font-sans text-3xl font-bold text-[#C41C1C] mb-1">0%</p>
+              <p className="font-sans text-3xl font-bold text-[#FF4F00] mb-1">0%</p>
               <p className="font-sans text-sm text-[#666]">comisión sobre suscripciones</p>
             </div>
             <p className="font-sans text-base text-[#444] leading-relaxed mb-4">
@@ -278,7 +276,7 @@ export default function SobrePage() {
                 'Cancela cuando quieras, sin letra chica',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 font-sans text-sm text-[#444]">
-                  <span className="mt-0.5 w-1.5 h-1.5 rounded-full bg-[#C41C1C] flex-shrink-0" />
+                  <span className="mt-0.5 w-1.5 h-1.5 rounded-full bg-[#FF4F00] flex-shrink-0" />
                   {item}
                 </li>
               ))}
@@ -320,7 +318,7 @@ export default function SobrePage() {
             </p>
             <a
               href="mailto:hello@nebbuler.com"
-              className="font-sans text-base text-[#121212] underline underline-offset-4 hover:text-[#C41C1C] transition-colors"
+              className="font-sans text-base text-[#121212] underline underline-offset-4 hover:text-[#FF4F00] transition-colors"
             >
               hello@nebbuler.com
             </a>

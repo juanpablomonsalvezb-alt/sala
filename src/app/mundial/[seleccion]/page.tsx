@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { SELECCIONES_LATAM, MUNDIAL, PROGRAMA_LA_SOMBRA, TASAS_USD } from '@/data/mundial-bootstrap'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -80,11 +81,11 @@ export default async function MundialSeleccionPage({
       />
       <div className="min-h-screen bg-[#050505] text-white">
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-5xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link
                 href="/mundial"
@@ -110,7 +111,7 @@ export default async function MundialSeleccionPage({
 
           <div className="mb-12">
             <p className="text-7xl mb-4">{s.bandera}</p>
-            <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
               Programa La Sombra · {s.pais}
             </p>
             <h1 className="font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight mb-4">
@@ -135,7 +136,7 @@ export default async function MundialSeleccionPage({
               <p className="text-white/40 text-xs tracking-[0.15em] uppercase mb-2">
                 Comisión durante Mundial
               </p>
-              <p className="font-serif text-3xl text-[#C41C1C]">0%</p>
+              <p className="font-serif text-3xl text-[#FF4F00]">0%</p>
               <p className="text-white/50 text-sm mt-2">Hasta el 31 de julio de 2026</p>
             </div>
             <div className="border border-white/10 p-6">
@@ -167,10 +168,10 @@ export default async function MundialSeleccionPage({
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs tracking-[0.2em] uppercase text-[#C41C1C] mb-2">
+                  <p className="text-xs tracking-[0.2em] uppercase text-[#FF4F00] mb-2">
                     Lo que pierde en Substack al año
                   </p>
-                  <p className="font-serif text-3xl text-[#C41C1C] mb-1">
+                  <p className="font-serif text-3xl text-[#FF4F00] mb-1">
                     US${Math.round(perdidaSubstackUsdAnual)}
                   </p>
                   <p className="text-black/60 text-sm">22% en comisiones + FX doble</p>
@@ -193,31 +194,31 @@ export default async function MundialSeleccionPage({
             </h2>
             <ul className="space-y-3 text-white/80">
               <li className="flex gap-3 items-start">
-                <span className="text-[#C41C1C] font-bold">→</span>
+                <span className="text-[#FF4F00] font-bold">→</span>
                 Periodistas deportivos independientes con audiencia en X/LinkedIn/YouTube
               </li>
               <li className="flex gap-3 items-start">
-                <span className="text-[#C41C1C] font-bold">→</span>
+                <span className="text-[#FF4F00] font-bold">→</span>
                 Analistas tácticos con podcast o newsletter propia
               </li>
               <li className="flex gap-3 items-start">
-                <span className="text-[#C41C1C] font-bold">→</span>
+                <span className="text-[#FF4F00] font-bold">→</span>
                 Ex-jugadores de la {s.apodo} o de clubes locales con contenido propio
               </li>
               <li className="flex gap-3 items-start">
-                <span className="text-[#C41C1C] font-bold">→</span>
+                <span className="text-[#FF4F00] font-bold">→</span>
                 Cuentas dedicadas a clubes locales de {s.pais} con hinchada leal
               </li>
               <li className="flex gap-3 items-start">
-                <span className="text-[#C41C1C] font-bold">→</span>
+                <span className="text-[#FF4F00] font-bold">→</span>
                 YouTubers deportivos con contenido sobre la {s.apodo}
               </li>
             </ul>
           </section>
 
           <section className="mb-16 pt-12 border-t border-white/10">
-            <div className="bg-gradient-to-br from-[#C41C1C]/30 to-transparent border border-[#C41C1C]/30 p-8 md:p-12">
-              <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+            <div className="bg-gradient-to-br from-[#FF4F00]/30 to-transparent border border-[#FF4F00]/30 p-8 md:p-12">
+              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
                 Aplicar al programa
               </p>
               <h3 className="font-serif text-3xl md:text-4xl mb-4 tracking-tight">

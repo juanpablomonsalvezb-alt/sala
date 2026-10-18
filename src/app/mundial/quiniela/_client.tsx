@@ -70,7 +70,7 @@ Hacé la tuya en 60 segundos: nebbuler.com/mundial/quiniela`
 
   return (
     <div className="bg-white text-black p-6 md:p-10 shadow-2xl">
-      <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-6">
+      <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-6">
         Tus predicciones
       </p>
 

@@ -58,7 +58,7 @@ export function PricingCalculator() {
               title={PAISES[key].nombre}
               className={`text-[15px] px-1.5 py-0.5 transition-all border ${
                 pais === key
-                  ? "border-[#C41C1C] bg-[#FFF5F5]"
+                  ? "border-[#FF4F00] bg-[#FFF5F5]"
                   : "border-transparent hover:border-[#DEDEDE]"
               }`}
             >
@@ -77,7 +77,7 @@ export function PricingCalculator() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.18 }}
-            className="font-serif text-[44px] md:text-[60px] font-bold text-[#C41C1C] leading-none"
+            className="font-serif text-[44px] md:text-[60px] font-bold text-[#FF4F00] leading-none"
           >
             {p.simbolo}{fmt(ingresoNeto, pais)}
           </motion.p>
@@ -99,8 +99,8 @@ export function PricingCalculator() {
               onClick={() => setPrecio(pr)}
               className={`px-3 py-2 font-sans text-[12px] font-bold border transition-colors ${
                 precio === pr
-                  ? "bg-[#C41C1C] text-white border-[#C41C1C]"
-                  : "bg-white text-[#444] border-[#DEDEDE] hover:border-[#C41C1C]"
+                  ? "bg-[#FF4F00] text-white border-[#FF4F00]"
+                  : "bg-white text-[#444] border-[#DEDEDE] hover:border-[#FF4F00]"
               }`}
             >
               {p.simbolo}{fmt(pr, pais)}
@@ -124,7 +124,7 @@ export function PricingCalculator() {
           onChange={(e) => setSubs(Number(e.target.value))}
           className="w-full h-1 appearance-none cursor-pointer pricing-slider"
           style={{
-            background: `linear-gradient(to right, #C41C1C ${sliderPct}%, #E5E5E5 ${sliderPct}%)`,
+            background: `linear-gradient(to right, #FF4F00 ${sliderPct}%, #E5E5E5 ${sliderPct}%)`,
           }}
         />
         <div className="flex justify-between mt-1">
@@ -142,13 +142,13 @@ export function PricingCalculator() {
           <div>
             <div className="flex justify-between mb-1">
               <span className="font-sans text-[12px] text-[#121212] font-bold">Nebbuler</span>
-              <span className="font-sans text-[12px] text-[#C41C1C] font-bold">
+              <span className="font-sans text-[12px] text-[#FF4F00] font-bold">
                 {p.simbolo}{fmt(ingresoNeto, pais)}
               </span>
             </div>
             <div className="h-2 bg-[#F0F0F0] overflow-hidden">
               <motion.div
-                className="h-full bg-[#C41C1C]"
+                className="h-full bg-[#FF4F00]"
                 animate={{ width: `${Math.min(100, (ingresoNeto / maxBar) * 100)}%` }}
                 transition={{ duration: 0.3 }}
               />
@@ -171,7 +171,7 @@ export function PricingCalculator() {
           </div>
         </div>
         {diferencia > 0 && (
-          <p className="font-sans text-[11px] text-[#C41C1C] font-bold mt-3">
+          <p className="font-sans text-[11px] text-[#FF4F00] font-bold mt-3">
             +{p.simbolo}{fmt(diferencia, pais)} más con Nebbuler
           </p>
         )}
@@ -192,7 +192,7 @@ export function PricingCalculator() {
 
       <Link
         href="/abrir"
-        className="block w-full mt-6 bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.15em] uppercase py-4 text-center hover:bg-[#C41C1C] transition-colors"
+        className="block w-full mt-6 bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.15em] uppercase py-4 text-center hover:bg-[#FF4F00] transition-colors"
       >
         Abrir mi sala →
       </Link>

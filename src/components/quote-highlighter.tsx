@@ -115,10 +115,10 @@ export function QuoteHighlighter({ authorName }: { authorName: string }) {
           href={`/c/${tooltip.id}`}
           target="_blank"
           rel="noopener"
-          className="flex items-center gap-1.5 px-3 py-2 hover:bg-[#C41C1C] transition-colors font-sans text-[11px] font-bold tracking-wide uppercase whitespace-nowrap"
+          className="flex items-center gap-1.5 px-3 py-2 hover:bg-[#FF4F00] transition-colors font-sans text-[11px] font-bold tracking-wide uppercase whitespace-nowrap"
           onClick={() => setTooltip((t) => ({ ...t, visible: false }))}
         >
-          <span className="text-[#C41C1C] text-[14px] leading-none">&ldquo;</span>
+          <span className="text-[#FF4F00] text-[14px] leading-none">&ldquo;</span>
           Citar
         </a>
         <div className="w-px h-4 bg-[#333] flex-shrink-0" />
@@ -127,7 +127,7 @@ export function QuoteHighlighter({ authorName }: { authorName: string }) {
           href={`https://twitter.com/intent/tweet?text=${tweetText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-3 py-2 hover:bg-[#C41C1C] transition-colors font-sans text-[11px] font-bold tracking-wide uppercase whitespace-nowrap"
+          className="px-3 py-2 hover:bg-[#FF4F00] transition-colors font-sans text-[11px] font-bold tracking-wide uppercase whitespace-nowrap"
           title="Compartir en X"
           onClick={() => setTooltip((t) => ({ ...t, visible: false }))}
         >
@@ -139,7 +139,7 @@ export function QuoteHighlighter({ authorName }: { authorName: string }) {
           href={`https://wa.me/?text=${waText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="px-3 py-2 hover:bg-[#C41C1C] transition-colors font-sans text-[11px] font-bold tracking-wide uppercase whitespace-nowrap"
+          className="px-3 py-2 hover:bg-[#FF4F00] transition-colors font-sans text-[11px] font-bold tracking-wide uppercase whitespace-nowrap"
           title="WhatsApp"
           onClick={() => setTooltip((t) => ({ ...t, visible: false }))}
         >

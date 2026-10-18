@@ -20,7 +20,7 @@ export function PreguntaModule() {
     <section className="max-w-6xl mx-auto px-6 py-20">
       <div className="grid md:grid-cols-2 gap-16 items-center">
         <div>
-          <p className="font-sans text-[10px] font-bold tracking-[0.25em] uppercase text-[#C41C1C] mb-2">
+          <p className="font-sans text-[10px] font-bold tracking-[0.25em] uppercase text-[#FF4F00] mb-2">
             Respuestas de profesionales verificados
           </p>
           <h2 className="font-serif text-[32px] font-bold text-[#121212] leading-tight mb-4">
@@ -31,7 +31,7 @@ export function PreguntaModule() {
           </p>
           <Link
             href="/pregunta"
-            className="inline-block bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.15em] uppercase px-8 py-4 hover:bg-[#C41C1C] transition-colors"
+            className="inline-block bg-[#121212] text-white font-sans text-[11px] font-bold tracking-[0.15em] uppercase px-8 py-4 hover:bg-[#FF4F00] transition-colors"
           >
             Hacer una pregunta →
           </Link>
@@ -42,9 +42,9 @@ export function PreguntaModule() {
             <Link
               key={q}
               href={`/pregunta?q=${encodeURIComponent(q)}`}
-              className="flex items-center gap-3 p-4 border border-[#EEEEEE] hover:border-[#C41C1C] transition-colors group"
+              className="flex items-center gap-3 p-4 border border-[#EEEEEE] hover:border-[#FF4F00] transition-colors group"
             >
-              <span className="font-serif text-[18px] text-[#C41C1C] leading-none flex-shrink-0">"</span>
+              <span className="font-serif text-[18px] text-[#FF4F00] leading-none flex-shrink-0">"</span>
               <span className="font-sans text-[13px] text-[#444] group-hover:text-[#121212] transition-colors leading-snug">
                 {q}
               </span>
@@ -84,7 +84,7 @@ export function GlosarioModule() {
           </div>
           <Link
             href="/glosario"
-            className="font-sans text-[11px] font-bold tracking-[0.1em] uppercase text-[#666] hover:text-[#C41C1C] transition-colors"
+            className="font-sans text-[11px] font-bold tracking-[0.1em] uppercase text-[#666] hover:text-[#FF4F00] transition-colors"
           >
             Ver todos →
           </Link>
@@ -95,9 +95,9 @@ export function GlosarioModule() {
             <Link
               key={t.slug}
               href={`/glosario/${t.slug}`}
-              className="group inline-flex items-center gap-2 border border-[#DEDEDE] px-4 py-2 hover:border-[#C41C1C] transition-colors"
+              className="group inline-flex items-center gap-2 border border-[#DEDEDE] px-4 py-2 hover:border-[#FF4F00] transition-colors"
             >
-              <span className="font-sans text-[9px] font-bold tracking-[0.15em] uppercase text-[#999] group-hover:text-[#C41C1C] transition-colors">
+              <span className="font-sans text-[9px] font-bold tracking-[0.15em] uppercase text-[#999] group-hover:text-[#FF4F00] transition-colors">
                 {t.discipline}
               </span>
               <span className="font-serif text-[14px] font-bold text-[#121212]">
@@ -107,9 +107,9 @@ export function GlosarioModule() {
           ))}
           <Link
             href="/glosario"
-            className="inline-flex items-center border border-dashed border-[#DEDEDE] px-4 py-2 hover:border-[#C41C1C] transition-colors"
+            className="inline-flex items-center border border-dashed border-[#DEDEDE] px-4 py-2 hover:border-[#FF4F00] transition-colors"
           >
-            <span className="font-sans text-[11px] text-[#999] hover:text-[#C41C1C] transition-colors">
+            <span className="font-sans text-[11px] text-[#999] hover:text-[#FF4F00] transition-colors">
               +200 términos →
             </span>
           </Link>

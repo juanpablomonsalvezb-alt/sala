@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { CalculadoraClient } from './_client'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -87,15 +88,15 @@ export default function CalculadoraPage() {
       />
       <div className="min-h-screen bg-white">
         <header>
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="border-b border-[#DEDEDE] py-3 px-6">
             <div className="max-w-4xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} />
               </Link>
               <Link
                 href="/abrir"
-                className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+                className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
               >
                 Abrir mi sala →
               </Link>
@@ -111,7 +112,7 @@ export default function CalculadoraPage() {
           </nav>
 
           <div className="mb-12">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
               Herramienta gratis
             </p>
             <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.1] mb-4">
@@ -142,14 +143,14 @@ export default function CalculadoraPage() {
             </p>
           </section>
 
-          <section className="mt-12 bg-[#FFFBE6] p-8 border-l-4 border-[#C41C1C]">
+          <section className="mt-12 bg-[#FFFBE6] p-8 border-l-4 border-[#FF4F00]">
             <h2 className="font-serif text-[1.4rem] font-bold mb-3">¿Listo para empezar?</h2>
             <p className="text-[15px] text-[#444] mb-4">
               Abre tu sala en Nebbuler en menos de 5 minutos. Pagos en tu moneda local, sin comisión variable.
             </p>
             <Link
               href="/abrir"
-              className="inline-block font-sans text-[14px] font-medium px-6 py-3 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+              className="inline-block font-sans text-[14px] font-medium px-6 py-3 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
             >
               Empezar gratis →
             </Link>

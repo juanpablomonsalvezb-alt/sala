@@ -47,7 +47,7 @@ export default function PatreonAlternativa() {
             ].map((row) => (
               <div key={row.subs} className="grid grid-cols-4 items-center bg-white border border-[#DEDEDE] px-5 py-4">
                 <div className="font-serif text-[18px] font-bold text-[#121212]">{row.subs} subs</div>
-                <div className="text-[#666]">Patreon Pro: <span className="font-semibold text-[#C41C1C]">US${row.patreon}/mes</span></div>
+                <div className="text-[#666]">Patreon Pro: <span className="font-semibold text-[#FF4F00]">US${row.patreon}/mes</span></div>
                 <div className="text-[#666]">Nebbuler: <span className="font-semibold text-[#15803D]">US${row.nebbuler}/mes</span></div>
                 <div className="text-right font-semibold text-[#15803D]">{row.patreon > row.nebbuler ? `+US$${row.patreon - row.nebbuler}/mes` : `−US$${row.nebbuler - row.patreon}/mes`}</div>
               </div>

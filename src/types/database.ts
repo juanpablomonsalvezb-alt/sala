@@ -39,6 +39,13 @@ export type Post = {
   created_at: string
   read_time_minutes: number
   slug: string
+  post_type?: 'post' | 'revista'
+  cover_image_url?: string | null
+  // Ediciones de la Revista: el PDF vive en el bucket privado `revistas`,
+  // así que guardamos el path y la URL se firma al renderizar.
+  revista_pdf_path?: string | null
+  revista_pdf_name?: string | null
+  revista_pdf_size?: number | null
 }
 
 export type Subscription = {

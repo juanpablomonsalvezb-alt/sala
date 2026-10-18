@@ -42,7 +42,7 @@ export function DesuscribirBoletinContent() {
     <div className="min-h-screen bg-[#F7F7F7] flex items-center justify-center px-4 py-16">
       <div className="bg-white max-w-[480px] w-full">
         {/* Barra superior roja */}
-        <div className="h-1 bg-[#C41C1C]" />
+        <div className="h-1 bg-[#FF4F00]" />
 
         <div className="px-10 py-12 text-center">
           {status === 'loading' && (
@@ -77,7 +77,7 @@ export function DesuscribirBoletinContent() {
 
           {(status === 'error' || status === 'invalid') && (
             <>
-              <div className="w-12 h-12 bg-[#C41C1C] rounded-full mx-auto mb-6 flex items-center justify-center">
+              <div className="w-12 h-12 bg-[#FF4F00] rounded-full mx-auto mb-6 flex items-center justify-center">
                 <span className="text-white text-xl leading-none font-bold">!</span>
               </div>
               <p className="font-sans text-[9px] font-bold tracking-[3px] text-[#888888] uppercase mb-4">
@@ -93,7 +93,7 @@ export function DesuscribirBoletinContent() {
               </p>
               <Link
                 href="/"
-                className="inline-block bg-[#C41C1C] text-white font-sans text-[10px] font-bold tracking-[2px] uppercase px-6 py-3 no-underline hover:bg-[#a01717] transition-colors duration-150"
+                className="inline-block bg-[#FF4F00] text-white font-sans text-[10px] font-bold tracking-[2px] uppercase px-6 py-3 no-underline hover:bg-[#a01717] transition-colors duration-150"
               >
                 Ir a Nebbuler &rarr;
               </Link>

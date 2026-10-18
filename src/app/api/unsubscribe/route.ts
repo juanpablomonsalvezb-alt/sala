@@ -98,12 +98,12 @@ export async function POST(request: NextRequest) {
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function htmlResponse(message: string, success: boolean): NextResponse {
-  const accentColor = success ? '#121212' : '#C41C1C'
+  const accentColor = success ? '#121212' : '#FF4F00'
   const iconHtml = success
     ? `<div style="width:48px;height:48px;background:#121212;border-radius:50%;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
          <span style="color:#fff;font-size:22px;line-height:1;">&#10003;</span>
        </div>`
-    : `<div style="width:48px;height:48px;background:#C41C1C;border-radius:50%;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
+    : `<div style="width:48px;height:48px;background:#FF4F00;border-radius:50%;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;">
          <span style="color:#fff;font-size:22px;line-height:1;">&#33;</span>
        </div>`
 
@@ -116,7 +116,7 @@ function htmlResponse(message: string, success: boolean): NextResponse {
 </head>
 <body style="margin:0;padding:40px 20px;background:#F7F7F7;font-family:Georgia,serif;text-align:center;">
   <div style="background:#FFFFFF;max-width:480px;margin:0 auto;padding:0;">
-    <div style="height:4px;background:#C41C1C;"></div>
+    <div style="height:4px;background:#FF4F00;"></div>
     <div style="padding:48px 40px;">
       ${iconHtml}
       <p style="margin:0 0 8px;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:3px;color:#999999;text-transform:uppercase;">NEBBULER</p>

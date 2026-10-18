@@ -48,7 +48,7 @@ export default function PaywallGate({
     <>
       <div className="h-24 bg-gradient-to-b from-transparent to-white -mb-1 pointer-events-none" />
 
-      <div className="border-t-2 border-[#C41C1C] bg-[#F7F7F7] p-8">
+      <div className="border-t-2 border-[#FF4F00] bg-[#F7F7F7] p-8">
         <h3 className="font-serif text-xl font-bold text-[#121212] mb-1">{creatorName}</h3>
         <p className="text-sm font-sans text-[#666] mb-5">
           {formatPrice(price_clp)} / mes · Cancela cuando quieras
@@ -57,7 +57,7 @@ export default function PaywallGate({
         <ul className="space-y-2">
           {benefits(postCount).map((benefit) => (
             <li key={benefit} className="flex items-start gap-2 text-sm font-sans text-[#121212]">
-              <span className="text-[#C41C1C] leading-none mt-[2px]">·</span>
+              <span className="text-[#FF4F00] leading-none mt-[2px]">·</span>
               <span>{benefit}</span>
             </li>
           ))}
@@ -65,14 +65,14 @@ export default function PaywallGate({
 
         <Link
           href={ctaHref}
-          className="block w-full bg-[#121212] text-white font-sans text-xs font-bold tracking-[0.1em] uppercase px-6 py-3 text-center hover:bg-[#C41C1C] transition-colors mt-5"
+          className="block w-full bg-[#121212] text-white font-sans text-xs font-bold tracking-[0.1em] uppercase px-6 py-3 text-center hover:bg-[#FF4F00] transition-colors mt-5"
         >
           {ctaLabel}
         </Link>
 
         <Link
           href={loginHref}
-          className="text-xs font-sans text-[#C41C1C] underline mt-3 block text-center"
+          className="text-xs font-sans text-[#FF4F00] underline mt-3 block text-center"
         >
           ¿Ya eres suscriptor? Entrar →
         </Link>
@@ -85,7 +85,7 @@ export default function PaywallGate({
         <div className="mt-5 pt-4 border-t border-[#E0E0E0] text-center">
           <a
             href="https://nebbuler.com/abrir"
-            className="text-[10px] font-sans text-[#AAAAAA] hover:text-[#C41C1C] transition-colors"
+            className="text-[10px] font-sans text-[#AAAAAA] hover:text-[#FF4F00] transition-colors"
           >
             ¿Creas contenido? Abre tu sala gratis en{' '}
             <span className="font-semibold text-[#888]">Nebbuler</span>

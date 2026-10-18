@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { creators as staticCreators } from '@/data/creators'
 import { trendingItemListSchema } from '@/lib/json-ld'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -213,15 +214,11 @@ function getCurrentWeekRange(): { monday: string; sunday: string } {
 function Header() {
   return (
     <header>
-      <div className="h-[3px] bg-[#C41C1C]" />
+      <div className="h-[3px] bg-[#FF4F00]" />
       <div className="border-b border-[#DEDEDE] py-4 px-6">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link
-            href="/"
-            className="font-serif text-[22px] font-bold tracking-tight text-[#121212] leading-none"
-            style={{ letterSpacing: '-0.01em' }}
-          >
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={22} />
           </Link>
           <Link
             href="/"
@@ -240,7 +237,7 @@ function RankBadge({ rank }: { rank: number }) {
   return (
     <div
       className={`flex-shrink-0 font-serif font-bold leading-none ${
-        isTop3 ? 'text-[#C41C1C] text-[32px]' : 'text-[#DEDEDE] text-[24px]'
+        isTop3 ? 'text-[#FF4F00] text-[32px]' : 'text-[#DEDEDE] text-[24px]'
       }`}
       style={{ minWidth: '2.5rem', letterSpacing: '-0.02em' }}
       aria-label={`Posición ${rank}`}
@@ -262,7 +259,7 @@ function TrendingCard({ post, rank }: { post: TrendingPost; rank: number }) {
       <div className="flex-1 min-w-0">
         <Link href={postHref} className="group block">
           <h2
-            className="font-serif font-bold text-[#121212] leading-tight mb-2 group-hover:text-[#C41C1C] transition-colors"
+            className="font-serif font-bold text-[#121212] leading-tight mb-2 group-hover:text-[#FF4F00] transition-colors"
             style={{ fontSize: 'clamp(1rem, 2vw, 1.25rem)', letterSpacing: '-0.01em' }}
           >
             {post.title}
@@ -278,7 +275,7 @@ function TrendingCard({ post, rank }: { post: TrendingPost; rank: number }) {
           <span className="text-[#DEDEDE] text-[10px]">·</span>
           <span
             className="font-sans text-[10px] font-semibold uppercase tracking-widest"
-            style={{ color: '#C41C1C' }}
+            style={{ color: '#FF4F00' }}
           >
             {post.specialty}
           </span>
@@ -304,7 +301,7 @@ function TopCreatorsSidebar({ creators }: { creators: TopCreator[] }) {
           {creators.map((creator) => (
             <li key={creator.slug}>
               <Link href={`/${creator.slug}`} className="group block">
-                <p className="font-serif text-[14px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors leading-tight mb-0.5">
+                <p className="font-serif text-[14px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors leading-tight mb-0.5">
                   {creator.name}
                 </p>
                 <p className="font-sans text-[10px] font-semibold uppercase tracking-widest text-[#999]">
@@ -320,7 +317,7 @@ function TopCreatorsSidebar({ creators }: { creators: TopCreator[] }) {
         <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
           <Link
             href="/directorio"
-            className="font-sans text-[12px] font-semibold text-[#121212] hover:text-[#C41C1C] transition-colors"
+            className="font-sans text-[12px] font-semibold text-[#121212] hover:text-[#FF4F00] transition-colors"
           >
             Ver todos los creadores →
           </Link>
@@ -368,7 +365,7 @@ export default async function TrendingPage() {
         <div className="max-w-5xl mx-auto">
           {/* Encabezado de página */}
           <div className="mb-8 pb-6 border-b border-[#E5E5E5]">
-            <p className="font-sans text-[11px] font-semibold tracking-[0.15em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.15em] uppercase text-[#FF4F00] mb-3">
               TENDENCIAS · CHILE YAmérica Latina
             </p>
             <h1
@@ -407,7 +404,7 @@ export default async function TrendingPage() {
               {/* CTA inferior */}
               <div className="mt-12 pt-8 border-t border-[#E5E5E5]">
                 <div className="bg-[#F7F7F7] p-6">
-                  <div className="h-[3px] bg-[#C41C1C] mb-5 w-12" />
+                  <div className="h-[3px] bg-[#FF4F00] mb-5 w-12" />
                   <h3
                     className="font-serif font-bold text-[#121212] mb-2 leading-tight"
                     style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)', letterSpacing: '-0.01em' }}
@@ -419,7 +416,7 @@ export default async function TrendingPage() {
                   </p>
                   <Link
                     href="/abrir"
-                    className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold bg-[#121212] text-white px-5 py-2.5 hover:bg-[#C41C1C] transition-colors"
+                    className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold bg-[#121212] text-white px-5 py-2.5 hover:bg-[#FF4F00] transition-colors"
                   >
                     Publica tu análisis →
                   </Link>

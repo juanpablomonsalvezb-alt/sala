@@ -73,7 +73,7 @@ export async function GET(
 
     const nameStyle = {
       fontSize: 24,
-      color: '#C41C1C',
+      color: '#FF4F00',
       fontWeight: 600,
     }
 
@@ -101,7 +101,7 @@ export async function GET(
           <div style={specialtyStyle}>{creator.specialty}</div>
         </div>
         <div style={footerStyle}>
-          <div style={{ fontWeight: 600, color: '#C41C1C' }}>Nebbuler</div>
+          <div style={{ fontWeight: 600, color: '#FF4F00' }}>Nebbuler</div>
           <div>nebbuler.com</div>
         </div>
       </div>,

@@ -51,9 +51,9 @@ export default function TeachableAlternativa() {
               <tbody className="text-[#444]">
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Precio mensual</td><td className="py-3 px-4 text-[#15803D] font-semibold">US$19/mes</td><td className="py-3 px-4">US$59/mes (Basic)</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Comisión por venta</td><td className="py-3 px-4 text-[#15803D] font-semibold">0%</td><td className="py-3 px-4">5% (Basic) / 0% (Pro $159/mes)</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#C41C1C]">Solo USD</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#FF4F00]">Solo USD</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Tipo de contenido</td><td className="py-3 px-4">Editorial recurrente (análisis, guías)</td><td className="py-3 px-4">Cursos modulares (video + quizzes)</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#C41C1C]">Solo inglés</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#FF4F00]">Solo inglés</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Certificaciones</td><td className="py-3 px-4">No</td><td className="py-3 px-4 text-[#15803D]">Sí</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Costo anual mínimo</td><td className="py-3 px-4 text-[#15803D] font-semibold">US$228/año</td><td className="py-3 px-4">US$708/año (Basic)</td></tr>
               </tbody>
@@ -77,7 +77,7 @@ export default function TeachableAlternativa() {
             ].map((row) => (
               <div key={row.subs} className="grid grid-cols-4 items-center bg-white border border-[#DEDEDE] px-5 py-4">
                 <div className="font-serif text-[18px] font-bold text-[#121212]">{row.subs} subs</div>
-                <div className="text-[#666]">Teachable: <span className="font-semibold text-[#C41C1C]">US${row.teachable}/mes</span></div>
+                <div className="text-[#666]">Teachable: <span className="font-semibold text-[#FF4F00]">US${row.teachable}/mes</span></div>
                 <div className="text-[#666]">Nebbuler: <span className="font-semibold text-[#15803D]">US${row.nebbuler}/mes</span></div>
                 <div className="text-right font-semibold text-[#15803D]">Ahorras US${row.teachable - row.nebbuler}/mes</div>
               </div>

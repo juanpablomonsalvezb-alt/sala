@@ -7,26 +7,18 @@ import Youtube from '@tiptap/extension-youtube'
 import Placeholder from '@tiptap/extension-placeholder'
 import CharacterCount from '@tiptap/extension-character-count'
 import { useState, useCallback, useEffect, useRef } from 'react'
-import { useUploadThing } from '@/lib/uploadthing'
 import { PdfEmbed, FileAttachment } from '@/lib/tiptap-extensions'
+import { useFileUpload } from '@/components/use-file-upload'
 
 // ─── Límites de archivo ───────────────────────────────────────────────────────
 
-const UPLOAD_LIMITS = {
-  image:    8  * 1024 * 1024,   // 8 MB
-  pdf:       4 * 1024 * 1024,   // 4 MB (~10 páginas)
-  document: 16 * 1024 * 1024,   // 16 MB
-} as const
+// Los límites viven en @/lib/upload-config — los comparte la portada y la revista.
 
 const UPLOAD_HINTS = {
   image:    'hasta 8 MB — aprox. 3 fotos de celular',
-  pdf:      'hasta 4 MB — máx. 10 páginas',
+  pdf:      'hasta 8 MB — máx. 10 páginas',
   document: 'hasta 16 MB — modelos Excel, Word, PPT',
 } as const
-
-function formatMB(bytes: number) {
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`
-}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -312,57 +304,6 @@ function BlockMenuItem({
   )
 }
 
-// ─── Hook upload handlers ─────────────────────────────────────────────────────
-
-function useFileUpload(
-  endpoint: 'imageUploader' | 'pdfUploader' | 'audioUploader' | 'documentUploader',
-  limitKey: keyof typeof UPLOAD_LIMITS,
-  onComplete: (url: string, name: string) => void,
-  onError: (msg: string) => void,
-) {
-  const [uploading, setUploading] = useState(false)
-
-  const { startUpload } = useUploadThing(endpoint, {
-    onClientUploadComplete: (res) => {
-      setUploading(false)
-      if (res?.[0]) {
-        onComplete(res[0].url, res[0].name)
-      }
-    },
-    onUploadError: (err) => {
-      setUploading(false)
-      onError(`Error al subir: ${err.message}`)
-    },
-  })
-
-  const triggerUpload = useCallback(
-    (accept: string) => {
-      const input = document.createElement('input')
-      input.type = 'file'
-      input.accept = accept
-      input.onchange = async (e) => {
-        const file = (e.target as HTMLInputElement).files?.[0]
-        if (!file) return
-
-        const limit = UPLOAD_LIMITS[limitKey]
-        if (file.size > limit) {
-          onError(
-            `"${file.name}" pesa ${formatMB(file.size)} — el límite es ${formatMB(limit)}. Reduce el tamaño e intenta de nuevo.`
-          )
-          return
-        }
-
-        setUploading(true)
-        await startUpload([file])
-      }
-      input.click()
-    },
-    [startUpload, limitKey, onError]
-  )
-
-  return { uploading, triggerUpload }
-}
-
 // ─── Componente principal ─────────────────────────────────────────────────────
 
 export default function NebbulerEditor({
@@ -373,12 +314,12 @@ export default function NebbulerEditor({
   const wrapRef = useRef<HTMLDivElement>(null)
   const blockMenuRef = useRef<HTMLDivElement>(null)
   const [blockMenuOpen, setBlockMenuOpen] = useState(false)
-  const [uploadError, setUploadError] = useState('')
+  const [localError, setLocalError] = useState('')
 
   const handleUploadError = useCallback((msg: string) => {
-    setUploadError(msg)
+    setLocalError(msg)
     setBlockMenuOpen(false)
-    setTimeout(() => setUploadError(''), 6000)
+    setTimeout(() => setLocalError(''), 6000)
   }, [])
 
   const editor = useEditor({
@@ -411,33 +352,32 @@ export default function NebbulerEditor({
   const bubbleState = useBubbleMenuPosition(editor, wrapRef)
   const plusState = usePlusButtonPosition(editor, wrapRef)
 
-  // Upload handlers
-  const { uploading: uploadingImage, triggerUpload: triggerImageUpload } = useFileUpload(
-    'imageUploader', 'image',
-    (url) => { editor?.chain().focus().setImage({ src: url }).run(); setBlockMenuOpen(false) },
-    handleUploadError,
-  )
+  // Upload handlers — cada uno monta su propio <input type="file"> oculto
+  const img = useFileUpload('image', useCallback(({ url }) => {
+    editor?.chain().focus().setImage({ src: url }).run()
+    setBlockMenuOpen(false)
+  }, [editor]))
 
-  const { uploading: uploadingPdf, triggerUpload: triggerPdfUpload } = useFileUpload(
-    'pdfUploader', 'pdf',
-    (url, name) => {
-      editor?.chain().focus().insertContent({ type: 'pdfEmbed', attrs: { src: url, name } }).run()
-      setBlockMenuOpen(false)
-    },
-    handleUploadError,
-  )
+  const pdf = useFileUpload('pdf', useCallback(({ url, name }) => {
+    editor?.chain().focus().insertContent({ type: 'pdfEmbed', attrs: { src: url, name } }).run()
+    setBlockMenuOpen(false)
+  }, [editor]))
 
-  const { uploading: uploadingDoc, triggerUpload: triggerDocUpload } = useFileUpload(
-    'documentUploader', 'document',
-    (url, name) => {
-      const ext = name.split('.').pop()?.toLowerCase() ?? 'file'
-      editor?.chain().focus().insertContent({ type: 'fileAttachment', attrs: { src: url, name, type: ext } }).run()
-      setBlockMenuOpen(false)
-    },
-    handleUploadError,
-  )
+  const doc = useFileUpload('document', useCallback(({ url, name }) => {
+    const ext = name.split('.').pop()?.toLowerCase() ?? 'file'
+    editor?.chain().focus().insertContent({ type: 'fileAttachment', attrs: { src: url, name, type: ext } }).run()
+    setBlockMenuOpen(false)
+  }, [editor]))
 
-  const isUploading = uploadingImage || uploadingPdf || uploadingDoc
+  const isUploading = img.uploading || pdf.uploading || doc.uploading
+  // Un solo cartel para todo: errores de subida y de enlaces.
+  const uploadError = localError || img.error || pdf.error || doc.error
+  const clearError = useCallback(() => {
+    setLocalError('')
+    img.setError('')
+    pdf.setError('')
+    doc.setError('')
+  }, [img, pdf, doc])
 
   // Cerrar bloque-menu al click fuera
   useEffect(() => {
@@ -490,6 +430,11 @@ export default function NebbulerEditor({
   return (
     <div ref={wrapRef} style={{ position: 'relative' }}>
 
+      {/* Inputs de archivo reales, fuera de vista — los abre el menú de bloque */}
+      {img.input}
+      {pdf.input}
+      {doc.input}
+
       {/* ── Indicador de carga / error ── */}
       {(isUploading || uploadError) && (
         <div
@@ -497,7 +442,7 @@ export default function NebbulerEditor({
             position: 'fixed',
             bottom: '24px',
             right: '24px',
-            background: uploadError ? '#C41C1C' : '#121212',
+            background: uploadError ? '#FF4F00' : '#121212',
             color: '#fff',
             padding: '10px 16px',
             fontSize: '13px',
@@ -516,7 +461,7 @@ export default function NebbulerEditor({
           {uploadError ? uploadError : 'Subiendo archivo…'}
           {uploadError && (
             <button
-              onClick={() => setUploadError('')}
+              onClick={clearError}
               style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '16px', lineHeight: 1, marginLeft: '4px', flexShrink: 0 }}
             >
               ×
@@ -548,14 +493,14 @@ export default function NebbulerEditor({
           <button
             onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().toggleBold().run() }}
             title="Negrita"
-            style={{ ...btnBase, color: editor.isActive('bold') ? '#C41C1C' : '#fff' }}
+            style={{ ...btnBase, color: editor.isActive('bold') ? '#FF4F00' : '#fff' }}
           >
             <IconBold />
           </button>
           <button
             onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().toggleItalic().run() }}
             title="Cursiva"
-            style={{ ...btnBase, color: editor.isActive('italic') ? '#C41C1C' : '#fff' }}
+            style={{ ...btnBase, color: editor.isActive('italic') ? '#FF4F00' : '#fff' }}
           >
             <IconItalic />
           </button>
@@ -563,14 +508,14 @@ export default function NebbulerEditor({
           <button
             onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().toggleHeading({ level: 2 }).run() }}
             title="Subtítulo H2"
-            style={{ ...btnBase, color: editor.isActive('heading', { level: 2 }) ? '#C41C1C' : '#fff' }}
+            style={{ ...btnBase, color: editor.isActive('heading', { level: 2 }) ? '#FF4F00' : '#fff' }}
           >
             <IconH2 />
           </button>
           <button
             onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().toggleHeading({ level: 3 }).run() }}
             title="Subtítulo H3"
-            style={{ ...btnBase, color: editor.isActive('heading', { level: 3 }) ? '#C41C1C' : '#fff' }}
+            style={{ ...btnBase, color: editor.isActive('heading', { level: 3 }) ? '#FF4F00' : '#fff' }}
           >
             <IconH3 />
           </button>
@@ -578,14 +523,14 @@ export default function NebbulerEditor({
           <button
             onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().toggleBlockquote().run() }}
             title="Cita"
-            style={{ ...btnBase, color: editor.isActive('blockquote') ? '#C41C1C' : '#fff' }}
+            style={{ ...btnBase, color: editor.isActive('blockquote') ? '#FF4F00' : '#fff' }}
           >
             <IconQuote />
           </button>
           <button
             onMouseDown={(e) => { e.preventDefault(); setLink() }}
             title="Enlace"
-            style={{ ...btnBase, color: editor.isActive('link') ? '#C41C1C' : '#fff' }}
+            style={{ ...btnBase, color: editor.isActive('link') ? '#FF4F00' : '#fff' }}
           >
             <IconLink />
           </button>
@@ -646,7 +591,7 @@ export default function NebbulerEditor({
               <div style={{ padding: '6px 12px 2px', fontSize: '10px', color: '#999', textTransform: 'uppercase', letterSpacing: '0.1em', fontFamily: 'var(--font-sans)' }}>
                 Multimedia
               </div>
-              <BlockMenuItem icon={<IconImage />} label="Imagen" hint={UPLOAD_HINTS.image} onMouseDown={(e) => { e.preventDefault(); triggerImageUpload('image/*') }} />
+              <BlockMenuItem icon={<IconImage />} label="Imagen" hint={UPLOAD_HINTS.image} onMouseDown={(e) => { e.preventDefault(); img.open() }} />
               <BlockMenuItem icon={<IconYoutube />} label="YouTube / Vimeo" hint="pega la URL del video" onMouseDown={(e) => { e.preventDefault(); insertYoutube() }} />
 
               {/* Documentos */}
@@ -654,8 +599,8 @@ export default function NebbulerEditor({
               <div style={{ padding: '6px 12px 2px', fontSize: '10px', color: '#999', textTransform: 'uppercase', letterSpacing: '0.1em', fontFamily: 'var(--font-sans)' }}>
                 Documentos
               </div>
-              <BlockMenuItem icon={<IconPdf />} label="PDF" hint={UPLOAD_HINTS.pdf} onMouseDown={(e) => { e.preventDefault(); triggerPdfUpload('application/pdf') }} />
-              <BlockMenuItem icon={<IconFile />} label="Excel / Word / PPT" hint={UPLOAD_HINTS.document} onMouseDown={(e) => { e.preventDefault(); triggerDocUpload('.xlsx,.xls,.docx,.doc,.pptx,.ppt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel') }} />
+              <BlockMenuItem icon={<IconPdf />} label="PDF" hint={UPLOAD_HINTS.pdf} onMouseDown={(e) => { e.preventDefault(); pdf.open() }} />
+              <BlockMenuItem icon={<IconFile />} label="Excel / Word / PPT" hint={UPLOAD_HINTS.document} onMouseDown={(e) => { e.preventDefault(); doc.open() }} />
 
               {/* Formato */}
               <div style={{ height: '1px', background: '#DEDEDE', margin: '4px 0' }} />

@@ -126,7 +126,7 @@ function NoCreatorCTA() {
         </p>
         <Link
           href="/abrir"
-          className="inline-flex items-center gap-2 bg-[#C41C1C] text-white text-[13px] font-semibold px-6 py-3.5 hover:bg-[#a01515] transition-colors"
+          className="inline-flex items-center gap-2 bg-[#FF4F00] text-white text-[13px] font-semibold px-6 py-3.5 hover:bg-[#D43D00] transition-colors"
           style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
         >
           Configura tu sala →
@@ -305,7 +305,7 @@ export default async function DashboardPage({
                 <Link
                   href={`/${creator.slug}`}
                   target="_blank"
-                  className="text-[12px] text-[#C41C1C] hover:underline font-medium flex-shrink-0"
+                  className="text-[12px] text-[#FF4F00] hover:underline font-medium flex-shrink-0"
                   style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
                 >
                   Ver mi sala →
@@ -352,7 +352,7 @@ export default async function DashboardPage({
                 </h2>
                 <Link
                   href="/dashboard/publicaciones"
-                  className="text-[12px] text-[#C41C1C] hover:underline font-medium"
+                  className="text-[12px] text-[#FF4F00] hover:underline font-medium"
                   style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
                 >
                   Ver todas →
@@ -369,7 +369,7 @@ export default async function DashboardPage({
                   </p>
                   <Link
                     href="/dashboard/nueva-publicacion"
-                    className="mt-3 inline-flex text-[13px] font-medium text-[#C41C1C] hover:underline"
+                    className="mt-3 inline-flex text-[13px] font-medium text-[#FF4F00] hover:underline"
                     style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
                   >
                     Crear tu primera publicación →
@@ -511,7 +511,7 @@ export default async function DashboardPage({
             </div>
             <Link
               href="/dashboard/nueva-publicacion"
-              className="inline-flex items-center gap-2 bg-[#C41C1C] text-white text-[13px] font-semibold px-5 py-3 hover:bg-[#a01515] transition-colors flex-shrink-0"
+              className="inline-flex items-center gap-2 bg-[#FF4F00] text-white text-[13px] font-semibold px-5 py-3 hover:bg-[#D43D00] transition-colors flex-shrink-0"
               style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
             >
               Nueva publicación →

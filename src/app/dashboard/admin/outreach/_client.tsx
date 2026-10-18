@@ -211,7 +211,7 @@ export function OutreachAdminClient({
             >
               Outreach LinkedIn
             </h1>
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#C41C1C] text-white px-2 py-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] bg-[#FF4F00] text-white px-2 py-0.5">
               SUPERADMIN
             </span>
           </div>
@@ -491,7 +491,7 @@ function Stat({
   isText?: boolean
 }) {
   return (
-    <div className={`bg-white p-5 ${accent ? 'border-l-2 border-[#C41C1C]' : ''}`}>
+    <div className={`bg-white p-5 ${accent ? 'border-l-2 border-[#FF4F00]' : ''}`}>
       <p className="text-[10px] uppercase tracking-[0.14em] text-[#888] font-medium">{label}</p>
       <p
         className="text-[28px] font-bold text-[#121212] mt-1 tabular-nums"

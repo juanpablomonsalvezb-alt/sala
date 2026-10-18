@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import Nav from "@/components/nav";
 
 /* ─── Data ───────────────────────────────────────────────────────────────── */
 
@@ -130,7 +129,7 @@ function IncomesCalculator() {
           </div>
 
           <div className="bg-[#F7F7F7] border border-[#DEDEDE] p-8 flex flex-col justify-center">
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C41C1C] mb-3">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FF4F00] mb-3">
               Tu ingreso mensual estimado
             </p>
             <p className="font-serif text-[56px] font-bold text-[#121212] leading-[1.2] tracking-[-0.02em] mb-1">
@@ -157,10 +156,10 @@ function IncomesCalculator() {
 
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 
-export default function ParaCreadoresPage() {
+export default function ParaCreadoresPage({ nav }: { nav: ReactNode }) {
   return (
-    <div className="min-h-screen bg-white">
-      <Nav />
+    <div className="min-h-screen bg-[#F6F4F1]">
+      {nav}
 
       {/* Hero */}
       <section className="border-b border-[#DEDEDE] py-16 px-6">
@@ -170,7 +169,7 @@ export default function ParaCreadoresPage() {
           <h1 className="font-serif text-[56px] md:text-[72px] font-bold text-[#121212] leading-[1.0] tracking-[-0.02em] mb-8 max-w-4xl">
             Tienes conocimiento que vale.
             <br />
-            <em className="not-italic text-[#C41C1C]">Nebbuler te ayuda a cobrarlo.</em>
+            <em className="not-italic text-[#FF4F00]">Nebbuler te ayuda a cobrarlo.</em>
           </h1>
           <p className="font-sans text-[18px] text-[#555] leading-relaxed max-w-xl mb-10">
             Miles de profesionales en América Latina comparten lo que saben gratis.
@@ -178,7 +177,7 @@ export default function ParaCreadoresPage() {
           </p>
           <Link
             href="/abrir"
-            className="inline-block font-sans text-[13px] font-medium px-10 py-4 bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors duration-150"
+            className="inline-block font-sans text-[13px] font-medium px-10 py-4 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors duration-150"
           >
             Abrir mi sala gratis →
           </Link>
@@ -280,7 +279,7 @@ export default function ParaCreadoresPage() {
                 <p className="font-sans text-[11px] text-[#666] mb-1">
                   {t.specialty}
                 </p>
-                <p className="font-sans text-[11px] font-semibold text-[#C41C1C] uppercase tracking-[0.08em]">
+                <p className="font-sans text-[11px] font-semibold text-[#FF4F00] uppercase tracking-[0.08em]">
                   {t.income}
                 </p>
               </article>
@@ -297,12 +296,12 @@ export default function ParaCreadoresPage() {
             <br />
             tu conocimiento.
           </h2>
-          <p className="font-serif text-[24px] text-[#C41C1C] font-bold mb-10">
+          <p className="font-serif text-[24px] text-[#FF4F00] font-bold mb-10">
             Nebbuler existe para que eso cambie.
           </p>
           <Link
             href="/abrir"
-            className="inline-block font-sans text-[14px] font-medium px-12 py-5 bg-[#121212] text-white hover:bg-[#C41C1C] transition-colors duration-150"
+            className="inline-block font-sans text-[14px] font-medium px-12 py-5 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors duration-150"
           >
             Abrir mi sala hoy →
           </Link>

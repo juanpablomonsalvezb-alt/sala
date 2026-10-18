@@ -6,6 +6,7 @@ import { TOPICS } from '@/data/seo-topics'
 import { MARKETS } from '@/data/seo-matrix'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { generateBreadcrumb } from '@/lib/internal-linking'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 let faqs: Record<string, { slug: string; title: string; content: string; category?: string; generatedAt: string }> = {}
 
@@ -98,15 +99,15 @@ export default async function FAQPage({
       />
       <div className="min-h-screen bg-white">
         <header>
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="border-b border-[#DEDEDE] py-3 px-6">
             <div className="max-w-3xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} />
               </Link>
               <Link
                 href="/abrir"
-                className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+                className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
               >
                 Abrir mi sala →
               </Link>
@@ -122,7 +123,7 @@ export default async function FAQPage({
           </nav>
 
           <div className="mb-10 pb-10 border-b border-[#DEDEDE]">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
               {faq.category || 'Preguntas frecuentes'}
             </p>
             <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.15] mb-4">
@@ -149,7 +150,7 @@ export default async function FAQPage({
             </p>
             <Link
               href="/abrir"
-              className="inline-block font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+              className="inline-block font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
             >
               Comenzar →
             </Link>
@@ -166,9 +167,9 @@ export default async function FAQPage({
                   <Link
                     key={guide.slug}
                     href={`/guia/${guide.slug}`}
-                    className="border border-[#DEDEDE] p-4 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+                    className="border border-[#DEDEDE] p-4 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
                   >
-                    <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors mb-2">
+                    <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors mb-2">
                       {guide.title}
                     </p>
                     <p className="font-sans text-[13px] text-[#666]">{guide.description}</p>
@@ -189,9 +190,9 @@ export default async function FAQPage({
                   <Link
                     key={topic.slug}
                     href={`/analisis/${topic.slug}/${MARKETS[0]?.slug || 'chile'}`}
-                    className="border border-[#DEDEDE] p-4 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+                    className="border border-[#DEDEDE] p-4 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
                   >
-                    <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                    <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                       {topic.label}
                     </p>
                   </Link>

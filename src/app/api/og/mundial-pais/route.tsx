@@ -31,7 +31,7 @@ export async function GET(req: Request) {
             right: -100,
             width: 400,
             height: 400,
-            background: '#C41C1C',
+            background: '#FF4F00',
             filter: 'blur(120px)',
             opacity: 0.4,
             borderRadius: '50%',
@@ -48,7 +48,7 @@ export async function GET(req: Request) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ width: 14, height: 48, background: '#C41C1C' }} />
+            <div style={{ width: 14, height: 48, background: '#FF4F00' }} />
             <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: '0.08em' }}>
               NEBBULER · LA SOMBRA
             </span>
@@ -109,7 +109,7 @@ export async function GET(req: Request) {
             nebbuler.com/mundial/{s.slug}
           </span>
           <span
-            style={{ fontSize: 20, color: '#C41C1C', fontWeight: 700, letterSpacing: '0.1em' }}
+            style={{ fontSize: 20, color: '#FF4F00', fontWeight: 700, letterSpacing: '0.1em' }}
           >
             APLICAR
           </span>

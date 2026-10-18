@@ -220,7 +220,7 @@ export default async function ReviewPage({ params }: Props) {
         </header>
 
         <main className="max-w-3xl mx-auto px-6 py-12">
-          <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-4">
+          <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
             Review independiente · {review.year}
           </p>
 
@@ -236,7 +236,7 @@ export default async function ReviewPage({ params }: Props) {
           <div className="flex items-center gap-4 mb-8 pb-8 border-b border-[#E5E5E5]">
             <span className="text-4xl font-bold">{review.rating}</span>
             <div>
-              <p className="text-[#C41C1C] text-lg tracking-wider">{stars}</p>
+              <p className="text-[#FF4F00] text-lg tracking-wider">{stars}</p>
               <p className="text-xs text-black/40">de 5 · Para creadores LATAM: {review.latamScore}/10</p>
             </div>
           </div>
@@ -277,7 +277,7 @@ export default async function ReviewPage({ params }: Props) {
           <ul className="space-y-2 mb-8">
             {review.cons.map((con, i) => (
               <li key={i} className="flex items-start gap-2 text-sm text-black/70">
-                <span className="text-[#C41C1C] font-bold mt-0.5">✗</span>
+                <span className="text-[#FF4F00] font-bold mt-0.5">✗</span>
                 {con}
               </li>
             ))}
@@ -297,7 +297,7 @@ export default async function ReviewPage({ params }: Props) {
                 <tr className="border-b-2 border-black">
                   <th className="py-3 text-left font-semibold">Criterio</th>
                   <th className="py-3 text-center font-semibold">{review.name}</th>
-                  <th className="py-3 text-center font-semibold text-[#C41C1C]">Nebbuler</th>
+                  <th className="py-3 text-center font-semibold text-[#FF4F00]">Nebbuler</th>
                 </tr>
               </thead>
               <tbody className="text-black/70">
@@ -337,7 +337,7 @@ export default async function ReviewPage({ params }: Props) {
             </p>
             <Link
               href="/abrir"
-              className="inline-flex items-center gap-2 bg-[#C41C1C] text-white px-8 py-3 font-semibold hover:bg-[#A51616] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#FF4F00] text-white px-8 py-3 font-semibold hover:bg-[#A51616] transition-colors"
             >
               Probar Nebbuler gratis →
             </Link>
@@ -355,7 +355,7 @@ export default async function ReviewPage({ params }: Props) {
                   {r.name} Review {r.year}
                 </Link>
               ))}
-              <Link href="/cuanto-te-quitan" className="text-xs px-3 py-1.5 border border-[#C41C1C] text-[#C41C1C] hover:bg-[#C41C1C] hover:text-white transition-colors">
+              <Link href="/cuanto-te-quitan" className="text-xs px-3 py-1.5 border border-[#FF4F00] text-[#FF4F00] hover:bg-[#FF4F00] hover:text-white transition-colors">
                 Calculadora de pérdida →
               </Link>
             </div>

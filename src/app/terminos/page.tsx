@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
 
 export const metadata: Metadata = {
   title: 'Términos de Servicio',
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
 
 export default function TerminosPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#F6F4F1]">
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-3xl mx-auto flex items-center justify-between">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">NEBBULER</Link>
+            <Link href="/" className="flex items-center"><NebbulerWordmark size={20} /></Link>
           </div>
         </div>
       </header>
@@ -27,7 +28,7 @@ export default function TerminosPage() {
         <div className="max-w-none font-sans text-[15px] text-[#333] leading-relaxed space-y-10">
 
           <section>
-            <p className="bg-[#FAFAFA] border-l-2 border-[#C41C1C] p-4 text-[14px]">
+            <p className="bg-[#FAFAFA] border-l-2 border-[#FF4F00] p-4 text-[14px]">
               Estos términos rigen tu uso de Nebbuler. Léelos completos. Al crear una cuenta o usar la plataforma confirmas que los aceptaste.
               Si publicas o cobras suscripciones, hay obligaciones adicionales para ti como creador.
             </p>
@@ -89,7 +90,7 @@ export default function TerminosPage() {
           <section>
             <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-4">7. Derecho de retracto</h2>
             <p className="mb-3">De acuerdo con la <strong>Ley N° 19.496 sobre Protección de los Derechos de los Consumidores</strong>, en compras a distancia tienes derecho a retractar tu suscripción dentro de los 10 días siguientes a su contratación, salvo que el servicio haya sido enteramente prestado o consumido.</p>
-            <p>Para ejercer este derecho, escríbenos a <a href="mailto:hello@nebbuler.com" className="text-[#C41C1C] underline">hello@nebbuler.com</a> dentro del plazo legal indicando tu intención de retracto. Procesaremos el reembolso del último cobro dentro de 10 días hábiles.</p>
+            <p>Para ejercer este derecho, escríbenos a <a href="mailto:hello@nebbuler.com" className="text-[#FF4F00] underline">hello@nebbuler.com</a> dentro del plazo legal indicando tu intención de retracto. Procesaremos el reembolso del último cobro dentro de 10 días hábiles.</p>
           </section>
 
           <section>
@@ -161,7 +162,7 @@ export default function TerminosPage() {
 
           <section>
             <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-4">15. Privacidad y datos personales</h2>
-            <p>El tratamiento de tus datos personales se rige por nuestra <Link href="/privacidad" className="text-[#C41C1C] underline">Política de Privacidad</Link>, que es parte integrante de estos términos.</p>
+            <p>El tratamiento de tus datos personales se rige por nuestra <Link href="/privacidad" className="text-[#FF4F00] underline">Política de Privacidad</Link>, que es parte integrante de estos términos.</p>
           </section>
 
           <section>
@@ -172,7 +173,7 @@ export default function TerminosPage() {
 
           <section>
             <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-4">17. Contacto</h2>
-            <p>Para cualquier consulta sobre estos términos: <a href="mailto:hello@nebbuler.com" className="text-[#C41C1C] underline">hello@nebbuler.com</a></p>
+            <p>Para cualquier consulta sobre estos términos: <a href="mailto:hello@nebbuler.com" className="text-[#FF4F00] underline">hello@nebbuler.com</a></p>
           </section>
         </div>
 

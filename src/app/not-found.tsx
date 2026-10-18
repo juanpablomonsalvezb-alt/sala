@@ -1,16 +1,13 @@
 import Link from "next/link";
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export default function NotFound() {
   return (
     <div className="min-h-dvh bg-white flex flex-col">
       {/* Header */}
       <header className="pt-12 pb-0 text-center px-6">
-        <Link
-          href="/"
-          className="font-serif text-[38px] font-bold tracking-tight text-[#121212] leading-none inline-block"
-          style={{ letterSpacing: "-0.01em" }}
-        >
-          NEBBULER
+        <Link href="/" className="inline-block">
+          <NebbulerWordmark size={38} />
         </Link>
         <hr className="nyt-rule mt-5" />
       </header>

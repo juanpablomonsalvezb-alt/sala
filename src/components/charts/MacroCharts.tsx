@@ -45,7 +45,7 @@ const INFLACION_MENSUAL = [
 
 const PIB_PER_CAPITA_LATAM = [
   { pais: 'Uruguay', pib: 22653, color: '#444' },
-  { pais: 'Chile', pib: 17564, color: '#C41C1C' },
+  { pais: 'Chile', pib: 17564, color: '#FF4F00' },
   { pais: 'Argentina', pib: 13726, color: '#444' },
   { pais: 'México', pib: 11497, color: '#444' },
   { pais: 'Brasil', pib: 10720, color: '#444' },
@@ -136,10 +136,10 @@ export function InflacionChart() {
           <Line
             type="monotone"
             dataKey="ipc"
-            stroke="#C41C1C"
+            stroke="#FF4F00"
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 4, fill: '#C41C1C' }}
+            activeDot={{ r: 4, fill: '#FF4F00' }}
           />
         </LineChart>
       </ResponsiveContainer>
@@ -212,8 +212,8 @@ export function TipoCambioChart() {
         >
           <defs>
             <linearGradient id="clpGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#C41C1C" stopOpacity={0.1} />
-              <stop offset="95%" stopColor="#C41C1C" stopOpacity={0} />
+              <stop offset="5%" stopColor="#FF4F00" stopOpacity={0.1} />
+              <stop offset="95%" stopColor="#FF4F00" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F0" />
@@ -236,7 +236,7 @@ export function TipoCambioChart() {
           <Area
             type="monotone"
             dataKey="usdclp"
-            stroke="#C41C1C"
+            stroke="#FF4F00"
             strokeWidth={2}
             fill="url(#clpGrad)"
             dot={false}

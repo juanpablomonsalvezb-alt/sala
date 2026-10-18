@@ -50,7 +50,7 @@ export async function GET(req: Request) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ width: 12, height: 44, background: '#C41C1C' }} />
+            <div style={{ width: 12, height: 44, background: '#FF4F00' }} />
             <span
               style={{
                 fontSize: 28,
@@ -65,7 +65,7 @@ export async function GET(req: Request) {
           <span
             style={{
               fontSize: 16,
-              color: '#C41C1C',
+              color: '#FF4F00',
               textTransform: 'uppercase',
               letterSpacing: '0.28em',
               fontWeight: 700,
@@ -106,7 +106,7 @@ export async function GET(req: Request) {
             display: 'flex',
             fontSize: 110,
             fontWeight: 700,
-            color: '#C41C1C',
+            color: '#FF4F00',
             lineHeight: 1.0,
             letterSpacing: '-0.03em',
             marginBottom: 8,
@@ -164,7 +164,7 @@ export async function GET(req: Request) {
           }}
         >
           <span>Calcula el tuyo →</span>
-          <span style={{ color: '#C41C1C', fontWeight: 700 }}>
+          <span style={{ color: '#FF4F00', fontWeight: 700 }}>
             nebbuler.com/cuanto-podrias-ganar
           </span>
         </div>
@@ -203,7 +203,7 @@ function ComparativaBox({
           fontFamily: 'sans-serif',
           textTransform: 'uppercase',
           letterSpacing: '0.2em',
-          color: highlight ? '#C41C1C' : '#999',
+          color: highlight ? '#FF4F00' : '#999',
           fontWeight: 700,
           marginBottom: 6,
         }}

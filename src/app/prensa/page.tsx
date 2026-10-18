@@ -52,7 +52,7 @@ export default function PrensaPage() {
 
           {/* Header */}
           <div className="mb-12">
-            <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] uppercase tracking-[0.15em] text-[#FF4F00] mb-3">
               Sala de prensa
             </p>
             <h1 className="font-serif text-[2rem] md:text-[2.5rem] font-bold text-[#121212] leading-tight mb-4">
@@ -86,7 +86,7 @@ export default function PrensaPage() {
                 <h3 className="font-serif text-[20px] font-bold text-[#121212] mb-1">
                   Juan Pablo Monsalvez
                 </h3>
-                <p className="font-sans text-[13px] text-[#C41C1C] font-semibold mb-4">
+                <p className="font-sans text-[13px] text-[#FF4F00] font-semibold mb-4">
                   Fundador de Nebbuler · Experto en economía del conocimiento en LATAM
                 </p>
                 <div className="space-y-3 font-sans text-[14px] text-[#555] leading-relaxed mb-5">
@@ -121,7 +121,7 @@ export default function PrensaPage() {
             </h2>
             <div className="space-y-7">
               {ANGULOS.map((a, i) => (
-                <div key={i} className="border-l-2 border-[#C41C1C] pl-5">
+                <div key={i} className="border-l-2 border-[#FF4F00] pl-5">
                   <h3 className="font-serif text-[16px] font-bold text-[#121212] mb-2 leading-snug">
                     {a.titulo}
                   </h3>
@@ -180,7 +180,7 @@ export default function PrensaPage() {
             <p className="font-sans text-[13px] text-[#AAAAAA] mb-4">Fundador, Nebbuler</p>
             <a
               href="mailto:prensa@nebbuler.com"
-              className="font-sans text-[14px] text-[#C41C1C] hover:underline"
+              className="font-sans text-[14px] text-[#FF4F00] hover:underline"
             >
               prensa@nebbuler.com
             </a>

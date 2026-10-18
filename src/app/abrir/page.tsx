@@ -394,12 +394,12 @@ function Step3({
               onClick={() => handlePaisChange(codigo)}
               className={`flex items-center gap-2 border px-3 py-2.5 text-left transition-all duration-150 ${
                 data.pais === codigo
-                  ? 'border-[#C41C1C] bg-[#FFF0F0]'
-                  : 'border-[#E5E7EB] bg-white hover:border-[#C41C1C]/40'
+                  ? 'border-[#FF4F00] bg-[#FFF0F0]'
+                  : 'border-[#E5E7EB] bg-white hover:border-[#FF4F00]/40'
               }`}
             >
               <span className="text-lg">{info.bandera}</span>
-              <span className={`font-sans text-[13px] font-medium ${data.pais === codigo ? 'text-[#C41C1C]' : 'text-[#0A0A0A]'}`}>
+              <span className={`font-sans text-[13px] font-medium ${data.pais === codigo ? 'text-[#FF4F00]' : 'text-[#0A0A0A]'}`}>
                 {info.nombre}
               </span>
             </button>
@@ -420,11 +420,11 @@ function Step3({
               onClick={() => setData({ precio: p })}
               className={`flex flex-col items-center justify-center border px-4 py-4 transition-all duration-150 ${
                 data.precio === p
-                  ? 'border-[#C41C1C] bg-[#FFF0F0]'
-                  : 'border-[#E5E7EB] bg-white hover:border-[#C41C1C]/40'
+                  ? 'border-[#FF4F00] bg-[#FFF0F0]'
+                  : 'border-[#E5E7EB] bg-white hover:border-[#FF4F00]/40'
               }`}
             >
-              <span className={`font-sans text-xl font-bold ${data.precio === p ? 'text-[#C41C1C]' : 'text-[#0A0A0A]'}`}>
+              <span className={`font-sans text-xl font-bold ${data.precio === p ? 'text-[#FF4F00]' : 'text-[#0A0A0A]'}`}>
                 {paisActual.simbolo}{formatPrecio(p, data.pais)}
               </span>
               <span className="mt-0.5 font-sans text-xs text-[#6B7280]">{paisActual.moneda}/mes</span>
@@ -447,7 +447,7 @@ function Step3({
                 const val = parseInt(e.target.value)
                 if (!isNaN(val) && val > 0) setData({ precio: val })
               }}
-              className="flex-1 border border-[#E5E7EB] px-3 py-2 font-sans text-[15px] focus:outline-none focus:border-[#C41C1C] transition-colors"
+              className="flex-1 border border-[#E5E7EB] px-3 py-2 font-sans text-[15px] focus:outline-none focus:border-[#FF4F00] transition-colors"
             />
             <span className="font-sans text-[11px] text-[#888] whitespace-nowrap">{paisActual.moneda}/mes</span>
           </div>
@@ -481,8 +481,8 @@ function Step3({
         </motion.div>
       )}
 
-      <div className="border border-[#C41C1C]/20 bg-[#FFF0F0] p-4">
-        <p className="font-sans text-sm text-[#C41C1C]">
+      <div className="border border-[#FF4F00]/20 bg-[#FFF0F0] p-4">
+        <p className="font-sans text-sm text-[#FF4F00]">
           Con 100 suscriptores a {paisActual.simbolo}{formatCLP(data.precio)}/mes →{' '}
           <strong>{paisActual.simbolo}{formatCLP(data.precio * 100)} {paisActual.moneda}</strong> para ti.
         </p>
@@ -642,7 +642,7 @@ export default function AbrirPage() {
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-md text-center"
         >
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#C41C1C]">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#FF4F00]">
             <Check size={24} className="text-white" />
           </div>
           <h1 className="mb-2 font-serif text-2xl font-bold tracking-tight text-[#121212]">

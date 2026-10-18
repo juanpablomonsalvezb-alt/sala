@@ -26,7 +26,7 @@ export default function NebbulerPage() {
         <div className="max-w-2xl mx-auto px-6 py-12">
           {/* Cabecera del creador */}
           <div className="flex items-start gap-4 mb-8">
-            <div className="w-14 h-14 rounded-full bg-[#C41C1C] flex items-center justify-center flex-shrink-0">
+            <div className="w-14 h-14 rounded-full bg-[#FF4F00] flex items-center justify-center flex-shrink-0">
               <span className="font-serif text-[22px] font-bold text-white leading-none">N</span>
             </div>
             <div>
@@ -34,7 +34,7 @@ export default function NebbulerPage() {
                 <h1 className="font-serif text-[22px] font-bold text-[#121212] leading-tight">
                   Equipo Nebbuler
                 </h1>
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#C41C1C] rounded text-white font-sans text-[9px] uppercase tracking-[0.08em] font-semibold">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#FF4F00] rounded text-white font-sans text-[9px] uppercase tracking-[0.08em] font-semibold">
                   Oficial
                 </span>
               </div>
@@ -69,9 +69,9 @@ export default function NebbulerPage() {
             </h2>
             {POSTS.map((post) => (
               <Link key={post.id} href={`/equipo/${post.slug}`} className="block group">
-              <article className="border border-[#DEDEDE] bg-white p-5 hover:border-[#C41C1C] transition-colors">
+              <article className="border border-[#DEDEDE] bg-white p-5 hover:border-[#FF4F00] transition-colors">
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <h3 className="font-serif text-[16px] font-bold text-[#121212] leading-snug flex-1 group-hover:text-[#C41C1C] transition-colors">
+                  <h3 className="font-serif text-[16px] font-bold text-[#121212] leading-snug flex-1 group-hover:text-[#FF4F00] transition-colors">
                     {post.title}
                   </h3>
                   <span className="inline-flex items-center px-2 py-0.5 bg-[#F0FFF4] border border-[#BBEECC] font-sans text-[9px] uppercase tracking-[0.06em] text-[#2A7A47] font-semibold whitespace-nowrap flex-shrink-0">

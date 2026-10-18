@@ -126,7 +126,7 @@ export function CuantoTeQuitanClient() {
       <div className="grid md:grid-cols-2 gap-8 md:gap-12">
         {/* INPUTS */}
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-6">
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-6">
             Tus datos
           </p>
 
@@ -183,7 +183,7 @@ export function CuantoTeQuitanClient() {
                 step={10}
                 value={suscriptores}
                 onChange={(e) => setSuscriptores(Number(e.target.value))}
-                className="w-full accent-[#C41C1C]"
+                className="w-full accent-[#FF4F00]"
               />
               <div className="flex justify-between text-xs text-black/40 mt-1">
                 <span>10</span>
@@ -210,15 +210,15 @@ export function CuantoTeQuitanClient() {
 
         {/* RESULTADO */}
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-6">
+          <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-6">
             Tu pérdida real
           </p>
 
-          <div className="bg-[#FFF8F8] border-l-4 border-[#C41C1C] p-6 mb-6">
+          <div className="bg-[#FFF8F8] border-l-4 border-[#FF4F00] p-6 mb-6">
             <p className="text-sm text-black/60 mb-2">
               Cada año {PLATAFORMAS[plataforma].nombre} te quita
             </p>
-            <p className="font-serif text-4xl md:text-5xl leading-[1] font-bold text-[#C41C1C] mb-3">
+            <p className="font-serif text-4xl md:text-5xl leading-[1] font-bold text-[#FF4F00] mb-3">
               {fmtUsd(calc.perdidaAnualUsd)}
             </p>
             <p className="text-sm text-black/60">
@@ -236,25 +236,25 @@ export function CuantoTeQuitanClient() {
               <span className="text-black/60">
                 Comisión {PLATAFORMAS[plataforma].nombre}
               </span>
-              <span className="font-mono text-[#C41C1C]">
+              <span className="font-mono text-[#FF4F00]">
                 −{fmtUsd(calc.comisionPlataformaUsd)}
               </span>
             </div>
             <div className="flex justify-between py-2 border-b border-black/10">
               <span className="text-black/60">Stripe (2.9% + $0.30/tx)</span>
-              <span className="font-mono text-[#C41C1C]">
+              <span className="font-mono text-[#FF4F00]">
                 −{fmtUsd(calc.stripeFijoUsd + calc.stripeVarUsd)}
               </span>
             </div>
             <div className="flex justify-between py-2 border-b border-black/10">
               <span className="text-black/60">Conversión que paga tu audiencia</span>
-              <span className="font-mono text-[#C41C1C]">
+              <span className="font-mono text-[#FF4F00]">
                 −{fmtUsd(calc.conversionAudienciaUsd)}
               </span>
             </div>
             <div className="flex justify-between py-2 border-b border-black/10">
               <span className="text-black/60">Tu conversión al retirar a {monedaSym}</span>
-              <span className="font-mono text-[#C41C1C]">
+              <span className="font-mono text-[#FF4F00]">
                 −{fmtUsd(calc.conversionRetiroUsd)}
               </span>
             </div>

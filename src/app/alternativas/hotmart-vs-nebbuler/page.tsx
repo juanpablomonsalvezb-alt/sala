@@ -77,7 +77,7 @@ export default function HotmartAlternativa() {
             ].map((row) => (
               <div key={row.subs} className="grid grid-cols-4 items-center bg-white border border-[#DEDEDE] px-5 py-4">
                 <div className="font-serif text-[18px] font-bold text-[#121212]">{row.subs} subs</div>
-                <div className="text-[#666]">Hotmart: <span className="font-semibold text-[#C41C1C]">US${row.hotmart}/mes</span></div>
+                <div className="text-[#666]">Hotmart: <span className="font-semibold text-[#FF4F00]">US${row.hotmart}/mes</span></div>
                 <div className="text-[#666]">Nebbuler: <span className="font-semibold text-[#15803D]">US${row.nebbuler}/mes</span></div>
                 <div className="text-right font-semibold text-[#15803D]">Ahorras US${row.hotmart - row.nebbuler}/mes</div>
               </div>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: 'Suscripción Confirmada — Construyendo Nebbuler',
@@ -10,11 +11,11 @@ export default function ExitoPage() {
   return (
     <div className="min-h-screen bg-white">
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
-            <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-              NEBBULER
+            <Link href="/">
+              <NebbulerWordmark size={22} />
             </Link>
             <Link
               href="/directorio"
@@ -28,7 +29,7 @@ export default function ExitoPage() {
 
       <main className="flex-1 max-w-2xl mx-auto px-6 py-12 flex items-center justify-center min-h-[calc(100vh-120px)]">
         <div className="text-center max-w-md">
-          <div className="w-16 h-16 bg-[#C41C1C] rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-16 h-16 bg-[#FF4F00] rounded-full flex items-center justify-center mx-auto mb-6">
             <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
@@ -52,7 +53,7 @@ export default function ExitoPage() {
 
           <Link
             href="/"
-            className="inline-block font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+            className="inline-block font-sans text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
           >
             Volver a Nebbuler →
           </Link>

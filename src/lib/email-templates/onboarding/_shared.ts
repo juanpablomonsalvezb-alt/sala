@@ -105,7 +105,7 @@ export function wrapEditorial(args: {
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAFAF7;padding:40px 16px;">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #E8E4DA;">
-        <tr><td style="background:#C41C1C;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="background:#FF4F00;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
 
         <tr><td style="padding:26px 44px 18px;border-bottom:1px solid #EEEAE0;">
           <table width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -130,7 +130,7 @@ export function wrapEditorial(args: {
             Recibes este correo porque estás suscrito a <strong style="color:#121212;">${escapeHtml(args.publicationName)}</strong> en Nebbuler. Esta serie de bienvenida termina automáticamente a los 30 días.
           </p>
           <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#BBBBBB;">
-            <a href="${args.unsubscribeUrl}" style="color:#C41C1C;text-decoration:underline;">Cancelar suscripción</a>
+            <a href="${args.unsubscribeUrl}" style="color:#FF4F00;text-decoration:underline;">Cancelar suscripción</a>
             &nbsp;&middot;&nbsp;
             <a href="${BASE_URL}/dashboard/preferencias" style="color:#999999;text-decoration:underline;">Preferencias</a>
             &nbsp;&middot;&nbsp;

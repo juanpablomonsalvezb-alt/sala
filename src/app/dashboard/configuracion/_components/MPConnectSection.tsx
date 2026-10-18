@@ -103,7 +103,7 @@ export default function MPConnectSection({
       {isError && errorCode && (
         <div className="mb-4 border border-[#F5C6C6] bg-[#FDF0F0] px-4 py-3">
           <p
-            className="text-[13px] text-[#C41C1C]"
+            className="text-[13px] text-[#FF4F00]"
             style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
           >
             {resolveErrorMessage(errorCode)}
@@ -182,7 +182,7 @@ export default function MPConnectSection({
             type="button"
             onClick={handleDisconnect}
             disabled={disconnecting}
-            className="inline-flex items-center gap-1.5 flex-shrink-0 border border-[#DEDEDE] text-[#666666] text-[12px] font-medium px-4 py-2 hover:border-[#C41C1C] hover:text-[#C41C1C] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 flex-shrink-0 border border-[#DEDEDE] text-[#666666] text-[12px] font-medium px-4 py-2 hover:border-[#FF4F00] hover:text-[#FF4F00] transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
             style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
           >
             {disconnecting ? 'Desconectando...' : 'Desconectar'}

@@ -163,11 +163,11 @@ export default async function HonorariosPage({
       ))}
       <div className="min-h-screen bg-white">
         <header>
-          <div className="h-[3px] bg-[#C41C1C] w-full" />
+          <div className="h-[3px] bg-[#FF4F00] w-full" />
           <div className="border-b border-[#DEDEDE] py-3 px-6">
             <div className="max-w-3xl mx-auto flex items-center justify-between">
               <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">NEBBULER</Link>
-              <Link href="/registro" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors">
+              <Link href="/registro" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors">
                 Crear cuenta
               </Link>
             </div>
@@ -185,7 +185,7 @@ export default async function HonorariosPage({
 
           {/* Hero */}
           <div className="mb-10 pb-10 border-b border-[#DEDEDE]">
-            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
               {esp.area} · {ciudad.nombre}, {ciudad.pais} {ciudad.paisEmoji}
             </p>
             <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.15] mb-6">
@@ -235,7 +235,7 @@ export default async function HonorariosPage({
                   <tr className="border-b border-[#F0F0F0] bg-[#FAFAFA]">
                     <td className="font-sans text-[14px] text-[#121212] px-5 py-4 font-medium">Semi-senior</td>
                     <td className="font-sans text-[13px] text-[#666] px-5 py-4">3–7 años</td>
-                    <td className="font-sans text-[15px] text-[#C41C1C] font-bold text-right px-5 py-4">{fmt(h.medio)}</td>
+                    <td className="font-sans text-[15px] text-[#FF4F00] font-bold text-right px-5 py-4">{fmt(h.medio)}</td>
                   </tr>
                   <tr className="border-b border-[#F0F0F0]">
                     <td className="font-sans text-[14px] text-[#121212] px-5 py-4 font-medium">Senior</td>
@@ -245,7 +245,7 @@ export default async function HonorariosPage({
                   <tr className="bg-[#121212]">
                     <td className="font-sans text-[14px] text-white px-5 py-4 font-medium">Top 10%</td>
                     <td className="font-sans text-[13px] text-[#AAA] px-5 py-4">Posicionados</td>
-                    <td className="font-sans text-[15px] text-[#C41C1C] font-bold text-right px-5 py-4">{fmt(h.top10)}</td>
+                    <td className="font-sans text-[15px] text-[#FF4F00] font-bold text-right px-5 py-4">{fmt(h.top10)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -282,13 +282,13 @@ export default async function HonorariosPage({
                 </p>
               </div>
               <div className="border border-[#121212] bg-[#121212] p-5">
-                <p className="font-sans text-[11px] font-bold tracking-[0.15em] uppercase text-[#C41C1C] mb-3">03</p>
+                <p className="font-sans text-[11px] font-bold tracking-[0.15em] uppercase text-[#FF4F00] mb-3">03</p>
                 <h3 className="font-serif text-[17px] font-bold text-white mb-2">Ingresos recurrentes</h3>
                 <p className="font-sans text-[13px] text-[#AAA] leading-relaxed mb-4">
                   Suma una sala de suscripción mensual en Nebbuler. 100 suscriptores a 5.000 {ciudad.moneda}/mes
                   es una segunda línea de ingresos sin sumar más horas.
                 </p>
-                <Link href="/registro" className="inline-block font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-4 py-2 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors">
+                <Link href="/registro" className="inline-block font-sans text-[11px] font-bold tracking-[0.1em] uppercase px-4 py-2 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors">
                   Abrir mi sala
                 </Link>
               </div>
@@ -309,9 +309,9 @@ export default async function HonorariosPage({
                     <Link
                       key={c.slug}
                       href={`/honorarios/${espSlug}/${c.slug}`}
-                      className="flex items-center justify-between border border-[#DEDEDE] px-5 py-4 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+                      className="flex items-center justify-between border border-[#DEDEDE] px-5 py-4 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
                     >
-                      <span className="font-sans text-[14px] text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                      <span className="font-sans text-[14px] text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                         {esp.nombreMayus} en {c.nombre}
                       </span>
                       <span className="font-sans text-[14px] font-bold text-[#121212]">
@@ -334,7 +334,7 @@ export default async function HonorariosPage({
                 <Link
                   key={e.slug}
                   href={`/honorarios/${e.slug}/${ciudad.slug}`}
-                  className="border border-[#DEDEDE] px-5 py-4 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors"
+                  className="border border-[#DEDEDE] px-5 py-4 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors"
                 >
                   <span className="font-sans text-[14px] text-[#121212]">{e.nombreMayus} en {ciudad.nombre}</span>
                 </Link>

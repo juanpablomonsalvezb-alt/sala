@@ -56,7 +56,7 @@ export default function MacroChartsGrid() {
             <XAxis dataKey="mes" tick={tick} tickLine={false} interval={2} />
             <YAxis tick={tick} tickLine={false} axisLine={false} unit="%" />
             <Tooltip contentStyle={tooltip} formatter={(v) => [`${n(v)}%`, 'IPC']} />
-            <Line type="monotone" dataKey="v" stroke="#C41C1C" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
+            <Line type="monotone" dataKey="v" stroke="#FF4F00" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -73,7 +73,7 @@ export default function MacroChartsGrid() {
             <Tooltip contentStyle={tooltip} formatter={(v) => [`$${Number(n(v)).toLocaleString()}`, 'PIB p/c']} />
             <Bar dataKey="v" radius={[0, 2, 2, 0]} maxBarSize={20}>
               {PIB.map((entry, i) => (
-                <Cell key={i} fill={entry.pais === 'Chile' ? '#C41C1C' : '#DEDEDE'} />
+                <Cell key={i} fill={entry.pais === 'Chile' ? '#FF4F00' : '#DEDEDE'} />
               ))}
             </Bar>
           </BarChart>
@@ -88,15 +88,15 @@ export default function MacroChartsGrid() {
           <AreaChart data={CAMBIO} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
             <defs>
               <linearGradient id="clpGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#C41C1C" stopOpacity={0.1} />
-                <stop offset="95%" stopColor="#C41C1C" stopOpacity={0} />
+                <stop offset="5%" stopColor="#FF4F00" stopOpacity={0.1} />
+                <stop offset="95%" stopColor="#FF4F00" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F0" />
             <XAxis dataKey="f" tick={tick} tickLine={false} />
             <YAxis tick={tick} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
             <Tooltip contentStyle={tooltip} formatter={(v) => [`$${n(v)} CLP`, '1 USD']} />
-            <Area type="monotone" dataKey="v" stroke="#C41C1C" strokeWidth={2} fill="url(#clpGrad)" dot={false} />
+            <Area type="monotone" dataKey="v" stroke="#FF4F00" strokeWidth={2} fill="url(#clpGrad)" dot={false} />
           </AreaChart>
         </ResponsiveContainer>
       </div>

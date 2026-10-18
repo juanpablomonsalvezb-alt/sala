@@ -31,8 +31,8 @@ sleep 15
 
 # 3. Health check en preview
 echo "\n🏥 Paso 3/4: Verificando sistema en preview..."
-HEALTH=$(npx vercel curl "$PREVIEW_URL/api/health" 2>/dev/null)
-ALL_OK=$(echo $HEALTH | python3 -c "import sys,json; d=json.load(sys.stdin); print('true' if d.get('ok') else 'false')" 2>/dev/null)
+HEALTH=$(npx vercel curl "$PREVIEW_URL/api/health" 2>/dev/null | grep -o '{.*}' | tail -1)
+ALL_OK=$(echo "$HEALTH" | python3 -c "import sys,json; d=json.load(sys.stdin); print('true' if d.get('ok') else 'false')" 2>/dev/null || echo false)
 
 if [ "$ALL_OK" != "true" ]; then
   echo "${RED}❌ Health check falló — producción NO actualizada${NC}"

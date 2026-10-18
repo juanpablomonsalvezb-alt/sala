@@ -63,7 +63,7 @@ export async function GET() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ width: 12, height: 44, background: '#C41C1C' }} />
+            <div style={{ width: 12, height: 44, background: '#FF4F00' }} />
             <span
               style={{
                 fontSize: 28,
@@ -77,7 +77,7 @@ export async function GET() {
           <span
             style={{
               fontSize: 16,
-              color: '#C41C1C',
+              color: '#FF4F00',
               textTransform: 'uppercase',
               letterSpacing: '0.28em',
               fontWeight: 700,
@@ -107,7 +107,7 @@ export async function GET() {
             display: 'flex',
             flexDirection: 'column',
             gap: 16,
-            borderTop: '2px solid #C41C1C',
+            borderTop: '2px solid #FF4F00',
             paddingTop: 24,
           }}
         >
@@ -124,7 +124,7 @@ export async function GET() {
                 style={{
                   fontSize: 26,
                   fontWeight: 700,
-                  color: '#C41C1C',
+                  color: '#FF4F00',
                   width: 50,
                   fontFamily: 'sans-serif',
                 }}
@@ -168,7 +168,7 @@ export async function GET() {
           }}
         >
           <span>Actualizado cada 6 horas</span>
-          <span style={{ color: '#C41C1C', fontWeight: 700 }}>nebbuler.com/pulse</span>
+          <span style={{ color: '#FF4F00', fontWeight: 700 }}>nebbuler.com/pulse</span>
         </div>
       </div>
     ),

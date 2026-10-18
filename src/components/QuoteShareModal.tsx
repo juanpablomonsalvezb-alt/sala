@@ -31,7 +31,7 @@ const SITE_ORIGIN = 'https://nebbuler.com'
  * IG Stories (descarga + Web Share API), WhatsApp, X/Twitter, LinkedIn, Copy link.
  *
  * Diseño coherente con el sistema NYT-like del sitio: serif para títulos,
- * sans para acciones, paleta #121212/#C41C1C/#FAFAF7.
+ * sans para acciones, paleta #121212/#FF4F00/#FAFAF7.
  */
 export function QuoteShareModal({
   text,
@@ -250,7 +250,7 @@ export function QuoteShareModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="text-[#121212] hover:text-[#C41C1C] transition-colors p-2"
+            className="text-[#121212] hover:text-[#FF4F00] transition-colors p-2"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M18 6 6 18" />
@@ -312,7 +312,7 @@ export function QuoteShareModal({
             )}
             {imgError && (
               <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
-                <div className="text-[12px] text-[#C41C1C] font-sans">
+                <div className="text-[12px] text-[#FF4F00] font-sans">
                   No pudimos generar la imagen. Intentá de nuevo en unos segundos.
                 </div>
               </div>
@@ -348,7 +348,7 @@ export function QuoteShareModal({
           <button
             type="button"
             onClick={handleIGStory}
-            className="flex items-center justify-center gap-2 bg-[#121212] text-[#FAFAF7] hover:bg-[#C41C1C] transition-colors px-4 py-3 text-[11px] font-sans font-bold uppercase tracking-[0.12em]"
+            className="flex items-center justify-center gap-2 bg-[#121212] text-[#FAFAF7] hover:bg-[#FF4F00] transition-colors px-4 py-3 text-[11px] font-sans font-bold uppercase tracking-[0.12em]"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="2" y="2" width="20" height="20" rx="5" />
@@ -421,7 +421,7 @@ export function QuoteShareModal({
           <div className="text-[10px] uppercase tracking-[0.18em] text-[#6B6B68] font-sans font-bold mb-2">
             Texto seleccionado
           </div>
-          <blockquote className="font-serif italic text-[15px] leading-snug text-[#121212] border-l-2 border-[#C41C1C] pl-3">
+          <blockquote className="font-serif italic text-[15px] leading-snug text-[#121212] border-l-2 border-[#FF4F00] pl-3">
             “{truncated}”
           </blockquote>
         </div>

@@ -32,7 +32,7 @@ function PostActions({ post }: { post: Post }) {
           <input type="hidden" name="postId" value={post.id} />
           <button
             type="submit"
-            className="text-[12px] text-[#666666] hover:text-[#C41C1C] transition-colors underline underline-offset-2"
+            className="text-[12px] text-[#666666] hover:text-[#FF4F00] transition-colors underline underline-offset-2"
             style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
           >
             Despublicar
@@ -43,7 +43,7 @@ function PostActions({ post }: { post: Post }) {
         <input type="hidden" name="postId" value={post.id} />
         <button
           type="submit"
-          className="text-[12px] text-[#C41C1C] hover:text-[#a01515] transition-colors underline underline-offset-2"
+          className="text-[12px] text-[#FF4F00] hover:text-[#D43D00] transition-colors underline underline-offset-2"
           style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
         >
           Eliminar
@@ -125,7 +125,7 @@ export default async function PublicacionesPage() {
               </p>
               <Link
                 href="/dashboard/nueva-publicacion"
-                className="inline-flex items-center gap-2 bg-[#C41C1C] text-white text-[13px] font-semibold px-5 py-3 hover:bg-[#a01515] transition-colors"
+                className="inline-flex items-center gap-2 bg-[#FF4F00] text-white text-[13px] font-semibold px-5 py-3 hover:bg-[#D43D00] transition-colors"
                 style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
               >
                 Crear tu primera publicación →
@@ -162,7 +162,7 @@ export default async function PublicacionesPage() {
                   <div className="pr-4">
                     <Link
                       href={`/${creator!.slug}/${post.slug}`}
-                      className="text-[14px] text-[#121212] font-medium leading-snug line-clamp-2 hover:text-[#C41C1C] transition-colors"
+                      className="text-[14px] text-[#121212] font-medium leading-snug line-clamp-2 hover:text-[#FF4F00] transition-colors"
                       style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                     >
                       {post.title}

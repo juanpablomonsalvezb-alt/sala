@@ -64,7 +64,7 @@ export function ShareBar({ url, title, authorName, excerpt }: ShareBarProps) {
         {canShare && (
           <button
             onClick={handleNativeShare}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#111] text-white font-sans text-[12px] font-semibold hover:bg-[#B31C1C] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#111] text-white font-sans text-[12px] font-semibold hover:bg-[#FF4F00] transition-colors"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>

@@ -47,15 +47,15 @@ export default function CreatorCard({
       </div>
 
       {/* Especialidad */}
-      <p className="text-[10px] font-sans font-bold tracking-[0.15em] uppercase text-[#C41C1C] mt-3 mb-1">
+      <p className="text-[10px] font-sans font-bold tracking-[0.15em] uppercase text-[#FF4F00] mt-3 mb-1">
         {specialty}
       </p>
 
       {/* Nombre */}
-      <h3 className="font-serif text-base font-bold text-[#121212] leading-tight group-hover:text-[#C41C1C] transition-colors flex items-center gap-1.5">
+      <h3 className="font-serif text-base font-bold text-[#121212] leading-tight group-hover:text-[#FF4F00] transition-colors flex items-center gap-1.5">
         {name}
         {is_official && (
-          <span className="inline-flex items-center px-1.5 py-0.5 bg-[#C41C1C] rounded text-white font-sans text-[8px] uppercase tracking-[0.08em] font-semibold flex-shrink-0">
+          <span className="inline-flex items-center px-1.5 py-0.5 bg-[#FF4F00] rounded text-white font-sans text-[8px] uppercase tracking-[0.08em] font-semibold flex-shrink-0">
             Oficial
           </span>
         )}
@@ -68,7 +68,7 @@ export default function CreatorCard({
 
       {/* Badge verificado */}
       {verified && (
-        <p className="text-[9px] font-sans font-bold tracking-[0.1em] uppercase text-[#065F46] border-l-2 border-[#C41C1C] pl-2 mt-2">
+        <p className="text-[9px] font-sans font-bold tracking-[0.1em] uppercase text-[#065F46] border-l-2 border-[#FF4F00] pl-2 mt-2">
           EXPERTO RECONOCIDO POR NEBBULER
         </p>
       )}

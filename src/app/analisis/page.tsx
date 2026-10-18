@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { TOPICS } from '@/data/seo-topics'
 import { MARKETS } from '@/data/seo-matrix'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: 'Análisis de expertos por tema — Nebbuler',
@@ -14,11 +15,11 @@ export default function AnalisisIndexPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
       <div className="border-b border-[#DEDEDE] py-3 px-6">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={22} />
           </Link>
           <Link
             href="/directorio"
@@ -37,7 +38,7 @@ export default function AnalisisIndexPage() {
         </nav>
 
         <div className="mb-12 pb-10 border-b border-[#DEDEDE]">
-          <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+          <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
             Nebbuler
           </p>
           <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.15] mb-4">
@@ -61,9 +62,9 @@ export default function AnalisisIndexPage() {
                   <Link
                     key={topic.slug}
                     href={`/analisis/${topic.slug}`}
-                    className="border border-[#DEDEDE] p-5 hover:border-[#C41C1C] transition-colors group"
+                    className="border border-[#DEDEDE] p-5 hover:border-[#FF4F00] transition-colors group"
                   >
-                    <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors mb-2">
+                    <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors mb-2">
                       {topic.label}
                     </p>
                     <p className="font-sans text-[13px] text-[#666] leading-snug mb-3">{topic.description}</p>
@@ -73,7 +74,7 @@ export default function AnalisisIndexPage() {
                           {m.flag} {m.label}
                         </span>
                       ))}
-                      <span className="font-sans text-[10px] text-[#C41C1C] px-2 py-0.5">
+                      <span className="font-sans text-[10px] text-[#FF4F00] px-2 py-0.5">
                         +{MARKETS.length - 4} más
                       </span>
                     </div>
@@ -94,7 +95,7 @@ export default function AnalisisIndexPage() {
               <Link
                 key={m.slug}
                 href={`/analisis/${TOPICS[0].slug}/${m.slug}`}
-                className="font-sans text-[12px] px-3 py-1.5 border border-[#DEDEDE] text-[#666] hover:border-[#C41C1C] hover:text-[#C41C1C] transition-colors"
+                className="font-sans text-[12px] px-3 py-1.5 border border-[#DEDEDE] text-[#666] hover:border-[#FF4F00] hover:text-[#FF4F00] transition-colors"
               >
                 {m.flag} {m.label}
               </Link>

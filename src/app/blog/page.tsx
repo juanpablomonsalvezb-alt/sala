@@ -73,10 +73,10 @@ export default function BlogPage() {
               href={`/blog/${post.slug}`}
               className="block py-8 group hover:bg-[#FAFAFA] -mx-4 px-4 transition-colors"
             >
-              <span className="inline-block text-[10px] font-sans font-bold tracking-[0.15em] uppercase text-[#C41C1C] mb-3">
+              <span className="inline-block text-[10px] font-sans font-bold tracking-[0.15em] uppercase text-[#FF4F00] mb-3">
                 {post.tag}
               </span>
-              <h2 className="font-serif text-xl md:text-2xl font-bold text-[#121212] leading-snug mb-2 group-hover:text-[#C41C1C] transition-colors">
+              <h2 className="font-serif text-xl md:text-2xl font-bold text-[#121212] leading-snug mb-2 group-hover:text-[#FF4F00] transition-colors">
                 {post.title}
               </h2>
               <p className="font-sans text-sm text-[#666] leading-relaxed">

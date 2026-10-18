@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { safeJsonLd } from '@/lib/rateLimit'
 import sedesData from '@/data/mundial-sedes-detalle.json'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
@@ -114,11 +115,11 @@ export default async function SedePage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }} />
       <div className="min-h-screen bg-[#050505] text-white">
         <header className="border-b border-white/10">
-          <div className="h-[3px] bg-[#C41C1C]" />
+          <div className="h-[3px] bg-[#FF4F00]" />
           <div className="py-3 px-6">
             <div className="max-w-5xl mx-auto flex items-center justify-between">
-              <Link href="/" className="font-serif text-[22px] font-bold tracking-tight">
-                NEBBULER
+              <Link href="/">
+                <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
                 ← La Sombra
@@ -134,7 +135,7 @@ export default async function SedePage({
             <span className="text-white/60">{s.ciudad}</span>
           </nav>
 
-          <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+          <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
             Sede · {s.pais} · {s.partidos_asignados} partido{s.partidos_asignados > 1 ? 's' : ''}
           </p>
           <h1 className="font-serif text-4xl md:text-6xl leading-[1.05] tracking-tight mb-2">
@@ -150,8 +151,8 @@ export default async function SedePage({
           </p>
 
           {s.rol_especial && (
-            <section className="bg-gradient-to-br from-[#C41C1C]/20 to-transparent border border-[#C41C1C]/30 p-6 md:p-8 mb-12">
-              <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+            <section className="bg-gradient-to-br from-[#FF4F00]/20 to-transparent border border-[#FF4F00]/30 p-6 md:p-8 mb-12">
+              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
                 Rol especial
               </p>
               <p className="text-lg md:text-xl leading-tight">{s.rol_especial}</p>
@@ -175,7 +176,7 @@ export default async function SedePage({
               <ul className="space-y-3">
                 {s.usos_historicos.map((u, i) => (
                   <li key={i} className="flex gap-3 text-white/80">
-                    <span className="text-[#C41C1C] font-bold">→</span>
+                    <span className="text-[#FF4F00] font-bold">→</span>
                     <span>{u}</span>
                   </li>
                 ))}
@@ -229,7 +230,7 @@ export default async function SedePage({
 
           {s.tip_creador_deportivo && (
             <section className="mb-12 pt-8 border-t border-white/10">
-              <p className="text-[#C41C1C] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
                 Tip para creador deportivo
               </p>
               <p className="text-lg text-white/80 leading-relaxed">{s.tip_creador_deportivo}</p>
@@ -284,7 +285,7 @@ export default async function SedePage({
                   href={`/mundial/sede/${o.slug}`}
                   className={`inline-flex items-center gap-2 px-3 py-2 text-sm border ${
                     o.slug === s.slug
-                      ? 'border-[#C41C1C] bg-[#C41C1C]/10'
+                      ? 'border-[#FF4F00] bg-[#FF4F00]/10'
                       : 'border-white/15 hover:border-white/40 hover:bg-white/[0.02]'
                   }`}
                 >

@@ -262,14 +262,14 @@ export function buildPressEmailHtml(params: {
           ${bodyParagraphs}
         </td></tr>
         <tr><td style="padding:6px 40px 18px;">
-          <blockquote style="margin:0 0 18px;padding:14px 18px;border-left:3px solid #C41C1C;background:#FAFAFA;font-family:Georgia,serif;font-size:15px;font-style:italic;color:#222;line-height:1.6;">
+          <blockquote style="margin:0 0 18px;padding:14px 18px;border-left:3px solid #FF4F00;background:#FAFAFA;font-family:Georgia,serif;font-size:15px;font-style:italic;color:#222;line-height:1.6;">
             "${escapeHtml(params.quote)}"
             <br><span style="font-style:normal;font-size:12px;color:#666;">— ${escapeHtml(params.creatorName)}</span>
           </blockquote>
         </td></tr>
         <tr><td style="padding:0 40px 24px;">
-          <p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:#666;line-height:1.6;">Perfil del creador: <a href="${creatorUrl}" style="color:#C41C1C;text-decoration:underline;">${creatorUrl}</a></p>
-          <p style="margin:0;font-family:Arial,sans-serif;font-size:12px;color:#666;line-height:1.6;">Contacto de prensa: <a href="mailto:prensa@nebbuler.com" style="color:#C41C1C;">prensa@nebbuler.com</a></p>
+          <p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:#666;line-height:1.6;">Perfil del creador: <a href="${creatorUrl}" style="color:#FF4F00;text-decoration:underline;">${creatorUrl}</a></p>
+          <p style="margin:0;font-family:Arial,sans-serif;font-size:12px;color:#666;line-height:1.6;">Contacto de prensa: <a href="mailto:prensa@nebbuler.com" style="color:#FF4F00;">prensa@nebbuler.com</a></p>
         </td></tr>
         <tr><td style="padding:18px 40px;border-top:1px solid #EEEEEE;background:#FAFAFA;">
           <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#999;line-height:1.6;">Recibe este comunicado porque su medio (${escapeHtml(params.outletName)}) cubre temas relacionados. Si prefiere no recibir más, responda a este correo con "BAJA".</p>

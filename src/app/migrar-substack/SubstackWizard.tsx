@@ -49,7 +49,7 @@ type Step = 'idle' | 'analyzing' | 'preview' | 'importing' | 'success' | 'subscr
 const COLORS = {
   bg: '#FAFAF7',
   ink: '#121212',
-  accent: '#C41C1C',
+  accent: '#FF4F00',
   muted: '#6B7280',
   line: '#E5E7EB',
   surface: '#FFFFFF',
@@ -450,7 +450,7 @@ function StepIdle({
           onChange={(e) => setUrl(e.target.value)}
           placeholder="tunombre.substack.com"
           onKeyDown={(e) => e.key === 'Enter' && onAnalyze()}
-          className="flex-1 rounded-lg border bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-[#C41C1C]"
+          className="flex-1 rounded-lg border bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-[#FF4F00]"
           style={{ borderColor: COLORS.line }}
         />
         <button
@@ -564,7 +564,7 @@ function StepPreview({
                   type="checkbox"
                   checked={checked}
                   onChange={() => onToggle(p.original_url)}
-                  className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#C41C1C]"
+                  className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#FF4F00]"
                 />
                 <div className="min-w-0 flex-1">
                   <p
@@ -848,7 +848,7 @@ function StepSubscribers({
         onChange={(e) => setCsvText(e.target.value)}
         rows={6}
         placeholder="O pega aquí el contenido del CSV: email,name..."
-        className="w-full rounded-lg border bg-white px-3 py-2 font-mono text-xs outline-none transition-colors focus:border-[#C41C1C]"
+        className="w-full rounded-lg border bg-white px-3 py-2 font-mono text-xs outline-none transition-colors focus:border-[#FF4F00]"
         style={{ borderColor: COLORS.line }}
       />
 

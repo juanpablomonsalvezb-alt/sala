@@ -50,7 +50,7 @@ export default function Page() {
             Newsletter de pago para abogados: cómo cobrar por tu conocimiento jurídico
           </h1>
 
-          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#C41C1C] pl-5">
+          <p className="font-sans text-lg text-[#444] leading-relaxed mb-10 border-l-4 border-[#FF4F00] pl-5">
             Una newsletter de pago para abogados no es solo una tendencia: es un modelo de negocio que ya genera ingresos recurrentes para juristas en México, Colombia y Argentina que supieron posicionarse como referentes en su especialidad. A diferencia de la consultoría por hora, una newsletter te permite escalar tu conocimiento — el mismo análisis que escribiste una vez lo pagan cien suscriptores.
           </p>
 
@@ -86,9 +86,9 @@ export default function Page() {
               { mercado: 'Abogados laborales · Audiencia de RRHH', precio: '$50.000–$150.000 CLP/mes', nota: 'Mayor volumen de suscriptores a ticket más bajo. Ideal para empresas medianas y contadores de RRHH.' },
               { mercado: 'Abogados tributarios · PYMES', precio: '$29.990–$99.990 CLP/mes', nota: 'Las pymes necesitan orientación tributaria constante pero no pueden pagar consultoría mensual.' },
             ].map((r, i) => (
-              <div key={i} className="border-l-2 border-[#C41C1C] pl-5 py-1">
+              <div key={i} className="border-l-2 border-[#FF4F00] pl-5 py-1">
                 <p className="font-sans font-bold text-sm text-[#121212]">{r.mercado}</p>
-                <p className="font-sans text-lg font-bold text-[#C41C1C]">{r.precio}</p>
+                <p className="font-sans text-lg font-bold text-[#FF4F00]">{r.precio}</p>
                 <p className="font-sans text-xs text-[#666] mt-1">{r.nota}</p>
               </div>
             ))}
@@ -96,7 +96,7 @@ export default function Page() {
 
           <div className="bg-[#F7F7F7] border border-[#DEDEDE] p-6 mb-10 text-center">
             <p className="font-sans text-sm text-[#666] mb-1">150 empresas suscriptas a $100.000 COP =</p>
-            <p className="font-serif text-4xl font-bold text-[#C41C1C]">$15.000.000 COP/mes</p>
+            <p className="font-serif text-4xl font-bold text-[#FF4F00]">$15.000.000 COP/mes</p>
             <p className="font-sans text-xs text-[#999] mt-1">Sin nuevos clientes. Sin reuniones adicionales. Sin juicios.</p>
           </div>
 
@@ -107,7 +107,7 @@ export default function Page() {
             </h3>
             <Link
               href="/para-creadores"
-              className="inline-block bg-[#C41C1C] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#A01515] transition-colors"
+              className="inline-block bg-[#FF4F00] text-white font-sans font-bold text-sm tracking-[0.1em] uppercase px-8 py-3 hover:bg-[#D43D00] transition-colors"
             >
               Crear mi newsletter en Nebbuler →
             </Link>

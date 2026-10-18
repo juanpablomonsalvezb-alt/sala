@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { TOPICS } from '@/data/seo-topics'
 import { MARKETS } from '@/data/seo-matrix'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 let faqs: Record<string, { slug: string; title: string; content: string; category?: string; generatedAt: string }> = {}
 
@@ -32,15 +33,15 @@ export default function FAQIndexPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
       <div className="border-b border-[#DEDEDE] py-3 px-6">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={22} />
           </Link>
           <Link
             href="/abrir"
-            className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+            className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
           >
             Abrir mi sala →
           </Link>
@@ -55,7 +56,7 @@ export default function FAQIndexPage() {
         </nav>
 
         <div className="mb-12 pb-10 border-b border-[#DEDEDE]">
-          <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+          <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
             Preguntas frecuentes
           </p>
           <h1 className="font-serif text-[2.5rem] font-bold text-[#121212] leading-[1.15] mb-4">
@@ -77,9 +78,9 @@ export default function FAQIndexPage() {
                 <Link
                   key={faq.slug}
                   href={`/faq/${faq.slug}`}
-                  className="block border border-[#DEDEDE] p-4 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+                  className="block border border-[#DEDEDE] p-4 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
                 >
-                  <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                  <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                     {faq.title}
                   </p>
                 </Link>
@@ -98,9 +99,9 @@ export default function FAQIndexPage() {
               <Link
                 key={topic.slug}
                 href={`/analisis/${topic.slug}/${MARKETS[0]?.slug || 'chile'}`}
-                className="border border-[#DEDEDE] p-4 hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+                className="border border-[#DEDEDE] p-4 hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
               >
-                <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                <p className="font-serif text-[16px] font-bold text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                   {topic.label}
                 </p>
               </Link>
@@ -116,27 +117,27 @@ export default function FAQIndexPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Link
               href="/guia"
-              className="border border-[#DEDEDE] p-6 text-center hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+              className="border border-[#DEDEDE] p-6 text-center hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
             >
-              <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#C41C1C] mb-2">
+              <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#FF4F00] mb-2">
                 Guías
               </p>
               <p className="font-sans text-[13px] text-[#666]">Cómo monetizar tu expertise</p>
             </Link>
             <Link
               href="/analisis"
-              className="border border-[#DEDEDE] p-6 text-center hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+              className="border border-[#DEDEDE] p-6 text-center hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
             >
-              <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#C41C1C] mb-2">
+              <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#FF4F00] mb-2">
                 Análisis
               </p>
               <p className="font-sans text-[13px] text-[#666]">Expertos analizando mercados</p>
             </Link>
             <Link
               href="/caso-estudio"
-              className="border border-[#DEDEDE] p-6 text-center hover:border-[#C41C1C] hover:bg-[#FAFAFA] transition-colors group"
+              className="border border-[#DEDEDE] p-6 text-center hover:border-[#FF4F00] hover:bg-[#FAFAFA] transition-colors group"
             >
-              <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#C41C1C] mb-2">
+              <p className="font-serif text-[18px] font-bold text-[#121212] group-hover:text-[#FF4F00] mb-2">
                 Casos
               </p>
               <p className="font-sans text-[13px] text-[#666]">Historias reales de éxito</p>

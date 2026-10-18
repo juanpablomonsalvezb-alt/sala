@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, FormEvent } from 'react'
 import Link from 'next/link'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 interface Creator {
   name: string
@@ -162,23 +163,23 @@ export default function PreguntaPage() {
     <div className="min-h-screen bg-white text-[#121212] flex flex-col">
       {/* Header editorial */}
       <header className="border-b border-[#121212]/10 shrink-0">
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-          <Link href="/" className="font-serif text-xl font-bold tracking-widest text-[#121212]">
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={20} />
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm font-sans text-[#121212]/60">
             <Link href="/directorio" className="hover:text-[#121212] transition-colors">Directorio</Link>
             <Link href="/glosario" className="hover:text-[#121212] transition-colors">Glosario</Link>
             <Link href="/observatorio" className="hover:text-[#121212] transition-colors">Observatorio</Link>
-            <Link href="/para-creadores" className="hover:text-[#C41C1C] font-medium transition-colors">Para creadores</Link>
+            <Link href="/para-creadores" className="hover:text-[#FF4F00] font-medium transition-colors">Para creadores</Link>
           </nav>
         </div>
       </header>
 
       {/* Hero */}
       <div className="max-w-3xl mx-auto w-full px-6 pt-10 pb-6 shrink-0">
-        <p className="font-sans text-xs tracking-[0.2em] uppercase text-[#C41C1C] mb-3">
+        <p className="font-sans text-xs tracking-[0.2em] uppercase text-[#FF4F00] mb-3">
           Observatorio de Nebbuler
         </p>
         <h1 className="font-serif text-3xl md:text-4xl font-bold text-[#121212] mb-3">
@@ -203,12 +204,12 @@ export default function PreguntaPage() {
                   key={q}
                   onClick={() => handleSuggestedQuestion(q)}
                   disabled={isStreaming}
-                  className="text-left p-4 rounded-lg border border-[#121212]/10 hover:border-[#C41C1C]/30 hover:bg-[#FAFAFA] transition-all group disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-left p-4 rounded-lg border border-[#121212]/10 hover:border-[#FF4F00]/30 hover:bg-[#FAFAFA] transition-all group disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <p className="font-sans text-sm text-[#121212]/70 group-hover:text-[#121212] transition-colors leading-relaxed">
                     {q}
                   </p>
-                  <span className="text-[#C41C1C] text-xs opacity-0 group-hover:opacity-100 transition-opacity mt-1 block">
+                  <span className="text-[#FF4F00] text-xs opacity-0 group-hover:opacity-100 transition-opacity mt-1 block">
                     Preguntar →
                   </span>
                 </button>
@@ -259,13 +260,13 @@ export default function PreguntaPage() {
                                   <Link
                                     key={c.slug}
                                     href={`/c/${c.slug}`}
-                                    className="group flex items-center gap-3 p-2.5 rounded-lg border border-[#121212]/10 bg-white hover:border-[#C41C1C]/30 transition-all"
+                                    className="group flex items-center gap-3 p-2.5 rounded-lg border border-[#121212]/10 bg-white hover:border-[#FF4F00]/30 transition-all"
                                   >
                                     <div className="shrink-0 w-7 h-7 rounded-full bg-[#121212] flex items-center justify-center text-white font-serif text-xs font-bold">
                                       {c.name.charAt(0)}
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                      <p className="font-sans font-medium text-xs text-[#121212] group-hover:text-[#C41C1C] transition-colors">
+                                      <p className="font-sans font-medium text-xs text-[#121212] group-hover:text-[#FF4F00] transition-colors">
                                         {c.name}
                                       </p>
                                       {c.specialty && (
@@ -274,7 +275,7 @@ export default function PreguntaPage() {
                                         </p>
                                       )}
                                     </div>
-                                    <span className="text-[#C41C1C] text-xs opacity-60 group-hover:opacity-100 transition-opacity">
+                                    <span className="text-[#FF4F00] text-xs opacity-60 group-hover:opacity-100 transition-opacity">
                                       →
                                     </span>
                                   </Link>
@@ -305,12 +306,12 @@ export default function PreguntaPage() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Escribe tu pregunta..."
               disabled={isStreaming}
-              className="flex-1 font-sans text-sm border border-[#121212]/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#C41C1C] focus:ring-1 focus:ring-[#C41C1C]/20 disabled:opacity-50 disabled:cursor-not-allowed bg-[#FAFAFA] placeholder:text-[#121212]/30 transition-colors"
+              className="flex-1 font-sans text-sm border border-[#121212]/20 rounded-lg px-4 py-3 focus:outline-none focus:border-[#FF4F00] focus:ring-1 focus:ring-[#FF4F00]/20 disabled:opacity-50 disabled:cursor-not-allowed bg-[#FAFAFA] placeholder:text-[#121212]/30 transition-colors"
             />
             <button
               type="submit"
               disabled={!input.trim() || isStreaming}
-              className="shrink-0 bg-[#C41C1C] text-white font-sans font-medium text-sm px-5 py-3 rounded-lg hover:bg-[#a01515] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="shrink-0 bg-[#FF4F00] text-white font-sans font-medium text-sm px-5 py-3 rounded-lg hover:bg-[#D43D00] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {isStreaming ? (
                 <span className="flex items-center gap-2">

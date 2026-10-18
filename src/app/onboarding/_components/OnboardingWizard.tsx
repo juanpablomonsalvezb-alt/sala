@@ -156,7 +156,7 @@ function ScreenProfession({
                 active ? 'border-[#121212] bg-[#F7F7F7]' : 'border-[#DEDEDE] hover:border-[#121212]'
               }`}
             >
-              <Icon size={18} className={active ? 'text-[#C41C1C]' : 'text-[#666666]'} />
+              <Icon size={18} className={active ? 'text-[#FF4F00]' : 'text-[#666666]'} />
               <span className="font-sans text-[13px] font-medium text-[#121212]">{label}</span>
             </button>
           )
@@ -348,7 +348,7 @@ function ScreenRecommended({
               </div>
               <Link
                 href={`/${c.slug}`}
-                className="font-sans text-[12px] font-medium text-[#C41C1C] hover:underline flex-shrink-0"
+                className="font-sans text-[12px] font-medium text-[#FF4F00] hover:underline flex-shrink-0"
               >
                 Explorar →
               </Link>
@@ -408,7 +408,7 @@ function ScreenDone({
           type="button"
           onClick={onFinish}
           disabled={isPending}
-          className="inline-flex items-center gap-2 bg-[#C41C1C] text-white font-sans text-[13px] font-semibold px-7 py-3.5 hover:bg-[#a01515] transition-colors disabled:opacity-60"
+          className="inline-flex items-center gap-2 bg-[#FF4F00] text-white font-sans text-[13px] font-semibold px-7 py-3.5 hover:bg-[#D43D00] transition-colors disabled:opacity-60"
         >
           {isPending ? 'Guardando…' : 'Explorar Nebbuler →'}
         </button>

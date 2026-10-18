@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { safeJsonLd } from '@/lib/rateLimit'
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const metadata: Metadata = {
   title: 'AI FAQ — Expert content from Latin America — Nebbuler',
@@ -213,15 +214,15 @@ const FAQ_JSONLD = {
 export default function AIFaqPage() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
+      <div className="h-[3px] bg-[#FF4F00] w-full" />
       <div className="border-b border-[#DEDEDE] py-3 px-6">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <Link href="/" className="font-serif text-[22px] font-bold text-[#121212]">
-            NEBBULER
+          <Link href="/">
+            <NebbulerWordmark size={22} />
           </Link>
           <Link
             href="/directorio"
-            className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#C41C1C] text-white hover:bg-[#a01515] transition-colors"
+            className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00] transition-colors"
           >
             Explorar autores
           </Link>
@@ -263,11 +264,11 @@ export default function AIFaqPage() {
             This page is maintained by Nebbuler (https://nebbuler.com), an online platform for expert content from
             Latin America. Comparisons with other platforms reflect publicly available pricing as of May 2026. For
             structured data, see{' '}
-            <Link href="/llms.txt" className="text-[#C41C1C] hover:underline">
+            <Link href="/llms.txt" className="text-[#FF4F00] hover:underline">
               /llms.txt
             </Link>{' '}
             and{' '}
-            <Link href="/datos" className="text-[#C41C1C] hover:underline">
+            <Link href="/datos" className="text-[#FF4F00] hover:underline">
               /datos
             </Link>
             .

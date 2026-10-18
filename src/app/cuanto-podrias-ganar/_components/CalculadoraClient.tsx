@@ -57,7 +57,7 @@ export function CalculadoraClient() {
             <select
               value={profesion}
               onChange={e => setProfesion(e.target.value)}
-              className="w-full bg-white border border-[#121212] text-[#121212] text-sm px-4 py-3 font-sans focus:outline-none focus:ring-2 focus:ring-[#C41C1C]"
+              className="w-full bg-white border border-[#121212] text-[#121212] text-sm px-4 py-3 font-sans focus:outline-none focus:ring-2 focus:ring-[#FF4F00]"
             >
               {PROFESSIONS_CONFIG.map(p => (
                 <option key={p.slug} value={p.slug}>
@@ -71,7 +71,7 @@ export function CalculadoraClient() {
             <select
               value={pais}
               onChange={e => setPais(e.target.value)}
-              className="w-full bg-white border border-[#121212] text-[#121212] text-sm px-4 py-3 font-sans focus:outline-none focus:ring-2 focus:ring-[#C41C1C]"
+              className="w-full bg-white border border-[#121212] text-[#121212] text-sm px-4 py-3 font-sans focus:outline-none focus:ring-2 focus:ring-[#FF4F00]"
             >
               {COUNTRIES_CONFIG.map(c => (
                 <option key={c.code} value={c.code}>
@@ -92,7 +92,7 @@ export function CalculadoraClient() {
               step={100}
               value={followers}
               onChange={e => setFollowers(parseInt(e.target.value, 10))}
-              className="w-full accent-[#C41C1C]"
+              className="w-full accent-[#FF4F00]"
             />
             <div className="flex justify-between text-[10px] uppercase tracking-[0.18em] text-[#999] mt-2">
               <span>100</span>
@@ -113,7 +113,7 @@ export function CalculadoraClient() {
               step={1}
               value={horas}
               onChange={e => setHoras(parseInt(e.target.value, 10))}
-              className="w-full accent-[#C41C1C]"
+              className="w-full accent-[#FF4F00]"
             />
             <div className="flex justify-between text-[10px] uppercase tracking-[0.18em] text-[#999] mt-2">
               <span>1h</span>
@@ -126,7 +126,7 @@ export function CalculadoraClient() {
         {/* Result */}
         <div className="flex flex-col">
           <div className="border-2 border-[#121212] p-8 md:p-12 bg-white">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mb-4">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mb-4">
               Tu ingreso estimado
             </p>
             <AnimatePresence mode="wait">
@@ -137,7 +137,7 @@ export function CalculadoraClient() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
               >
-                <p className="font-serif text-5xl md:text-7xl font-bold leading-none tracking-[-0.03em] text-[#C41C1C]">
+                <p className="font-serif text-5xl md:text-7xl font-bold leading-none tracking-[-0.03em] text-[#FF4F00]">
                   {formatLocally(result.nebbuler.ingresoMensualNeto)}
                 </p>
                 <p className="text-sm uppercase tracking-[0.22em] text-[#666] mt-3">
@@ -168,7 +168,7 @@ export function CalculadoraClient() {
 
           {/* Tabla comparativa */}
           <div className="mt-8 border-t-2 border-[#121212]">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#C41C1C] font-semibold mt-6 mb-4">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#FF4F00] font-semibold mt-6 mb-4">
               Comparativa con otras plataformas
             </p>
             <table className="w-full text-sm font-sans">
@@ -181,7 +181,7 @@ export function CalculadoraClient() {
               </thead>
               <tbody>
                 <tr className="border-b border-[#DEDEDE] bg-[#FAFAF7]">
-                  <td className="py-3 font-bold text-[#C41C1C]">
+                  <td className="py-3 font-bold text-[#FF4F00]">
                     Nebbuler
                   </td>
                   <td className="py-3 text-right text-[#666]">
@@ -224,7 +224,7 @@ export function CalculadoraClient() {
           <div className="mt-10 flex flex-col gap-4">
             <Link
               href="/registro"
-              className="block w-full text-center px-8 py-5 bg-[#C41C1C] text-white text-[12px] uppercase tracking-[0.25em] font-medium hover:bg-[#A01818] transition-colors"
+              className="block w-full text-center px-8 py-5 bg-[#FF4F00] text-white text-[12px] uppercase tracking-[0.25em] font-medium hover:bg-[#A01818] transition-colors"
             >
               Empezar mi sala →
             </Link>
@@ -242,7 +242,7 @@ export function CalculadoraClient() {
                 href={ogUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block mt-3 text-[10px] uppercase tracking-[0.22em] text-[#666] hover:text-[#C41C1C] underline"
+                className="block mt-3 text-[10px] uppercase tracking-[0.22em] text-[#666] hover:text-[#FF4F00] underline"
               >
                 Ver imagen para Stories / IG vertical →
               </a>
@@ -279,7 +279,7 @@ function Field({
           {label}
         </span>
         {hint && (
-          <span className="text-[11px] text-[#C41C1C] font-sans font-bold tabular-nums">
+          <span className="text-[11px] text-[#FF4F00] font-sans font-bold tabular-nums">
             {hint}
           </span>
         )}
@@ -308,7 +308,7 @@ function DiferenciaBox({ label, value }: { label: string; value: string }) {
       <p className="text-[10px] uppercase tracking-[0.2em] text-[#666] mb-1">
         {label}
       </p>
-      <p className="font-serif text-2xl font-bold text-[#C41C1C] tabular-nums leading-none">
+      <p className="font-serif text-2xl font-bold text-[#FF4F00] tabular-nums leading-none">
         +{value}
       </p>
     </div>

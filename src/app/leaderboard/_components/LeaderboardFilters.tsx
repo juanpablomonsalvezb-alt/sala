@@ -56,7 +56,7 @@ export function LeaderboardFilters() {
   }, [country, area])
 
   const selectClass =
-    'bg-white border border-[#121212] text-[#121212] text-[11px] uppercase tracking-[0.15em] px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-[#C41C1C] cursor-pointer'
+    'bg-white border border-[#121212] text-[#121212] text-[11px] uppercase tracking-[0.15em] px-4 py-3 font-medium focus:outline-none focus:ring-2 focus:ring-[#FF4F00] cursor-pointer'
 
   const hasFilters = useMemo(() => country || area, [country, area])
 
@@ -97,7 +97,7 @@ export function LeaderboardFilters() {
             setCountry('')
             setArea('')
           }}
-          className="text-[10px] uppercase tracking-[0.2em] text-[#C41C1C] hover:underline font-medium"
+          className="text-[10px] uppercase tracking-[0.2em] text-[#FF4F00] hover:underline font-medium"
         >
           Limpiar filtros
         </button>

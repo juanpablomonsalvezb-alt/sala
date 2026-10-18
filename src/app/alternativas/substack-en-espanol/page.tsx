@@ -99,9 +99,9 @@ export default function SubstackAlternativa() {
               <tbody className="text-[#444]">
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Comisión por suscripción</td><td className="py-3 px-4 text-[#15803D] font-semibold">0%</td><td className="py-3 px-4">10%</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Tarifa fija mensual</td><td className="py-3 px-4">US$19/mes</td><td className="py-3 px-4">US$0/mes</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#C41C1C]">Solo USD</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Monedas locales LATAM</td><td className="py-3 px-4 text-[#15803D]">CLP, MXN, COP, ARS, PEN, UYU, BRL</td><td className="py-3 px-4 text-[#FF4F00]">Solo USD</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Procesador de pago</td><td className="py-3 px-4">MercadoPago + Stripe</td><td className="py-3 px-4">Solo Stripe</td></tr>
-                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#C41C1C]">Solo inglés</td></tr>
+                <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Soporte en español</td><td className="py-3 px-4 text-[#15803D]">Sí, nativo</td><td className="py-3 px-4 text-[#FF4F00]">Solo inglés</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Editor (Tiptap)</td><td className="py-3 px-4 text-[#15803D]">Sí</td><td className="py-3 px-4 text-[#15803D]">Sí</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Dominio personalizado</td><td className="py-3 px-4 text-[#15803D]">Sí</td><td className="py-3 px-4">Sí (US$50/año)</td></tr>
                 <tr className="border-b border-[#EEEEEE]"><td className="py-3 pr-4 font-medium text-[#121212]">Analytics LATAM</td><td className="py-3 px-4">Por país, por moneda</td><td className="py-3 px-4">Solo USD</td></tr>
@@ -128,7 +128,7 @@ export default function SubstackAlternativa() {
             ].map((row) => (
               <div key={row.subs} className="grid grid-cols-4 items-center bg-white border border-[#DEDEDE] px-5 py-4">
                 <div className="font-serif text-[18px] font-bold text-[#121212]">{row.subs} subs</div>
-                <div className="text-[#666]">Substack: <span className="font-semibold text-[#C41C1C]">US${row.substack}/mes</span></div>
+                <div className="text-[#666]">Substack: <span className="font-semibold text-[#FF4F00]">US${row.substack}/mes</span></div>
                 <div className="text-[#666]">Nebbuler: <span className="font-semibold text-[#15803D]">US${row.nebbuler}/mes</span></div>
                 <div className="text-right font-semibold text-[#15803D]">Ahorras US${row.substack - row.nebbuler}/mes</div>
               </div>

@@ -81,7 +81,7 @@ export function HomeAuthActions() {
   const linkCls =
     'h-full flex items-center px-3 sm:px-5 text-[11px] sm:text-[12px] font-medium text-[#555] hover:text-[#111] border-l border-[#E0E0E0] transition-colors whitespace-nowrap'
   const ctaCls =
-    'h-full flex items-center px-3 sm:px-6 bg-[#B31C1C] text-white text-[11px] sm:text-[12px] font-bold tracking-[0.04em] uppercase hover:bg-[#8E1515] transition-colors whitespace-nowrap'
+    'h-full flex items-center px-3 sm:px-6 bg-[#FF4F00] text-white text-[11px] sm:text-[12px] font-bold tracking-[0.04em] uppercase hover:bg-[#D43D00] transition-colors whitespace-nowrap'
 
   if (!loading && user) {
     const avatar = user.user_metadata?.avatar_url as string | undefined
@@ -162,7 +162,7 @@ export function AlreadySignedInNotice() {
 export function HeroAuthButtons() {
   const { user, creatorSlug, loading } = useSessionUser()
   const outlineCls =
-    'flex items-center gap-2.5 border border-[#DEDEDE] bg-white px-5 py-3 text-[12px] font-semibold text-[#111] hover:border-[#B31C1C] hover:text-[#B31C1C] transition-all'
+    'flex items-center gap-2.5 border border-[#DEDEDE] bg-white px-5 py-3 text-[12px] font-semibold text-[#111] hover:border-[#FF4F00] hover:text-[#FF4F00] transition-all'
 
   if (!loading && user) {
     return (

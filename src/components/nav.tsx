@@ -1,66 +1,37 @@
 import Link from "next/link";
-import Image from "next/image";
-import { NavAuthLink } from "@/components/auth-nav-actions";
+import { NebbulerWordmark } from "@/components/nebbuler-wordmark";
+import { ExploreDropdown, ToolsDropdown } from "@/components/tools-dropdown";
+import { HomeAuthActions } from "@/components/auth-nav-actions";
+import { getRevistaEditions } from "@/lib/official-content";
 
-const NAV_ITEMS = [
-  { label: "Explorar", href: "/directorio" },
-  { label: "Pulse", href: "/pulse" },
-  { label: "Ranking", href: "/leaderboard" },
-  { label: "Observatorio", href: "/observatorio" },
-  { label: "Para creadores", href: "/para-creadores" },
-  { label: "Precios", href: "/precios" },
-  { label: "Herramientas", href: "/cuanto-te-quitan" },
-];
+// Barra de navegación compartida — usada por todas las páginas públicas
+// excepto el home (que la replica inline para integrarla con su propio
+// ticker) y las páginas con contexto de un creador específico.
+export default async function Nav() {
+  const [latestEdition] = await getRevistaEditions(1);
+  const revistaHref = latestEdition
+    ? `/${latestEdition.creatorSlug}/${latestEdition.slug}`
+    : "/revista";
 
-export default function Nav() {
   return (
-    <header>
-      <div className="h-[3px] bg-[#C41C1C] w-full" />
-      <div className="border-b border-[#DEDEDE]">
-        <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col items-center gap-3">
-          <Link href="/" className="flex items-center gap-3">
-            <Image
-              src="/nebbuler-logo.png"
-              alt="Nebbuler"
-              width={64}
-              height={52}
-              priority
-            />
-            <span className="font-serif text-[36px] font-bold leading-none tracking-[-0.03em] text-[#121212]">
-              NEBBULER
-            </span>
+    <header className="sticky top-0 z-50 bg-[#F6F4F1]/98 backdrop-blur-sm border-b border-[#111]">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-0 flex items-stretch justify-between h-14">
+        <Link href="/" className="flex items-center border-r border-[#E0E0E0] pr-3 sm:pr-6 mr-0 shrink-0">
+          <NebbulerWordmark size={22} />
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-0 flex-1 pl-0">
+          <ExploreDropdown />
+          <Link
+            href={revistaHref}
+            className="h-full flex items-center px-5 text-[12px] font-medium tracking-[0.04em] text-[#555] hover:text-[#111] hover:bg-[#F0EEEA] border-r border-[#E5E2DC] transition-colors"
+          >
+            La Revista
           </Link>
-          <div className="h-px w-full bg-[#DEDEDE]" />
-          <nav className="flex items-center gap-1 flex-wrap justify-center text-[12px] font-sans text-[#666666]">
-            {NAV_ITEMS.map((item, i) => (
-              <span key={item.label} className="flex items-center gap-1">
-                {i > 0 && <span className="text-[#DEDEDE] px-1">·</span>}
-                <Link
-                  href={item.href}
-                  className="hover:text-[#121212] transition-colors duration-150 uppercase tracking-[0.08em] text-[11px] font-medium"
-                >
-                  {item.label}
-                </Link>
-              </span>
-            ))}
-            <span className="text-[#DEDEDE] px-1">·</span>
-            <NavAuthLink className="hover:text-[#121212] transition-colors duration-150 uppercase tracking-[0.08em] text-[11px] font-medium" />
-            <span className="text-[#DEDEDE] px-1">·</span>
-            <Link
-              href="/glosario"
-              className="hover:text-[#121212] transition-colors duration-150 uppercase tracking-[0.08em] text-[11px] font-sans text-[#666] font-medium"
-            >
-              Glosario
-            </Link>
-            <span className="text-[#DEDEDE] px-1">·</span>
-            <Link
-              href="/contacto"
-              className="hover:text-[#121212] transition-colors duration-150 uppercase tracking-[0.08em] text-[11px] font-sans text-[#666] font-medium"
-            >
-              Contacto
-            </Link>
-          </nav>
-        </div>
+          <ToolsDropdown />
+        </nav>
+
+        <HomeAuthActions />
       </div>
     </header>
   );

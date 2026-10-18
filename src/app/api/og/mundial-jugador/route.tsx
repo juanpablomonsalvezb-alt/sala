@@ -44,7 +44,7 @@ export async function GET(req: Request) {
             right: -80,
             width: 400,
             height: 400,
-            background: '#C41C1C',
+            background: '#FF4F00',
             filter: 'blur(120px)',
             opacity: 0.4,
             borderRadius: '50%',
@@ -61,7 +61,7 @@ export async function GET(req: Request) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{ width: 12, height: 44, background: '#C41C1C' }} />
+            <div style={{ width: 12, height: 44, background: '#FF4F00' }} />
             <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: '0.08em' }}>NEBBULER</span>
           </div>
           <span style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }}>Mundial 2026 · La Sombra</span>
@@ -121,7 +121,7 @@ export async function GET(req: Request) {
           <span
             style={{
               fontSize: 18,
-              color: '#C41C1C',
+              color: '#FF4F00',
               fontWeight: 700,
               letterSpacing: '0.1em',
             }}

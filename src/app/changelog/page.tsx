@@ -62,7 +62,7 @@ export default function ChangelogPage() {
   return (
     <div className="min-h-screen bg-white">
       <header>
-        <div className="h-[3px] bg-[#C41C1C] w-full" />
+        <div className="h-[3px] bg-[#FF4F00] w-full" />
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-3xl mx-auto flex items-center justify-between">
             <Link href="/" className="font-serif text-[22px] font-bold">NEBBULER</Link>
@@ -72,7 +72,7 @@ export default function ChangelogPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-12">
-        <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#C41C1C] mb-3">Changelog</p>
+        <p className="font-sans text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-3">Changelog</p>
         <h1 className="font-serif text-[2.5rem] font-bold leading-[1.1] mb-4">Cambios técnicos</h1>
         <p className="font-sans text-[17px] text-[#444] leading-relaxed mb-12">
           Historial de cambios derivado directamente de los commits del repositorio.
@@ -87,7 +87,7 @@ export default function ChangelogPage() {
               <ul className="space-y-1.5">
                 {entry.commits.map((c, i) => (
                   <li key={i} className="text-[13px] text-[#444] font-mono leading-snug">
-                    <span className="text-[#C41C1C] mr-2">{c.hash}</span>
+                    <span className="text-[#FF4F00] mr-2">{c.hash}</span>
                     <span>{c.msg}</span>
                   </li>
                 ))}
@@ -97,7 +97,7 @@ export default function ChangelogPage() {
         </ul>
 
         <section className="mt-16 pt-8 border-t border-[#DEDEDE] text-center text-[14px] text-[#666]">
-          Para ver qué viene: <Link href="/roadmap" className="text-[#C41C1C] underline">/roadmap</Link>
+          Para ver qué viene: <Link href="/roadmap" className="text-[#FF4F00] underline">/roadmap</Link>
         </section>
       </main>
     </div>

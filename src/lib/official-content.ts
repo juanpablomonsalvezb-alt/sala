@@ -34,11 +34,21 @@ async function fetchOfficialPosts(
   try {
     const supabase = await createClient()
 
-    const { data: officials } = await supabase
+    // Nota: no se usa el embed `sala_disciplines(name_es)` — la FK
+    // sala_creators.discipline_id → sala_disciplines nunca se aplicó como
+    // constraint real en la base (solo vive en schema.sql de referencia), así
+    // que PostgREST no reconoce la relación y el select entero fallaba con
+    // PGRST200, vaciando silenciosamente toda la portada (bug encontrado el
+    // 2026-10-18).
+    const { data: officials, error: officialsError } = await supabase
       .from('sala_creators')
-      .select('id, slug, name, publication_name, discipline_id, sala_disciplines(name_es)')
+      .select('id, slug, name, publication_name')
       .eq('is_official', true)
 
+    if (officialsError) {
+      console.error('[official-content] fetchOfficialPosts officials query failed:', officialsError)
+      return []
+    }
     if (!officials || officials.length === 0) return []
 
     const byId = new Map(officials.map((o) => [o.id, o]))
@@ -51,16 +61,18 @@ async function fetchOfficialPosts(
 
     if (postType) query = query.eq('post_type', postType)
 
-    const { data: posts } = await query
+    const { data: posts, error: postsError } = await query
       .order('published_at', { ascending: false })
       .limit(limit)
 
+    if (postsError) {
+      console.error('[official-content] fetchOfficialPosts posts query failed:', postsError)
+      return []
+    }
     if (!posts || posts.length === 0) return []
 
     return posts.map((post) => {
       const creator = byId.get(post.creator_id)
-      const discipline = creator?.sala_disciplines as { name_es: string } | { name_es: string }[] | null
-      const disciplineName = Array.isArray(discipline) ? discipline[0]?.name_es : discipline?.name_es
       return {
         id: post.id,
         title: post.title,
@@ -70,12 +82,13 @@ async function fetchOfficialPosts(
         readTimeMinutes: post.read_time_minutes,
         creatorSlug: creator?.slug ?? '',
         creatorName: creator?.publication_name ?? creator?.name ?? 'Nebbuler',
-        category: disciplineName ?? null,
+        category: null,
         postType: (post.post_type as 'post' | 'revista') ?? 'post',
         coverImageUrl: post.cover_image_url ?? null,
       }
     })
-  } catch {
+  } catch (err) {
+    console.error('[official-content] fetchOfficialPosts unexpected error:', err)
     return []
   }
 }

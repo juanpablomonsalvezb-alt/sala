@@ -181,14 +181,6 @@ export default async function Home() {
               <HeroAuthButtons />
             </div>
 
-            <Link
-              href="/para-creadores"
-              className="flex items-center justify-between border border-[#111] px-5 py-3.5 text-[13px] font-semibold text-[#111] hover:bg-[#111] hover:text-white transition-colors"
-            >
-              Únete a la red: Abre tu espacio premium para fundadores y expertos
-              <span>→</span>
-            </Link>
-
             <p className="mt-4 text-[11px] text-[#767676] flex flex-wrap items-center gap-x-1.5 gap-y-1">
               Busca el sello
               <HumanBadge className="border border-[#DEDEDE] px-1.5 py-0.5" />

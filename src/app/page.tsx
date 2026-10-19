@@ -72,85 +72,6 @@ export default async function Home() {
       {/* ── NAV — compartido con el resto del sitio ──────────────────────── */}
       <Nav />
 
-      {/* ── PRIMERA PLANA — último contenido de Nebbuler Oficial ─────────── */}
-      {officialPosts.length > 0 && (
-        <section className="border-b border-[#E0E0E0] bg-[#FAFAFA]">
-          <div className="max-w-7xl mx-auto px-6 py-10">
-            <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-5">
-              Nebbuler Oficial · Startups
-            </p>
-            <div className="grid md:grid-cols-[1.6fr_1fr] gap-10">
-              {/* Historia principal */}
-              <Link
-                href={`/${officialPosts[0].creatorSlug}/${officialPosts[0].slug}`}
-                className="group"
-              >
-                {officialPosts[0].coverImageUrl && (
-                  <div className="relative aspect-[16/9] mb-5 overflow-hidden border border-[#E0E0E0]">
-                    <Image
-                      src={officialPosts[0].coverImageUrl}
-                      alt={officialPosts[0].title}
-                      fill
-                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, 60vw"
-                      priority
-                    />
-                  </div>
-                )}
-                <h2 className="font-serif font-bold text-[clamp(26px,4vw,44px)] leading-[1.1] tracking-[-0.01em] text-[#111] group-hover:text-[#FF4F00] transition-colors">
-                  {officialPosts[0].title}
-                </h2>
-                {officialPosts[0].excerpt && (
-                  <p className="mt-3 text-[15px] text-[#555] leading-relaxed">
-                    {officialPosts[0].excerpt}
-                  </p>
-                )}
-                <p className="mt-3 text-[11px] text-[#767676] uppercase tracking-[0.08em]">
-                  {officialPosts[0].creatorName}
-                  {officialPosts[0].category && ` · ${officialPosts[0].category}`}
-                  {" · "}
-                  {officialPosts[0].readTimeMinutes} min de lectura
-                </p>
-              </Link>
-
-              {/* Secundarias */}
-              {officialPosts.length > 1 && (
-                <div className="flex flex-col divide-y divide-[#E0E0E0] md:border-l md:border-[#E0E0E0] md:pl-8">
-                  {officialPosts.slice(1).map((post) => (
-                    <Link
-                      key={post.id}
-                      href={`/${post.creatorSlug}/${post.slug}`}
-                      className="group flex gap-4 py-4 first:pt-0"
-                    >
-                      {post.coverImageUrl && (
-                        <div className="relative w-20 aspect-[4/3] shrink-0 overflow-hidden border border-[#E0E0E0]">
-                          <Image
-                            src={post.coverImageUrl}
-                            alt={post.title}
-                            fill
-                            className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
-                            sizes="80px"
-                          />
-                        </div>
-                      )}
-                      <div>
-                        <h3 className="font-serif font-bold text-[17px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
-                          {post.title}
-                        </h3>
-                        <p className="mt-1.5 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
-                          {post.creatorName}
-                          {post.category && ` · ${post.category}`}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── HERO — La Semana en Startups LATAM + Radar + Revista ─────────── */}
       <section className="border-b border-[#111]">
         <div className="max-w-7xl mx-auto px-6 py-10 grid lg:grid-cols-[1.4fr_1fr] gap-12">
@@ -260,6 +181,41 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── COLUMNAS — en orden de aparición, debajo del hero ───────────── */}
+      {officialPosts.length > 0 && (
+        <section className="border-b border-[#E0E0E0] bg-[#FAFAFA]">
+          <div className="max-w-7xl mx-auto px-6 py-10">
+            <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-5">
+              Nebbuler Oficial · Columnas
+            </p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {officialPosts.map((post) => (
+                <Link key={post.id} href={`/${post.creatorSlug}/${post.slug}`} className="group">
+                  {post.coverImageUrl && (
+                    <div className="relative aspect-[4/3] mb-3 overflow-hidden border border-[#E0E0E0]">
+                      <Image
+                        src={post.coverImageUrl}
+                        alt={post.title}
+                        fill
+                        className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      />
+                    </div>
+                  )}
+                  <h3 className="font-serif font-bold text-[17px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="mt-1.5 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
+                    {post.creatorName}
+                    {post.category && ` · ${post.category}`}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── TICKER NEGRO — oculto en móvil (marquee pesado) ────────────── */}
       <div className="hidden sm:block">

@@ -128,6 +128,38 @@ export default async function Home() {
             <div className="mt-4 flex">
               <SocialProofCounter />
             </div>
+
+            {/* Última columna — balancea la altura contra la caja de la Revista */}
+            {officialPosts.length > 0 && (
+              <Link
+                href={`/${officialPosts[0].creatorSlug}/${officialPosts[0].slug}`}
+                className="group mt-8 border border-[#111] p-5 flex gap-4 items-center"
+              >
+                {officialPosts[0].coverImageUrl && (
+                  <div className="relative w-24 aspect-[4/3] shrink-0 overflow-hidden border border-[#E0E0E0]">
+                    <Image
+                      src={officialPosts[0].coverImageUrl}
+                      alt={officialPosts[0].title}
+                      fill
+                      className="object-cover object-top"
+                      sizes="96px"
+                    />
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#FF4F00] mb-1.5">
+                    Última columna
+                  </p>
+                  <h3 className="font-serif font-bold text-[16px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
+                    {officialPosts[0].title}
+                  </h3>
+                  <p className="mt-1 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
+                    {officialPosts[0].creatorName}
+                    {officialPosts[0].category && ` · ${officialPosts[0].category}`}
+                  </p>
+                </div>
+              </Link>
+            )}
           </div>
 
           {/* Columna derecha — última edición de la Revista */}

@@ -10,7 +10,7 @@ import { uploadFile, UPLOAD_CATEGORIES, type UploadCategory, type UploadResult }
 
 export function useFileUpload(
   category: UploadCategory,
-  onComplete: (result: UploadResult) => void,
+  onComplete: (result: UploadResult, file: File) => void,
 ) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
@@ -31,7 +31,7 @@ export function useFileUpload(
 
       setUploading(true)
       try {
-        onComplete(await uploadFile(file, category))
+        onComplete(await uploadFile(file, category), file)
       } catch (err) {
         setError(err instanceof Error ? err.message : `No se pudo subir "${file.name}".`)
       } finally {

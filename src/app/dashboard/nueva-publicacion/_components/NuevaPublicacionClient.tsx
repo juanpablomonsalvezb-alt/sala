@@ -4,8 +4,9 @@ import { useState, useCallback, useTransition } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { createPost, updatePost } from '../_actions'
-import { UPLOAD_CATEGORIES, formatMB } from '@/lib/upload-client'
+import { UPLOAD_CATEGORIES, formatMB, uploadFile } from '@/lib/upload-client'
 import { useFileUpload } from '@/components/use-file-upload'
+import { generatePdfCoverFile } from '@/lib/pdf-thumbnail'
 
 type PostInitial = {
   id: string
@@ -412,7 +413,12 @@ export default function NuevaPublicacionClient({
               <CoverImageField value={coverImageUrl} onChange={setCoverImageUrl} />
 
               {postType === 'revista' && (
-                <RevistaPdfField value={revistaPdf} onChange={setRevistaPdf} />
+                <RevistaPdfField
+                  value={revistaPdf}
+                  onChange={setRevistaPdf}
+                  hasCover={!!coverImageUrl}
+                  onCoverGenerated={setCoverImageUrl}
+                />
               )}
             </div>
           )}
@@ -581,14 +587,33 @@ function CoverImageField({
 function RevistaPdfField({
   value,
   onChange,
+  hasCover,
+  onCoverGenerated,
 }: {
   value: { path: string; name: string; size: number } | null
   onChange: (pdf: { path: string; name: string; size: number } | null) => void
+  hasCover: boolean
+  onCoverGenerated: (url: string) => void
 }) {
+  const [generatingCover, setGeneratingCover] = useState(false)
   const { input, open, uploading, error: uploadError, setError: setUploadError } =
-    useFileUpload('revista', useCallback((r) => {
+    useFileUpload('revista', useCallback((r, file) => {
       onChange({ path: r.path, name: r.name, size: r.size })
-    }, [onChange]))
+
+      // Si no hay portada manual, usar la primera página del PDF como
+      // portada. Best-effort: si falla, la edición queda sin portada (cae al
+      // fallback de solo texto) pero el PDF ya se subió bien.
+      if (!hasCover) {
+        setGeneratingCover(true)
+        generatePdfCoverFile(file)
+          .then((coverFile) => uploadFile(coverFile, 'image'))
+          .then((coverResult) => onCoverGenerated(coverResult.url))
+          .catch((err) => {
+            console.error('[RevistaPdfField] No se pudo generar la portada desde el PDF:', err)
+          })
+          .finally(() => setGeneratingCover(false))
+      }
+    }, [onChange, hasCover, onCoverGenerated]))
 
   return (
     <div
@@ -674,6 +699,12 @@ function RevistaPdfField({
           <span>{value.name}</span>
           {value.size > 0 && <span style={{ color: '#999' }}>{formatMB(value.size)}</span>}
         </div>
+      )}
+
+      {generatingCover && (
+        <p style={{ fontFamily: 'var(--font-sans, sans-serif)', fontSize: '12px', color: '#999', margin: 0 }}>
+          Generando portada desde el PDF…
+        </p>
       )}
 
       {uploadError && (

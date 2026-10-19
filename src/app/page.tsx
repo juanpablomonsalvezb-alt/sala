@@ -116,15 +116,28 @@ export default async function Home() {
                     <Link
                       key={post.id}
                       href={`/${post.creatorSlug}/${post.slug}`}
-                      className="group py-4 first:pt-0"
+                      className="group flex gap-4 py-4 first:pt-0"
                     >
-                      <h3 className="font-serif font-bold text-[17px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
-                        {post.title}
-                      </h3>
-                      <p className="mt-1.5 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
-                        {post.creatorName}
-                        {post.category && ` · ${post.category}`}
-                      </p>
+                      {post.coverImageUrl && (
+                        <div className="relative w-20 aspect-[4/3] shrink-0 overflow-hidden border border-[#E0E0E0]">
+                          <Image
+                            src={post.coverImageUrl}
+                            alt={post.title}
+                            fill
+                            className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                            sizes="80px"
+                          />
+                        </div>
+                      )}
+                      <div>
+                        <h3 className="font-serif font-bold text-[17px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
+                          {post.title}
+                        </h3>
+                        <p className="mt-1.5 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
+                          {post.creatorName}
+                          {post.category && ` · ${post.category}`}
+                        </p>
+                      </div>
                     </Link>
                   ))}
                 </div>

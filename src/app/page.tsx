@@ -22,7 +22,7 @@ import { featuredCreators as featuredCreatorsData } from "@/data/creators"
 import SubscribeWidget from "@/components/newsletter/SubscribeWidget"
 import Nav from "@/components/nav"
 import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
-import { getOfficialPosts, getRevistaEditions } from "@/lib/official-content"
+import { getFounderColumns, getRevistaEditions } from "@/lib/official-content"
 import { getRadarDeals } from "@/lib/radar"
 import { HeroAuthButtons } from "@/components/auth-nav-actions"
 import { HumanBadge, DemoProfileLabel } from "@/components/human-badge"
@@ -53,7 +53,11 @@ const faqs = [
 /* ─── Page (Server Component) ───────────────────────────────────────────── */
 
 export default async function Home() {
-  const officialPosts = await getOfficialPosts(4)
+  // Primera Plana: solo columnas. La Revista ya tiene su propio recuadro
+  // destacado ("Edición #N") más abajo — mostrarla también acá arriba
+  // duplicaba el contenido y, al ser la imagen de una página de PDF, se veía
+  // recortada en esta caja horizontal.
+  const officialPosts = await getFounderColumns(4)
   const radarDeals = await getRadarDeals(4)
   const revistaEditions = await getRevistaEditions(500)
   const latestEdition = revistaEditions[0] ?? null

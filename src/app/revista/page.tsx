@@ -53,7 +53,7 @@ export default async function RevistaPage() {
                       src={edition.coverImageUrl}
                       alt={edition.title}
                       fill
-                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                       sizes="(max-width: 640px) 100vw, 50vw"
                     />
                   ) : (

@@ -87,7 +87,7 @@ export default async function Home() {
                       src={officialPosts[0].coverImageUrl}
                       alt={officialPosts[0].title}
                       fill
-                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                       sizes="(max-width: 768px) 100vw, 60vw"
                       priority
                     />
@@ -124,7 +124,7 @@ export default async function Home() {
                             src={post.coverImageUrl}
                             alt={post.title}
                             fill
-                            className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                            className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
                             sizes="80px"
                           />
                         </div>
@@ -218,7 +218,7 @@ export default async function Home() {
                       src={latestEdition.coverImageUrl}
                       alt={latestEdition.title}
                       fill
-                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       priority
                     />

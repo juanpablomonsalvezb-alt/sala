@@ -52,7 +52,7 @@ export default async function ColumnasPage() {
                       src={column.coverImageUrl}
                       alt={column.title}
                       fill
-                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                       sizes="128px"
                     />
                   </div>

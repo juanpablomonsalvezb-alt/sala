@@ -568,6 +568,7 @@ function CoverImageField({
             width: '100%',
             maxHeight: '220px',
             objectFit: 'cover',
+            objectPosition: 'top',
             border: '1px solid #DEDEDE',
             background: '#FAFAFA',
             display: 'block',

@@ -9,13 +9,6 @@ import Image from "next/image";
 import { HomeTicker } from "@/components/home-ticker";
 import { SocialProofCounter } from "@/components/social-proof-counter";
 import { CategoryMarqueeDynamic } from "@/components/category-marquee-dynamic";
-import {
-  FeaturesSection,
-  ParaQuienes,
-  PricingSection,
-  FaqSection,
-  CtaFinalAnimated,
-} from "@/components/home-animations";
 import SubscribeWidget from "@/components/newsletter/SubscribeWidget"
 import Nav from "@/components/nav"
 import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
@@ -23,29 +16,6 @@ import { getFounderColumns, getRevistaEditions } from "@/lib/official-content"
 import { getRadarDeals } from "@/lib/radar"
 import { HeroAuthButtons } from "@/components/auth-nav-actions"
 import { HumanBadge } from "@/components/human-badge"
-
-/* ─── Data estática — permanece en el servidor ──────────────────────────── */
-
-const features = [
-  { num: "I",   title: "Editor profesional",   body: "Escribe, formatea y publica contenido largo. Tú controlas qué es libre y qué es exclusivo." },
-  { num: "II",  title: "Gestión de audiencia", body: "CRM de tus lectores. Segmenta, comunícate y conoce a quienes realmente pagan." },
-  { num: "III", title: "Pagos directos",       body: "Cobra suscripciones mes a mes directo a tu cuenta. 0% de comisión — siempre." },
-  { num: "IV",  title: "Analytics real",       body: "Aperturas, retención, ingresos. Los datos que importan para crecer." },
-  { num: "V",   title: "Acceso por membresía", body: "Tus suscriptores pagan para leer lo que sólo tú puedes escribir." },
-  { num: "VI",  title: "Listo en 15 minutos",  body: "Sin código, sin diseñador. Configuras tu perfil, precio y publicas hoy." },
-];
-
-const plans = [
-  { name: "Nebbuler", price: "US$19", period: "/ mes", note: "0% comisión · pago en moneda local", cta: "Abrir mi sala →", featured: true, perks: ["Suscriptores ilimitados", "0% de comisión sobre tus ingresos", "Editor premium", "Analytics completo", "Soporte prioritario", "Sin contrato — cancela cuando quieras"] },
-];
-
-const faqs = [
-  { q: "¿Necesito saber programar?",                        a: "No. Configuras tu sala en 15 minutos, sin código ni diseño." },
-  { q: "¿Cómo recibo los pagos?",                           a: "Directo a tu cuenta. Nebbuler cobra US$19/mes fijo — tú te quedas con el 100% de tus ingresos." },
-  { q: "¿Puedo tener contenido gratuito y de pago?",        a: "Sí. Tú decides qué es abierto y qué es exclusivo." },
-  { q: "¿Qué pasa si cancelo?",                             a: "Cancelas cuando quieras. Tus datos quedan accesibles." },
-  { q: "¿Nebbuler funciona en toda Latinoamérica?",         a: "Sí. Disponible en toda la región. Cobra en la moneda local de tu país." },
-];
 
 /* ─── Page (Server Component) ───────────────────────────────────────────── */
 
@@ -370,66 +340,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ══ PARA CREADORES — monetización al final, como un plus ══════════ */}
-
-      {/* ── FEATURES ─────────────────── oculto en móvil ───────────────── */}
-      <div className="hidden sm:block">
-        <FeaturesSection features={features} />
-      </div>
-
-      {/* ── POSTERS ──────────────────── manifiesto visual ──────────────── */}
-      <section className="border-t border-[#E0E0E0] py-12 bg-white overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6">
-          <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-8 text-center">
-            Por qué Nebbuler
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {[
-              { src: '/social-images/posters/nebbuler_v2_1.png', alt: 'Meta lleva años cobrando por lo que tú sabes' },
-              { src: '/social-images/posters/nebbuler_v2_2.png', alt: 'Cada vez que publicas gratis, alguien más gana dinero con tu conocimiento.' },
-              { src: '/social-images/posters/nebbuler_v2_6.png', alt: 'Años de contenido de excelencia regalado. Ya es hora de que alguien te pague a ti.' },
-              { src: '/social-images/posters/nebbuler_v2_7.png', alt: '0% de comisión. 100% tuyo.' },
-              { src: '/social-images/posters/nebbuler_v2_9.png', alt: 'Tu conocimiento tiene precio.' },
-            ].map((poster) => (
-              <div key={poster.src} className="relative aspect-[3/4] overflow-hidden">
-                <Image
-                  src={poster.src}
-                  alt={poster.alt}
-                  fill
-                  className="object-cover hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── PARA QUIENES ─────────────── oculto en móvil ───────────────── */}
-      <div className="hidden sm:block">
-        <ParaQuienes />
-      </div>
-
-      {/* ── PRICING ─────────────────────────────────────────────────────── */}
-      <PricingSection plans={plans} />
-
-      {/* ── FAQ ─────────────────────────────────────────────────────────── */}
-      <FaqSection faqs={faqs} />
-
-      {/* ── CTA FINAL ───────────────────────────────────────────────────── */}
-      <section className="bg-[#111] py-36 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#FF4F00]/12 rounded-full blur-[100px]" />
-        </div>
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <CtaFinalAnimated />
-        </div>
-      </section>
-
       {/* ── FOOTER — estático, servidor ─────────────────────────────────── */}
       <footer className="bg-[#0A0A0A] border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-16">
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-10 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
             <div className="col-span-2 md:col-span-1">
               <div className="flex items-center gap-2 mb-4">
                 <NebbulerWordmark size={18} variant="light" />
@@ -439,18 +353,6 @@ export default async function Home() {
               </p>
             </div>
             {([
-              { title: "Plataforma", links: [
-                { label: "Editor",      href: "/para-creadores" },
-                { label: "Analytics",   href: "/para-creadores" },
-                { label: "Pagos",       href: "/precios" },
-                { label: "Membresías",  href: "/para-creadores" },
-              ]},
-              { title: "Para creadores", links: [
-                { label: "Cómo funciona", href: "/para-creadores" },
-                { label: "Precios",        href: "/precios" },
-                { label: "Casos de uso",  href: "/para-creadores" },
-                { label: "Abre tu sala",  href: "/abrir" },
-              ]},
               { title: "Explorar", links: [
                 { label: "Columnas de Founders", href: "/columnas" },
                 { label: "La Revista",    href: "/revista" },

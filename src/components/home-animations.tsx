@@ -350,15 +350,15 @@ export function ParaQuienes() {
           <BlurFade delay={0}>
             <div className="lg:pr-16 pb-10 lg:pb-0">
               <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#FF4F00] mb-6">
-                Para quienes tienen algo real
+                Nebbuler Voices
               </p>
               <h2 className="font-serif font-bold text-[clamp(28px,4vw,52px)] leading-[1.12] tracking-[-0.02em] mb-6">
-                Para quienes tienen<br />
-                algo real que<br />
-                <span className="text-[#FF4F00]">cobrar.</span>
+                Para quienes ven<br />
+                el ecosistema<br />
+                <span className="text-[#FF4F00]">por dentro.</span>
               </h2>
               <p className="text-[15px] leading-[1.8] text-[#555] mb-8 max-w-md">
-                Nebbuler es para el profesional que ha pasado años construyendo expertise y todavía no cobra por compartirlo.
+                Nebbuler es para founders, inversionistas y operadores del ecosistema startup LATAM que tienen criterio real — y todavía no cobran por compartirlo.
               </p>
               <Link
                 href="/abrir"
@@ -370,9 +370,9 @@ export function ParaQuienes() {
           </BlurFade>
           <div className="lg:pl-16 pt-10 lg:pt-0 space-y-0 divide-y divide-[#EBEBEB]">
             {[
-              { title: "Creadores independientes", body: "Publica tu expertise y cobra por el acceso. Sin algoritmos ni redes sociales." },
-              { title: "Expertos de industria",    body: "Conecta directo con tu audiencia. Convierte experiencia en ingreso recurrente." },
-              { title: "Profesionales de área",    body: "Cualquier disciplina. Tu campo tiene un público que paga por entenderlo." },
+              { title: "Founders y operadores",        body: "Publica lo que aprendiste construyendo. Tu experiencia vale más de lo que crees." },
+              { title: "Inversionistas y VCs",          body: "Comparte tu tesis, tus deals, tu lectura del mercado. Construye marca mientras inviertes." },
+              { title: "Analistas de negocios y tech",  body: "Cobra por el análisis que antes regalabas en redes." },
             ].map(({ title, body }, i) => (
               <BlurFade key={title} delay={i * 0.08}>
                 <div className="flex items-start gap-5 py-6 group">
@@ -504,13 +504,13 @@ export function CtaFinalAnimated() {
   return (
     <BlurFade delay={0}>
       <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-8">
-        Para creadores
+        Nebbuler Voices
       </p>
       <h2 className="font-serif font-bold text-[clamp(36px,6vw,76px)] leading-[1.32] tracking-[-0.03em] text-white mb-6">
-        ¿Eres un profesional con<br />algo que enseñar?
+        ¿Formas parte del<br />ecosistema startup LATAM?
       </h2>
       <p className="text-[16px] text-white/45 max-w-md mx-auto mb-10 leading-[1.8]">
-        Abre tu espacio en Nebbuler. 0% de comisión. Tu conocimiento, tu precio.
+        Abre tu espacio en Nebbuler. 0% de comisión. Tu criterio, tu precio.
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
         <Link

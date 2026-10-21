@@ -10,7 +10,6 @@ import { HomeTicker } from "@/components/home-ticker";
 import { SocialProofCounter } from "@/components/social-proof-counter";
 import { CategoryMarqueeDynamic } from "@/components/category-marquee-dynamic";
 import {
-  PlatformStats,
   FeaturesSection,
   ParaQuienes,
   PricingSection,
@@ -410,13 +409,6 @@ export default async function Home() {
       <div className="hidden sm:block">
         <ParaQuienes />
       </div>
-
-      {/* ── CIFRAS DE LA PLATAFORMA ─────────────────────────────────────── */}
-      <section className="border-t border-[#E0E0E0]">
-        <div className="max-w-7xl mx-auto px-6">
-          <PlatformStats />
-        </div>
-      </section>
 
       {/* ── PRICING ─────────────────────────────────────────────────────── */}
       <PricingSection plans={plans} />

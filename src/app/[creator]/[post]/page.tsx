@@ -578,11 +578,10 @@ export default async function PostPage({
               >
                 {post.title}
               </h1>
-              {post.excerpt && (
-                <p className="font-sans text-[20px] text-[#666666] leading-[1.4] mb-5">
-                  {post.excerpt}
-                </p>
-              )}
+              {/* El excerpt es siempre los primeros 200 caracteres del cuerpo
+                  (ver _actions.ts) — mostrarlo acá como bajada repetía
+                  textual el arranque del artículo. Se sigue usando en
+                  tarjetas, meta/OG y ShareBar, donde no queda duplicado. */}
               <hr className="nyt-rule mb-4" />
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-3">

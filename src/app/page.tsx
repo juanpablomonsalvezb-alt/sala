@@ -6,7 +6,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { PreguntaModule, GlosarioModule } from "@/components/home-discovery";
 import { HomeTicker } from "@/components/home-ticker";
 import { SocialProofCounter } from "@/components/social-proof-counter";
 import { CategoryMarqueeDynamic } from "@/components/category-marquee-dynamic";
@@ -18,14 +17,13 @@ import {
   FaqSection,
   CtaFinalAnimated,
 } from "@/components/home-animations";
-import { featuredCreators as featuredCreatorsData } from "@/data/creators"
 import SubscribeWidget from "@/components/newsletter/SubscribeWidget"
 import Nav from "@/components/nav"
 import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 import { getFounderColumns, getRevistaEditions } from "@/lib/official-content"
 import { getRadarDeals } from "@/lib/radar"
 import { HeroAuthButtons } from "@/components/auth-nav-actions"
-import { HumanBadge, DemoProfileLabel } from "@/components/human-badge"
+import { HumanBadge } from "@/components/human-badge"
 
 /* ─── Data estática — permanece en el servidor ──────────────────────────── */
 
@@ -254,44 +252,6 @@ export default async function Home() {
         <CategoryMarqueeDynamic />
       </div>
 
-      {/* ── CREADORES DESTACADOS — grid editorial ───────────────────────── */}
-      {featuredCreatorsData.length > 0 && (
-      <section className="border-t border-[#DEDEDE] py-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-baseline justify-between mb-8">
-            <div>
-              <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#999] mb-1">Nebbuler · Mayo 2026</p>
-              <h2 className="font-serif text-2xl font-bold text-[#121212]">Los creadores más buscados este mes</h2>
-            </div>
-            <Link href="/directorio" className="text-xs font-sans font-bold tracking-[0.1em] uppercase text-[#FF4F00] hover:underline">
-              Ver todos →
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#DEDEDE]">
-            {featuredCreatorsData.map((creator) => (
-              <div key={creator.slug} className="bg-white p-6">
-                <p className="text-[10px] font-sans font-bold tracking-[0.15em] uppercase text-[#FF4F00] mb-2">{creator.specialty}</p>
-                <h3 className="font-serif text-lg font-bold text-[#121212] mb-2 leading-tight group-hover:text-[#FF4F00] transition-colors">{creator.name}</h3>
-                <p className="text-xs font-sans text-[#666] leading-relaxed mb-4 line-clamp-2">{creator.bio}</p>
-                {/* Datos de src/data/creators: son perfiles de ejemplo, no verificados */}
-                <DemoProfileLabel className="mb-4" />
-                <div className="border-t border-[#DEDEDE] pt-4 flex justify-between items-center">
-                  <span className="text-xs font-sans"><span className="font-bold text-[#121212]">${creator.price_clp.toLocaleString('es-CL')}</span><span className="text-[#999]">/mes</span></span>
-                  <span className="text-xs font-sans text-[#999]"><span className="font-bold text-[#121212]">{creator.subscriber_count.toLocaleString('es-CL')}</span> suscriptores</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      )}
-
-      {/* ── DESCUBRIMIENTO — oculto en móvil ────────────────────────────── */}
-      <div className="hidden sm:block">
-        <PreguntaModule />
-        <GlosarioModule />
-      </div>
-
       {/* ── NEWSLETTER ──────────────────────────────────────────────────── */}
       <section className="bg-white py-16 border-t border-gray-100">
         <div className="max-w-xl mx-auto px-6">
@@ -312,7 +272,7 @@ export default async function Home() {
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#121212]">Herramientas gratuitas</h2>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DEDEDE]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#DEDEDE]">
             {([
               {
                 tag: "VIRAL",
@@ -320,22 +280,6 @@ export default async function Home() {
                 desc: "Descubre cuánto cobran las plataformas por tu trabajo. Compara y decide dónde publicar.",
                 href: "/cuanto-te-quitan",
                 cta: "Calcular →",
-              },
-              {
-                tag: "MUNDIAL 2026",
-                title: "Calendario de partidos",
-                desc: "Agrega los 72 partidos del Mundial a tu Google Calendar o Apple Calendar con un clic.",
-                href: "https://fifa2026.nebbuler.com/calendario",
-                cta: "Ver calendario →",
-                external: true,
-              },
-              {
-                tag: "MUNDIAL 2026",
-                title: "Predictor de bracket",
-                desc: "Predice el Mundial completo: 12 grupos, 32 eliminatorias, final. Compite con amigos.",
-                href: "https://fifa2026.nebbuler.com",
-                cta: "Hacer predicción →",
-                external: true,
               },
               {
                 tag: "DATOS",
@@ -527,7 +471,6 @@ export default async function Home() {
                 { label: "¿Cuánto te quitan?",   href: "/cuanto-te-quitan" },
                 { label: "Pulse",                 href: "/pulse" },
                 { label: "Ranking",               href: "/leaderboard" },
-                { label: "Mundial 2026",          href: "/mundial" },
                 { label: "Salarios LATAM",        href: "/salario" },
               ]},
               { title: "Empresa", links: [

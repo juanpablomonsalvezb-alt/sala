@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useCallback, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { createRadarDeal, updateRadarDeal, deleteRadarDeal, type RadarDealInput } from './_actions'
+import { useFileUpload } from '@/components/use-file-upload'
 
 type Deal = {
   id: string
@@ -13,7 +14,16 @@ type Deal = {
   stage: string
   sort_order: number
   is_active: boolean
+  sector: string | null
+  description: string | null
+  website_url: string | null
+  logo_url: string | null
 }
+
+const SECTORS = [
+  'Fintech', 'AI', 'SaaS', 'Edtech', 'Proptech', 'Healthtech',
+  'E-commerce', 'Logística', 'Agtech', 'Venture Capital', 'Otro',
+]
 
 const EMPTY: RadarDealInput = {
   countryName: '',
@@ -23,6 +33,10 @@ const EMPTY: RadarDealInput = {
   stage: '',
   sortOrder: 0,
   isActive: true,
+  sector: '',
+  description: '',
+  websiteUrl: '',
+  logoUrl: '',
 }
 
 export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) {
@@ -31,6 +45,11 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
   const [editingId, setEditingId] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [isPending, startTransition] = useTransition()
+
+  const { input: logoInput, open: openLogo, uploading: uploadingLogo } =
+    useFileUpload('image', useCallback((r) => {
+      setForm((f) => ({ ...f, logoUrl: r.url }))
+    }, []))
 
   function resetForm() {
     setForm(EMPTY)
@@ -47,6 +66,10 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
       stage: deal.stage,
       sortOrder: deal.sort_order,
       isActive: deal.is_active,
+      sector: deal.sector ?? '',
+      description: deal.description ?? '',
+      websiteUrl: deal.website_url ?? '',
+      logoUrl: deal.logo_url ?? '',
     })
   }
 
@@ -94,7 +117,9 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
         Radar de funding
       </h1>
       <p style={{ fontSize: '13px', color: '#666', marginBottom: '32px' }}>
-        Las rondas destacadas que se muestran en el home. Hasta 4 se ven en la grilla principal.
+        Hasta 4 se ven en la grilla de la home. Todas las que marques "Visible" aparecen
+        además en el directorio público{' '}
+        <Link href="/radar" style={{ color: '#FF4F00' }}>/radar</Link>.
       </p>
 
       {error && (
@@ -118,13 +143,70 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
             placeholder="0"
           />
         </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#999' }}>Sector</span>
+            <select
+              value={form.sector}
+              onChange={(e) => setForm({ ...form, sector: e.target.value })}
+              style={{ fontSize: '13px', border: '1px solid #DEDEDE', padding: '8px 10px', outline: 'none', background: '#fff' }}
+            >
+              <option value="">— Sin sector —</option>
+              {SECTORS.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </label>
+          <Field label="Sitio web" value={form.websiteUrl} onChange={(v) => setForm({ ...form, websiteUrl: v })} placeholder="https://fintoc.com" />
+        </div>
+
+        <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '12px' }}>
+          <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#999' }}>Descripción corta</span>
+          <textarea
+            value={form.description}
+            onChange={(e) => setForm({ ...form, description: e.target.value })}
+            placeholder="Qué hace el startup, en una o dos frases."
+            rows={2}
+            style={{ fontSize: '13px', border: '1px solid #DEDEDE', padding: '8px 10px', outline: 'none', resize: 'vertical', fontFamily: 'inherit' }}
+          />
+        </label>
+
+        <div style={{ marginBottom: '16px' }}>
+          {logoInput}
+          <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#999', display: 'block', marginBottom: '6px' }}>
+            Logo (opcional)
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {form.logoUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={form.logoUrl} alt="" style={{ width: 36, height: 36, objectFit: 'contain', border: '1px solid #DEDEDE' }} />
+            )}
+            <button
+              type="button"
+              onClick={openLogo}
+              disabled={uploadingLogo}
+              style={{ fontSize: '12px', color: '#121212', background: '#fff', border: '1px solid #121212', padding: '6px 14px', cursor: uploadingLogo ? 'wait' : 'pointer' }}
+            >
+              {uploadingLogo ? 'Subiendo…' : form.logoUrl ? 'Cambiar logo' : 'Subir logo'}
+            </button>
+            {form.logoUrl && (
+              <button
+                type="button"
+                onClick={() => setForm({ ...form, logoUrl: '' })}
+                style={{ fontSize: '12px', color: '#999', background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer' }}
+              >
+                Quitar
+              </button>
+            )}
+          </div>
+        </div>
+
         <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#333', marginBottom: '16px' }}>
           <input
             type="checkbox"
             checked={form.isActive}
             onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
           />
-          Visible en el home
+          Visible en el home y en /radar
         </label>
         <div style={{ display: 'flex', gap: '12px' }}>
           <button
@@ -159,6 +241,7 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
           <div key={deal.id} style={{ background: '#fff', padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
             <div style={{ fontSize: '13px', color: '#121212' }}>
               {deal.flag_emoji} <strong>{deal.country_name}</strong> · {deal.amount_label} · {deal.startup_name} · {deal.stage}
+              {deal.sector && <span style={{ color: '#999' }}> · {deal.sector}</span>}
               {!deal.is_active && <span style={{ color: '#999', marginLeft: '8px' }}>(oculto)</span>}
             </div>
             <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
@@ -185,6 +268,10 @@ function toRow(form: RadarDealInput): Omit<Deal, 'id'> {
     stage: form.stage,
     sort_order: form.sortOrder,
     is_active: form.isActive,
+    sector: form.sector || null,
+    description: form.description || null,
+    website_url: form.websiteUrl || null,
+    logo_url: form.logoUrl || null,
   }
 }
 

@@ -78,7 +78,7 @@ export default async function Home() {
 
             <div className="flex flex-wrap gap-3 mb-5">
               <Link
-                href="/noticias"
+                href="/radar"
                 className="bg-[#FF4F00] text-white px-5 py-3 text-[12px] font-bold uppercase tracking-[0.04em] hover:bg-[#D43D00] transition-colors"
               >
                 Explorar el Radar →
@@ -356,6 +356,7 @@ export default async function Home() {
               { title: "Explorar", links: [
                 { label: "Columnas de Founders", href: "/columnas" },
                 { label: "La Revista",    href: "/revista" },
+                { label: "Radar de Startups", href: "/radar" },
                 { label: "Noticias recientes", href: "/noticias" },
                 { label: "Directorio",    href: "/directorio" },
                 { label: "Observatorio",  href: "/observatorio" },

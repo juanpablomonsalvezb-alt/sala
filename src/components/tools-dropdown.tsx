@@ -48,6 +48,7 @@ const TOOLS: NavItem[] = [
 
 const EXPLORE_LINKS: NavItem[] = [
   { label: 'Columnas de Founders', href: '/columnas', desc: 'Análisis y opinión de fundadores sobre startups LATAM' },
+  { label: 'Radar de Startups', href: '/radar', desc: 'Rondas y startups de LATAM, filtrables por país y sector' },
   { label: 'Glosario', href: '/glosario', desc: 'Términos de venture capital y startups explicados' },
   { label: 'Noticias recientes', href: '/noticias', desc: 'El feed completo de Nebbuler Oficial' },
 ];

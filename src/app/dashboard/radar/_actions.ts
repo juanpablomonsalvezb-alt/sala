@@ -11,6 +11,10 @@ export interface RadarDealInput {
   stage: string
   sortOrder: number
   isActive: boolean
+  sector: string
+  description: string
+  websiteUrl: string
+  logoUrl: string
 }
 
 interface ActionResult {
@@ -35,12 +39,8 @@ async function requireOfficial() {
   return { supabase, ok: !!creator?.is_official }
 }
 
-export async function createRadarDeal(input: RadarDealInput): Promise<ActionResult> {
-  const { supabase, ok } = await requireOfficial()
-  if (!ok) return { error: 'No autorizado.' }
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { error } = await (supabase as any).from('sala_radar_deals').insert({
+function toRow(input: RadarDealInput) {
+  return {
     country_name: input.countryName.slice(0, 60),
     flag_emoji: input.flagEmoji.slice(0, 8),
     amount_label: input.amountLabel.slice(0, 20),
@@ -48,11 +48,24 @@ export async function createRadarDeal(input: RadarDealInput): Promise<ActionResu
     stage: input.stage.slice(0, 40),
     sort_order: input.sortOrder,
     is_active: input.isActive,
-  })
+    sector: input.sector.trim().slice(0, 40) || null,
+    description: input.description.trim().slice(0, 280) || null,
+    website_url: input.websiteUrl.trim().slice(0, 300) || null,
+    logo_url: input.logoUrl.trim().slice(0, 500) || null,
+  }
+}
+
+export async function createRadarDeal(input: RadarDealInput): Promise<ActionResult> {
+  const { supabase, ok } = await requireOfficial()
+  if (!ok) return { error: 'No autorizado.' }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { error } = await (supabase as any).from('sala_radar_deals').insert(toRow(input))
 
   if (error) return { error: 'Error al guardar la ronda.' }
   revalidatePath('/dashboard/radar')
   revalidatePath('/')
+  revalidatePath('/radar')
   return {}
 }
 
@@ -63,20 +76,13 @@ export async function updateRadarDeal(id: string, input: RadarDealInput): Promis
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { error } = await (supabase as any)
     .from('sala_radar_deals')
-    .update({
-      country_name: input.countryName.slice(0, 60),
-      flag_emoji: input.flagEmoji.slice(0, 8),
-      amount_label: input.amountLabel.slice(0, 20),
-      startup_name: input.startupName.slice(0, 80),
-      stage: input.stage.slice(0, 40),
-      sort_order: input.sortOrder,
-      is_active: input.isActive,
-    })
+    .update(toRow(input))
     .eq('id', id)
 
   if (error) return { error: 'Error al actualizar la ronda.' }
   revalidatePath('/dashboard/radar')
   revalidatePath('/')
+  revalidatePath('/radar')
   return {}
 }
 
@@ -90,5 +96,6 @@ export async function deleteRadarDeal(id: string): Promise<ActionResult> {
   if (error) return { error: 'Error al eliminar la ronda.' }
   revalidatePath('/dashboard/radar')
   revalidatePath('/')
+  revalidatePath('/radar')
   return {}
 }

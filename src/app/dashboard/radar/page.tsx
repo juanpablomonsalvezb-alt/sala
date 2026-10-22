@@ -19,7 +19,7 @@ export default async function RadarPage() {
 
   const { data: deals } = await db
     .from('sala_radar_deals')
-    .select('id, country_name, flag_emoji, amount_label, startup_name, stage, sort_order, is_active')
+    .select('id, country_name, flag_emoji, amount_label, startup_name, stage, sort_order, is_active, sector, description, website_url, logo_url')
     .order('sort_order', { ascending: true })
 
   return <RadarClient initialDeals={deals ?? []} />

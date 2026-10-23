@@ -40,7 +40,7 @@ export default function SemilleroClient({ projects }: { projects: SemilleroProje
       {filtered.length === 0 ? (
         <p className="text-[14px] text-[#767676]">Ningún proyecto coincide con esos filtros.</p>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((p) => <SemilleroCard key={p.id} p={p} />)}
         </div>
       )}

@@ -127,28 +127,31 @@ export default function SidebarWrapper({
         {creator?.is_official && (
           <>
             <div className="mx-5 my-2 border-t border-[#DEDEDE]" />
-            <Link
-              href="/dashboard/radar"
-              onClick={() => setMobileOpen(false)}
-              className={`w-full flex items-center gap-3 px-5 py-2.5 transition-colors ${
-                pathname.startsWith('/dashboard/radar')
-                  ? 'bg-[#FFF0F0] text-[#FF4F00]'
-                  : 'text-[#FF4F00] hover:bg-[#FFF0F0]'
-              }`}
-            >
-              <span className="text-[11px] w-3.5 flex-shrink-0 text-center leading-none">◈</span>
-              <span
-                className={`text-[13px] ${
-                  pathname.startsWith('/dashboard/radar') ? 'font-semibold' : 'font-normal'
-                }`}
-                style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
-              >
-                Radar de funding
-              </span>
-              {pathname.startsWith('/dashboard/radar') && (
-                <span className="ml-auto w-1 h-4 bg-[#FF4F00] rounded-full" />
-              )}
-            </Link>
+            {[
+              { href: '/dashboard/radar', icon: '◈', label: 'Radar de funding' },
+              { href: '/dashboard/semillero', icon: '❋', label: 'Semillero' },
+            ].map((item) => {
+              const active = pathname.startsWith(item.href)
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`w-full flex items-center gap-3 px-5 py-2.5 transition-colors ${
+                    active ? 'bg-[#FFF0F0] text-[#FF4F00]' : 'text-[#FF4F00] hover:bg-[#FFF0F0]'
+                  }`}
+                >
+                  <span className="text-[11px] w-3.5 flex-shrink-0 text-center leading-none">{item.icon}</span>
+                  <span
+                    className={`text-[13px] ${active ? 'font-semibold' : 'font-normal'}`}
+                    style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
+                  >
+                    {item.label}
+                  </span>
+                  {active && <span className="ml-auto w-1 h-4 bg-[#FF4F00] rounded-full" />}
+                </Link>
+              )
+            })}
           </>
         )}
 

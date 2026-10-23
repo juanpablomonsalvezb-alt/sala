@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Nav from '@/components/nav'
 import { getAllRadarDeals } from '@/lib/radar'
 import RadarDirectoryClient from './_client'
+import RadarTabs from './_tabs'
 
 export const revalidate = 300
 
@@ -33,6 +34,7 @@ export default async function RadarPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 py-14">
+        <RadarTabs active="rondas" />
         {deals.length === 0 ? (
           <p className="text-[14px] text-[#767676]">
             Todavía no hay rondas cargadas en el Radar.

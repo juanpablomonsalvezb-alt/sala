@@ -15,6 +15,8 @@ import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 import { getFounderColumns, getRevistaEditions } from "@/lib/official-content"
 import { getRadarDeals } from "@/lib/radar"
 import { getRadarStats } from "@/lib/ticker"
+import { getSemilleroProjects } from "@/lib/semillero"
+import SemilleroCard from "@/app/radar/semillero/_card"
 import { HeroAuthButtons } from "@/components/auth-nav-actions"
 import { HumanBadge } from "@/components/human-badge"
 
@@ -28,6 +30,7 @@ export default async function Home() {
   const officialPosts = await getFounderColumns(4)
   const radarDeals = await getRadarDeals(4)
   const radarStats = await getRadarStats()
+  const semillero = await getSemilleroProjects(3)
   const revistaEditions = await getRevistaEditions(500)
   const latestEdition = revistaEditions[0] ?? null
   const editionNumber = revistaEditions.length
@@ -201,6 +204,29 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── SEMILLERO — proyectos que apenas empiezan; oculto si no hay ──── */}
+      {semillero.length > 0 && (
+        <section className="border-b border-[#E0E0E0] bg-white">
+          <div className="max-w-7xl mx-auto px-6 py-14">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-1">Semillero</p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#121212]">Startups que están empezando</h2>
+                <p className="mt-2 text-[14px] text-[#555] max-w-xl">
+                  Grandes ideas antes de su primera ronda. Las seleccionamos a mano.
+                </p>
+              </div>
+              <Link href="/radar/semillero" className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#FF4F00] hover:text-[#D43D00] transition-colors">
+                Ver el Semillero →
+              </Link>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#DEDEDE] border border-[#DEDEDE]">
+              {semillero.map((p) => <SemilleroCard key={p.id} p={p} />)}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── COLUMNAS — en orden de aparición, debajo del hero ───────────── */}
       {officialPosts.length > 0 && (

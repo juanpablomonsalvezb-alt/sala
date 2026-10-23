@@ -120,6 +120,8 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
         Hasta 4 se ven en la grilla de la home. Todas las que marques "Visible" aparecen
         además en el directorio público{' '}
         <Link href="/radar" style={{ color: '#FF4F00' }}>/radar</Link>.
+        Para proyectos que aún no levantan ronda, usa el{' '}
+        <Link href="/dashboard/semillero" style={{ color: '#FF4F00' }}>Semillero</Link>.
       </p>
 
       {error && (

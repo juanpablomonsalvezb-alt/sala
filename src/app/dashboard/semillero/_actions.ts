@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
-import { SEMILLERO_STAGES } from '@/lib/semillero'
+import { SEMILLERO_STAGES } from '@/lib/semillero-shared'
 
 export interface SemilleroInput {
   name: string

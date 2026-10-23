@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { SEMILLERO_STAGES, type SemilleroProject } from '@/lib/semillero'
+import { SEMILLERO_STAGES, type SemilleroProject } from '@/lib/semillero-shared'
 import SemilleroCard from './_card'
 
 const ALL = 'Todos'

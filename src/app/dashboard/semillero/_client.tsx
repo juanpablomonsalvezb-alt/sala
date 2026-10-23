@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import {
   createSemilleroProject, updateSemilleroProject, deleteSemilleroProject, type SemilleroInput,
 } from './_actions'
-import { SEMILLERO_STAGES, stageLabel } from '@/lib/semillero'
+import { SEMILLERO_STAGES, stageLabel } from '@/lib/semillero-shared'
 import { useFileUpload } from '@/components/use-file-upload'
 
 type Project = {

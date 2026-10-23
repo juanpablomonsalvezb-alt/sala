@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { stageLabel, type SemilleroProject } from '@/lib/semillero'
+import { stageLabel, type SemilleroProject } from '@/lib/semillero-shared'
 
 export default function SemilleroCard({ p }: { p: SemilleroProject }) {
   return (

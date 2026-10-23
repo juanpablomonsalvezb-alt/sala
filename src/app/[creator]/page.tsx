@@ -136,10 +136,6 @@ function formatDate(iso: string): string {
   })
 }
 
-function formatPriceCLP(n: number): string {
-  return `$${n.toLocaleString('es-CL')}`
-}
-
 function formatDateLong(iso: string): string {
   return new Date(iso).toLocaleDateString('es-CL', {
     month: 'long',
@@ -221,10 +217,10 @@ function SiteNav() {
             <NebbulerWordmark size={20} />
           </Link>
           <Link
-            href="/entrar"
+            href="/#newsletter"
             className="font-sans text-[12px] font-medium px-4 py-1.5 border border-[#DEDEDE] text-[#666666] hover:border-[#121212] hover:text-[#121212] transition-colors duration-150"
           >
-            Iniciar sesión
+            Recibir noticias
           </Link>
         </div>
       </div>
@@ -308,13 +304,6 @@ function HeroSection({
 
         {/* Stats row */}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-[#DEDEDE]">
-          <div>
-            <span className="font-serif text-xl font-bold text-[#121212]">
-              {creator.subscriber_count.toLocaleString('es-CL')}
-            </span>
-            <span className="text-xs font-sans text-[#999] ml-1">suscriptores</span>
-          </div>
-          <div className="w-px h-4 bg-[#DEDEDE]" />
           <span className="text-xs font-sans text-[#666]">{creator.publish_frequency}</span>
           <div className="w-px h-4 bg-[#DEDEDE]" />
           <span className="text-xs font-sans text-[#666]">
@@ -328,14 +317,12 @@ function HeroSection({
               specialty={creator.specialty}
               bio={creator.bio}
             />
-            {!isSubscribed && (
-              <Link
-                href={`/suscribirse/${creator.slug}`}
-                className="bg-[#121212] text-white font-sans text-xs font-bold tracking-[0.1em] uppercase px-6 py-2.5 hover:bg-[#FF4F00] transition-colors"
-              >
-                Suscribirse · {formatPriceCLP(creator.price_clp)}/mes
-              </Link>
-            )}
+            <Link
+              href="/#newsletter"
+              className="bg-[#121212] text-white font-sans text-xs font-bold tracking-[0.1em] uppercase px-6 py-2.5 hover:bg-[#FF4F00] transition-colors"
+            >
+              Recibir noticias
+            </Link>
           </div>
         </div>
       </div>
@@ -451,13 +438,13 @@ function ArticlesSection({
       {!isSubscribed && posts.length > 0 && (
         <div className="py-10 border-t border-[#DEDEDE] text-center mt-px">
           <p className="font-sans text-[13px] text-[#666666] mb-5">
-            {creator.subscriber_count.toLocaleString('es-CL')} profesionales ya leen esta sala.
+            Recibe las noticias de startups LATAM en tu correo cada semana.
           </p>
           <Link
-            href={`/suscribirse/${creator.slug}`}
+            href="/#newsletter"
             className="font-sans text-[13px] font-medium px-8 py-3 bg-[#121212] text-white hover:bg-[#FF4F00] transition-colors inline-block"
           >
-            Suscribirse · {formatPriceCLP(creator.price_clp)}/mes
+            Recibir noticias
           </Link>
         </div>
       )}

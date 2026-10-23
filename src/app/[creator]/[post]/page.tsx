@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { coverObjectPosition } from '@/lib/cover-focus'
 import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import type { Creator, Post } from '@/types/database'
@@ -16,6 +17,8 @@ import { QuoteHighlighter } from '@/components/quote-highlighter'
 import { QuoteSelector } from '@/components/QuoteSelector'
 import { postArticleSchema, breadcrumbListSchema } from '@/lib/json-ld'
 import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
+import PostMentions from '@/components/post-mentions'
+import PostComments from '@/components/comments/post-comments'
 
 // ISR: revalidate each article every 1 hour on-demand
 // Note: generateStaticParams removed because route uses cookies() for subscription checks
@@ -41,10 +44,6 @@ function formatDate(iso: string): string {
     month: 'long',
     year: 'numeric',
   })
-}
-
-function formatPriceCLP(n: number): string {
-  return `$${n.toLocaleString('es-CL')}`
 }
 
 /** Estima minutos de lectura basado en el contenido */
@@ -237,9 +236,8 @@ function Nav({ creatorSlug, creatorName }: { creatorSlug: string; creatorName: s
           <nav className="flex items-center gap-1 text-[12px] font-sans text-[#666666]">
             {[
               { label: 'Explorar', href: '/directorio' },
-              { label: creatorName, href: `/${creatorSlug}` },
-              { label: 'Precios', href: '/precios' },
-              { label: 'Entrar', href: '/entrar' },
+              { label: 'Columnas', href: '/columnas' },
+              { label: 'Recibir noticias', href: '/#newsletter' },
             ].map((item, i) => (
               <span key={item.label} className="flex items-center gap-1">
                 {i > 0 && <span className="text-[#DEDEDE]">·</span>}
@@ -286,14 +284,14 @@ function CreatorSidebar({ creator }: { creator: Creator }) {
           {creator.bio}
         </p>
         <hr className="nyt-rule mb-4" />
-        <p className="font-sans text-[11px] text-[#666666] mb-4">
-          {creator.subscriber_count.toLocaleString('es-CL')} suscriptores
+        <p className="font-sans text-[12px] text-[#666666] leading-relaxed mb-4">
+          Las noticias de startups LATAM llegan a tu correo cada semana.
         </p>
         <Link
-          href={`/suscribirse/${creator.slug}`}
+          href="/#newsletter"
           className="font-sans text-[12px] font-medium px-4 py-2.5 bg-[#121212] text-white hover:bg-[#333] transition-colors duration-150 block text-center"
         >
-          Suscribirse · {formatPriceCLP(creator.price_clp)}/mes
+          Recibir noticias
         </Link>
       </div>
     </aside>
@@ -554,7 +552,8 @@ export default async function PostPage({
                   src={post.cover_image_url}
                   alt={post.title}
                   fill
-                  className="object-cover object-top"
+                  className="object-cover"
+                  style={coverObjectPosition(post.cover_focus_x, post.cover_focus_y)}
                   sizes="(max-width: 1024px) 100vw, 680px"
                   priority
                 />
@@ -650,6 +649,12 @@ export default async function PostPage({
                   </Link>
                 </p>
               </div>
+            )}
+
+            <PostMentions postId={post.id} />
+
+            {(post.is_free || isSubscribed) && (
+              <PostComments postId={post.id} path={`/${creator.slug}/${post.slug}`} />
             )}
 
             {/* Recomendaciones "También leen" */}

@@ -89,6 +89,65 @@ function EmailFallbackForm({ path, nextDest, onSuccess }: { path: Path; nextDest
   )
 }
 
+const readerSchema = z.object({
+  name: z.string().min(2, 'El nombre debe tener al menos 2 caracteres'),
+  email: z.string().email('Correo electrónico inválido'),
+  newsletter: z.boolean(),
+})
+type ReaderValues = z.infer<typeof readerSchema>
+
+// Lector: solo nombre y correo. El enlace por email crea la cuenta y entra.
+function ReaderForm({ nextDest, onSuccess }: { nextDest: string; onSuccess: () => void }) {
+  const [loading, setLoading] = useState(false)
+  const [authError, setAuthError] = useState<string | null>(null)
+  const { register, handleSubmit, formState: { errors } } = useForm<ReaderValues>({ resolver: zodResolver(readerSchema), defaultValues: { newsletter: false } })
+
+  async function onSubmit(data: ReaderValues) {
+    setLoading(true)
+    setAuthError(null)
+    const supabase = createClient()
+    const { error } = await supabase.auth.signInWithOtp({
+      email: data.email,
+      options: {
+        data: { full_name: data.name },
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextDest)}`,
+      },
+    })
+    if (error) { setAuthError(error.message); setLoading(false); return }
+    // Solo si el lector marcó la casilla; un fallo acá no bloquea el registro.
+    if (data.newsletter) fetch('/api/newsletter/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: data.email, name: data.name }),
+    }).catch(() => {})
+    onSuccess()
+  }
+
+  return (
+    <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+      {authError && <div className="border-l-2 border-[#FF4F00] pl-3 py-1"><p className="font-sans text-[13px] text-[#FF4F00]">{authError}</p></div>}
+      {([['name','Nombre','text','Tu nombre'],['email','Email','email','tu@email.com']] as const).map(([field, label, type, placeholder]) => (
+        <div key={field} className="flex flex-col gap-1.5">
+          <label htmlFor={field} className="font-sans text-[12px] font-medium text-[#121212] uppercase tracking-wide">{label}</label>
+          <input id={field} type={type} placeholder={placeholder} {...register(field)}
+            className="w-full border-b border-[#DEDEDE] px-0 py-2.5 font-sans text-[14px] text-[#121212] placeholder:text-[#AAAAAA] bg-white focus:outline-none focus:border-[#121212]" />
+          {errors[field] && <p className="font-sans text-[12px] text-[#FF4F00]">{errors[field]?.message}</p>}
+        </div>
+      ))}
+      <label className="flex items-start gap-2.5 cursor-pointer">
+        <input type="checkbox" {...register('newsletter')} className="mt-0.5 h-4 w-4 accent-[#FF4F00]" />
+        <span className="font-sans text-[13px] text-[#444] leading-snug">
+          Quiero recibir el boletín semanal de startups LATAM en mi correo.
+        </span>
+      </label>
+      <button type="submit" disabled={loading}
+        className="w-full bg-[#121212] text-white font-sans text-[13px] font-medium py-3.5 hover:bg-[#333] transition-colors mt-1 disabled:opacity-50">
+        {loading ? 'Enviando…' : 'Unirme →'}
+      </button>
+    </form>
+  )
+}
+
 export default function RegistroPage() {
   return (
     <Suspense fallback={null}>
@@ -104,7 +163,7 @@ function RegistroInner() {
   const inviteCode = searchParams.get('invite')
   const isInviteFlow = Boolean(inviteCode)
 
-  const [path, setPath] = useState<Path>(isInviteFlow ? 'creator' : null)
+  const [path, setPath] = useState<Path>(isInviteFlow ? 'creator' : 'reader')
   const [authError, setAuthError] = useState<string | null>(null)
   const [linkedinLoading, setLinkedinLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
@@ -238,28 +297,13 @@ function RegistroInner() {
             </div>
           )}
 
-          {/* ── LECTOR — Google ── */}
+          {/* ── LECTOR — nombre + correo ── */}
           {path === 'reader' && !success && (
             <div>
-              <button type="button" onClick={reset} className="font-sans text-[12px] text-[#666666] hover:text-[#121212] mb-8 inline-flex items-center gap-1 transition-colors">
-                ← Volver
-              </button>
-
-              {authError && <div className="mb-5 border-l-2 border-[#FF4F00] pl-3 py-1"><p className="font-sans text-[13px] text-[#FF4F00]">{authError}</p></div>}
-
-              <button type="button" onClick={handleGoogle} disabled={googleLoading}
-                className="w-full border border-[#DEDEDE] bg-white text-[#121212] font-sans text-[13px] font-medium py-4 hover:border-[#121212] hover:bg-[#F7F7F7] transition-colors flex items-center justify-center gap-2.5 disabled:opacity-50">
-                <GoogleIcon />
-                {googleLoading ? 'Redirigiendo…' : 'Continuar con Google'}
-              </button>
-
-              {!showEmailFallback && (
-                <button type="button" onClick={() => setShowEmailFallback(true)}
-                  className="w-full mt-4 font-sans text-[11px] text-[#AAAAAA] hover:text-[#666] transition-colors text-center">
-                  ¿Problemas? Registrarte con email
-                </button>
-              )}
-              {showEmailFallback && <EmailFallbackForm path="reader" nextDest={readerDest} onSuccess={() => setSuccess(true)} />}
+              <p className="font-sans text-[14px] text-[#666666] leading-relaxed text-center mb-8">
+                Deja tu nombre y correo para comentar en las columnas de Nebbuler.
+              </p>
+              <ReaderForm nextDest={readerDest} onSuccess={() => setSuccess(true)} />
             </div>
           )}
 
@@ -272,7 +316,7 @@ function RegistroInner() {
                 </svg>
               </div>
               <h2 className="font-serif text-[#121212] mb-3 leading-tight" style={{ fontSize: '1.4rem', fontWeight: 700 }}>Revisa tu email</h2>
-              <p className="font-sans text-[14px] text-[#666666] leading-relaxed">Te enviamos un enlace de confirmación.</p>
+              <p className="font-sans text-[14px] text-[#666666] leading-relaxed">Te enviamos un enlace para entrar a Nebbuler.</p>
             </div>
           )}
 

@@ -202,29 +202,17 @@ export function PlatformStats() {
 
 /* ─── CategoryMarquee ────────────────────────────────────────────────────── */
 
-const SECTOR_TICKER = [
-  { label: "FINTECH",        delta: "1.3k", up: true },
-  { label: "AI",              delta: "0.3k", up: true },
-  { label: "VENTURE CAPITAL", delta: "0.8k", up: false },
-  { label: "SEED ROUNDS",     delta: "1.2k", up: false },
-  { label: "EDTECH",          delta: "8.5k", up: true },
-  { label: "LATAM DEALS",     delta: "0.5k", up: false },
-  { label: "SAAS",            delta: "2.1k", up: true },
-  { label: "PROPTECH",        delta: "0.6k", up: true },
-];
-
-export function CategoryMarquee() {
+export function CategoryMarquee({ items }: { items: { label: string; value: string }[] }) {
+  if (items.length === 0) return null;
   return (
     <div className="bg-[#111] border-y border-[#111] py-3 overflow-hidden">
       <Marquee duration={40} pauseOnHover>
-        {SECTOR_TICKER.map((item) => (
+        {items.map((item) => (
           <div key={item.label} className="shrink-0 mx-4">
             <span className="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white/70 hover:text-white transition-colors cursor-default">
               <span className="w-1 h-1 bg-[#FF4F00] inline-block" />
               {item.label}
-              <span className={item.up ? "text-[#22C55E]" : "text-[#EF4444]"}>
-                {item.up ? "↗" : "↘"} {item.delta}
-              </span>
+              <span className="text-white">{item.value}</span>
             </span>
           </div>
         ))}

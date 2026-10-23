@@ -55,14 +55,35 @@ function toRow(input: RadarDealInput) {
   }
 }
 
+// Enlaza las empresas (tipo startup) con el mismo nombre a esta ficha del radar,
+// para que sus chips en los posts lleven a /radar. No pisa un enlace existente.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function linkMentionCompanies(db: any, dealId: string, startupName: string) {
+  const name = startupName.trim()
+  if (!name) return
+  const pattern = name.replace(/[\\%_]/g, (c) => `\\${c}`)
+  const { error } = await db
+    .from('sala_companies')
+    .update({ radar_deal_id: dealId })
+    .eq('kind', 'startup')
+    .ilike('name', pattern)
+    .is('radar_deal_id', null)
+  if (error) console.error('[radar] linking mention companies failed:', error)
+}
+
 export async function createRadarDeal(input: RadarDealInput): Promise<ActionResult> {
   const { supabase, ok } = await requireOfficial()
   if (!ok) return { error: 'No autorizado.' }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { error } = await (supabase as any).from('sala_radar_deals').insert(toRow(input))
+  const { data, error } = await (supabase as any)
+    .from('sala_radar_deals')
+    .insert(toRow(input))
+    .select('id')
+    .single()
 
-  if (error) return { error: 'Error al guardar la ronda.' }
+  if (error || !data) return { error: 'Error al guardar la ronda.' }
+  await linkMentionCompanies(supabase, data.id, input.startupName)
   revalidatePath('/dashboard/radar')
   revalidatePath('/')
   revalidatePath('/radar')
@@ -80,6 +101,7 @@ export async function updateRadarDeal(id: string, input: RadarDealInput): Promis
     .eq('id', id)
 
   if (error) return { error: 'Error al actualizar la ronda.' }
+  await linkMentionCompanies(supabase, id, input.startupName)
   revalidatePath('/dashboard/radar')
   revalidatePath('/')
   revalidatePath('/radar')

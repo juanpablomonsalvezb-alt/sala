@@ -41,6 +41,8 @@ export type Post = {
   slug: string
   post_type?: 'post' | 'revista'
   cover_image_url?: string | null
+  cover_focus_x?: number
+  cover_focus_y?: number
   // Ediciones de la Revista: el PDF vive en el bucket privado `revistas`,
   // así que guardamos el path y la URL se firma al renderizar.
   revista_pdf_path?: string | null

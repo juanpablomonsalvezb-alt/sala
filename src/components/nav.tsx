@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NebbulerWordmark } from "@/components/nebbuler-wordmark";
-import { ExploreDropdown, ToolsDropdown } from "@/components/tools-dropdown";
+import { ExploreDropdown } from "@/components/tools-dropdown";
 import { HomeAuthActions } from "@/components/auth-nav-actions";
 import { getRevistaEditions } from "@/lib/official-content";
 
@@ -28,7 +28,6 @@ export default async function Nav() {
           >
             La Revista
           </Link>
-          <ToolsDropdown />
         </nav>
 
         <HomeAuthActions />

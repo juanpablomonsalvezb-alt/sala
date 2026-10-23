@@ -1,5 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import NuevaPublicacionClient from './_components/NuevaPublicacionClient'
+import { COMPANY_COLUMNS, toMentionCompany, type MentionCompany } from '@/lib/mentions'
+import { clampFocus } from '@/lib/cover-focus'
 
 type PostInitial = {
   id: string
@@ -12,6 +14,9 @@ type PostInitial = {
   revistaPdfPath: string | null
   revistaPdfName: string | null
   revistaPdfSize: number | null
+  mentions: MentionCompany[]
+  coverFocusX: number
+  coverFocusY: number
 }
 
 export default async function NuevaPublicacionPage({
@@ -23,6 +28,7 @@ export default async function NuevaPublicacionPage({
 
   let initial: PostInitial | null = null
   let isOfficial = false
+  let companies: MentionCompany[] = []
 
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -38,15 +44,32 @@ export default async function NuevaPublicacionPage({
 
     isOfficial = !!creator?.is_official
 
+    if (isOfficial) {
+      const { data: companyRows } = await db
+        .from('sala_companies')
+        .select(COMPANY_COLUMNS)
+        .order('name', { ascending: true })
+      companies = (companyRows ?? []).map(toMentionCompany)
+    }
+
     if (edit && creator) {
       const { data: post } = await db
         .from('sala_posts')
-        .select('id, title, content, is_free, published_at, post_type, cover_image_url, revista_pdf_path, revista_pdf_name, revista_pdf_size')
+        .select('id, title, content, is_free, published_at, post_type, cover_image_url, cover_focus_x, cover_focus_y, revista_pdf_path, revista_pdf_name, revista_pdf_size')
         .eq('id', edit)
         .eq('creator_id', creator.id)
         .maybeSingle()
 
       if (post) {
+        const { data: mentionRows } = await db
+          .from('sala_post_mentions')
+          .select(`sala_companies(${COMPANY_COLUMNS})`)
+          .eq('post_id', post.id)
+        const mentions: MentionCompany[] = (mentionRows ?? [])
+          .map((r: { sala_companies: unknown }) => r.sala_companies)
+          .filter(Boolean)
+          .map(toMentionCompany)
+
         initial = {
           id: post.id,
           title: post.title ?? '',
@@ -58,10 +81,13 @@ export default async function NuevaPublicacionPage({
           revistaPdfPath: post.revista_pdf_path ?? null,
           revistaPdfName: post.revista_pdf_name ?? null,
           revistaPdfSize: post.revista_pdf_size ?? null,
+          mentions,
+          coverFocusX: clampFocus(post.cover_focus_x, 50),
+          coverFocusY: clampFocus(post.cover_focus_y, 0),
         }
       }
     }
   }
 
-  return <NuevaPublicacionClient initial={initial} isOfficial={isOfficial} />
+  return <NuevaPublicacionClient initial={initial} isOfficial={isOfficial} companies={companies} />
 }

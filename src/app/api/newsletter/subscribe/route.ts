@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { rateLimit, getClientIp } from '@/lib/rateLimit'
+import { createServiceClient } from '@/lib/supabase/server'
 
 export async function POST(req: NextRequest) {
-  // Rate limit: 5 suscripciones / hora por IP
+  // Rate limit: 10 suscripciones / hora por IP
   const ip = getClientIp(req.headers)
   const rl = rateLimit(`newsletter:${ip}`, 10, 60 * 60 * 1000)
   if (!rl.allowed) {
@@ -12,12 +13,24 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  const { email } = await req.json()
+  const body = await req.json().catch(() => ({}))
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+  const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : ''
   // eslint-disable-next-line no-control-regex
-  if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /[\r\n\x00]/.test(email)) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /[\r\n\x00]/.test(email)) {
     return NextResponse.json({ ok: false, error: 'Email inválido' }, { status: 400 })
   }
-  // TODO: integrar con Resend para lista founder newsletter
-  console.log('[newsletter] nueva suscripción:', email)
+
+  // upsert por email: quien se había dado de baja y vuelve a suscribirse reactiva su cuenta.
+  const { error } = await createServiceClient()
+    .from('sala_newsletter_subscribers')
+    .upsert(
+      { email, name: name || null, unsubscribed_at: null },
+      { onConflict: 'email' }
+    )
+  if (error) {
+    console.error('[newsletter] upsert failed:', error)
+    return NextResponse.json({ ok: false, error: 'No pudimos suscribirte. Intenta de nuevo.' }, { status: 500 })
+  }
   return NextResponse.json({ ok: true })
 }

@@ -108,7 +108,7 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
   }
 
   return (
-    <main style={{ maxWidth: '760px', margin: '0 auto', padding: '48px 24px', fontFamily: 'var(--font-sans, sans-serif)' }}>
+    <main className="flex-1 overflow-y-auto" style={{ maxWidth: '760px', width: '100%', margin: '0 auto', padding: '48px 24px', fontFamily: 'var(--font-sans, sans-serif)' }}>
       <Link href="/dashboard" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>
         ← Dashboard
       </Link>

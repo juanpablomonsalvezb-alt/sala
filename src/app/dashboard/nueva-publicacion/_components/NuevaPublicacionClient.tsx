@@ -7,6 +7,9 @@ import { createPost, updatePost } from '../_actions'
 import { UPLOAD_CATEGORIES, formatMB, uploadFile } from '@/lib/upload-client'
 import { useFileUpload } from '@/components/use-file-upload'
 import { generatePdfCoverFile } from '@/lib/pdf-thumbnail'
+import type { MentionCompany } from '@/lib/mentions'
+import { coverObjectPosition, type CoverFocus } from '@/lib/cover-focus'
+import MentionsField from './MentionsField'
 
 type PostInitial = {
   id: string
@@ -19,6 +22,9 @@ type PostInitial = {
   revistaPdfPath: string | null
   revistaPdfName: string | null
   revistaPdfSize: number | null
+  mentions: MentionCompany[]
+  coverFocusX: number
+  coverFocusY: number
 }
 
 // Guardamos el path dentro del bucket privado, no una URL: la URL se firma
@@ -50,11 +56,19 @@ type PostType = 'post' | 'revista'
 export default function NuevaPublicacionClient({
   initial,
   isOfficial = false,
+  companies: initialCompanies = [],
 }: {
   initial: PostInitial | null
   isOfficial?: boolean
+  companies?: MentionCompany[]
 }) {
   const isEditing = !!initial
+  const [companies, setCompanies] = useState<MentionCompany[]>(initialCompanies)
+  const [mentions, setMentions] = useState<MentionCompany[]>(initial?.mentions ?? [])
+  const [coverFocus, setCoverFocus] = useState<CoverFocus>({
+    x: initial?.coverFocusX ?? 50,
+    y: initial?.coverFocusY ?? 0,
+  })
   const [title, setTitle] = useState(initial?.title ?? '')
   const [visibility, setVisibility] = useState<Visibility>(
     initial?.isFree ? 'gratuita' : 'suscriptores'
@@ -91,7 +105,9 @@ export default function NuevaPublicacionClient({
             publish: false,
             postType,
             coverImageUrl,
+            coverFocus,
             revistaPdf,
+            mentionIds: mentions.map((m) => m.id),
           })
         : await createPost({
             title: title.trim(),
@@ -100,7 +116,9 @@ export default function NuevaPublicacionClient({
             publish: false,
             postType,
             coverImageUrl,
+            coverFocus,
             revistaPdf,
+            mentionIds: mentions.map((m) => m.id),
           })
 
       if (result.error) setError(result.error)
@@ -109,7 +127,7 @@ export default function NuevaPublicacionClient({
         setTimeout(() => setSavedMsg(''), 3000)
       }
     })
-  }, [title, content, visibility, isEditing, initial, postType, coverImageUrl, revistaPdf])
+  }, [title, content, visibility, isEditing, initial, postType, coverImageUrl, coverFocus, revistaPdf, mentions])
 
   const handlePublish = useCallback(() => {
     const plainText = content.replace(/<[^>]*>/g, '').trim()
@@ -134,7 +152,9 @@ export default function NuevaPublicacionClient({
             publish: true,
             postType,
             coverImageUrl,
+            coverFocus,
             revistaPdf,
+            mentionIds: mentions.map((m) => m.id),
           })
         : await createPost({
             title: title.trim(),
@@ -143,12 +163,14 @@ export default function NuevaPublicacionClient({
             publish: true,
             postType,
             coverImageUrl,
+            coverFocus,
             revistaPdf,
+            mentionIds: mentions.map((m) => m.id),
           })
 
       if (result.error) setError(result.error)
     })
-  }, [title, content, visibility, isEditing, initial, postType, coverImageUrl, revistaPdf])
+  }, [title, content, visibility, isEditing, initial, postType, coverImageUrl, coverFocus, revistaPdf, mentions])
 
   return (
     <main
@@ -410,7 +432,12 @@ export default function NuevaPublicacionClient({
                 </div>
               </div>
 
-              <CoverImageField value={coverImageUrl} onChange={setCoverImageUrl} />
+              <CoverImageField
+                value={coverImageUrl}
+                onChange={setCoverImageUrl}
+                focus={coverFocus}
+                onFocusChange={setCoverFocus}
+              />
 
               {postType === 'revista' && (
                 <RevistaPdfField
@@ -420,6 +447,13 @@ export default function NuevaPublicacionClient({
                   onCoverGenerated={setCoverImageUrl}
                 />
               )}
+
+              <MentionsField
+                options={companies}
+                value={mentions}
+                onChange={setMentions}
+                onOptionAdded={(c) => setCompanies((prev) => [...prev, c])}
+              />
             </div>
           )}
 
@@ -442,9 +476,13 @@ export default function NuevaPublicacionClient({
 function CoverImageField({
   value,
   onChange,
+  focus,
+  onFocusChange,
 }: {
   value: string
   onChange: (url: string) => void
+  focus: CoverFocus
+  onFocusChange: (focus: CoverFocus) => void
 }) {
   const [showUrlField, setShowUrlField] = useState(false)
   const { input, open, uploading, error: uploadError, setError: setUploadError } =
@@ -568,13 +606,63 @@ function CoverImageField({
             width: '100%',
             maxHeight: '220px',
             objectFit: 'cover',
-            objectPosition: 'top',
+            ...coverObjectPosition(focus.x, focus.y),
             border: '1px solid #DEDEDE',
             background: '#FAFAFA',
             display: 'block',
           }}
           onError={() => setUploadError('No se pudo cargar esa imagen. Revisá la URL.')}
         />
+      )}
+
+      {value && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>
+          {(
+            [
+              { key: 'x', label: 'Encuadre horizontal' },
+              { key: 'y', label: 'Encuadre vertical' },
+            ] as { key: 'x' | 'y'; label: string }[]
+          ).map((s) => (
+            <label
+              key={s.key}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                fontFamily: 'var(--font-sans, sans-serif)',
+                fontSize: '12px',
+                color: '#666',
+              }}
+            >
+              <span style={{ width: '140px', flexShrink: 0 }}>{s.label}</span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={focus[s.key]}
+                onChange={(e) => onFocusChange({ ...focus, [s.key]: Number(e.target.value) })}
+                style={{ flex: 1 }}
+              />
+            </label>
+          ))}
+          <button
+            type="button"
+            onClick={() => onFocusChange({ x: 50, y: 0 })}
+            style={{
+              alignSelf: 'flex-start',
+              fontFamily: 'var(--font-sans, sans-serif)',
+              fontSize: '12px',
+              color: '#999',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              textDecoration: 'underline',
+            }}
+          >
+            Restablecer encuadre
+          </button>
+        </div>
       )}
     </div>
   )

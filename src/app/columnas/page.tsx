@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { coverObjectPosition } from '@/lib/cover-focus'
 import Nav from '@/components/nav'
 import { getFounderColumns } from '@/lib/official-content'
 
@@ -52,7 +53,8 @@ export default async function ColumnasPage() {
                       src={column.coverImageUrl}
                       alt={column.title}
                       fill
-                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      style={coverObjectPosition(column.coverFocusX, column.coverFocusY)}
                       sizes="128px"
                     />
                   </div>

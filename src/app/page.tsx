@@ -6,14 +6,15 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { coverObjectPosition } from "@/lib/cover-focus";
 import { HomeTicker } from "@/components/home-ticker";
 import { SocialProofCounter } from "@/components/social-proof-counter";
-import { CategoryMarqueeDynamic } from "@/components/category-marquee-dynamic";
 import SubscribeWidget from "@/components/newsletter/SubscribeWidget"
 import Nav from "@/components/nav"
 import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 import { getFounderColumns, getRevistaEditions } from "@/lib/official-content"
 import { getRadarDeals } from "@/lib/radar"
+import { getRadarStats } from "@/lib/ticker"
 import { HeroAuthButtons } from "@/components/auth-nav-actions"
 import { HumanBadge } from "@/components/human-badge"
 
@@ -26,6 +27,7 @@ export default async function Home() {
   // recortada en esta caja horizontal.
   const officialPosts = await getFounderColumns(4)
   const radarDeals = await getRadarDeals(4)
+  const radarStats = await getRadarStats()
   const revistaEditions = await getRevistaEditions(500)
   const latestEdition = revistaEditions[0] ?? null
   const editionNumber = revistaEditions.length
@@ -65,15 +67,32 @@ export default async function Home() {
                     key={deal.id}
                     className={`p-4 ${i % 2 === 0 ? 'border-r' : ''} ${i < radarDeals.length - 2 ? 'border-b' : ''} border-[#111]`}
                   >
-                    <p className="text-[14px] font-bold text-[#111]">
+                    <div className="flex items-center gap-2">
+                      {deal.logoUrl && (
+                        <Image src={deal.logoUrl} alt="" width={18} height={18} className="object-contain shrink-0" />
+                      )}
+                      <p className="text-[14px] font-bold text-[#111]">{deal.startupName}</p>
+                    </div>
+                    <p className="mt-1.5 text-[13px] text-[#111]">
                       {deal.flagEmoji} {deal.countryName} · {deal.amountLabel}
                     </p>
                     <p className="mt-1 text-[11px] uppercase tracking-[0.06em] text-[#767676]">
-                      {deal.stage} · {deal.startupName}
+                      {deal.stage}
                     </p>
                   </div>
                 ))}
               </div>
+            )}
+
+            {radarStats.length > 0 && (
+              <dl className="flex flex-wrap gap-x-8 gap-y-2 mb-6 -mt-2">
+                {radarStats.map((s) => (
+                  <div key={s.label} className="flex items-baseline gap-2">
+                    <dd className="font-serif text-[22px] font-bold text-[#111] leading-none">{s.value}</dd>
+                    <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#767676]">{s.label}</dt>
+                  </div>
+                ))}
+              </dl>
             )}
 
             <div className="flex flex-wrap gap-3 mb-5">
@@ -108,7 +127,8 @@ export default async function Home() {
                       src={officialPosts[0].coverImageUrl}
                       alt={officialPosts[0].title}
                       fill
-                      className="object-cover object-top"
+                      className="object-cover"
+                      style={coverObjectPosition(officialPosts[0].coverFocusX, officialPosts[0].coverFocusY)}
                       sizes="96px"
                     />
                   </div>
@@ -142,7 +162,8 @@ export default async function Home() {
                       src={latestEdition.coverImageUrl}
                       alt={latestEdition.title}
                       fill
-                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      style={coverObjectPosition(latestEdition.coverFocusX, latestEdition.coverFocusY)}
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       priority
                     />
@@ -197,7 +218,8 @@ export default async function Home() {
                         src={post.coverImageUrl}
                         alt={post.title}
                         fill
-                        className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                        className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                        style={coverObjectPosition(post.coverFocusX, post.coverFocusY)}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       />
                     </div>
@@ -216,13 +238,70 @@ export default async function Home() {
         </section>
       )}
 
-      {/* ── TICKER NEGRO — oculto en móvil (marquee pesado) ────────────── */}
-      <div className="hidden sm:block">
-        <CategoryMarqueeDynamic />
-      </div>
+      {/* ── POSTULAR FUNDADOR — entre columnas y Startups LATAM ─────────── */}
+      <section className="relative overflow-hidden bg-[#121212] text-white py-20 sm:py-28">
+        {/* Transición: la sección clara se funde en la oscura, sin corte seco */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-44 z-0"
+          style={{ background: "linear-gradient(to bottom, #FAFAFA 0%, #121212 100%)" }}
+        />
+        {/* Halos de color: decoración pura, no llevan contenido */}
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-32 w-[28rem] h-[28rem] rounded-full bg-[#FF4F00]/25 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 w-[22rem] h-[22rem] rounded-full bg-[#FF4F00]/10 blur-3xl" />
+
+        <div className="relative max-w-5xl mx-auto px-6 grid gap-14 md:grid-cols-[1.1fr_1fr] md:items-center">
+          <div>
+            <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-6">
+              <span className="w-6 h-[2px] bg-[#FF4F00]" />
+              Para fundadores
+            </p>
+            <h2 className="font-serif font-bold text-white text-[clamp(34px,4.8vw,60px)] leading-[1.08] tracking-[-0.02em]">
+              ¿Tienes una startup o una{' '}
+              <span style={{ backgroundColor: '#FF4F00', color: '#fff', padding: '0 8px 2px', display: 'inline' }}>
+                idea innovadora
+              </span>
+              ?
+            </h2>
+            <p className="mt-6 text-[17px] text-[#BBBBBB] leading-relaxed max-w-md">
+              Cuéntanos qué estás construyendo. Revisamos cada caso con calma y, si encaja,
+              te escribimos para conocerte mejor.
+            </p>
+            <Link
+              href="/fundadores/postular"
+              className="group mt-9 inline-flex items-center gap-4 bg-[#FF4F00] text-white text-[16px] font-semibold pl-7 pr-5 py-4 hover:bg-white hover:text-[#121212] transition-colors duration-300"
+            >
+              Postular mi startup
+              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+            </Link>
+            <p className="mt-4 text-[12px] text-[#777]">
+              Postular es gratis. No todas las postulaciones avanzan.
+            </p>
+          </div>
+
+          <ul className="grid gap-3">
+            {[
+              { n: '01', t: 'Visibilidad', d: 'Tu proyecto puede aparecer en Nebbuler frente a fundadores, VCs y operadores de LATAM.' },
+              { n: '02', t: 'Herramientas', d: 'Recursos prácticos para validar tu idea, crecer y prepararte para levantar capital.' },
+              { n: '03', t: 'Asesoría', d: 'Conversaciones directas con el equipo para destrabar las decisiones que más pesan.' },
+            ].map((item) => (
+              <li
+                key={item.n}
+                className="group flex gap-5 border border-[#3A3A3A] bg-[#232323] p-6 hover:border-[#FF4F00] transition-colors duration-300"
+              >
+                <span className="font-serif font-bold text-[30px] leading-none text-[#FF4F00] shrink-0">{item.n}</span>
+                <div>
+                  <h3 className="font-serif font-bold text-white text-[20px] leading-tight mb-1.5">{item.t}</h3>
+                  <p className="text-[14px] text-[#AAAAAA] leading-relaxed">{item.d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* ── NEWSLETTER ──────────────────────────────────────────────────── */}
-      <section className="bg-white py-16 border-t border-gray-100">
+      <section id="newsletter" className="bg-white py-16 border-t border-gray-100 scroll-mt-20">
         <div className="max-w-xl mx-auto px-6">
           <SubscribeWidget
             title="Startups LATAM, cada semana"

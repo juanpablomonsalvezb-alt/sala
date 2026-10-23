@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { coverObjectPosition } from '@/lib/cover-focus'
 import Nav from '@/components/nav'
 import { getRevistaEditions } from '@/lib/official-content'
 
@@ -53,7 +54,8 @@ export default async function RevistaPage() {
                       src={edition.coverImageUrl}
                       alt={edition.title}
                       fill
-                      className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                      className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      style={coverObjectPosition(edition.coverFocusX, edition.coverFocusY)}
                       sizes="(max-width: 640px) 100vw, 50vw"
                     />
                   ) : (

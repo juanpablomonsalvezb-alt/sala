@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { clampFocus } from '@/lib/cover-focus'
 
 export type OfficialPost = {
   id: string
@@ -12,6 +13,8 @@ export type OfficialPost = {
   category: string | null
   postType: 'post' | 'revista'
   coverImageUrl: string | null
+  coverFocusX: number
+  coverFocusY: number
 }
 
 function isSupabaseConfigured(): boolean {
@@ -55,7 +58,7 @@ async function fetchOfficialPosts(
 
     let query = supabase
       .from('sala_posts')
-      .select('id, title, excerpt, slug, published_at, read_time_minutes, creator_id, post_type, cover_image_url')
+      .select('id, title, excerpt, slug, published_at, read_time_minutes, creator_id, post_type, cover_image_url, cover_focus_x, cover_focus_y')
       .in('creator_id', officials.map((o) => o.id))
       .not('published_at', 'is', null)
 
@@ -85,6 +88,8 @@ async function fetchOfficialPosts(
         category: null,
         postType: (post.post_type as 'post' | 'revista') ?? 'post',
         coverImageUrl: post.cover_image_url ?? null,
+        coverFocusX: clampFocus(post.cover_focus_x, 50),
+        coverFocusY: clampFocus(post.cover_focus_y, 0),
       }
     })
   } catch (err) {

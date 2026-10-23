@@ -56,7 +56,7 @@ export function NebbulerWordmark({
 
   return (
     <span
-      className={`relative inline-flex items-center ${className}`}
+      className={`relative inline-flex items-baseline ${className}`}
       // La nebulosa sobresale por encima de la caja del texto; este padding
       // evita que se recorte dentro de navs con overflow oculto.
       style={{ paddingTop: size * 0.46 }}
@@ -92,7 +92,8 @@ export function NebbulerWordmark({
           height: size * 0.16,
           backgroundColor: "#FF4F00",
           marginLeft: size * 0.04,
-          marginBottom: size * 0.02,
+          // Alineado a la línea de base (como un punto final), no centrado.
+          alignSelf: "baseline",
         }}
         aria-hidden="true"
       />

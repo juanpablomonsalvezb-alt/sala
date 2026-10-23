@@ -10,6 +10,7 @@ import {
   normalizeE164,
 } from '@/lib/whatsapp'
 import { sanitizeHtml, stripHtml } from '@/lib/sanitize'
+import { clampFocus } from '@/lib/cover-focus'
 import type { Creator, Post } from '@/types/database'
 
 interface CreatePostInput {
@@ -20,6 +21,8 @@ interface CreatePostInput {
   postType?: 'post' | 'revista'
   coverImageUrl?: string | null
   revistaPdf?: { path: string; name: string; size: number } | null
+  mentionIds?: string[]
+  coverFocus?: { x: number; y: number }
 }
 
 interface UpdatePostInput extends CreatePostInput {
@@ -113,6 +116,22 @@ function sanitizePostType(
   }
 }
 
+// Reemplaza las menciones del post. Un fallo acá no tumba el guardado del post.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function saveMentions(db: any, postId: string, mentionIds: string[]) {
+  const ids = [...new Set(mentionIds.filter((id) => typeof id === 'string'))].slice(0, 30)
+  const { error: delError } = await db.from('sala_post_mentions').delete().eq('post_id', postId)
+  if (delError) {
+    console.error('Error clearing mentions:', delError)
+    return
+  }
+  if (ids.length === 0) return
+  const { error } = await db
+    .from('sala_post_mentions')
+    .insert(ids.map((company_id) => ({ post_id: postId, company_id })))
+  if (error) console.error('Error saving mentions:', error)
+}
+
 export async function createPost(input: CreatePostInput): Promise<PostResult> {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -148,6 +167,8 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
       published_at: input.publish ? new Date().toISOString() : null,
       post_type: postType,
       cover_image_url: coverImageUrl,
+      cover_focus_x: clampFocus(input.coverFocus?.x, 50),
+      cover_focus_y: clampFocus(input.coverFocus?.y, 0),
       revista_pdf_path: revistaPdfPath,
       revista_pdf_name: revistaPdfName,
       revista_pdf_size: revistaPdfSize,
@@ -160,6 +181,10 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
   if (insertError) {
     console.error('Error inserting post:', insertError)
     return { error: 'Error al guardar la publicación. Inténtalo de nuevo.' }
+  }
+
+  if (post && input.mentionIds) {
+    await saveMentions(supabaseAny, post.id, input.mentionIds)
   }
 
   if (input.publish && post) {
@@ -233,6 +258,8 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     read_time_minutes: estimateReadTime(safeHtml),
     post_type: postType,
     cover_image_url: coverImageUrl,
+    cover_focus_x: clampFocus(input.coverFocus?.x, 50),
+    cover_focus_y: clampFocus(input.coverFocus?.y, 0),
     revista_pdf_path: revistaPdfPath,
     revista_pdf_name: revistaPdfName,
     revista_pdf_size: revistaPdfSize,
@@ -251,6 +278,10 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
   if (updateError) {
     console.error('Error updating post:', updateError)
     return { error: 'Error al actualizar la publicación.' }
+  }
+
+  if (input.mentionIds) {
+    await saveMentions(supabaseAny, input.postId, input.mentionIds)
   }
 
   // Notificar solo si recién pasó a publicada

@@ -10,6 +10,6 @@ const CategoryMarqueeLazy = dynamic(
   { ssr: false, loading: () => <div className="bg-[#111] border-y border-[#111] py-3 h-[44px]" /> }
 );
 
-export function CategoryMarqueeDynamic() {
-  return <CategoryMarqueeLazy />;
+export function CategoryMarqueeDynamic({ items }: { items: { label: string; value: string }[] }) {
+  return <CategoryMarqueeLazy items={items} />;
 }

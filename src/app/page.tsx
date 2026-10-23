@@ -242,35 +242,30 @@ export default async function Home() {
       )}
 
       {/* ── SEMILLERO — proyectos que apenas empiezan; oculto si no hay ──── */}
+      {/* Mismo fondo que Columnas: el degradado de la sección oscura de abajo lo funde sin corte */}
       {semillero.length > 0 && (
-        <section className="relative overflow-hidden border-b border-[#121212] bg-[#FFF3EA]">
-          <span
-            aria-hidden
-            className="pointer-events-none select-none absolute -top-6 right-4 sm:right-10 font-serif font-bold leading-none text-[120px] sm:text-[220px] text-transparent"
-            style={{ WebkitTextStroke: '1.5px rgba(255,79,0,0.28)' }}
-          >
-            semilla
-          </span>
-          <div className="relative max-w-7xl mx-auto px-6 py-16 sm:py-20">
-            <p className="inline-flex items-center gap-2 text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-white bg-[#FF4F00] px-2.5 py-1 mb-5">
-              <span aria-hidden>❋</span> Semillero
-            </p>
-            <h2 className="font-serif text-4xl sm:text-6xl font-bold leading-[1.02] text-[#121212] max-w-3xl">
-              Antes de la ronda,<br />
-              <span className="italic text-[#FF4F00]">está la idea.</span>
-            </h2>
-            <p className="mt-5 text-[16px] text-[#444] max-w-xl leading-relaxed">
-              Startups de LATAM que apenas empiezan, elegidas a mano. Descúbrelas antes que el resto.
-            </p>
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <section className="bg-[#FAFAFA]">
+          <div className="max-w-7xl mx-auto px-6 pt-14 pb-28 sm:pb-32">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-8">
+              <div>
+                <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-3">
+                  ❋ Semillero
+                </p>
+                <p className="font-serif text-[22px] sm:text-[26px] leading-snug text-[#121212] max-w-xl">
+                  Startups de LATAM que apenas empiezan. Conócelas antes de su primera ronda.
+                </p>
+              </div>
+              <Link
+                href="/radar/semillero"
+                className="group inline-flex items-baseline gap-2 text-[13px] font-semibold text-[#121212] border-b border-[#121212] pb-0.5 hover:text-[#FF4F00] hover:border-[#FF4F00] transition-colors"
+              >
+                Explorar el Semillero
+                <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {semillero.map((p, i) => <SemilleroCard key={p.id} p={p} index={i + 1} />)}
             </div>
-            <Link
-              href="/radar/semillero"
-              className="mt-10 inline-block text-[12px] font-bold uppercase tracking-[0.08em] text-white bg-[#121212] px-6 py-3 hover:bg-[#FF4F00] transition-colors"
-            >
-              Ver todo el Semillero →
-            </Link>
           </div>
         </section>
       )}

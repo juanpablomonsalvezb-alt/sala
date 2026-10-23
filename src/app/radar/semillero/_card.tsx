@@ -4,7 +4,7 @@ import { SEMILLERO_STAGES, stageLabel, type SemilleroProject } from '@/lib/semil
 export default function SemilleroCard({ p, index }: { p: SemilleroProject; index?: number }) {
   const level = Math.max(1, SEMILLERO_STAGES.findIndex((s) => s.value === p.stage) + 1)
   return (
-    <article className="group relative bg-white p-6 flex flex-col border border-[#121212] transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_#FF4F00]">
+    <article className="group relative bg-white p-6 flex flex-col border border-[#DEDEDE] transition-colors duration-200 hover:border-[#121212]">
       <div className="flex items-start justify-between gap-3 mb-5">
         {p.logoUrl ? (
           <div className="relative w-12 h-12 shrink-0 border border-[#E0E0E0] bg-[#FAFAFA]">

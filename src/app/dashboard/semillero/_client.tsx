@@ -96,8 +96,6 @@ export default function SemilleroAdminClient({ initialProjects }: { initialProje
         y los 3 primeros por orden, en la portada.
       </p>
 
-      {error && <p style={{ fontSize: '13px', color: '#FF4F00', marginBottom: '16px' }}>{error}</p>}
-
       <div style={{ border: '1px solid #DEDEDE', padding: '20px', marginBottom: '32px' }}>
         <p style={{ ...label, fontWeight: 600, fontSize: '11px', letterSpacing: '0.08em', marginBottom: '16px' }}>
           {editingId ? 'Editar proyecto' : 'Agregar proyecto'}
@@ -163,6 +161,7 @@ export default function SemilleroAdminClient({ initialProjects }: { initialProje
           <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
           Visible en /radar/semillero y en la portada
         </label>
+        {error && <p role="alert" style={{ fontSize: '13px', color: '#FF4F00', marginBottom: '12px' }}>{error}</p>}
         <div style={{ display: 'flex', gap: '12px' }}>
           <button onClick={save} disabled={isPending}
             style={{ fontSize: '13px', fontWeight: 600, color: '#fff', background: '#121212', border: '1px solid #121212', padding: '8px 20px', cursor: 'pointer', opacity: isPending ? 0.5 : 1 }}>

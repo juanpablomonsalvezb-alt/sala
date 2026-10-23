@@ -3,7 +3,7 @@ import { stageLabel, type SemilleroProject } from '@/lib/semillero-shared'
 
 export default function SemilleroCard({ p }: { p: SemilleroProject }) {
   return (
-    <div className="bg-white p-6 flex flex-col">
+    <div className="bg-white p-6 flex flex-col border border-[#DEDEDE]">
       <div className="flex items-center gap-3 mb-4">
         {p.logoUrl ? (
           <div className="relative w-10 h-10 shrink-0 border border-[#E0E0E0] bg-[#FAFAFA]">

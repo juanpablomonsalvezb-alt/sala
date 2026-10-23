@@ -42,9 +42,9 @@ export default function RadarDirectoryClient({ deals }: { deals: RadarDeal[] }) 
       {filtered.length === 0 ? (
         <p className="text-[14px] text-[#767676]">Ninguna ronda coincide con esos filtros.</p>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#DEDEDE]">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((deal) => (
-            <div key={deal.id} id={`deal-${deal.id}`} className="bg-white p-6 flex flex-col">
+            <div key={deal.id} id={`deal-${deal.id}`} className="bg-white p-6 flex flex-col border border-[#DEDEDE]">
               <div className="flex items-center gap-3 mb-4">
                 {deal.logoUrl ? (
                   <div className="relative w-10 h-10 shrink-0 border border-[#E0E0E0] bg-[#FAFAFA]">

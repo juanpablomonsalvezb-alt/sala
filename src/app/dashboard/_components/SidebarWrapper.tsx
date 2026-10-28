@@ -130,6 +130,7 @@ export default function SidebarWrapper({
             {[
               { href: '/dashboard/radar', icon: '◈', label: 'Radar de funding' },
               { href: '/dashboard/semillero', icon: '❋', label: 'Semillero' },
+              { href: '/dashboard/boletin', icon: '✉', label: 'Boletín' },
             ].map((item) => {
               const active = pathname.startsWith(item.href)
               return (

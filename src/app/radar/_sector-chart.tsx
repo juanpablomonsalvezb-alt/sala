@@ -12,40 +12,11 @@ import {
   Cell,
 } from 'recharts'
 import type { RadarDeal } from '@/lib/radar'
-
-// Más de ~8 barras con nombres largos ("Industria 4.0", "Venture Capital")
-// se vuelve ilegible — el resto se agrupa en "Otros" en vez de agregar más
-// categorías al eje.
-const MAX_SECTORS = 8
-
-type SectorRow = { sector: string; count: number; deals: RadarDeal[] }
-
-function buildBreakdown(deals: RadarDeal[]): SectorRow[] {
-  const bySector = new Map<string, RadarDeal[]>()
-  for (const deal of deals) {
-    const key = deal.sector?.trim() || 'Sin sector'
-    if (!bySector.has(key)) bySector.set(key, [])
-    bySector.get(key)!.push(deal)
-  }
-
-  let rows: SectorRow[] = Array.from(bySector, ([sector, items]) => ({
-    sector,
-    count: items.length,
-    deals: items,
-  })).sort((a, b) => b.count - a.count)
-
-  if (rows.length > MAX_SECTORS) {
-    const head = rows.slice(0, MAX_SECTORS - 1)
-    const tailDeals = rows.slice(MAX_SECTORS - 1).flatMap((r) => r.deals)
-    head.push({ sector: 'Otros', count: tailDeals.length, deals: tailDeals })
-    rows = head
-  }
-
-  return rows.sort((a, b) => b.count - a.count)
-}
+import { rankSectors, buildSectorColorMap, type SectorRow } from './_sector-colors'
 
 export default function RadarSectorChart({ deals }: { deals: RadarDeal[] }) {
-  const rows = useMemo(() => buildBreakdown(deals), [deals])
+  const rows = useMemo(() => rankSectors(deals), [deals])
+  const colors = useMemo(() => buildSectorColorMap(deals), [deals])
   if (rows.length === 0) return null
 
   const height = Math.max(180, rows.length * 44)
@@ -83,7 +54,7 @@ export default function RadarSectorChart({ deals }: { deals: RadarDeal[] }) {
           <Tooltip content={<SectorTooltip />} cursor={{ fill: '#F6F4F1' }} />
           <Bar dataKey="count" radius={[0, 2, 2, 0]} maxBarSize={28}>
             {rows.map((row) => (
-              <Cell key={row.sector} fill={row.sector === 'Otros' ? '#CCCCCC' : '#FF4F00'} />
+              <Cell key={row.sector} fill={colors.get(row.sector)} />
             ))}
           </Bar>
         </BarChart>
@@ -92,9 +63,16 @@ export default function RadarSectorChart({ deals }: { deals: RadarDeal[] }) {
   )
 }
 
-function SectorTooltip({ active, payload }: { active?: boolean; payload?: Array<{ payload: SectorRow }> }) {
+function SectorTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean
+  payload?: Array<{ payload: SectorRow; color?: string }>
+}) {
   if (!active || !payload?.length) return null
   const row = payload[0].payload
+  const color = payload[0].color
   const shown = row.deals.slice(0, 6)
   const extra = row.deals.length - shown.length
 
@@ -108,7 +86,8 @@ function SectorTooltip({ active, payload }: { active?: boolean; payload?: Array<
         maxWidth: 240,
       }}
     >
-      <p style={{ fontSize: 12, fontWeight: 700, color: '#121212', margin: 0 }}>
+      <p style={{ fontSize: 12, fontWeight: 700, color: '#121212', margin: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
+        <span style={{ width: 8, height: 8, borderRadius: 999, background: color, display: 'inline-block' }} />
         {row.sector} · {row.count} {row.count === 1 ? 'ronda' : 'rondas'}
       </p>
       <ul style={{ margin: '8px 0 0', padding: 0, listStyle: 'none' }}>

@@ -10,12 +10,14 @@ export const revalidate = 300
 export const metadata: Metadata = {
   title: 'Radar de Startups LATAM — Nebbuler',
   description:
-    'Rondas de financiamiento, startups y sectores que se mueven en América Latina. Filtra por país, sector y etapa.',
+    'Rondas de financiamiento que Nebbuler sigue en América Latina — selección editorial, no una base de datos exhaustiva. Filtra por país, sector y etapa.',
   alternates: { canonical: 'https://nebbuler.com/radar' },
 }
 
 export default async function RadarPage() {
   const deals = await getAllRadarDeals()
+  const countryCount = new Set(deals.map((d) => d.countryName)).size
+  const sectorCount = new Set(deals.map((d) => d.sector).filter(Boolean)).size
 
   return (
     <div className="min-h-screen bg-[#F6F4F1] text-[#111]">
@@ -29,8 +31,26 @@ export default async function RadarPage() {
             Radar de Startups LATAM.
           </h1>
           <p className="mt-4 text-[15px] text-[#555] max-w-xl leading-relaxed">
-            Rondas, fundadores y sectores que están moviendo el ecosistema en la región.
+            Rondas de financiamiento que seguimos desde Nebbuler — una selección editorial,
+            no un registro exhaustivo del ecosistema LATAM.
           </p>
+
+          {deals.length > 0 && (
+            <dl className="flex flex-wrap gap-x-10 gap-y-3 mt-8">
+              <div className="flex flex-col gap-1">
+                <dd className="font-serif text-[28px] font-bold text-[#111] leading-none">{deals.length}</dd>
+                <dt className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#767676]">Rondas seguidas</dt>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dd className="font-serif text-[28px] font-bold text-[#111] leading-none">{countryCount}</dd>
+                <dt className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#767676]">Países</dt>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dd className="font-serif text-[28px] font-bold text-[#111] leading-none">{sectorCount}</dd>
+                <dt className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#767676]">Sectores</dt>
+              </div>
+            </dl>
+          )}
         </div>
       </header>
 

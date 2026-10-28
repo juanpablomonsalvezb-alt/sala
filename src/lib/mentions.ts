@@ -1,4 +1,4 @@
-export type CompanyKind = 'startup' | 'fondo_vc'
+export type CompanyKind = 'startup' | 'fondo_vc' | 'corporacion' | 'banco'
 
 export type MentionCompany = {
   id: string
@@ -16,7 +16,10 @@ export function toMentionCompany(row: any): MentionCompany {
   return {
     id: row.id,
     name: row.name,
-    kind: row.kind === 'fondo_vc' ? 'fondo_vc' : 'startup',
+    kind:
+      row.kind === 'fondo_vc' ? 'fondo_vc' :
+      row.kind === 'corporacion' ? 'corporacion' :
+      row.kind === 'banco' ? 'banco' : 'startup',
     logoUrl: row.logo_url ?? null,
     websiteUrl: row.website_url ?? null,
     radarDealId: row.radar_deal_id ?? null,

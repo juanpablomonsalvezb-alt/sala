@@ -23,6 +23,8 @@ export default async function PostMentions({ postId }: { postId: string }) {
 
   const startups = companies.filter((c) => c.kind === 'startup')
   const funds = companies.filter((c) => c.kind === 'fondo_vc')
+  const corporations = companies.filter((c) => c.kind === 'corporacion')
+  const banks = companies.filter((c) => c.kind === 'banco')
 
   return (
     <section className="max-w-[680px] mt-10">
@@ -32,6 +34,8 @@ export default async function PostMentions({ postId }: { postId: string }) {
       </h2>
       {startups.length > 0 && <MentionRow label="Startups" items={startups} />}
       {funds.length > 0 && <MentionRow label="Fondos VC" items={funds} />}
+      {banks.length > 0 && <MentionRow label="Bancos" items={banks} />}
+      {corporations.length > 0 && <MentionRow label="Corporaciones" items={corporations} />}
     </section>
   )
 }

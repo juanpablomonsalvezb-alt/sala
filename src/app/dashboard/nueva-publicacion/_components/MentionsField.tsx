@@ -6,7 +6,12 @@ import { createCompany } from '../_company-actions'
 import { useFileUpload } from '@/components/use-file-upload'
 import type { CompanyKind, MentionCompany } from '@/lib/mentions'
 
-const LABEL: Record<CompanyKind, string> = { startup: 'Startup', fondo_vc: 'Fondo VC' }
+const LABEL: Record<CompanyKind, string> = {
+  startup: 'Startup',
+  fondo_vc: 'Fondo VC',
+  corporacion: 'Corporación',
+  banco: 'Banco',
+}
 
 // Buscador de empresas para "Mencionados en este artículo". Si la empresa no
 // existe, se crea ahí mismo (nombre, tipo, logo opcional).
@@ -170,7 +175,7 @@ export default function MentionsField({
           {creating && (
             <div style={{ border: '1px solid #DEDEDE', padding: '12px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ display: 'flex', gap: '14px', fontSize: '13px', fontFamily: 'var(--font-sans, sans-serif)' }}>
-                {(['startup', 'fondo_vc'] as CompanyKind[]).map((k) => (
+                {(['startup', 'fondo_vc', 'corporacion', 'banco'] as CompanyKind[]).map((k) => (
                   <label key={k} style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
                     <input type="radio" checked={kind === k} onChange={() => setKind(k)} />
                     {LABEL[k]}

@@ -32,7 +32,10 @@ export async function createCompany(input: CreateCompanyInput): Promise<CompanyR
 
   const name = input.name.trim().slice(0, 80)
   if (!name) return { error: 'El nombre es obligatorio.' }
-  const kind: CompanyKind = input.kind === 'fondo_vc' ? 'fondo_vc' : 'startup'
+  const kind: CompanyKind =
+    input.kind === 'fondo_vc' ? 'fondo_vc' :
+    input.kind === 'corporacion' ? 'corporacion' :
+    input.kind === 'banco' ? 'banco' : 'startup'
 
   // Si la startup ya tiene ficha en /radar, la enlazamos automáticamente.
   let radarDealId: string | null = null

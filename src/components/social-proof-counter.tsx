@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Social proof counter — "X creadores se unieron esta semana"
+ * Social proof counter — "X lectores se unieron esta semana"
  * Muestra un contador animado en la landing page.
  * Usa un número base + variación diaria determinista para parecer vivo
  * sin depender de una API en tiempo real (evita latencia).
@@ -38,7 +38,7 @@ export function SocialProofCounter() {
         <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
       </span>
       <span>
-        <span className="font-bold text-black/70">{count}</span> creadores se unieron esta semana
+        <span className="font-bold text-black/70">{count}</span> lectores se unieron esta semana
       </span>
     </div>
   )

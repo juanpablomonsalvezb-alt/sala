@@ -27,6 +27,7 @@ export async function GET(request: Request) {
   try {
     const articles = await fetchStartupBusinessArticles()
     if (articles.length === 0) {
+      await sendTelegramMessage('⚠️ <b>news-digest falló</b>\nLos 5 feeds de noticias devolvieron 0 artículos (bloqueo/timeout en el origen). No hubo digest esta vez.').catch(() => {})
       return NextResponse.json({ ok: false, message: 'No se pudo obtener ningún feed de noticias' })
     }
 
@@ -59,6 +60,8 @@ ${formatArticlesForPrompt(articles)}`
   } catch (error) {
     console.error('news-digest error:', error)
     captureError(error, { cron: 'news-digest' })
+    const msg = error instanceof Error ? error.message : 'Unknown error'
+    await sendTelegramMessage(`⚠️ <b>news-digest falló</b>\n${msg.slice(0, 300)}`).catch(() => {})
     return NextResponse.json(
       { ok: false, error: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }

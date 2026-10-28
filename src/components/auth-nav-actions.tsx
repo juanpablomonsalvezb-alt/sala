@@ -158,24 +158,3 @@ export function AlreadySignedInNotice() {
   )
 }
 
-/** Botones secundarios del hero: registro / abrir espacio, o "Tu perfil" / "Mi espacio" con sesión. */
-export function HeroAuthButtons() {
-  const { user, creatorSlug, loading } = useSessionUser()
-  const outlineCls =
-    'flex items-center gap-2.5 border border-[#DEDEDE] bg-white px-5 py-3 text-[12px] font-semibold text-[#111] hover:border-[#FF4F00] hover:text-[#FF4F00] transition-all'
-
-  if (!loading && user) {
-    return (
-      <>
-        <Link href={profileHref(creatorSlug)} className={outlineCls}>Tu perfil</Link>
-        <Link href={creatorSlug ? '/dashboard' : '/abrir'} className={outlineCls}>
-          {creatorSlug ? 'Mi espacio →' : 'Abre tu espacio →'}
-        </Link>
-      </>
-    )
-  }
-
-  // Sin sesión: el hero ya no compite con los CTAs de registro — ese funnel
-  // vive en Precios/CTA final, más abajo en la home.
-  return null
-}

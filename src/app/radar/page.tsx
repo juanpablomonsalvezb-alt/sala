@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Nav from '@/components/nav'
 import { getAllRadarDeals } from '@/lib/radar'
 import RadarDirectoryClient from './_client'
+import RadarSectorChart from './_sector-chart'
 import RadarTabs from './_tabs'
 
 export const revalidate = 300
@@ -40,7 +41,10 @@ export default async function RadarPage() {
             Todavía no hay rondas cargadas en el Radar.
           </p>
         ) : (
-          <RadarDirectoryClient deals={deals} />
+          <>
+            <RadarSectorChart deals={deals} />
+            <RadarDirectoryClient deals={deals} />
+          </>
         )}
       </main>
     </div>

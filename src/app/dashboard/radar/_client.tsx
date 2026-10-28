@@ -22,7 +22,7 @@ type Deal = {
 
 const SECTORS = [
   'Fintech', 'AI', 'SaaS', 'Edtech', 'Proptech', 'Healthtech',
-  'E-commerce', 'Logística', 'Agtech', 'Venture Capital', 'Otro',
+  'E-commerce', 'Logística', 'Agtech', 'Industria 4.0', 'Venture Capital', 'Otro',
 ]
 
 const EMPTY: RadarDealInput = {

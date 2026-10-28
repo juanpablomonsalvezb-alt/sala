@@ -17,7 +17,6 @@ import { getRadarDeals } from "@/lib/radar"
 import { getRadarStats } from "@/lib/ticker"
 import { getSemilleroProjects } from "@/lib/semillero"
 import SemilleroCard from "@/app/radar/semillero/_card"
-import { HeroAuthButtons } from "@/components/auth-nav-actions"
 import { HumanBadge } from "@/components/human-badge"
 
 /* ─── Page (Server Component) ───────────────────────────────────────────── */
@@ -88,11 +87,11 @@ export default async function Home() {
             )}
 
             {radarStats.length > 0 && (
-              <dl className="flex flex-wrap gap-x-8 gap-y-2 mb-6 -mt-2">
+              <dl className="flex flex-wrap gap-x-10 gap-y-3 mb-6">
                 {radarStats.map((s) => (
-                  <div key={s.label} className="flex items-baseline gap-2">
-                    <dd className="font-serif text-[22px] font-bold text-[#111] leading-none">{s.value}</dd>
-                    <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#767676]">{s.label}</dt>
+                  <div key={s.label} className="flex flex-col gap-1.5">
+                    <dd className="font-serif text-[28px] font-bold text-[#111] leading-none">{s.value}</dd>
+                    <dt className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#767676] whitespace-nowrap">{s.label}</dt>
                   </div>
                 ))}
               </dl>
@@ -105,14 +104,7 @@ export default async function Home() {
               >
                 Explorar el Radar →
               </Link>
-              <HeroAuthButtons />
             </div>
-
-            <p className="mt-4 text-[11px] text-[#767676] flex flex-wrap items-center gap-x-1.5 gap-y-1">
-              Busca el sello
-              <HumanBadge className="border border-[#DEDEDE] px-1.5 py-0.5" />
-              en los autores verificados.
-            </p>
 
             <div className="mt-4 flex">
               <SocialProofCounter />
@@ -242,16 +234,15 @@ export default async function Home() {
       )}
 
       {/* ── SEMILLERO — proyectos que apenas empiezan; oculto si no hay ──── */}
-      {/* Mismo fondo que Columnas: el degradado de la sección oscura de abajo lo funde sin corte */}
       {semillero.length > 0 && (
         <section className="bg-[#FAFAFA]">
           <div className="max-w-7xl mx-auto px-6 pt-14 pb-28 sm:pb-32">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-8">
               <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-3">
-                  ❋ Semillero
-                </p>
-                <p className="font-serif text-[22px] sm:text-[26px] leading-snug text-[#121212] max-w-xl">
+                <h2 className="font-serif font-bold text-[#121212] text-[clamp(30px,4vw,44px)] leading-tight tracking-[-0.01em] mb-2 flex items-center gap-3">
+                  <span className="text-[#FF4F00]">❋</span> Semillero
+                </h2>
+                <p className="text-[15px] sm:text-[16px] text-[#444] leading-relaxed max-w-xl">
                   Startups de LATAM que apenas empiezan. Conócelas antes de su primera ronda.
                 </p>
               </div>
@@ -264,7 +255,7 @@ export default async function Home() {
               </Link>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {semillero.map((p, i) => <SemilleroCard key={p.id} p={p} index={i + 1} />)}
+              {semillero.map((p) => <SemilleroCard key={p.id} p={p} />)}
             </div>
           </div>
         </section>
@@ -272,15 +263,15 @@ export default async function Home() {
 
       {/* ── POSTULAR FUNDADOR — entre columnas y Startups LATAM ─────────── */}
       <section className="relative overflow-hidden bg-[#121212] text-white py-20 sm:py-28">
-        {/* Transición: la sección clara se funde en la oscura, sin corte seco */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-44 z-0"
-          style={{ background: "linear-gradient(to bottom, #FAFAFA 0%, #121212 100%)" }}
-        />
         {/* Halos de color: decoración pura, no llevan contenido */}
         <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-32 w-[28rem] h-[28rem] rounded-full bg-[#FF4F00]/25 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 w-[22rem] h-[22rem] rounded-full bg-[#FF4F00]/10 blur-3xl" />
+        {/* Transición: la sección oscura se funde en la blanca de abajo (Newsletter), sin corte seco */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 z-0"
+          style={{ background: "linear-gradient(to bottom, rgba(18,18,18,0) 0%, #FFFFFF 100%)" }}
+        />
 
         <div className="relative max-w-5xl mx-auto px-6 grid gap-14 md:grid-cols-[1.1fr_1fr] md:items-center">
           <div>
@@ -474,7 +465,6 @@ export default async function Home() {
                 { label: "Glosario",      href: "/glosario" },
               ]},
               { title: "Herramientas", links: [
-                { label: "¿Cuánto te quitan?",   href: "/cuanto-te-quitan" },
                 { label: "Pulse",                 href: "/pulse" },
                 { label: "Ranking",               href: "/leaderboard" },
                 { label: "Salarios LATAM",        href: "/salario" },
@@ -516,6 +506,13 @@ export default async function Home() {
               </div>
             ))}
           </div>
+
+          <p className="mb-10 text-[11px] text-white/35 flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            Busca el sello
+            <HumanBadge className="bg-white border border-white/15 px-1.5 py-0.5" />
+            en los autores verificados.
+          </p>
+
           <div className="border-t border-white/10 pt-6 flex items-center justify-between flex-wrap gap-4">
             <p className="text-[9px] text-white/20 uppercase tracking-[0.12em]">© 2026 Nebbuler</p>
 

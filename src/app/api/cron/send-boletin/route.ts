@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { Resend } from 'resend'
 import crypto from 'crypto'
+import { isAuthorizedCron } from '@/lib/cron-auth'
 
 export const runtime = 'nodejs'
 export const maxDuration = 300
@@ -208,10 +209,7 @@ function buildEmailHtml(params: {
 // ─── Route handler ────────────────────────────────────────────────────────────
 
 export async function GET(request: Request) {
-  const authHeader = request.headers.get('authorization')
-  const cronSecret = process.env.CRON_SECRET
-
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+  if (!isAuthorizedCron(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
+import { isAuthorizedCron } from '@/lib/cron-auth'
 
 // Rotación de 7 keys para evitar rate limits de Gemini
 const GEMINI_KEYS = [
@@ -42,10 +43,7 @@ async function generateWithGemini(prompt: string, keyIndex = 0): Promise<string>
 }
 
 export async function GET(request: Request) {
-  const authHeader = request.headers.get('authorization')
-  const cronSecret = process.env.CRON_SECRET
-
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+  if (!isAuthorizedCron(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

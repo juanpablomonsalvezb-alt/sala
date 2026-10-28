@@ -3,6 +3,7 @@ import { geminiComplete } from '@/lib/gemini'
 import { fetchStartupBusinessArticles, formatArticlesForPrompt } from '@/lib/news-feeds'
 import { sendTelegramMessage } from '@/lib/telegram'
 import { captureError, setTag } from '@/lib/observability'
+import { isAuthorizedCron } from '@/lib/cron-auth'
 
 export const runtime = 'nodejs'
 export const maxDuration = 90
@@ -10,9 +11,7 @@ export const dynamic = 'force-dynamic'
 
 export async function GET(request: Request) {
   setTag('cron', 'content-draft')
-  const authHeader = request.headers.get('authorization')
-  const cronSecret = process.env.CRON_SECRET
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+  if (!isAuthorizedCron(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

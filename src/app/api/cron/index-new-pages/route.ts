@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { COMPETITORS } from '@/data/competitors'
 import { GUIDES } from '@/data/seo-guides'
+import { isAuthorizedCron } from '@/lib/cron-auth'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -102,8 +103,7 @@ async function pingGoogleSitemap(): Promise<{ ok: boolean; status?: number; erro
 // Route handler
 // ---------------------------------------------------------------------------
 export async function GET(req: Request) {
-  const authHeader = req.headers.get('Authorization')
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isAuthorizedCron(req)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 

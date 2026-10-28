@@ -6,6 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createServiceSupabase } from '@supabase/supabase-js'
 import { normalizeInviteCode } from '@/lib/invite-helpers'
+import { rateLimit, getClientIp } from '@/lib/rate-limit'
 
 export const runtime = 'nodejs'
 export const maxDuration = 10
@@ -29,6 +30,17 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       { valid: false, reason: 'invalid_format' },
       { status: 400, headers: { 'Cache-Control': 'no-store' } }
+    )
+  }
+
+  // Sin sesión (es público) — limita por IP para que no sirva de oráculo
+  // para fuerza bruta de códigos.
+  const ip = getClientIp(request)
+  const rl = await rateLimit({ bucket: 'invite-validate', key: ip, limit: 20, windowSec: 10 * 60 })
+  if (!rl.ok) {
+    return NextResponse.json(
+      { valid: false, reason: 'rate_limited' },
+      { status: 429, headers: { 'Cache-Control': 'no-store', 'Retry-After': String(rl.resetIn ?? 600) } }
     )
   }
 

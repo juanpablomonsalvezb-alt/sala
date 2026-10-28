@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import Parser from 'rss-parser'
 import { captureError, setTag } from '@/lib/observability'
+import { isAuthorizedCron } from '@/lib/cron-auth'
 
 const parser = new Parser({
   timeout: 5000,
@@ -114,10 +115,7 @@ function extractKeywords(text: string): string[] {
 
 export async function GET(request: Request) {
   setTag('cron', 'detect-trends')
-  const authHeader = request.headers.get('authorization')
-  const cronSecret = process.env.CRON_SECRET
-
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+  if (!isAuthorizedCron(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

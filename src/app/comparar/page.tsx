@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: "0% comisión. Pagos en pesos. 100% para ti.",
     type: "website",
     url: "https://nebbuler.com/comparar",
-    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
+    images: [{ url: "/og-default-v2.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",

@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       authors: ['Nebbuler'],
       images: [
         {
-          url: 'https://nebbuler.com/og-default.png',
+          url: 'https://nebbuler.com/og-default-v2.png',
           width: 1200,
           height: 630,
           alt: typedPage.keyword,
@@ -100,7 +100,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       card: 'summary_large_image',
       title: `${typedPage.keyword} · Tendencia en Nebbuler`,
       description,
-      images: ['https://nebbuler.com/og-default.png'],
+      images: ['https://nebbuler.com/og-default-v2.png'],
     },
   }
 }

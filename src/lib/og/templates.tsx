@@ -171,5 +171,5 @@ export function buildCreatorOGResponse(data: OGCreatorData): ImageResponse {
 }
 
 export function buildFallbackOGResponse(): Response {
-  return Response.redirect('https://nebbuler.com/og-default.png', 302)
+  return Response.redirect('https://nebbuler.com/og-default-v2.png', 302)
 }

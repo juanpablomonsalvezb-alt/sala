@@ -73,14 +73,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://nebbuler.com",
     images: [
-      { url: "/og-default.png", width: 1200, height: 630, alt: "Nebbuler — Startups de LATAM, sin filtros." },
+      { url: "/og-default-v2.png", width: 1200, height: 630, alt: "Nebbuler — Startups de LATAM, sin filtros." },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nebbuler · Startups de LATAM, sin filtros",
     description: "La revista digital de startups de América Latina: rondas, fundadores y research del ecosistema de venture capital de la región.",
-    images: ["/og-default.png"],
+    images: ["/og-default-v2.png"],
   },
   robots: { index: true, follow: true },
   manifest: "/manifest.json",

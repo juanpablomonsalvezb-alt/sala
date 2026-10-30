@@ -107,7 +107,8 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
   const input = 'w-full rounded border border-[#DEDEDE] bg-white px-3 py-2 text-sm'
 
   return (
-    <div className="mx-auto max-w-5xl p-6">
+    <div className="flex-1 overflow-y-auto">
+    <div className="mx-auto max-w-5xl p-6 pb-16">
       <h1 className="mb-1 text-xl font-semibold">Kit social</h1>
       <p className="mb-6 text-sm text-[#666]">Portada 3:4 para Instagram y Facebook, más los textos de cada red.</p>
 
@@ -174,6 +175,7 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
           )}
         </div>
       </div>
+    </div>
     </div>
   )
 }

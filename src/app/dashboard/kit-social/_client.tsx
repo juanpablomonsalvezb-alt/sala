@@ -88,9 +88,11 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ postId }),
       })
-      const json = await res.json()
-      if (!res.ok) throw new Error(json.error ?? `Error ${res.status}`)
-      setCaptions(json)
+      const raw = await res.text()
+      let json: { error?: string; instagram?: string; facebook?: string } = {}
+      try { json = JSON.parse(raw) } catch { /* respuesta vacía o no JSON */ }
+      if (!res.ok || !json.instagram) throw new Error(json.error ?? `Error ${res.status}: ${raw.slice(0, 200) || 'respuesta vacía'}`)
+      setCaptions({ instagram: json.instagram ?? '', facebook: json.facebook ?? '' })
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Error al generar textos')
     } finally {

@@ -43,7 +43,9 @@ export async function POST(request: Request) {
     : 'https://nebbuler.com'
   const body = String(post.content ?? '').replace(/<[^>]+>/g, ' ').slice(0, 12000)
 
-  const message = await client.messages.create({
+  let message
+  try {
+    message = await client.messages.create({
     model: 'claude-sonnet-5-5',
     max_tokens: 1500,
     messages: [{
@@ -61,7 +63,11 @@ ${body}
 
 Responde SOLO con JSON: {"instagram": "...", "facebook": "..."}`,
     }],
-  })
+    })
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e)
+    return NextResponse.json({ error: `Claude API: ${msg}` }, { status: 502 })
+  }
 
   const text = message.content[0]?.type === 'text' ? message.content[0].text : ''
   try {

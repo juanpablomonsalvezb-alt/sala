@@ -1,6 +1,8 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import Link from 'next/link'
 import { setApplicationStatus } from './_actions'
+import { approveAndInvite } from '../fundadores/_actions'
 
 const STATUS_LABEL: Record<string, string> = {
   nuevo: 'Nuevo',
@@ -57,7 +59,8 @@ export default async function PostulacionesPage() {
     <main className="flex-1 overflow-y-auto max-w-4xl w-full mx-auto px-6 py-10 font-sans text-[#121212]">
       <h1 className="font-serif font-bold text-[28px] mb-1">Postulaciones de fundadores</h1>
       <p className="text-[13px] text-[#666] mb-8">
-        {list.length} {list.length === 1 ? 'postulación' : 'postulaciones'}. Solo visibles para Nebbuler Oficial.
+        {list.length} {list.length === 1 ? 'postulación' : 'postulaciones'}. Solo visibles para Nebbuler Oficial.{' '}
+        <Link href="/dashboard/admin/fundadores" className="underline">Ir al portal de fundadores</Link>
       </p>
 
       {list.length === 0 ? (
@@ -98,6 +101,13 @@ export default async function PostulacionesPage() {
                 <button type="submit" className="border border-[#121212] px-3 py-1 text-[13px] hover:bg-[#121212] hover:text-white">
                   Guardar
                 </button>
+              </form>
+              <form action={approveAndInvite} className="mt-3 flex items-center gap-3">
+                <input type="hidden" name="id" value={a.id} />
+                <button type="submit" className="bg-[#121212] text-white px-3 py-1.5 text-[13px] hover:bg-[#FF4F00]">
+                  {a.status === 'aceptado' ? 'Reenviar acceso al portal' : 'Aprobar y enviar acceso'}
+                </button>
+                <span className="text-[12px] text-[#666]">Marca como aceptado y envía el link de un solo uso a {a.email}.</span>
               </form>
             </article>
           ))}

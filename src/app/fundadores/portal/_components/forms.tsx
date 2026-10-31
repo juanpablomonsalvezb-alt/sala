@@ -5,7 +5,9 @@ import { saveStartup, submitMilestone, requestTesters, type ActionResult } from 
 import { COUNTRIES, MILESTONE_KINDS, TESTER_TASKS, TESTER_ZONES } from '@/lib/fundadores/content'
 import { STAGES } from '@/app/fundadores/postular/_stages'
 import type { FounderStartup } from '@/lib/fundadores/server'
-import { Card, Field, Tag, btnCls, inputCls } from './ui'
+import { uploadFile, pickFile } from '@/lib/upload-client'
+import { UPLOAD_CATEGORIES } from '@/lib/upload-config'
+import { Card, Field, Tag, btnCls, btnGhostCls, inputCls } from './ui'
 
 const initial: ActionResult = {}
 
@@ -27,11 +29,51 @@ export function StartupForm({ startup }: { startup: FounderStartup }) {
   })
   const set = (k: keyof typeof live) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setLive((p) => ({ ...p, [k]: e.target.value }))
+  const [logo, setLogo] = useState(startup.logo_url ?? '')
+  const [logoBusy, setLogoBusy] = useState(false)
+  const [logoError, setLogoError] = useState<string | null>(null)
+
+  async function chooseLogo() {
+    setLogoError(null)
+    const file = await pickFile(UPLOAD_CATEGORIES.image.accept)
+    if (!file) return
+    setLogoBusy(true)
+    try {
+      const res = await uploadFile(file, 'image')
+      setLogo(res.url)
+    } catch (err) {
+      setLogoError(err instanceof Error ? err.message : 'No se pudo subir el logo.')
+    } finally {
+      setLogoBusy(false)
+    }
+  }
+
   const stageLabel = STAGES.find((s) => s.value === live.stage)?.label
 
   return (
     <form action={action} className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-start">
       <Card>
+        <div className="flex items-center gap-4 flex-wrap">
+          <div className="grid h-20 w-20 flex-none place-items-center overflow-hidden rounded-md border border-[#E4E1DA] bg-[#FAF9F7]">
+            {logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logo} alt={`Logo de ${live.name}`} className="h-full w-full object-contain" />
+            ) : (
+              <span className="text-[11px] text-[#8A8F98]">Sin logo</span>
+            )}
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <input type="hidden" name="logo_url" value={logo} />
+            <div className="flex gap-2 flex-wrap">
+              <button type="button" onClick={chooseLogo} disabled={logoBusy} className={btnGhostCls}>
+                {logoBusy ? 'Subiendo…' : logo ? 'Cambiar logo' : 'Subir logo'}
+              </button>
+              {logo && <button type="button" onClick={() => setLogo('')} className={btnGhostCls}>Quitar</button>}
+            </div>
+            <p className="text-[12px] text-[#5B6068]">PNG, JPG o WebP, hasta 8 MB. Sube la versión más grande y nítida que tengas, cuadrada si puedes y sobre fondo transparente (PNG).</p>
+            {logoError && <p role="alert" className="text-[13px] text-[#B42318]">{logoError}</p>}
+          </div>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Tu nombre" htmlFor="founder_name"><input id="founder_name" name="founder_name" defaultValue={startup.founder_name ?? ''} className={inputCls} maxLength={120} /></Field>
           <Field label="Cargo" htmlFor="founder_role"><input id="founder_role" name="founder_role" defaultValue={startup.founder_role ?? ''} className={inputCls} maxLength={60} placeholder="CEO, CTO…" /></Field>
@@ -69,9 +111,14 @@ export function StartupForm({ startup }: { startup: FounderStartup }) {
         <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#9A7B3F]">Así se verá en el Semillero</span>
         <div className="rounded-lg border border-[#C8A96A]/60 bg-white p-5 flex flex-col gap-2 shadow-[0_1px_2px_rgba(16,18,21,0.04)]">
           <div className="flex items-start justify-between gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-md bg-[#14161A] font-serif text-[18px] font-bold text-[#C8A96A]">
-              {(live.name.trim().charAt(0) || 'N').toUpperCase()}
-            </div>
+            {logo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logo} alt="" className="h-12 w-12 rounded-md border border-[#E4E1DA] bg-white object-contain" />
+            ) : (
+              <div className="grid h-12 w-12 place-items-center rounded-md bg-[#14161A] font-serif text-[20px] font-bold text-[#C8A96A]">
+                {(live.name.trim().charAt(0) || 'N').toUpperCase()}
+              </div>
+            )}
             {stageLabel && <Tag tone="gold">{stageLabel}</Tag>}
           </div>
           <h2 className="font-serif font-bold text-[20px] break-words">{live.name || 'Tu startup'}</h2>

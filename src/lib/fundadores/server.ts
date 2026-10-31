@@ -13,11 +13,12 @@ export type FounderStartup = {
   website_url: string | null
   pitch: string | null
   ask: string | null
+  logo_url: string | null
   showcase_consent: boolean
 }
 
 export const STARTUP_COLUMNS =
-  'id, name, founder_name, founder_role, country, stage, sector, website_url, pitch, ask, showcase_consent'
+  'id, name, founder_name, founder_role, country, stage, sector, website_url, pitch, ask, logo_url, showcase_consent'
 
 // Sesión + startup del fundador. Sin sesión va a /entrar; sin startup, a la página de acceso.
 export async function requireFounder() {

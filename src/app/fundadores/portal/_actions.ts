@@ -11,6 +11,13 @@ function str(formData: FormData, key: string, max: number): string {
   return String(formData.get(key) ?? '').trim().slice(0, max)
 }
 
+// El logo solo puede venir de nuestro Storage público (lo sube /api/upload).
+function isOwnMediaUrl(value: string): boolean {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL
+  if (!base) return false
+  return value.startsWith(`${base}/storage/v1/object/public/media/`)
+}
+
 function isHttpUrl(value: string): boolean {
   try {
     const u = new URL(value)
@@ -32,12 +39,14 @@ export async function saveStartup(_prev: ActionResult, formData: FormData): Prom
   const website = str(formData, 'website_url', 300)
   const pitch = str(formData, 'pitch', 600)
   const ask = str(formData, 'ask', 200)
+  const logo = str(formData, 'logo_url', 500)
   const consent = formData.get('showcase_consent') === 'on'
 
   if (!name) return { error: 'Escribe el nombre de tu startup.' }
   if (country && !(COUNTRIES as readonly string[]).includes(country)) return { error: 'Elige un país de la lista.' }
   if (stage && !STAGES.some((s) => s.value === stage)) return { error: 'Elige una etapa de la lista.' }
   if (website && !isHttpUrl(website)) return { error: 'El link de la web no es válido. Empieza con https://' }
+  if (logo && !isOwnMediaUrl(logo)) return { error: 'No pudimos validar el logo. Súbelo de nuevo.' }
 
   const { error } = await db
     .from('sala_founder_startups')
@@ -51,6 +60,7 @@ export async function saveStartup(_prev: ActionResult, formData: FormData): Prom
       website_url: website || null,
       pitch: pitch || null,
       ask: ask || null,
+      logo_url: logo || null,
       showcase_consent: consent,
       updated_at: new Date().toISOString(),
     })

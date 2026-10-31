@@ -3,6 +3,7 @@ import type { FounderStartup } from './server'
 export function profileChecklist(s: FounderStartup) {
   const items = [
     { label: 'Nombre y cargo', done: !!(s.founder_name?.trim() && s.founder_role?.trim()) },
+    { label: 'Logo de la startup', done: !!s.logo_url },
     { label: 'País y etapa', done: !!(s.country && s.stage) },
     { label: 'Descripción del problema', done: (s.pitch?.trim().length ?? 0) >= 20 },
     { label: 'Sector y qué necesitas ahora', done: !!(s.sector?.trim() && s.ask?.trim()) },

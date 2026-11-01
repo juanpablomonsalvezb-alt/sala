@@ -132,6 +132,9 @@ export default function SidebarWrapper({
               { href: '/dashboard/semillero', icon: '❋', label: 'Semillero' },
               { href: '/dashboard/boletin', icon: '✉', label: 'Boletín' },
               { href: '/dashboard/kit-social', icon: '▣', label: 'Kit social' },
+              { href: '/dashboard/admin/postulaciones', icon: '✎', label: 'Postulaciones' },
+              { href: '/dashboard/admin/fundadores', icon: '◆', label: 'Fundadores' },
+              { href: '/fundadores/portal', icon: '→', label: 'Ver portal de fundadores' },
             ].map((item) => {
               const active = pathname.startsWith(item.href)
               return (

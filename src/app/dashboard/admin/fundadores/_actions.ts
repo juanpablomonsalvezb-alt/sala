@@ -2,6 +2,7 @@
 
 import { randomBytes } from 'crypto'
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { getResend } from '@/lib/email'
 import { requireOfficial } from '@/lib/fundadores/server'
 
@@ -97,6 +98,15 @@ export async function approveAndInvite(formData: FormData): Promise<void> {
     return
   }
 
+  // Primero el correo: solo si salió se guarda el token e invited_at,
+  // así invited_at es la fecha real de envío.
+  const sent = await sendInvite(app.email, app.full_name, app.company_name, token)
+  await admin.from('sala_founder_applications').update({ status: 'aceptado' }).eq('id', id)
+  if (!sent) {
+    revalidatePath('/dashboard/admin/postulaciones')
+    redirect(`/dashboard/admin/postulaciones?envio=fallo&id=${id}`)
+  }
+
   const invitedAt = new Date().toISOString()
   if (existing) {
     await admin.from('sala_founder_startups').update({ invite_token: token, invited_at: invitedAt, invite_email: app.email }).eq('id', existing.id)
@@ -116,10 +126,9 @@ export async function approveAndInvite(formData: FormData): Promise<void> {
     })
   }
 
-  await admin.from('sala_founder_applications').update({ status: 'aceptado' }).eq('id', id)
-  await sendInvite(app.email, app.full_name, app.company_name, token)
   revalidatePath('/dashboard/admin/postulaciones')
   revalidatePath('/dashboard/admin/fundadores')
+  redirect(`/dashboard/admin/postulaciones?envio=ok&id=${id}`)
 }
 
 // Startup de prueba para el propio equipo: queda ya asignada a quien la crea.

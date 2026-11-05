@@ -20,7 +20,12 @@ const STAGE_LABEL: Record<string, string> = {
 
 export const dynamic = 'force-dynamic'
 
-export default async function PostulacionesPage() {
+export default async function PostulacionesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ envio?: string; id?: string }>
+}) {
+  const { envio, id: envioId } = await searchParams
   const supabase = await createClient()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const db = supabase as any
@@ -40,6 +45,13 @@ export default async function PostulacionesPage() {
     .select('id, full_name, email, linkedin_url, company_name, stage, sector, description, website_url, status, created_at')
     .order('created_at', { ascending: false })
     .limit(200)
+
+  const { data: startups } = await db
+    .from('sala_founder_startups')
+    .select('application_id, invited_at, owner_user_id')
+  const inviteByApp = new Map<string, { invited_at: string | null; owner_user_id: string | null }>(
+    (startups ?? []).map((x: { application_id: string; invited_at: string | null; owner_user_id: string | null }) => [x.application_id, x]),
+  )
 
   const list = (rows ?? []) as Array<{
     id: string
@@ -102,6 +114,19 @@ export default async function PostulacionesPage() {
                   Guardar
                 </button>
               </form>
+              {(() => {
+                const inv = inviteByApp.get(a.id)
+                const fmt = (d: string) => new Date(d).toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'short' })
+                if (envioId === a.id && envio === 'fallo') {
+                  return <p className="mt-4 text-[13px] font-semibold text-[#B42318]">No se pudo enviar el correo. Reintenta con el botón de abajo.</p>
+                }
+                if (envioId === a.id && envio === 'ok') {
+                  return <p className="mt-4 text-[13px] font-semibold text-[#067647]">Correo enviado a {a.email}.</p>
+                }
+                if (inv?.owner_user_id) return <p className="mt-4 text-[13px] text-[#067647]">Ya entró al portal.</p>
+                if (inv?.invited_at) return <p className="mt-4 text-[13px] text-[#067647]">Acceso enviado el {fmt(inv.invited_at)}. Aún no entra.</p>
+                return <p className="mt-4 text-[13px] text-[#666]">Acceso al portal: no enviado.</p>
+              })()}
               <form action={approveAndInvite} className="mt-3 flex items-center gap-3">
                 <input type="hidden" name="id" value={a.id} />
                 <button type="submit" className="bg-[#121212] text-white px-3 py-1.5 text-[13px] hover:bg-[#FF4F00]">

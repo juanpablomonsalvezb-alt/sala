@@ -25,7 +25,7 @@ function esc(v: string): string {
 function inviteHtml(first: string, startup: string, url: string): string {
   return `<div style="background:#F4F3F0;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#14161A;">
 <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:8px;padding:32px;">
-<img src="${BASE_URL}/nebbuler-logo-128.png" width="48" height="48" alt="Nebbuler" style="display:block;border-radius:8px;margin:0 0 20px;">
+<img src="${BASE_URL}/nebbuler-logo.png" width="180" alt="Nebbuler" style="display:block;height:auto;margin:0 0 24px;">
 <p style="margin:0 0 20px;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#FF4F00;">Nebbuler Fundadores &middot; Beta</p>
 <p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Hola ${esc(first)},</p>
 <p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Revisamos la postulación de <strong>${esc(startup)}</strong> y nos gustaría que formes parte de Nebbuler Fundadores.</p>

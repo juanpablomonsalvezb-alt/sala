@@ -10,7 +10,7 @@ const FROM = 'Nebbuler <boletin@nebbuler.com>'
 // node_modules/resend/dist/index.d.mts (CreateBatchOptions).
 const BATCH_SIZE = 100
 
-type DigestPost = { title: string; excerpt: string | null; url: string }
+type DigestPost = { title: string; excerpt: string | null; url: string; coverImageUrl: string | null }
 type DigestDeal = { startupName: string; countryName: string; flagEmoji: string; amountLabel: string; stage: string; url: string }
 
 async function buildDigestContent(): Promise<{ posts: DigestPost[]; deals: DigestDeal[] }> {
@@ -24,6 +24,7 @@ async function buildDigestContent(): Promise<{ posts: DigestPost[]; deals: Diges
       title: c.title,
       excerpt: c.excerpt,
       url: `${BASE_URL}/${c.creatorSlug}/${c.slug}`,
+      coverImageUrl: c.coverImageUrl,
     })),
     deals: deals.map((d) => ({
       startupName: d.startupName,
@@ -47,8 +48,16 @@ function buildDigestHtml(params: {
   const postsHtml = params.posts.length
     ? params.posts.map((p) => `
       <tr><td style="padding:16px 0;border-bottom:1px solid #EFEFEF;">
-        <a href="${p.url}" style="font-family:Georgia,serif;font-size:17px;font-weight:bold;color:#121212;text-decoration:none;line-height:1.3;">${escapeHtml(p.title)}</a>
-        ${p.excerpt ? `<p style="margin:6px 0 0;font-family:Arial,sans-serif;font-size:13px;color:#666666;line-height:1.5;">${escapeHtml(p.excerpt.slice(0, 140))}${p.excerpt.length > 140 ? '…' : ''}</p>` : ''}
+        <table width="100%" cellpadding="0" cellspacing="0"><tr>
+          ${p.coverImageUrl ? `
+          <td width="72" valign="top" style="padding-right:14px;">
+            <a href="${p.url}"><img src="${p.coverImageUrl}" alt="" width="72" height="72" style="display:block;width:72px;height:72px;object-fit:cover;object-position:top;border:1px solid #EFEFEF;" /></a>
+          </td>` : ''}
+          <td valign="top">
+            <a href="${p.url}" style="font-family:Georgia,serif;font-size:17px;font-weight:bold;color:#121212;text-decoration:none;line-height:1.3;">${escapeHtml(p.title)}</a>
+            ${p.excerpt ? `<p style="margin:6px 0 0;font-family:Arial,sans-serif;font-size:13px;color:#666666;line-height:1.5;">${escapeHtml(p.excerpt.slice(0, 140))}${p.excerpt.length > 140 ? '…' : ''}</p>` : ''}
+          </td>
+        </tr></table>
       </td></tr>`).join('')
     : `<tr><td style="padding:16px 0;font-family:Arial,sans-serif;font-size:13px;color:#999999;">Sin columnas nuevas esta semana.</td></tr>`
 

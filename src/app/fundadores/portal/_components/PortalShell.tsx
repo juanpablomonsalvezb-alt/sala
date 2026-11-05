@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -7,9 +8,9 @@ const NAV = [
   { href: '/fundadores/portal', label: 'Inicio' },
   { href: '/fundadores/portal/startup', label: 'Mi startup' },
   { href: '/fundadores/portal/hitos', label: 'Hitos' },
-  { href: '/fundadores/portal/guia', label: 'Guía por país' },
-  { href: '/fundadores/portal/convocatorias', label: 'Convocatorias' },
-  { href: '/fundadores/portal/testers', label: 'Testers' },
+  { href: '/fundadores/portal/guia', label: 'Guía por país', soon: true },
+  { href: '/fundadores/portal/convocatorias', label: 'Convocatorias', soon: true },
+  { href: '/fundadores/portal/testers', label: 'Testers', soon: true },
   { href: '/fundadores/portal/visibilidad', label: 'Visibilidad' },
   { href: '/fundadores/portal/rondas', label: 'Rondas', soon: true },
 ]
@@ -29,13 +30,23 @@ export default function PortalShell({
     <div className="min-h-screen bg-[#F4F3F0] text-[#14161A] font-sans md:grid md:grid-cols-[250px_minmax(0,1fr)]">
       <aside className="bg-[#101215] text-white md:sticky md:top-0 md:h-screen md:overflow-y-auto flex flex-col gap-5 px-4 py-5 md:py-6">
         <div className="px-2">
-          <p className="font-serif font-bold text-[17px] tracking-[0.06em]">NEBBULER</p>
-          <p className="text-[10px] tracking-[0.2em] font-medium text-[#C8A96A] mt-1">FUNDADORES · PORTAL PRIVADO</p>
+          <div className="flex items-center gap-2.5">
+            <Image src="/nebbuler-logo-128.png" alt="" width={32} height={32} className="rounded-md" />
+            <div>
+              <p className="font-serif font-bold text-[16px] leading-tight tracking-[0.04em] text-white">
+                Nebbuler Fundadores
+              </p>
+              <span className="inline-block mt-1 text-[9px] font-bold uppercase tracking-[0.14em] rounded bg-[#FF4F00] text-white px-1.5 py-0.5">
+                Beta
+              </span>
+            </div>
+          </div>
+          <p className="text-[10px] tracking-[0.2em] font-medium text-[#C8A96A] mt-3">PORTAL PRIVADO</p>
         </div>
 
         <div className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-3">
           <p className="text-[10px] uppercase tracking-[0.14em] text-white/50">Representante</p>
-          <p className="font-semibold text-[14px] mt-0.5 break-words">{founderName || 'Fundador'}</p>
+          <p className="font-semibold text-[14px] text-white mt-0.5 break-words">{founderName || 'Fundador'}</p>
           <p className="text-[13px] text-white/60 break-words">{startupName}</p>
         </div>
 

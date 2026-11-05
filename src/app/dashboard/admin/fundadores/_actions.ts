@@ -18,19 +18,44 @@ function inviteUrl(token: string): string {
   return `${BASE_URL}/fundadores/portal/acceso?token=${encodeURIComponent(token)}`
 }
 
+function esc(v: string): string {
+  return v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+function inviteHtml(first: string, startup: string, url: string): string {
+  return `<div style="background:#F4F3F0;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#14161A;">
+<div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:8px;padding:32px;">
+<img src="${BASE_URL}/nebbuler-logo-128.png" width="48" height="48" alt="Nebbuler" style="display:block;border-radius:8px;margin:0 0 20px;">
+<p style="margin:0 0 20px;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#FF4F00;">Nebbuler Fundadores &middot; Beta</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Hola ${esc(first)},</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Revisamos la postulación de <strong>${esc(startup)}</strong> y nos gustaría que formes parte de Nebbuler Fundadores.</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Desde tu acceso personal podrás completar la ficha de tu startup y enviarnos hitos para que los publiquemos.</p>
+<p style="margin:0 0 24px;"><a href="${url}" style="display:inline-block;background:#FF4F00;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 22px;border-radius:6px;">Entrar al portal</a></p>
+<div style="background:#F4F3F0;border-left:3px solid #C8A96A;padding:12px 16px;margin:0 0 20px;font-size:14px;line-height:1.6;">
+<strong>Estamos en fase beta.</strong> Construimos el portal junto a las primeras startups. Testers, convocatorias y guías por país llegarán pronto, y tu feedback nos ayuda a darle forma.
+</div>
+<p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#555;">El link es de un solo uso y vale 30 días. Te pedirá iniciar sesión o crear una cuenta.</p>
+<p style="margin:0;font-size:13px;color:#888;">Nebbuler</p>
+</div></div>`
+}
+
 async function sendInvite(to: string, founderName: string, startupName: string, token: string) {
   if (!process.env.RESEND_API_KEY) return false
+  const first = founderName.split(' ')[0]
   try {
     await getResend().emails.send({
       from: 'Nebbuler <notificaciones@nebbuler.com>',
       to,
       subject: `${startupName} fue seleccionada para Nebbuler Fundadores`,
+      html: inviteHtml(first, startupName, inviteUrl(token)),
       text: [
-        `Hola ${founderName.split(' ')[0]},`,
+        `Hola ${first},`,
         '',
         `Revisamos la postulación de "${startupName}" y nos gustaría que formes parte de Nebbuler Fundadores.`,
         '',
-        'Este es tu acceso personal al portal, donde podrás completar la ficha de tu startup, enviarnos hitos para que los publiquemos y pedir testers:',
+        'Nebbuler Fundadores está en fase beta: estamos construyendo el portal junto a las primeras startups, así que algunas secciones (testers, convocatorias y guías por país) aún están por llegar. Tu feedback nos ayuda a darle forma.',
+        '',
+        'Desde tu acceso personal podrás completar la ficha de tu startup y enviarnos hitos para que los publiquemos:',
         inviteUrl(token),
         '',
         'El link es de un solo uso y vale 30 días. Te pedirá iniciar sesión o crear una cuenta.',

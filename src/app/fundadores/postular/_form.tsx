@@ -177,7 +177,7 @@ export default function FounderWizard() {
                   <li key={title} className="flex gap-4">
                     <span className="mt-2 w-2 h-2 bg-[#FF4F00] shrink-0" />
                     <div>
-                      <p className="font-serif font-bold text-[19px]">{title}</p>
+                      <p className="font-serif font-bold text-[19px] text-white">{title}</p>
                       <p className="text-[15px] text-[#E6E6E6] mt-1">{text}</p>
                     </div>
                   </li>

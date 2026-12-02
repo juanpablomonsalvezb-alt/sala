@@ -432,19 +432,6 @@ export function EntradasClient() {
           FIFA cobra una tasa de servicio del 15% adicional sobre todos los precios.
         </p>
 
-        {/* CTA */}
-        <div className="mt-16 rounded-2xl border border-amber-500/20 bg-gradient-to-br from-amber-500/10 to-transparent p-8 text-center">
-          <h3 className="text-xl font-bold">¿Vas al Mundial 2026?</h3>
-          <p className="mx-auto mt-2 max-w-md text-neutral-400">
-            Si eres creador de contenido, monetiza tu experiencia mundialista con Nebbuler. US$19/mes, 0% comisión.
-          </p>
-          <a
-            href="/cuanto-te-quitan"
-            className="mt-4 inline-block rounded-lg bg-amber-500 px-6 py-3 font-semibold text-black transition hover:bg-amber-400"
-          >
-            Calcula cuánto te quita tu plataforma
-          </a>
-        </div>
       </section>
     </main>
   )

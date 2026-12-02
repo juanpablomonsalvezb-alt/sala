@@ -2,6 +2,7 @@ import { createServiceClient } from '@/lib/supabase/server'
 import { getResend } from '@/lib/email'
 import { getFounderColumns } from '@/lib/official-content'
 import { getRadarDeals } from '@/lib/radar'
+import { FOUNDER, FOUNDER_URL } from '@/lib/founder'
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://nebbuler.com'
 const FROM = 'Nebbuler <boletin@nebbuler.com>'
@@ -44,7 +45,24 @@ function buildDigestHtml(params: {
   posts: DigestPost[]
   deals: DigestDeal[]
   unsubscribeUrl: string | null
+  /** Carta del editor (texto plano; párrafos separados por línea en blanco). Opcional. */
+  editorNote?: string | null
 }): string {
+  const note = params.editorNote?.trim()
+  const editorNoteHtml = note
+    ? `<tr><td style="padding:20px 32px 8px;">
+          <table width="100%" cellpadding="0" cellspacing="0" style="background:#F6F4F1;"><tr><td style="padding:24px;">
+            <p style="margin:0 0 12px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;color:#D43D00;text-transform:uppercase;">Carta del editor</p>
+            ${note
+              .split(/\n\s*\n/)
+              .map((para) => `<p style="margin:0 0 14px;font-family:Georgia,serif;font-size:16px;line-height:1.7;color:#121212;">${escapeHtml(para.trim()).replace(/\n/g, '<br>')}</p>`)
+              .join('')}
+            <p style="margin:6px 0 0;font-family:Georgia,serif;font-style:italic;font-size:17px;color:#121212;">${escapeHtml(FOUNDER.name)}</p>
+            <p style="margin:2px 0 0;font-family:Arial,sans-serif;font-size:12px;color:#666666;">Fundador y editor de Nebbuler</p>
+          </td></tr></table>
+        </td></tr>`
+    : ''
+
   const postsHtml = params.posts.length
     ? params.posts.map((p) => `
       <tr><td style="padding:16px 0;border-bottom:1px solid #EFEFEF;">
@@ -91,6 +109,7 @@ function buildDigestHtml(params: {
           <p style="margin:0 0 4px;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:3px;color:#999999;text-transform:uppercase;">NEBBULER</p>
           <h1 style="margin:0;font-family:Georgia,serif;font-size:22px;font-weight:bold;color:#121212;">Lo último en startups, tecnología y negocios de LATAM</h1>
         </td></tr>
+        ${editorNoteHtml}
         <tr><td style="padding:16px 32px 0;">
           <p style="margin:0 0 8px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;color:#FF4F00;text-transform:uppercase;">Columnas</p>
           <table width="100%" cellpadding="0" cellspacing="0">${postsHtml}</table>
@@ -99,6 +118,9 @@ function buildDigestHtml(params: {
           <p style="margin:0 0 8px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;color:#FF4F00;text-transform:uppercase;">Últimas rondas en el Radar</p>
           <table width="100%" cellpadding="0" cellspacing="0">${dealsHtml}</table>
           <a href="${BASE_URL}/radar" style="display:inline-block;margin-top:16px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1px;color:#FF4F00;text-decoration:none;">VER TODO EL RADAR &rarr;</a>
+        </td></tr>
+        <tr><td style="padding:0 32px 28px;">
+          <p style="margin:0;padding-top:16px;border-top:1px solid #EFEFEF;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:#666666;">Editado por <a href="${FOUNDER_URL}" style="color:#121212;font-weight:bold;">${escapeHtml(FOUNDER.name)}</a>.${FOUNDER.email ? ' ¿Comentarios o una startup que debería conocer? Responde este correo.' : ''}</p>
         </td></tr>
       </table>
       ${unsubscribeHtml}
@@ -114,12 +136,13 @@ function escapeHtml(s: string): string {
 
 // Envío de prueba: a una sola dirección, sin tocar la lista de suscriptores
 // ni el log. Para probar el render real por Resend antes de mandarlo en serio.
-export async function sendNewsletterTest(toEmail: string): Promise<{ ok: boolean; error?: string }> {
+export async function sendNewsletterTest(toEmail: string, editorNote?: string | null): Promise<{ ok: boolean; error?: string }> {
   const { posts, deals } = await buildDigestContent()
-  const html = buildDigestHtml({ posts, deals, unsubscribeUrl: null })
+  const html = buildDigestHtml({ posts, deals, unsubscribeUrl: null, editorNote })
   try {
     await getResend().emails.send({
       from: FROM,
+      ...(FOUNDER.email ? { replyTo: FOUNDER.email } : {}),
       to: toEmail,
       subject: '[PRUEBA] Nebbuler — Lo último en startups, tecnología y negocios',
       html,
@@ -132,7 +155,7 @@ export async function sendNewsletterTest(toEmail: string): Promise<{ ok: boolean
 
 // Envío real: a todos los suscriptores activos de sala_newsletter_subscribers,
 // cada uno con su propio link de baja. Registra el envío en el log.
-export async function sendNewsletterDigest(): Promise<{ ok: boolean; recipients: number; error?: string }> {
+export async function sendNewsletterDigest(editorNote?: string | null): Promise<{ ok: boolean; recipients: number; error?: string }> {
   const supabase = createServiceClient()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const db = supabase as any
@@ -162,12 +185,14 @@ export async function sendNewsletterDigest(): Promise<{ ok: boolean; recipients:
     await resend.batch.send(
       chunk.map((s) => ({
         from: FROM,
+        ...(FOUNDER.email ? { replyTo: FOUNDER.email } : {}),
         to: s.email,
         subject,
         html: buildDigestHtml({
           posts,
           deals,
           unsubscribeUrl: `${BASE_URL}/api/newsletter/unsubscribe?token=${s.unsubscribe_token}`,
+          editorNote,
         }),
         headers: {
           'List-Unsubscribe': `<${BASE_URL}/api/newsletter/unsubscribe?token=${s.unsubscribe_token}>`,

@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const typedPage = page as GeneratedPage
   const title = `${typedPage.keyword} · Tendencias Profesionales · Nebbuler`
-  const description = `Artículo profesional actualizado sobre ${typedPage.keyword}. Análisis de tendencias en tiempo real para profesionales independientes. Puntuación SEO: ${typedPage.seo_score}/100.`
+  const description = `Artículo actualizado sobre ${typedPage.keyword}. Análisis de tendencias en tiempo real sobre el ecosistema de startups LATAM. Puntuación SEO: ${typedPage.seo_score}/100.`
 
   return {
     title,

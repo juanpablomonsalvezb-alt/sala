@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type {
   GrupoHistoria,
   SeleccionHistoria,
@@ -235,38 +234,3 @@ function NarrativaPill({ label, value, accent }: { label: string; value: string;
   )
 }
 
-export function CTACoverGroup({ grupoId }: { grupoId: string }) {
-  return (
-    <section className="border-t border-white/10 pt-12 mt-12">
-      <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-        ¿Cubrís este grupo en tu newsletter o podcast?
-      </p>
-      <h3 className="font-serif text-3xl md:text-4xl mb-4 tracking-tight">
-        Convertí este análisis en una sala paga.
-      </h3>
-      <p className="text-white/70 leading-relaxed mb-6 max-w-3xl">
-        Programa La Sombra: 0% comisión variable hasta el 31 de julio para periodistas y
-        analistas LATAM que cubran el Mundial 2026. Setup en 24 horas. WhatsApp directo
-        con el fundador.
-      </p>
-      <div className="flex flex-col sm:flex-row gap-3">
-        <a
-          href={`https://wa.me/56992551416?text=${encodeURIComponent(
-            `Hola, cubro el Grupo ${grupoId} del Mundial 2026. Quiero aplicar al Programa La Sombra.`,
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 font-medium hover:bg-[#1ebd5b] transition-colors"
-        >
-          Aplicar por WhatsApp →
-        </a>
-        <Link
-          href="/mundial"
-          className="inline-flex items-center gap-2 border border-white/30 text-white px-6 py-3 font-medium hover:bg-white/5 transition-colors"
-        >
-          Ver Programa La Sombra
-        </Link>
-      </div>
-    </section>
-  )
-}

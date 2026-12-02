@@ -8,12 +8,14 @@ import { createClient } from '@/lib/supabase/client'
 type SessionState = {
   user: User | null
   creatorSlug: string | null
+  isFounder: boolean
+  isOfficial: boolean
   loading: boolean
 }
 
 /** Sesión actual en el cliente — mantiene las páginas estáticas y solo hidrata el header. */
 export function useSessionUser(): SessionState {
-  const [state, setState] = useState<SessionState>({ user: null, creatorSlug: null, loading: true })
+  const [state, setState] = useState<SessionState>({ user: null, creatorSlug: null, isFounder: false, isOfficial: false, loading: true })
 
   useEffect(() => {
     const supabase = createClient()
@@ -21,15 +23,22 @@ export function useSessionUser(): SessionState {
 
     async function load(user: User | null) {
       if (!user) {
-        if (!cancelled) setState({ user: null, creatorSlug: null, loading: false })
+        if (!cancelled) setState({ user: null, creatorSlug: null, isFounder: false, isOfficial: false, loading: false })
         return
       }
-      const { data } = await supabase
-        .from('sala_creators')
-        .select('slug')
-        .eq('user_id', user.id)
-        .maybeSingle()
-      if (!cancelled) setState({ user, creatorSlug: (data?.slug as string | undefined) ?? null, loading: false })
+      const [{ data: creator }, { data: founder }] = await Promise.all([
+        supabase.from('sala_creators').select('slug, is_official').eq('user_id', user.id).maybeSingle(),
+        supabase.from('sala_founder_startups').select('id').eq('owner_user_id', user.id).maybeSingle(),
+      ])
+      if (!cancelled) {
+        setState({
+          user,
+          creatorSlug: (creator?.slug as string | undefined) ?? null,
+          isFounder: !!founder,
+          isOfficial: !!(creator as { is_official?: boolean } | null)?.is_official,
+          loading: false,
+        })
+      }
     }
 
     supabase.auth.getUser().then(({ data }) => load(data.user))
@@ -64,9 +73,9 @@ export function SignOutButton({ className, children }: { className?: string; chi
   )
 }
 
-/** "Tu perfil": creadores → configuración de su sala; lectores → sus suscripciones. */
-function profileHref(creatorSlug: string | null): string {
-  return creatorSlug ? '/dashboard/configuracion' : '/mis-suscripciones'
+/** "Tu perfil": la cuenta oficial de Nebbuler va a su dashboard; cualquier otra, a /perfil. */
+function profileHref(isOfficial: boolean): string {
+  return isOfficial ? '/dashboard' : '/perfil'
 }
 
 export function displayName(user: User): string {
@@ -76,7 +85,7 @@ export function displayName(user: User): string {
 
 /** CTAs del header del home: "Iniciar sesión / Abre tu espacio" o la cuenta del usuario. */
 export function HomeAuthActions() {
-  const { user, creatorSlug, loading } = useSessionUser()
+  const { user, creatorSlug, isFounder, isOfficial, loading } = useSessionUser()
 
   const linkCls =
     'h-full flex items-center px-3 sm:px-5 text-[11px] sm:text-[12px] font-medium text-[#555] hover:text-[#111] border-l border-[#E0E0E0] transition-colors whitespace-nowrap'
@@ -85,10 +94,13 @@ export function HomeAuthActions() {
 
   if (!loading && user) {
     const avatar = user.user_metadata?.avatar_url as string | undefined
+    const spaceHref = creatorSlug ? '/dashboard' : isFounder ? '/fundadores/portal' : '/fundadores/postular'
+    const spaceLabel = creatorSlug ? 'Mi espacio' : isFounder ? 'Mi portal' : 'Postular mi startup'
+    const spaceShort = creatorSlug ? 'Panel' : isFounder ? 'Portal' : 'Postular'
     return (
       <div className="flex items-center gap-0">
         <SignOutButton className={linkCls}>Salir</SignOutButton>
-        <Link href={profileHref(creatorSlug)} className={`${linkCls} gap-2`} title={`Tu perfil · ${user.email ?? ''}`}>
+        <Link href={profileHref(isOfficial)} className={`${linkCls} gap-2`} title={`Tu perfil · ${user.email ?? ''}`}>
           {avatar ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={avatar} alt="" width={22} height={22} className="rounded-full" referrerPolicy="no-referrer" />
@@ -99,9 +111,9 @@ export function HomeAuthActions() {
           )}
           <span className="hidden sm:inline">{displayName(user)}</span>
         </Link>
-        <Link href={creatorSlug ? '/dashboard' : '/abrir'} className={ctaCls}>
-          <span className="hidden sm:inline">{creatorSlug ? 'Mi espacio' : 'Abre tu espacio'}</span>
-          <span className="sm:hidden">{creatorSlug ? 'Panel' : 'Abrir'}</span>
+        <Link href={spaceHref} className={ctaCls}>
+          <span className="hidden sm:inline">{spaceLabel}</span>
+          <span className="sm:hidden">{spaceShort}</span>
         </Link>
       </div>
     )
@@ -113,9 +125,9 @@ export function HomeAuthActions() {
         <span className="hidden sm:inline">Iniciar sesión</span>
         <span className="sm:hidden">Entrar</span>
       </Link>
-      <Link href="/abrir" className={ctaCls}>
-        <span className="hidden sm:inline">Abre tu espacio</span>
-        <span className="sm:hidden">Abrir</span>
+      <Link href="/fundadores/postular" className={ctaCls}>
+        <span className="hidden sm:inline">Postular mi startup</span>
+        <span className="sm:hidden">Postular</span>
       </Link>
     </div>
   )
@@ -123,11 +135,11 @@ export function HomeAuthActions() {
 
 /** Link único para navs secundarios: "Entrar" o "Mi espacio"/"Mi cuenta". */
 export function NavAuthLink({ className }: { className?: string }) {
-  const { user, creatorSlug, loading } = useSessionUser()
+  const { user, creatorSlug, isFounder, isOfficial, loading } = useSessionUser()
   if (!loading && user) {
     return (
-      <Link href={creatorSlug ? '/dashboard' : '/directorio'} className={className} title={user.email ?? undefined}>
-        {creatorSlug ? 'Mi espacio' : displayName(user)}
+      <Link href={profileHref(isOfficial)} className={className} title={user.email ?? undefined}>
+        {creatorSlug ? 'Mi espacio' : isFounder ? 'Mi portal' : displayName(user)}
       </Link>
     )
   }

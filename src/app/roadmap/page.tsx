@@ -6,7 +6,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Roadmap público — Nebbuler',
-  description: 'Qué estamos construyendo, qué viene y por qué. Roadmap público de Nebbuler — la plataforma de membresías para creadores de América Latina.',
+  description: 'Qué estamos construyendo, qué viene y por qué. Roadmap público de Nebbuler — medio de startups de América Latina y Nebbuler Fundadores.',
   alternates: { canonical: 'https://nebbuler.com/roadmap' },
   openGraph: {
     title: 'Roadmap público — Nebbuler',
@@ -80,7 +80,7 @@ export default function RoadmapPage() {
         <div className="border-b border-[#DEDEDE] py-3 px-6">
           <div className="max-w-3xl mx-auto flex items-center justify-between">
             <Link href="/" className="font-serif text-[22px] font-bold">NEBBULER</Link>
-            <Link href="/abrir" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00]">Abrir mi sala →</Link>
+            <Link href="/fundadores/postular" className="font-sans text-[12px] font-medium px-4 py-1.5 bg-[#FF4F00] text-white hover:bg-[#D43D00]">Postula tu startup →</Link>
           </div>
         </div>
       </header>

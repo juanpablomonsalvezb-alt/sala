@@ -83,6 +83,8 @@ export function postArticleSchema(post: {
   createdAt: string
   description: string
   keywords?: string[]
+  /** Nodo Person a usar como autor (p. ej. founderRef()); si no, se arma desde el creador. */
+  author?: Record<string, unknown>
 }) {
   return {
     '@context': 'https://schema.org',
@@ -90,13 +92,14 @@ export function postArticleSchema(post: {
     headline: post.title,
     url: `https://nebbuler.com/${post.creatorSlug}/${post.slug}`,
     datePublished: post.createdAt,
-    author: {
+    author: post.author ?? {
       '@type': 'Person',
       name: post.creatorName,
       url: `https://nebbuler.com/${post.creatorSlug}`,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': 'https://nebbuler.com/#organization',
       name: 'Nebbuler',
       url: 'https://nebbuler.com',
       logo: {

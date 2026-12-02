@@ -7,7 +7,7 @@ import { NEBBULER_POSTS } from '@/data/nebbuler-posts'
 export const metadata: Metadata = {
   title: 'Construyendo Nebbuler · Build in Public en LATAM',
   description:
-    'El equipo de Nebbuler publica 2 veces por semana sobre el proceso de construir una plataforma de newsletters profesionales en LATAM. Métricas reales, decisiones de producto, errores y aprendizajes.',
+    'El equipo de Nebbuler publica 2 veces por semana sobre el proceso de construir un medio de startups en LATAM. Métricas reales, decisiones de producto, errores y aprendizajes.',
   openGraph: {
     title: 'Construyendo Nebbuler · Build in Public en LATAM',
     description:
@@ -47,7 +47,7 @@ export default function NebbulerPage() {
           {/* Bio */}
           <p className="font-sans text-[14px] text-[#444] leading-relaxed mb-4">
             El equipo detrás de Nebbuler. Publicamos 2 veces por semana sobre el proceso de
-            construir una plataforma de newsletters profesionales en LATAM: métricas reales,
+            construir un medio de startups en LATAM: métricas reales,
             decisiones de producto, errores y aprendizajes.
           </p>
 
@@ -100,21 +100,21 @@ export default function NebbulerPage() {
             <FounderSubscribeForm />
           </section>
 
-          {/* CTA para creadores */}
+          {/* CTA para founders */}
           <div className="border border-[#DEDEDE] bg-[#F7F7F7] rounded p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <p className="font-serif text-[15px] font-bold text-[#121212] mb-0.5">
-                ¿Eres profesional?
+                ¿Estás construyendo una startup?
               </p>
               <p className="font-sans text-[12px] text-[#666]">
-                Abre tu sala y cobra por tu conocimiento. 0% comisión.
+                Postula a Nebbuler Fundadores y ganá visibilidad en el ecosistema LATAM.
               </p>
             </div>
             <Link
-              href="/abrir"
+              href="/fundadores/postular"
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#121212] text-white rounded font-sans text-[12px] font-semibold uppercase tracking-[0.06em] hover:bg-[#333] transition-colors duration-150 whitespace-nowrap"
             >
-              Abre tu sala →
+              Postular mi startup →
             </Link>
           </div>
         </div>

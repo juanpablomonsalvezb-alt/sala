@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type {
   GrupoHistoria,
   SeleccionHistoria,
@@ -471,43 +470,3 @@ export function CuriosidadesSection({ datos }: { datos: string[] }) {
   )
 }
 
-// ─────────────────────────────────────────────────────────────────────────
-// CTA — rojo sólido, texto blanco
-// ─────────────────────────────────────────────────────────────────────────
-export function CTAV2({ grupoId }: { grupoId: string }) {
-  return (
-    <section className="bg-[#FF4F00] py-14 md:py-20 px-6">
-      <div className="max-w-5xl mx-auto">
-        <p className="text-white/70 text-[11px] font-bold tracking-[0.3em] uppercase mb-4">
-          Programa La Sombra · Nebbuler
-        </p>
-        <h2 className="font-serif text-3xl md:text-5xl font-bold tracking-tight leading-tight mb-4 text-white">
-          Cubrís el Grupo {grupoId}.<br />
-          <span className="italic">Cobras en tu moneda.</span>
-        </h2>
-        <p className="text-white/90 text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-          0% comisión variable hasta el 31 de julio para periodistas, podcasters y analistas
-          LATAM. Setup en 24 horas. WhatsApp directo con el fundador.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <a
-            href={`https://wa.me/56992551416?text=${encodeURIComponent(
-              `Hola, cubro el Grupo ${grupoId} del Mundial 2026. Quiero aplicar al Programa La Sombra.`,
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-white text-[#FF4F00] px-7 py-3.5 font-bold text-sm hover:bg-gray-100 transition-colors"
-          >
-            Aplicar por WhatsApp →
-          </a>
-          <Link
-            href="/mundial"
-            className="inline-flex items-center justify-center gap-2 border-2 border-white/60 text-white px-7 py-3.5 font-medium text-sm hover:bg-white/10 transition-colors"
-          >
-            Ver Programa La Sombra
-          </Link>
-        </div>
-      </div>
-    </section>
-  )
-}

@@ -76,8 +76,8 @@ export async function generateMetadata({
     : `${partido.equipo1} vs ${partido.equipo2} · ${faseLabel} · Mundial FIFA 2026`
 
   const description = isPlaceholder
-    ? `${faseLabel} del Mundial FIFA 2026. Análisis, fecha, hora y cómo los periodistas deportivos de LATAM están monetizando la Copa del Mundo con Nebbuler.`
-    : `${partido.equipo1} vs ${partido.equipo2} en el Mundial FIFA 2026 — ${faseLabel}${partido.grupo ? `, Grupo ${partido.grupo}` : ''}. Fecha: ${formatFecha(partido.fecha)}. Análisis en español para LATAM. Programa La Sombra de Nebbuler: 0% comisión para creadores deportivos.`
+    ? `${faseLabel} del Mundial FIFA 2026. Análisis, fecha y hora en español para LATAM, con Nebbuler.`
+    : `${partido.equipo1} vs ${partido.equipo2} en el Mundial FIFA 2026 — ${faseLabel}${partido.grupo ? `, Grupo ${partido.grupo}` : ''}. Fecha: ${formatFecha(partido.fecha)}. Análisis en español para LATAM.`
 
   return {
     title,
@@ -115,7 +115,6 @@ export default async function PartidoPage({
 
   const faseLabel = FASE_LABELS[partido.fase] ?? partido.fase_nombre ?? partido.fase
   const isPlaceholder = partido.placeholder ?? false
-  const latamEnPartido = [partido.equipo1, partido.equipo2].filter((e) => LATAM_SET.has(e))
   const editorial = PARTIDOS_EDITORIAL[partido.slug] ?? null
   const grupoEditorial = partido.grupo ? GRUPOS_EDITORIAL[partido.grupo] ?? null : null
   const sel1 = findSeleccion(partido.equipo1)
@@ -208,8 +207,8 @@ export default async function PartidoPage({
               <Link href="/">
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
-              <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
-                ← La Sombra · Mundial 2026
+              <Link href="/mundial/estadisticas" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
+                ← Mundial 2026
               </Link>
             </div>
           </div>
@@ -218,7 +217,7 @@ export default async function PartidoPage({
         <main className="max-w-5xl mx-auto px-6 py-12 md:py-20">
           {/* Breadcrumb */}
           <nav className="text-xs text-white/40 mb-6">
-            <Link href="/mundial" className="hover:text-white">Mundial 2026</Link>
+            <Link href="/mundial/estadisticas" className="hover:text-white">Mundial 2026</Link>
             {partido.grupo && (
               <>
                 {' / '}
@@ -347,49 +346,6 @@ export default async function PartidoPage({
             </section>
           )}
 
-          {/* Bloque La Sombra — CTA */}
-          {latamEnPartido.length > 0 && (
-            <section className="mb-16 border border-[#FF4F00]/30 p-8 bg-[#FF4F00]/5">
-              <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-                Programa La Sombra · Nebbuler
-              </p>
-              <h2 className="font-serif text-3xl mb-4">
-                {latamEnPartido.length === 1
-                  ? `¿Cubrís a ${latamEnPartido[0]}?`
-                  : `¿Cubrís ${latamEnPartido.join(' o ')}?`}
-              </h2>
-              <p className="text-white/70 leading-relaxed mb-6">
-                Este partido va a generar{' '}
-                <strong className="text-white">miles de búsquedas en español</strong> en las horas
-                previas y posteriores. Los periodistas, analistas y podcasters deportivos de LATAM
-                que usen Nebbuler cobran membresías en pesos a su audiencia —{' '}
-                <strong className="text-white">sin comisión variable durante todo el Mundial 2026</strong>.
-              </p>
-              <Link
-                href="/mundial#aplicar"
-                className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 font-medium hover:bg-white/90 transition-colors"
-              >
-                Aplicar al Programa La Sombra →
-              </Link>
-            </section>
-          )}
-
-          {latamEnPartido.length === 0 && !isPlaceholder && (
-            <section className="mb-16 border border-white/10 p-8">
-              <p className="text-white/30 text-xs font-bold tracking-[0.2em] uppercase mb-3">
-                Programa La Sombra · Nebbuler
-              </p>
-              <h2 className="font-serif text-2xl mb-4">¿Seguís el Mundial 2026?</h2>
-              <p className="text-white/60 leading-relaxed mb-6">
-                El Programa La Sombra de Nebbuler permite a periodistas y creadores deportivos
-                de toda Latinoamérica monetizar su cobertura del Mundial con 0% de comisión variable.
-              </p>
-              <Link href="/mundial" className="text-[#FF4F00] text-sm hover:underline">
-                Conocer el Programa La Sombra →
-              </Link>
-            </section>
-          )}
-
           {/* Otros partidos del grupo */}
           {mismoGrupo.length > 0 && (
             <section className="mb-16 pt-12 border-t border-white/10">
@@ -431,8 +387,7 @@ export default async function PartidoPage({
         <footer className="border-t border-white/10 py-8 px-6">
           <div className="max-w-5xl mx-auto text-xs text-white/40">
             <p>
-              © 2026 Nebbuler · Programa La Sombra para creadores deportivos LATAM.
-              No afiliado con FIFA ni con el Mundial 2026 oficial.
+              © 2026 Nebbuler · No afiliado con FIFA ni con el Mundial 2026 oficial.
             </p>
           </div>
         </footer>

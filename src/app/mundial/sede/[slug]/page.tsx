@@ -121,8 +121,8 @@ export default async function SedePage({
               <Link href="/">
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
-              <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
-                ← La Sombra
+              <Link href="/mundial/estadisticas" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
+                ← Mundial 2026
               </Link>
             </div>
           </div>
@@ -130,7 +130,7 @@ export default async function SedePage({
 
         <main className="max-w-5xl mx-auto px-6 py-12 md:py-16">
           <nav className="text-xs text-white/40 mb-6">
-            <Link href="/mundial" className="hover:text-white">Mundial 2026</Link> /{' '}
+            <Link href="/mundial/estadisticas" className="hover:text-white">Mundial 2026</Link> /{' '}
             <span>Sedes</span> /{' '}
             <span className="text-white/60">{s.ciudad}</span>
           </nav>
@@ -236,27 +236,6 @@ export default async function SedePage({
               <p className="text-lg text-white/80 leading-relaxed">{s.tip_creador_deportivo}</p>
             </section>
           )}
-
-          <section className="pt-12 border-t border-white/10">
-            <h2 className="font-serif text-3xl mb-4 tracking-tight">
-              ¿Cubrís el Mundial desde {s.ciudad}?
-            </h2>
-            <p className="text-white/70 leading-relaxed mb-6">
-              Si eres periodista, fotógrafo o creador deportivo cubriendo desde {s.ciudad}, aplica
-              al <strong className="text-white">Programa La Sombra</strong>. Cobra en moneda local
-              a tu audiencia hispanohablante mientras transmitís el Mundial.
-            </p>
-            <a
-              href={`https://wa.me/56992551416?text=${encodeURIComponent(
-                `Hola, cubro el Mundial desde ${s.ciudad}. Quiero aplicar al Programa La Sombra.`,
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 font-medium hover:bg-[#1ebd5b] transition-colors"
-            >
-              Aplicar por WhatsApp →
-            </a>
-          </section>
 
           {mismasPais.length > 0 && (
             <section className="mt-12 pt-12 border-t border-white/10">

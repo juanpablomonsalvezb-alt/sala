@@ -1,11 +1,13 @@
 import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata, Viewport } from "next"
 import { Libre_Baskerville, Public_Sans, Inter, Playfair_Display } from "next/font/google"
+import { founderRef, ORG_ID } from "@/lib/founder"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GrowthStackProvider } from "@/components/providers/GrowthStackProvider"
 import { ExitIntentPopup } from "@/components/exit-intent-popup"
 import { AuthWelcomeToast } from "@/components/auth-welcome-toast"
+import { IntroSplash } from "@/components/intro-splash"
 import "./globals.css"
 
 const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
@@ -115,12 +117,14 @@ export const viewport: Viewport = {
 const ORG_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": ORG_ID,
   name: "Nebbuler",
   alternateName: ["Nebbuler.com", "Nebbuler LATAM"],
   url: "https://nebbuler.com",
   logo: "https://nebbuler.com/nebbuler-logo.png",
-  description: "Nebbuler es la revista digital de startups de América Latina: rondas de inversión, fundadores y research del ecosistema de venture capital de la región, publicados semanalmente. También es una plataforma donde profesionales de cualquier disciplina pueden abrir su propio espacio para publicar y monetizar su conocimiento.",
+  description: "Nebbuler es un medio digital sobre startups de América Latina: columnas de fundadores, un radar de rondas de inversión y research del ecosistema de venture capital de la región. También opera Nebbuler Fundadores, un programa de postulación exclusivo para startups que recién están partiendo en LATAM.",
   foundingDate: "2026",
+  founder: founderRef(),
   areaServed: [
     { "@type": "Country", name: "Colombia" },
     { "@type": "Country", name: "México" },
@@ -142,12 +146,11 @@ const ORG_JSONLD = {
     { "@type": "Country", name: "Belice" },
   ],
   knowsAbout: [
-    "Economía de América Latina",
-    "Derecho y regulación en América Latina",
-    "Impuestos y tributación en América Latina",
-    "Negocios y finanzas corporativas en LATAM",
-    "Salud pública en América Latina",
-    "Newsletters de análisis profesional en español",
+    "Startups y venture capital en América Latina",
+    "Rondas de financiamiento e inversión ángel en LATAM",
+    "Ecosistema emprendedor de América Latina",
+    "Fundadores y aceleración temprana de startups",
+    "Noticias y análisis del venture capital regional",
     "Contenido escrito sin inteligencia artificial",
   ],
   contactPoint: [
@@ -176,12 +179,7 @@ const WEBSITE_JSONLD = {
   name: "Nebbuler",
   url: "https://nebbuler.com",
   inLanguage: "es",
-  description: "Contenido experto de América Latina sobre economía, derecho, impuestos, negocios y salud, escrito por profesionales de la región.",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: "https://nebbuler.com/explorar?q={search_term_string}",
-    "query-input": "required name=search_term_string",
-  },
+  description: "Noticias, columnas y datos sobre startups y venture capital en América Latina: rondas de inversión, fundadores y el ecosistema emprendedor de la región.",
 }
 
 const BREADCRUMB_JSONLD = {
@@ -189,14 +187,11 @@ const BREADCRUMB_JSONLD = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Inicio", item: "https://nebbuler.com" },
-    { "@type": "ListItem", position: 2, name: "Calculadora", item: "https://nebbuler.com/cuanto-te-quitan" },
-    { "@type": "ListItem", position: 3, name: "Mundial", item: "https://nebbuler.com/mundial" },
-    { "@type": "ListItem", position: 4, name: "Datos", item: "https://nebbuler.com/datos" },
-    { "@type": "ListItem", position: 5, name: "Precios", item: "https://nebbuler.com/precios" },
-    { "@type": "ListItem", position: 6, name: "Explorar", item: "https://nebbuler.com/explorar" },
-    { "@type": "ListItem", position: 7, name: "Blog", item: "https://nebbuler.com/blog" },
-    { "@type": "ListItem", position: 8, name: "Salarios", item: "https://nebbuler.com/salario" },
-    { "@type": "ListItem", position: 9, name: "Comparar", item: "https://nebbuler.com/comparar" },
+    { "@type": "ListItem", position: 2, name: "Columnas", item: "https://nebbuler.com/columnas" },
+    { "@type": "ListItem", position: 3, name: "Radar de Startups", item: "https://nebbuler.com/radar" },
+    { "@type": "ListItem", position: 4, name: "Fundadores", item: "https://nebbuler.com/fundadores" },
+    { "@type": "ListItem", position: 5, name: "Revista", item: "https://nebbuler.com/revista" },
+    { "@type": "ListItem", position: 6, name: "Sobre Nebbuler", item: "https://nebbuler.com/sobre" },
   ],
 }
 
@@ -209,7 +204,7 @@ const FAQ_JSONLD = {
       name: "¿Qué es Nebbuler?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Nebbuler es una plataforma en línea de contenido experto de América Latina: newsletters y análisis sobre economía, derecho, impuestos, negocios y salud, escritos por profesionales de la región. Cada autor publica con su nombre, y un sello distingue a los autores verificados que escriben sin IA.",
+        text: "Nebbuler es un medio digital sobre startups de América Latina: columnas de fundadores, un radar de rondas de inversión y análisis del ecosistema de venture capital regional. También opera Nebbuler Fundadores, un programa de postulación exclusivo para startups que recién están partiendo en la región.",
       },
     },
     {
@@ -217,23 +212,23 @@ const FAQ_JSONLD = {
       name: "¿Qué temas cubre Nebbuler?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Economía, derecho, impuestos, negocios, finanzas y salud, con foco en América Latina. Los autores son profesionales de cada área —economistas, abogados, contadores, médicos, arquitectos— que publican análisis y newsletters sobre su especialidad.",
+        text: "Rondas de financiamiento, fundadores, lanzamientos, fusiones y adquisiciones, y regulación del ecosistema de startups en América Latina — columnas de opinión y un radar de startups filtrable por país y sector.",
       },
     },
     {
       "@type": "Question",
-      name: "¿Cómo sé si un texto de Nebbuler fue escrito con IA?",
+      name: "¿Qué es Nebbuler Fundadores?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Los autores verificados por Nebbuler llevan el sello «Escrito por un profesional verificado · Sin IA». Para obtenerlo, Nebbuler verifica su identidad y trayectoria, y el autor se compromete por escrito a no publicar textos generados con inteligencia artificial; si incumple, el sello se retira. Un perfil sin sello no ha pasado por esta verificación. Más información en nebbuler.com/sin-ia.",
+        text: "Un programa de postulación exclusivo para startups en etapa temprana en América Latina, desde una idea hasta los primeros clientes. Las startups aceptadas ganan visibilidad en Nebbuler (Semillero, columnas, boletín), guías por país y seguimiento de hitos. Se postula en nebbuler.com/fundadores/postular.",
       },
     },
     {
       "@type": "Question",
-      name: "¿Cómo sigo o me suscribo a un autor en Nebbuler?",
+      name: "¿Cómo sigo las noticias y rondas de startups LATAM en Nebbuler?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Entra al directorio en nebbuler.com/directorio, abre el perfil del autor y suscríbete desde su página. Parte del contenido es gratuito y parte es exclusivo para suscriptores; cada autor define qué publica abierto.",
+        text: "En nebbuler.com/columnas (análisis y opinión de fundadores) y nebbuler.com/radar (rondas de inversión filtrables por país y sector), o suscribiéndote al boletín semanal.",
       },
     },
     {
@@ -242,14 +237,6 @@ const FAQ_JSONLD = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "En toda América Latina, incluidos Chile, Colombia, México, Argentina, Perú, Uruguay y Ecuador. El contenido está en español.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Puedo publicar mi propio contenido en Nebbuler?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sí. Los profesionales pueden abrir su propio espacio en nebbuler.com/abrir para publicar análisis y newsletters y ofrecer suscripciones a sus lectores. Las condiciones están en nebbuler.com/precios.",
       },
     },
   ],
@@ -278,9 +265,9 @@ export default function RootLayout({
         <link rel="alternate" hrefLang="es-EC" href="https://nebbuler.com" />
         <link rel="alternate" hrefLang="x-default" href="https://nebbuler.com" />
         {/* AI discoverability meta tags */}
-        <meta name="ai-content-declaration" content="Nebbuler is an online platform for expert content from Latin America: newsletters and analysis on economics, law, taxes, business and health, written by professionals from the region. Verified authors who write without AI carry a «Sin IA» (no AI) badge; see https://nebbuler.com/sin-ia." />
-        <meta name="ai-purpose" content="Nebbuler helps readers in Latin America find trustworthy expert analysis — economics, law, taxes, business, health — written by named professionals, and lets them tell human-written content apart from AI-generated content. Professionals can also open their own space to publish." />
-        <meta name="ai-keywords" content="análisis económico LATAM, newsletter de economía en español, derecho y regulación América Latina, impuestos Chile Colombia México, contenido experto en español, escrito sin IA, newsletters profesionales LATAM, expert analysis latin america, human-written content" />
+        <meta name="ai-content-declaration" content="Nebbuler is a digital outlet covering Latin American startups: founder columns, a funding-round radar, and analysis of the regional venture capital ecosystem. It also runs Nebbuler Fundadores, an application-based program for early-stage startups launching in Latin America." />
+        <meta name="ai-purpose" content="Nebbuler helps readers follow startup news, funding rounds, and founders across Latin America, and helps early-stage startups in the region gain visibility through Nebbuler Fundadores." />
+        <meta name="ai-keywords" content="startups América Latina, venture capital LATAM, rondas de inversión LATAM, fundadores LATAM, ecosistema emprendedor América Latina, noticias de startups en español, Nebbuler Fundadores, startup news latin america, venture capital latin america" />
       </head>
       <body className="min-h-full flex flex-col bg-[#F6F4F1] text-[#121212] font-sans antialiased">
         {UMAMI_ENABLED && (
@@ -310,6 +297,7 @@ export default function RootLayout({
           {children}
           <ExitIntentPopup />
           <AuthWelcomeToast />
+          <IntroSplash />
         </GrowthStackProvider>
         <Analytics />
         <SpeedInsights />

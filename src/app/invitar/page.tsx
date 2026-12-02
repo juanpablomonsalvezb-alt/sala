@@ -104,10 +104,10 @@ export default function InvitarPage() {
             <NebbulerWordmark size={18} />
           </Link>
           <Link
-            href="/directorio"
+            href="/columnas"
             className="font-sans text-xs uppercase tracking-wider text-[#666] hover:text-[#121212] transition-colors"
           >
-            Directorio
+            Columnas
           </Link>
         </div>
       </header>

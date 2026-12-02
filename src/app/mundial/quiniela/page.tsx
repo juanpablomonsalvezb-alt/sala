@@ -51,8 +51,8 @@ export default function QuinielaPage() {
               <Link href="/">
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
-              <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
-                ← La Sombra
+              <Link href="/mundial/estadisticas" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
+                ← Mundial 2026
               </Link>
             </div>
           </div>
@@ -74,25 +74,6 @@ export default function QuinielaPage() {
           </div>
 
           <QuinielaClient />
-
-          <section className="mt-16 pt-12 border-t border-white/10">
-            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-              ¿Eres periodista o analista deportivo?
-            </p>
-            <h2 className="font-serif text-3xl mb-4">
-              Convertí tus análisis en una sala de membresías
-            </h2>
-            <p className="text-white/70 mb-6 max-w-2xl">
-              El Programa La Sombra de Nebbuler te abre tu sala en 24h. 0% comisión hasta el 31
-              de julio. Cobra en pesos a tu audiencia hispanohablante.
-            </p>
-            <Link
-              href="/mundial"
-              className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 font-medium hover:bg-white/90 transition-colors"
-            >
-              Ver Programa La Sombra →
-            </Link>
-          </section>
         </main>
 
         <footer className="border-t border-white/10 mt-12 py-8 px-6">

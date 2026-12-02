@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Lo más leído esta semana · Nebbuler',
     description:
-      'Los análisis que más están circulando entre profesionales de América Latina.',
+      'Los temas que más están circulando sobre startups de América Latina.',
     url: 'https://nebbuler.com/trending',
     type: 'website',
     siteName: 'Nebbuler',
@@ -316,10 +316,10 @@ function TopCreatorsSidebar({ creators }: { creators: TopCreator[] }) {
         </ul>
         <div className="mt-8 pt-6 border-t border-[#E5E5E5]">
           <Link
-            href="/directorio"
+            href="/columnas"
             className="font-sans text-[12px] font-semibold text-[#121212] hover:text-[#FF4F00] transition-colors"
           >
-            Ver todos los creadores →
+            Ver todas las columnas →
           </Link>
         </div>
       </div>
@@ -378,7 +378,7 @@ export default async function TrendingPage() {
               Lo más leído esta semana
             </h1>
             <p className="font-sans text-[16px] text-[#555] leading-relaxed mb-4 max-w-2xl">
-              Los análisis que más están circulando entre profesionales de América Latina.
+              Los temas que más están circulando sobre startups de América Latina.
             </p>
             <span className="inline-block font-sans text-[11px] font-semibold text-[#999] bg-[#F7F7F7] px-3 py-1.5">
               Semana del {monday} al {sunday}
@@ -409,16 +409,16 @@ export default async function TrendingPage() {
                     className="font-serif font-bold text-[#121212] mb-2 leading-tight"
                     style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)', letterSpacing: '-0.01em' }}
                   >
-                    ¿Eres un profesional con algo que decir?
+                    ¿Estás construyendo una startup?
                   </h3>
                   <p className="font-sans text-[14px] text-[#555] mb-5 leading-relaxed">
-                    Publica tu análisis en Nebbuler. Cobra en pesos, llega a lectores reales, sin intermediarios.
+                    Postula a Nebbuler Fundadores y ganá visibilidad en el ecosistema LATAM.
                   </p>
                   <Link
-                    href="/abrir"
+                    href="/fundadores/postular"
                     className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold bg-[#121212] text-white px-5 py-2.5 hover:bg-[#FF4F00] transition-colors"
                   >
-                    Publica tu análisis →
+                    Postular mi startup →
                   </Link>
                 </div>
               </div>
@@ -437,10 +437,10 @@ export default async function TrendingPage() {
             NEBBULER · CHILE · 2026
           </span>
           <Link
-            href="/directorio"
+            href="/columnas"
             className="font-sans text-[12px] text-[#666] hover:text-[#121212] transition-colors"
           >
-            Ver directorio completo →
+            Ver columnas completas →
           </Link>
         </div>
       </footer>

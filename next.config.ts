@@ -79,7 +79,73 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      { source: '/invite/:code', destination: '/vip/:code', permanent: true },
+      // Narrativa vieja ("profesionales cobran por su conocimiento, 0% comisión")
+      // y SEO programático sin dato real — dados de baja 2026-11-07.
+      { source: '/salario/:path*', destination: '/', permanent: true },
+      { source: '/newsletter/:path*', destination: '/columnas', permanent: true },
+      { source: '/vs/:path*', destination: '/', permanent: true },
+      { source: '/alternativas/:path*', destination: '/', permanent: true },
+      { source: '/review/:path*', destination: '/', permanent: true },
+      { source: '/monetizar', destination: '/', permanent: true },
+      { source: '/comparar/:path*', destination: '/', permanent: true },
+      { source: '/caso-estudio/:path*', destination: '/', permanent: true },
+      { source: '/faq/:path*', destination: '/', permanent: true },
+      { source: '/migrar-substack', destination: '/', permanent: true },
+      { source: '/migrar-desde/:path*', destination: '/', permanent: true },
+      { source: '/herramientas/:path*', destination: '/', permanent: true },
+      { source: '/honorarios/:path*', destination: '/', permanent: true },
+      { source: '/cuanto-te-quitan', destination: '/', permanent: true },
+      { source: '/cuanto-podrias-ganar', destination: '/', permanent: true },
+      { source: '/glosario/:path*', destination: '/', permanent: true },
+      { source: '/expertos/:path*', destination: '/', permanent: true },
+      { source: '/ai-faq', destination: '/', permanent: true },
+      { source: '/guia/:path*', destination: '/', permanent: true },
+      { source: '/pillar/:path*', destination: '/', permanent: true },
+      { source: '/datos', destination: '/', permanent: true },
+      { source: '/pregunta', destination: '/', permanent: true },
+      { source: '/viralizar', destination: '/', permanent: true },
+      { source: '/blog/:path*', destination: '/', permanent: true },
+      { source: '/analisis/:path*', destination: '/', permanent: true },
+      { source: '/regulaciones/:path*', destination: '/', permanent: true },
+      { source: '/calculadora', destination: '/', permanent: true },
+      { source: '/informe-2026', destination: '/', permanent: true },
+      { source: '/observatorio/:path*', destination: '/', permanent: true },
+      { source: '/explorar', destination: '/columnas', permanent: true },
+      // Sistema de "creador abre su espacio y cobra membresía" — dado de baja junto
+      // con /precios (ver commit de la misma fecha).
+      { source: '/directorio', destination: '/columnas', permanent: true },
+      // Newsletter "del fundador" con la narrativa vieja; la presencia del fundador vive ahora en su página de autor.
+      { source: '/construyendo', destination: '/autor/sebastian-monsalvez', permanent: true },
+      { source: '/construyendo/:path*', destination: '/autor/sebastian-monsalvez', permanent: true },
+      { source: '/abrir', destination: '/fundadores/postular', permanent: true },
+      { source: '/para-creadores', destination: '/fundadores', permanent: true },
+      { source: '/suscribirse/:path*', destination: '/', permanent: true },
+      { source: '/mis-suscripciones', destination: '/', permanent: true },
+      { source: '/leaderboard', destination: '/radar', permanent: true },
+      { source: '/vip/:path*', destination: '/', permanent: true },
+      { source: '/sin-ia', destination: '/sobre', permanent: true },
+      { source: '/recomendar-creador', destination: '/', permanent: true },
+      { source: '/demo', destination: '/', permanent: true },
+      { source: '/c/:path*', destination: '/', permanent: true },
+      { source: '/r/:path*', destination: '/', permanent: true },
+      { source: '/embed/:path*', destination: '/', permanent: true },
+      { source: '/embed.js', destination: '/', permanent: true },
+      { source: '/invite/:code', destination: '/', permanent: true },
+      // El Programa La Sombra (recruiting a creadores deportivos al modelo de
+      // membresía 0% comisión) se dio de baja 2026-11-07. El hub real de
+      // Mundial 2026 vive en /mundial/estadisticas.
+      { source: '/mundial', destination: '/mundial/estadisticas', permanent: true },
+      // /mundial/[seleccion] (argentina, brasil, etc.) era 100% Programa La
+      // Sombra (periodistas deportivos), sin contenido real — dado de baja
+      // junto con el resto del programa.
+      { source: '/mundial/argentina', destination: '/mundial/estadisticas', permanent: true },
+      { source: '/mundial/brasil', destination: '/mundial/estadisticas', permanent: true },
+      { source: '/mundial/mexico', destination: '/mundial/estadisticas', permanent: true },
+      { source: '/mundial/colombia', destination: '/mundial/estadisticas', permanent: true },
+      { source: '/mundial/uruguay', destination: '/mundial/estadisticas', permanent: true },
+      { source: '/mundial/ecuador', destination: '/mundial/estadisticas', permanent: true },
+      { source: '/mundial/chile', destination: '/mundial/estadisticas', permanent: true },
+      { source: '/mundial/peru', destination: '/mundial/estadisticas', permanent: true },
     ]
   },
 
@@ -143,27 +209,6 @@ const nextConfig: NextConfig = {
           { key: 'Content-Security-Policy-Report-Only', value: csp },
         ],
       },
-      // Embed iframe routes — deben ser embebibles cross-origin.
-      // Estos headers se aplican ANTES del catch-all '/(.*)' para que
-      // X-Frame-Options no sobrescriba lo que setea el route handler.
-      {
-        source: '/embed/iframe/:creator',
-        headers: [
-          { key: 'X-Frame-Options',           value: 'ALLOWALL' },
-          { key: 'X-Content-Type-Options',    value: 'nosniff' },
-          { key: 'Referrer-Policy',           value: 'strict-origin-when-cross-origin' },
-          { key: 'Access-Control-Allow-Origin', value: '*' },
-        ],
-      },
-      // embed.js — script público accesible desde cualquier origen
-      {
-        source: '/embed.js',
-        headers: [
-          { key: 'X-Content-Type-Options',    value: 'nosniff' },
-          { key: 'Access-Control-Allow-Origin', value: '*' },
-          { key: 'Cache-Control',             value: 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800' },
-        ],
-      },
       // .well-known — acceso público para crawlers de IA
       {
         source: '/.well-known/:path*',
@@ -175,7 +220,7 @@ const nextConfig: NextConfig = {
       },
       // Default headers for all other routes
       {
-        source: '/((?!embed/iframe|embed\\.js).*)',
+        source: '/(.*)',
         headers: [
           { key: 'X-Frame-Options',           value: 'SAMEORIGIN' },
           { key: 'X-Content-Type-Options',    value: 'nosniff' },

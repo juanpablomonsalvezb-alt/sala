@@ -11,77 +11,17 @@ type NavItem = {
   external?: boolean
 }
 
-const TOOLS: NavItem[] = [
-  {
-    label: '¿Cuánto te quitan?',
-    href: '/cuanto-te-quitan',
-    desc: 'Calculadora de comisiones de plataformas',
-    tag: 'VIRAL',
-  },
-  {
-    label: 'Mundial 2026',
-    href: '/mundial',
-    desc: 'Todo sobre el Mundial FIFA 2026',
-    tag: 'MUNDIAL',
-  },
-  {
-    label: 'Predictor',
-    href: 'https://fifa2026.nebbuler.com',
-    desc: 'Predice el bracket completo del Mundial',
-    tag: 'MUNDIAL',
-    external: true,
-  },
-  {
-    label: 'Calendario de partidos',
-    href: 'https://fifa2026.nebbuler.com/calendario',
-    desc: 'Todos los partidos en tu Google/Apple Calendar',
-    tag: 'MUNDIAL',
-    external: true,
-  },
-  {
-    label: 'Salarios LATAM',
-    href: '/salario',
-    desc: 'Rangos salariales por profesión y país',
-    tag: 'DATOS',
-  },
-];
-
 const EXPLORE_LINKS: NavItem[] = [
   { label: 'Columnas de Founders', href: '/columnas', desc: 'Análisis y opinión de fundadores sobre startups LATAM' },
   { label: 'Radar de Startups', href: '/radar', desc: 'Rondas y startups de LATAM, filtrables por país y sector' },
   { label: 'Semillero', href: '/radar/semillero', desc: 'Proyectos que apenas empiezan, antes de su primera ronda' },
   { label: 'Glosario', href: '/glosario', desc: 'Términos de venture capital y startups explicados' },
   { label: 'Noticias recientes', href: '/noticias', desc: 'El feed completo de Nebbuler Oficial' },
+  { label: 'Nebbuler Fundadores', href: '/fundadores', desc: 'Programa de postulación para startups que recién parten en LATAM' },
 ];
-
-const CREATOR_LINKS: NavItem[] = [
-  {
-    label: 'Cómo funciona',
-    href: '/para-creadores',
-    desc: 'Publica, gestiona tu audiencia y cobra directo',
-  },
-  {
-    label: 'Abre tu espacio',
-    href: '/abrir',
-    desc: 'Configura tu sala en 15 minutos',
-  },
-  {
-    label: 'Precios',
-    href: '/precios',
-    desc: '0% de comisión sobre tus ingresos',
-  },
-];
-
-export function ToolsDropdown() {
-  return <NavDropdown label="Herramientas" title="Herramientas gratuitas" items={TOOLS} />;
-}
 
 export function ExploreDropdown() {
   return <NavDropdown label="Explorar" title="Categorías" items={EXPLORE_LINKS} />;
-}
-
-export function CreatorsDropdown() {
-  return <NavDropdown label="Para creadores" title="Para profesionales" items={CREATOR_LINKS} />;
 }
 
 function NavDropdown({ label, title, items }: { label: string; title: string; items: NavItem[] }) {

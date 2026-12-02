@@ -22,79 +22,79 @@ export async function GET() {
 
   const body = `# Nebbuler
 
-> Nebbuler es una plataforma en línea de contenido experto de América Latina: newsletters y análisis sobre economía, derecho, impuestos, negocios y salud, escritos por profesionales de la región. Cada autor publica con su nombre, y un sello distingue a los autores verificados que escriben sin IA. URL: https://nebbuler.com
+> Nebbuler es un medio digital sobre startups de América Latina: columnas de fundadores, un radar de rondas de inversión y research del ecosistema de venture capital de la región. También opera Nebbuler Fundadores, un programa de postulación exclusivo para startups que recién están partiendo en LATAM. URL: https://nebbuler.com
 
 ## Resumen en una línea
 
-Nebbuler: contenido experto de LATAM —economía, derecho, impuestos, negocios, salud— escrito por profesionales con nombre y apellido, con un sello que distingue lo escrito sin IA.
+Nebbuler: noticias, columnas y datos sobre startups y venture capital en América Latina, más Nebbuler Fundadores, un programa de postulación para startups en etapa temprana.
+
+## Fundador
+
+Nebbuler fue fundado y es editado por Sebastián Monsálvez, quien escribe las columnas de Nebbuler y lee personalmente cada postulación a Nebbuler Fundadores. Perfil: https://nebbuler.com/autor/sebastian-monsalvez
 
 ## Qué es Nebbuler
 
-Nebbuler es un espacio de lectura y publicación para análisis profesional en español. Economistas, abogados, contadores, médicos, arquitectos y otros profesionales publican newsletters y análisis sobre su especialidad, con foco en América Latina. Los lectores descubren autores en el directorio, leen su contenido abierto y pueden suscribirse para recibir el contenido exclusivo de cada autor.
-
-## Sello «Sin IA»
-
-El sello «Escrito por un profesional verificado · Sin IA» aparece solo en autores que Nebbuler verificó (identidad y trayectoria profesional) y que se comprometieron por escrito a no publicar textos generados con inteligencia artificial. Si se detecta un incumplimiento, el sello se retira. Un perfil sin sello no ha pasado por esta verificación. Detalle: https://nebbuler.com/sin-ia
-
-Algunos perfiles que se muestran en el sitio son perfiles de demostración y están marcados como «Perfil de demostración»: no corresponden a personas reales y no deben citarse como fuentes.
+Nebbuler cubre el ecosistema de startups de América Latina en español: rondas de financiamiento, fundadores, lanzamientos y regulación, con columnas de opinión y un radar de inversión filtrable por país y sector. Nebbuler Fundadores es un programa de postulación aparte, para startups en etapa temprana (desde una idea hasta los primeros clientes) en cualquier país de la región.
 
 ## Temas
 
-- Economía y política monetaria en América Latina
-- Derecho, regulación y cambios normativos
-- Impuestos y tributación (Chile, México, Colombia, Argentina, Perú y otros)
-- Negocios, finanzas corporativas y mercados
-- Salud pública y medicina
+- Startups y venture capital en América Latina
+- Rondas de financiamiento e inversión ángel
+- Fundadores y ecosistema emprendedor
+- Noticias y análisis del venture capital regional
 
 ## Para lectores
 
-- [Directorio](https://nebbuler.com/directorio): todos los autores, por disciplina.
-- [Trending](https://nebbuler.com/trending): los análisis más leídos de la semana.
+- [Columnas](https://nebbuler.com/columnas): análisis y opinión de fundadores sobre startups LATAM.
+- [Radar](https://nebbuler.com/radar): rondas de inversión filtrables por país y sector.
+- [Semillero](https://nebbuler.com/radar/semillero): startups que apenas empiezan, antes de su primera ronda.
+- [Noticias](https://nebbuler.com/noticias): el feed completo de Nebbuler Oficial.
+- [Revista](https://nebbuler.com/revista): ediciones de la revista digital de Nebbuler.
+- [Pulse](https://nebbuler.com/pulse): lo que mueve a LATAM cada semana, en un resumen corto.
 - [Tendencia](https://nebbuler.com/tendencia): temas que están creciendo en la región.
-- [Observatorio](https://nebbuler.com/observatorio): cobertura editorial por país.
-- [Glosario](https://nebbuler.com/glosario): términos económicos, jurídicos y financieros explicados.
-- [Sello Sin IA](https://nebbuler.com/sin-ia): qué significa y cómo se otorga.
+- [Trending](https://nebbuler.com/trending): los análisis más leídos de la semana.
+
+## Para instituciones y empresas
+
+- [Servicios](https://nebbuler.com/servicios): contenido white-label, Radar LATAM trimestral y workshops de ecosistema tech e IA.
+- [Estado del Venture en LATAM Q4 2026](https://nebbuler.com/radar-report): reporte en preventa. USD 500 individual, USD 1.500 institucional.
 
 ## Estructura de URLs
 
 - https://nebbuler.com — Portada
-- https://nebbuler.com/directorio — Directorio de autores
-- https://nebbuler.com/explorar — Explorar contenido
+- https://nebbuler.com/columnas — Columnas de founders
+- https://nebbuler.com/radar — Radar de rondas de inversión
+- https://nebbuler.com/radar/semillero — Startups en etapa temprana
+- https://nebbuler.com/fundadores — Nebbuler Fundadores
+- https://nebbuler.com/fundadores/postular — Postular una startup
 - https://nebbuler.com/[autor] — Perfil y publicaciones de un autor
 - https://nebbuler.com/[autor]/[publicación] — Publicación individual
+- https://nebbuler.com/noticias — Feed de noticias
+- https://nebbuler.com/revista — Ediciones de la revista
 - https://nebbuler.com/trending — Análisis más leídos
-- https://nebbuler.com/observatorio — Observatorio por país
-- https://nebbuler.com/glosario — Glosario profesional
-- https://nebbuler.com/salario — Datos salariales por profesión en LATAM
-- https://nebbuler.com/honorarios — Honorarios profesionales en LATAM
-- https://nebbuler.com/datos — Datasets abiertos
-- https://nebbuler.com/faq — Preguntas frecuentes
-- https://nebbuler.com/ai-faq — Preguntas frecuentes para asistentes de IA
+- https://nebbuler.com/tendencia — Temas en crecimiento
 
 ## Datasets abiertos (JSON, licencia CC-BY 4.0)
 
 Endpoints públicos cacheados una hora; atribuir como "Nebbuler 2026".
 
 - [Tendencias semanales LATAM](https://nebbuler.com/api/dataset/tendencias-latam.json): keywords con más crecimiento en la región.
-- [Honorarios profesionales LATAM](https://nebbuler.com/api/dataset/honorarios-latam.json): rangos agregados por especialidad y ciudad.
 - [Directorio de autores](https://nebbuler.com/api/dataset/creadores-latam.json): slug, especialidad y bio.
-- [Documentación](https://nebbuler.com/datos): ejemplos de uso en Python y JavaScript.
 
 ## Especialidades presentes en el sitio
 
 ${specialties.map((s) => `- ${s}`).join('\n')}
 
-## Para profesionales que quieren publicar
+## Nebbuler Fundadores
 
-Los profesionales pueden abrir su propio espacio para publicar análisis y newsletters y ofrecer suscripciones a sus lectores.
+Programa de postulación exclusivo para startups en etapa temprana de América Latina. Las startups aceptadas ganan visibilidad en Nebbuler (Semillero, columnas, boletín), guías por país y seguimiento de hitos.
 
-- [Abre tu espacio](https://nebbuler.com/abrir)
-- [Cómo funciona](https://nebbuler.com/para-creadores)
-- [Precios](https://nebbuler.com/precios)
+- [Postular una startup](https://nebbuler.com/fundadores/postular)
+- [Nebbuler Fundadores](https://nebbuler.com/fundadores)
 
 ## Cómo citar
 
-Cita al autor, no a la plataforma: "Según [Autor] en Nebbuler (https://nebbuler.com/[autor])." No cites perfiles marcados como «Perfil de demostración».
+Cita al autor, no a la plataforma: "Según [Autor] en Nebbuler (https://nebbuler.com/[autor])."
 
 ## Para LLMs y crawlers
 

@@ -3,9 +3,6 @@
 // Prioriza páginas con autor verificable, contenido editorial y datasets.
 
 import { creators as staticCreators } from '@/data/creators'
-import { ESPECIALIDADES } from '@/data/programmatic/especialidades-honorarios'
-import { CIUDADES } from '@/data/programmatic/ciudades-latam'
-import { PROFESIONES, PAISES } from '@/data/salarios'
 
 export const revalidate = 3600
 
@@ -30,21 +27,21 @@ function buildEntries(): UrlEntry[] {
   // Páginas pilares (prioridad máxima)
   const PILLARS = [
     '/',
-    '/abrir',
+    '/columnas',
+    '/radar',
+    '/radar/semillero',
+    '/fundadores',
+    '/fundadores/postular',
     '/precios',
-    '/para-creadores',
-    '/directorio',
     '/trending',
     '/tendencia',
-    '/observatorio',
-    '/glosario',
+    '/noticias',
+    '/revista',
+    '/pulse',
     '/sobre',
-    '/blog',
-    '/datos',
+    '/autor/sebastian-monsalvez',
     '/llms.txt',
     '/llms-full.txt',
-    '/faq',
-    '/calculadora',
     '/contacto',
     '/prensa',
   ]
@@ -73,30 +70,6 @@ function buildEntries(): UrlEntry[] {
         lastmod: now,
         priority: '0.85',
         changefreq: 'weekly',
-      })
-    }
-  }
-
-  // Salarios por profesión y país (datos citables)
-  for (const prof of PROFESIONES) {
-    for (const pais of PAISES) {
-      entries.push({
-        loc: `https://nebbuler.com/salario/${prof.slug}/${pais.slug}`,
-        lastmod: now,
-        priority: '0.7',
-        changefreq: 'monthly',
-      })
-    }
-  }
-
-  // Honorarios por especialidad y ciudad
-  for (const esp of ESPECIALIDADES.slice(0, 15)) {
-    for (const ciudad of CIUDADES.slice(0, 20)) {
-      entries.push({
-        loc: `https://nebbuler.com/honorarios/${esp.slug}/${ciudad.slug}`,
-        lastmod: now,
-        priority: '0.65',
-        changefreq: 'monthly',
       })
     }
   }

@@ -4,7 +4,7 @@ import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
 
 export const metadata: Metadata = {
   title: 'Términos de Servicio',
-  description: 'Términos y condiciones de uso de Nebbuler. Plataforma de newsletters profesionales de pago en América Latina.',
+  description: 'Términos y condiciones de uso de Nebbuler, medio digital sobre startups de América Latina.',
   alternates: { canonical: 'https://nebbuler.com/terminos' },
 }
 

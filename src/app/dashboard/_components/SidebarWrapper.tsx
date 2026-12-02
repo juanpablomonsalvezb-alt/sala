@@ -85,11 +85,11 @@ export default function SidebarWrapper({
             </Link>
           ) : (
             <Link
-              href="/abrir"
+              href="/"
               className="text-[12px] text-[#FF4F00] hover:underline mt-0.5 inline-block"
               style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
             >
-              Configura tu sala →
+              Volver al inicio →
             </Link>
           )
         )}

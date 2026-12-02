@@ -120,22 +120,3 @@ export const TASAS_USD: Record<string, number> = {
   PEN: 3.78,
   CLP: 970,
 }
-
-// Programa La Sombra — condiciones
-export const PROGRAMA_LA_SOMBRA = {
-  nombre: 'La Sombra',
-  subtitle: 'Programa Mundial Nebbuler 2026',
-  comision_periodo: '0% comisión variable',
-  vigencia: 'hasta el 31 de julio de 2026',
-  setup_fee: 0,
-  onboarding: 'personalizado 1-a-1 vía WhatsApp',
-  beneficios: [
-    'Setup completo de tu sala en 24 horas',
-    '0% comisión variable durante todo el Mundial',
-    'Onboarding personalizado vía WhatsApp con el fundador',
-    'Cobro en moneda local de tu audiencia (CLP, COP, ARS, MXN, PEN, UYU, BRL)',
-    'OG images dinámicas con tu marca para cada análisis',
-    'Acceso a dataset de salarios de periodistas deportivos LATAM',
-    'Aparición destacada en el directorio mundial.nebbuler.com',
-  ],
-}

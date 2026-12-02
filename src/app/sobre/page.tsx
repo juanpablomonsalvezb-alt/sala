@@ -1,17 +1,19 @@
 import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
+import { FOUNDER, FOUNDER_PATH, FOUNDER_INITIALS, ORG_ID, founderPersonSchema, founderRef } from '@/lib/founder'
 
 export const metadata: Metadata = {
-  title: 'Sobre Nebbuler · Plataforma de newsletters profesionales de pago',
+  title: 'Sobre Nebbuler · Startups de América Latina',
   description:
-    'Nebbuler es la plataforma donde los economistas, abogados, médicos y arquitectos más rigurosos de América Latina publican y cobran directamente por sus análisis. 0% comisión.',
+    'Nebbuler es un medio digital sobre startups de América Latina — columnas de fundadores, un radar de rondas de inversión — y Nebbuler Fundadores, un programa de postulación para startups que recién parten en la región.',
   alternates: { canonical: 'https://nebbuler.com/sobre' },
   openGraph: {
-    title: 'Sobre Nebbuler · Plataforma de newsletters profesionales de pago',
+    title: 'Sobre Nebbuler · Startups de América Latina',
     description:
-      'Nebbuler existe porque el conocimiento profesional serio merece ser remunerado. América Latina.',
+      'El venture capital que antes no se contaba. Columnas, Radar y Nebbuler Fundadores.',
     url: 'https://nebbuler.com/sobre',
     type: 'website',
   },
@@ -19,40 +21,23 @@ export const metadata: Metadata = {
 
 const FOUNDER_JSONLD = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Juan Pablo Monsalvez',
-  url: 'https://nebbuler.com/sobre',
-  jobTitle: 'Fundador',
-  description:
-    'Fundador de Nebbuler. Construyendo la plataforma de newsletters profesionales para América Latina.',
-  knowsAbout: [
-    'Plataformas digitales',
-    'Monetización de contenido',
-    'Newsletters profesionales',
-    'Educación profesional',
-  ],
-  sameAs: [
-    'https://linkedin.com/in/juanpablomonsalvez',
-  ],
+  ...founderPersonSchema(),
 }
 
 const ORG_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': ORG_ID,
   name: 'Nebbuler',
-  alternateName: 'Nebbuler - Plataforma de Newsletters Profesionales',
+  alternateName: 'Nebbuler - Startups de América Latina',
   url: 'https://nebbuler.com',
   logo: 'https://nebbuler.com/icon.png',
   image: 'https://nebbuler.com/icon.png',
   description:
-    'Plataforma de newsletters profesionales de pago donde economistas, abogados, médicos y arquitectos de América Latina publican y cobran directamente por sus análisis.',
+    'Medio digital sobre startups de América Latina: columnas de fundadores, un radar de rondas de inversión y Nebbuler Fundadores, un programa de postulación para startups en etapa temprana.',
   foundingDate: '2025-01-01',
   foundingLocation: 'Santiago, Chile',
-  founder: {
-    '@type': 'Person',
-    name: 'Juan Pablo Monsalvez',
-    url: 'https://nebbuler.com/sobre',
-  },
+  founder: founderRef(),
   areaServed: [
     {
       '@type': 'Country',
@@ -147,13 +132,10 @@ const ORG_JSONLD = {
     },
   ],
   knowsAbout: [
-    'Educación profesional',
-    'Monetización de contenido',
-    'Newsletters de pago',
-    'Finanzas',
-    'Derecho',
-    'Medicina',
-    'Arquitectura',
+    'Startups de América Latina',
+    'Venture capital LATAM',
+    'Rondas de financiamiento',
+    'Ecosistema emprendedor',
   ],
   isBasedIn: {
     '@type': 'City',
@@ -167,13 +149,6 @@ const ORG_JSONLD = {
     'https://linkedin.com/company/nebbuler',
     'https://instagram.com/nebbuler',
   ],
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'USD',
-    price: '19',
-    description: 'Suscripción mensual a newsletters profesionales',
-    priceValidUntil: '2026-12-31',
-  },
   mainEntity: {
     '@type': 'WebSite',
     name: 'Nebbuler',
@@ -232,28 +207,53 @@ export default function SobrePage() {
             </h2>
             <div className="border-l-2 border-[#FF4F00] pl-6">
               <p className="font-serif text-lg leading-relaxed text-[#121212]">
-                Nebbuler existe porque el conocimiento profesional serio merece ser remunerado. Los economistas, abogados, médicos y arquitectos más rigurosos de América Latina publican aquí y cobran directamente por sus análisis.
+                El venture capital que antes no se contaba. Nebbuler sigue las rondas, los fundadores y el ecosistema emprendedor de América Latina de cerca, con columnas de opinión y datos que no están en ningún otro lado en español.
               </p>
             </div>
           </section>
 
-          {/* Modelo */}
+          {/* Quién está detrás */}
+          <section className="mb-14" aria-labelledby="quien-heading">
+            <h2
+              id="quien-heading"
+              className="font-sans text-xs uppercase tracking-widest text-[#999] mb-4"
+            >
+              Quién está detrás
+            </h2>
+            <div className="flex gap-5 items-start">
+              <div
+                aria-hidden="true"
+                className="relative w-16 h-20 shrink-0 bg-[#E8E4DE] border border-[#DEDEDE] overflow-hidden flex items-center justify-center font-serif font-bold text-[20px] text-[#121212]/70"
+              >
+                {FOUNDER.photo ? (
+                  <Image src={FOUNDER.photo} alt="" fill className="object-cover" sizes="64px" />
+                ) : (
+                  FOUNDER_INITIALS
+                )}
+              </div>
+              <div>
+                <p className="font-serif text-lg font-bold text-[#121212] mb-2">{FOUNDER.name}</p>
+                <p className="font-sans text-base text-[#444] leading-relaxed mb-3">{FOUNDER.bio}</p>
+                <Link href={FOUNDER_PATH} rel="author" className="font-sans text-sm font-semibold text-[#121212] hover:text-[#D43D00]">
+                  Conoce a {FOUNDER.name.split(' ')[0]} y lee sus columnas →
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* Qué hacemos */}
           <section className="mb-14" aria-labelledby="modelo-heading">
             <h2
               id="modelo-heading"
               className="font-sans text-xs uppercase tracking-widest text-[#999] mb-4"
             >
-              El modelo
+              Qué hacemos
             </h2>
-            <div className="bg-[#F7F7F7] border border-[#E8E8E8] p-6 mb-6">
-              <p className="font-sans text-3xl font-bold text-[#FF4F00] mb-1">0%</p>
-              <p className="font-sans text-sm text-[#666]">comisión sobre suscripciones</p>
-            </div>
             <p className="font-sans text-base text-[#444] leading-relaxed mb-4">
-              <span className="font-semibold text-[#121212]">US$19/mes</span> tarifa plana para creadores (~$17.990 CLP). El 100% del precio de cada suscripción va al creador, menos los cargos propios del procesador de pagos.
+              <span className="font-semibold text-[#121212]">Columnas y Radar.</span> Análisis y opinión sobre el ecosistema de startups LATAM, y un radar de rondas de inversión filtrable por país y sector.
             </p>
             <p className="font-sans text-sm text-[#666] leading-relaxed">
-              Sin intermediarios. Sin porcentajes variables. Sin sorpresas al final del mes. El creador fija su precio y ese precio es íntegramente suyo.
+              <span className="font-semibold text-[#121212]">Nebbuler Fundadores.</span> Un programa de postulación para startups en etapa temprana — desde una idea hasta los primeros clientes — en cualquier país de América Latina.
             </p>
           </section>
 
@@ -266,14 +266,14 @@ export default function SobrePage() {
               Para lectores
             </h2>
             <p className="font-sans text-base text-[#444] leading-relaxed mb-4">
-              Las suscripciones son directas al profesional. No hay algoritmos que decidan qué lees, no hay ruido editorial, no hay contenido patrocinado que contamine el análisis.
+              Nebbuler es gratis. No hay paywall ni suscripción de pago — leer las columnas, el Radar y el boletín no cuesta nada.
             </p>
             <ul className="space-y-3">
               {[
-                'Suscripciones mensuales directas al profesional',
-                'Acceso inmediato a todo el archivo publicado',
+                'Columnas y Radar de Startups, sin costo',
+                'Boletín semanal con rondas, research y fundadores',
                 'Sin publicidad ni contenido patrocinado',
-                'Cancela cuando quieras, sin letra chica',
+                'Baja del boletín cuando quieras',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 font-sans text-sm text-[#444]">
                   <span className="mt-0.5 w-1.5 h-1.5 rounded-full bg-[#FF4F00] flex-shrink-0" />
@@ -283,22 +283,22 @@ export default function SobrePage() {
             </ul>
           </section>
 
-          {/* Para profesionales */}
-          <section className="mb-14" aria-labelledby="profesionales-heading">
+          {/* Para fundadores */}
+          <section className="mb-14" aria-labelledby="fundadores-heading">
             <h2
-              id="profesionales-heading"
+              id="fundadores-heading"
               className="font-sans text-xs uppercase tracking-widest text-[#999] mb-4"
             >
-              Para profesionales
+              Para fundadores
             </h2>
             <p className="font-sans text-base text-[#444] leading-relaxed mb-6">
-              Si tienes conocimiento especializado y una audiencia que lo valora, Nebbuler te da la infraestructura para cobrar por él. Sin depender de plataformas que te quitan la mitad, sin algoritmos que sepultan tu trabajo.
+              Si estás construyendo una startup en América Latina, Nebbuler Fundadores te da visibilidad en el ecosistema: desde el Semillero hasta una columna o el radar de inversores.
             </p>
             <Link
-              href="/para-creadores"
+              href="/fundadores/postular"
               className="inline-block border border-[#121212] text-[#121212] font-sans text-sm px-6 py-3 hover:bg-[#121212] hover:text-white transition-colors"
             >
-              Abre tu sala en Nebbuler →
+              Postula tu startup →
             </Link>
           </section>
 

@@ -135,7 +135,7 @@ HITO ALCANZADO:
 - ${narrative}
 
 CONTEXTO DE NEBBULER:
-Nebbuler es una plataforma LATAM donde profesionales independientes monetizan su expertise con suscripciones pagas, sin comisión de plataforma. Compite con Substack en español. Co-fundada en Chile, hoy con creadores en Chile, Argentina, México, Colombia y Perú.
+Nebbuler es un medio digital sobre startups de América Latina, con columnas de fundadores y un radar de rondas de inversión. Co-fundada en Chile, hoy cubre el ecosistema emprendedor de Chile, Argentina, México, Colombia y Perú, entre otros países.
 
 REQUISITOS ESTRICTOS:
 1. Tono: editorial, sobrio, NO hype. Sin signos de exclamación. Sin emojis.

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useEffect, useState, useTransition } from 'react'
 import { sendRealDigest, sendTestDigest } from './_actions'
 
 type LastSent = {
@@ -9,6 +9,8 @@ type LastSent = {
   posts_included: number
   deals_included: number
 } | null
+
+const NOTE_KEY = 'nebbuler:boletin:carta'
 
 export default function BoletinClient({
   activeCount,
@@ -22,15 +24,31 @@ export default function BoletinClient({
   const [isPending, startTransition] = useTransition()
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null)
   const [confirming, setConfirming] = useState(false)
+  const [note, setNote] = useState('')
+
+  // Borrador local de la carta: sobrevive a recargar la página, no a cambiar de equipo.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(NOTE_KEY)
+      if (saved) setNote(saved)
+    } catch {}
+  }, [])
+
+  function updateNote(v: string) {
+    setNote(v)
+    try {
+      localStorage.setItem(NOTE_KEY, v)
+    } catch {}
+  }
 
   function runTest() {
     setMessage(null)
     startTransition(async () => {
-      const result = await sendTestDigest()
+      const result = await sendTestDigest(note)
       setMessage(
         result.error
           ? { text: result.error, ok: false }
-          : { text: 'Prueba enviada a tu correo. Revisá la bandeja de entrada (y spam).', ok: true }
+          : { text: 'Prueba enviada a tu correo. Revisa la bandeja de entrada (y spam).', ok: true }
       )
     })
   }
@@ -39,12 +57,18 @@ export default function BoletinClient({
     setMessage(null)
     setConfirming(false)
     startTransition(async () => {
-      const result = await sendRealDigest()
+      const result = await sendRealDigest(note)
       setMessage(
         result.error
           ? { text: result.error, ok: false }
           : { text: `Enviado a ${result.recipients} suscriptores.`, ok: true }
       )
+      if (!result.error) {
+        setNote('')
+        try {
+          localStorage.removeItem(NOTE_KEY)
+        } catch {}
+      }
     })
   }
 
@@ -56,8 +80,8 @@ export default function BoletinClient({
       <h1 className="font-serif font-bold text-[32px] text-[#121212] mb-2">Boletín</h1>
       <p className="text-[14px] text-[#767676] mb-10 max-w-xl leading-relaxed">
         Últimas columnas + últimas rondas del Radar, a quien se suscribió desde /registro,
-        /equipo o el widget de suscripción. Corre automático los jueves — acá podés ver el
-        estado y mandarlo a mano si hace falta.
+        /equipo o el widget de suscripción. Corre automático los jueves (sin carta) — acá puedes ver el
+        estado y mandarlo a mano con tu carta del editor.
       </p>
 
       <div className="grid sm:grid-cols-3 gap-4 mb-10">
@@ -68,6 +92,24 @@ export default function BoletinClient({
           value={lastSent ? `${lastSent.recipients_count}` : '—'}
           sub={lastSent ? new Date(lastSent.sent_at).toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }) : 'Todavía no se envió ninguno'}
         />
+      </div>
+
+      <div className="mb-8">
+        <label htmlFor="editor-note" className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#767676] mb-2">
+          Carta del editor (opcional)
+        </label>
+        <textarea
+          id="editor-note"
+          value={note}
+          onChange={(e) => updateNote(e.target.value)}
+          maxLength={3000}
+          rows={7}
+          placeholder={'Hola,\n\nEsta semana me llamó la atención…'}
+          className="w-full border border-[#DEDEDE] bg-white px-4 py-3 font-serif text-[15px] leading-relaxed text-[#121212] focus:outline-none focus:border-[#121212]"
+        />
+        <p className="text-[11px] text-[#999999] mt-1.5">
+          Va arriba del boletín, firmada con tu nombre. Separa párrafos con una línea en blanco. Si la dejas vacía, sale sin carta.
+        </p>
       </div>
 
       {message && (

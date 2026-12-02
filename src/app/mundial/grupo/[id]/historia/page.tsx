@@ -8,7 +8,6 @@ import {
   SeleccionCard,
   EnfrentamientoCard,
   NarrativaSection,
-  CTACoverGroup,
 } from './_components'
 import {
   GrupoHero,
@@ -16,7 +15,6 @@ import {
   TradingCardsSection,
   MatchupsSection,
   CuriosidadesSection,
-  CTAV2,
 } from './_components-v2'
 import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
@@ -129,10 +127,10 @@ export default async function GrupoHistoriaPage({
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link
-                href="/mundial"
+                href="/mundial/estadisticas"
                 className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase"
               >
-                ← La Sombra
+                ← Mundial 2026
               </Link>
             </div>
           </div>
@@ -145,12 +143,11 @@ export default async function GrupoHistoriaPage({
             <TradingCardsSection selecciones={g.selecciones} />
             <MatchupsSection enfrentamientos={g.enfrentamientos} banderaMap={banderaMap} />
             <CuriosidadesSection datos={g.narrativa.datos_curiosos_grupo} />
-            <CTAV2 grupoId={g.id} />
           </>
         ) : (
           <main className="max-w-5xl mx-auto px-6 py-12 md:py-16">
             <nav className="text-xs text-white/40 mb-6">
-              <Link href="/mundial" className="hover:text-white">Mundial 2026</Link>
+              <Link href="/mundial/estadisticas" className="hover:text-white">Mundial 2026</Link>
               {' / '}
               <Link href={`/mundial/grupo/${g.id.toLowerCase()}`} className="hover:text-white">
                 Grupo {g.id}
@@ -196,8 +193,6 @@ export default async function GrupoHistoriaPage({
                 ))}
               </div>
             </section>
-
-            <CTACoverGroup grupoId={g.id} />
           </main>
         )}
 

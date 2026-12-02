@@ -64,10 +64,10 @@ export default function StickersPage() {
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
               <Link
-                href="/mundial"
+                href="/mundial/estadisticas"
                 className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase"
               >
-                ← La Sombra
+                ← Mundial 2026
               </Link>
             </div>
           </div>
@@ -126,26 +126,6 @@ export default function StickersPage() {
               <li>Subí las 12 imágenes que descargaste.</li>
               <li>"Add to WhatsApp" → listo. Todos tus contactos pueden recibirlos.</li>
             </ol>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-white/10">
-            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-              ¿Eres creador deportivo LATAM?
-            </p>
-            <h2 className="font-serif text-3xl mb-4">
-              Convertí tu hinchada en suscriptores pagos
-            </h2>
-            <p className="text-white/70 mb-6 max-w-2xl">
-              Programa La Sombra de Nebbuler: 0% comisión variable hasta el 31 de julio para
-              periodistas, podcasters y analistas deportivos LATAM. Cobra en pesos a tu
-              audiencia.
-            </p>
-            <Link
-              href="/mundial"
-              className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 font-medium hover:bg-white/90 transition-colors"
-            >
-              Ver Programa La Sombra →
-            </Link>
           </section>
         </main>
 

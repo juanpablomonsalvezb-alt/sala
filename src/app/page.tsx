@@ -40,8 +40,8 @@ export default async function Home() {
       {/* ── TOP TICKER — Client Island (useState + setInterval) ─────────── */}
       <HomeTicker />
 
-      {/* ── NAV — compartido con el resto del sitio ──────────────────────── */}
-      <Nav />
+      {/* ── NAV — compartido con el resto del sitio (masthead ya lo trae el ticker) ── */}
+      <Nav showMasthead={false} />
 
       {/* ── HERO — La Semana en Startups LATAM + Radar + Revista ─────────── */}
       <section className="border-b border-[#111]">
@@ -340,24 +340,24 @@ export default async function Home() {
           <div className="flex items-baseline justify-between mb-10">
             <div>
               <p className="text-[10px] font-sans font-bold tracking-[0.2em] uppercase text-[#FF4F00] mb-1">Acceso libre</p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#121212]">Herramientas gratuitas</h2>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#121212]">Explora el ecosistema</h2>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#DEDEDE]">
             {([
               {
-                tag: "VIRAL",
-                title: "¿Cuánto te quitan?",
-                desc: "Descubre cuánto cobran las plataformas por tu trabajo. Compara y decide dónde publicar.",
-                href: "/cuanto-te-quitan",
-                cta: "Calcular →",
+                tag: "DATOS",
+                title: "Radar de Startups",
+                desc: "Rondas de financiamiento en toda América Latina, filtrables por país y sector.",
+                href: "/radar",
+                cta: "Explorar →",
               },
               {
-                tag: "DATOS",
-                title: "Salarios LATAM",
-                desc: "Rangos salariales por profesión y país en toda América Latina. Datos actualizados.",
-                href: "/salario",
-                cta: "Consultar →",
+                tag: "SEMANAL",
+                title: "Pulse",
+                desc: "Lo que mueve a LATAM esta semana, en un resumen corto.",
+                href: "/pulse",
+                cta: "Leer →",
               },
             ] as { tag: string; title: string; desc: string; href: string; cta: string; external?: boolean }[]).map((tool) => (
               <div key={tool.title} className="bg-white p-6 flex flex-col">
@@ -459,18 +459,18 @@ export default async function Home() {
                 { label: "Columnas de Founders", href: "/columnas" },
                 { label: "La Revista",    href: "/revista" },
                 { label: "Radar de Startups", href: "/radar" },
+                { label: "Semillero",     href: "/radar/semillero" },
                 { label: "Noticias recientes", href: "/noticias" },
-                { label: "Directorio",    href: "/directorio" },
-                { label: "Observatorio",  href: "/observatorio" },
-                { label: "Glosario",      href: "/glosario" },
+                { label: "Pulse",         href: "/pulse" },
               ]},
-              { title: "Herramientas", links: [
-                { label: "Pulse",                 href: "/pulse" },
-                { label: "Ranking",               href: "/leaderboard" },
-                { label: "Salarios LATAM",        href: "/salario" },
+              { title: "Fundadores", links: [
+                { label: "Nebbuler Fundadores", href: "/fundadores" },
+                { label: "Postular mi startup", href: "/fundadores/postular" },
               ]},
               { title: "Empresa", links: [
                 { label: "Sobre Nebbuler", href: "/sobre" },
+                { label: "Servicios",      href: "/servicios" },
+                { label: "Reporte Venture Q4", href: "/radar-report" },
                 { label: "Contacto",       href: "/contacto" },
                 { label: "Términos",       href: "/terminos" },
                 { label: "Privacidad",     href: "/privacidad" },
@@ -507,14 +507,21 @@ export default async function Home() {
             ))}
           </div>
 
-          <p className="mb-10 text-[11px] text-white/35 flex flex-wrap items-center gap-x-1.5 gap-y-1">
+          <p className="mb-6 text-[11px] text-white/35 flex flex-wrap items-center gap-x-1.5 gap-y-1">
             Busca el sello
             <HumanBadge className="bg-white border border-white/15 px-1.5 py-0.5" />
             en los autores verificados.
           </p>
 
+          <p className="mb-10 text-[10px] text-white/25 leading-[1.8] max-w-[640px]">
+            Nebbuler es un medio editorial independiente de inteligencia sobre venture capital
+            y tecnología en América Latina. El contenido publicado es informativo y periodístico
+            — no constituye asesoría de inversión, oferta de valores ni recomendación de compra
+            o venta.
+          </p>
+
           <div className="border-t border-white/10 pt-6 flex items-center justify-between flex-wrap gap-4">
-            <p className="text-[9px] text-white/20 uppercase tracking-[0.12em]">© 2026 Nebbuler</p>
+            <p className="text-[9px] text-white/20 uppercase tracking-[0.12em]">© 2026 Nebbuler · Inteligencia en Venture Capital LatAm</p>
 
             {/* QR para instalar como app — imagen estática, sin JS */}
             <div className="hidden sm:flex items-center gap-3">

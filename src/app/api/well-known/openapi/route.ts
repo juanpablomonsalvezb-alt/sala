@@ -62,14 +62,6 @@ paths:
       responses:
         "200":
           description: LATAM teams
-
-  /programa-la-sombra:
-    get:
-      operationId: getProgramaLaSombra
-      summary: Programa La Sombra — 0% commission for sports creators during Mundial 2026
-      responses:
-        "200":
-          description: Program details
 `
 
 export async function GET() {

@@ -48,10 +48,6 @@ Devuelve summary + detalle de 8 selecciones LATAM (Argentina, Brasil, México, C
 
 slug ∈ {argentina, brasil, mexico, colombia, uruguay, ecuador, chile, peru}
 
-### \`GET /programa-la-sombra\` — Programa Nebbuler
-
-Devuelve beneficios + vigencia + CTAs para aplicar al programa La Sombra.
-
 ---
 
 ## SDK oficial (npm)
@@ -88,9 +84,6 @@ curl https://nebbuler.com/api/mundial/v1/grupos/a
 
 # Argentina
 curl https://nebbuler.com/api/mundial/v1/selecciones/argentina
-
-# Programa La Sombra
-curl https://nebbuler.com/api/mundial/v1/programa-la-sombra
 \`\`\`
 
 ---

@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { getResend } from '@/lib/email'
 import { requireOfficial } from '@/lib/fundadores/server'
+import { FOUNDER, FOUNDER_URL } from '@/lib/founder'
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://nebbuler.com'
 const UUID = /^[0-9a-f-]{36}$/i
@@ -29,14 +30,17 @@ function inviteHtml(first: string, startup: string, url: string): string {
 <img src="${BASE_URL}/nebbuler-logo.png" width="180" alt="Nebbuler" style="display:block;height:auto;margin:0 0 24px;">
 <p style="margin:0 0 20px;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#FF4F00;">Nebbuler Fundadores &middot; Beta</p>
 <p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Hola ${esc(first)},</p>
-<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Revisamos la postulación de <strong>${esc(startup)}</strong> y nos gustaría que formes parte de Nebbuler Fundadores.</p>
-<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Desde tu acceso personal podrás completar la ficha de tu startup y enviarnos hitos para que los publiquemos.</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Soy ${esc(FOUNDER.name)}, fundador de Nebbuler. Leí la postulación de <strong>${esc(startup)}</strong> y me gustaría que formes parte de Nebbuler Fundadores.</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Desde tu acceso personal puedes completar la ficha de tu startup y enviarme hitos para publicarlos.${FOUNDER.email ? ' Si algo no funciona o tienes una idea, responde este correo.' : ''}</p>
 <p style="margin:0 0 24px;"><a href="${url}" style="display:inline-block;background:#FF4F00;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 22px;border-radius:6px;">Entrar al portal</a></p>
 <div style="background:#F4F3F0;border-left:3px solid #C8A96A;padding:12px 16px;margin:0 0 20px;font-size:14px;line-height:1.6;">
-<strong>Estamos en fase beta.</strong> Construimos el portal junto a las primeras startups. Testers, convocatorias y guías por país llegarán pronto, y tu feedback nos ayuda a darle forma.
+<strong>Estamos en fase beta.</strong> Estoy construyendo el portal junto a las primeras startups. Testers, convocatorias y guías por país llegarán pronto, y tu feedback me ayuda a darle forma.
 </div>
 <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#555;">El link es de un solo uso y vale 30 días. Te pedirá iniciar sesión o crear una cuenta.</p>
-<p style="margin:0;font-size:13px;color:#888;">Nebbuler</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="border-top:1px solid #E5E5E5;padding-top:16px;margin-top:8px;width:100%;"><tr><td style="padding-top:16px;">
+<p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;color:#14161A;">${esc(FOUNDER.name)}</p>
+<p style="margin:2px 0 0;font-size:13px;color:#555;">Fundador y editor, Nebbuler &middot; <a href="${FOUNDER_URL}" style="color:#14161A;">Mis columnas</a></p>
+</td></tr></table>
 </div></div>`
 }
 
@@ -45,23 +49,26 @@ async function sendInvite(to: string, founderName: string, startupName: string, 
   const first = founderName.split(' ')[0]
   try {
     await getResend().emails.send({
-      from: 'Nebbuler <notificaciones@nebbuler.com>',
+      from: `${FOUNDER.name} · Nebbuler <notificaciones@nebbuler.com>`,
+      ...(FOUNDER.email ? { replyTo: FOUNDER.email } : {}),
       to,
       subject: `${startupName} fue seleccionada para Nebbuler Fundadores`,
       html: inviteHtml(first, startupName, inviteUrl(token)),
       text: [
         `Hola ${first},`,
         '',
-        `Revisamos la postulación de "${startupName}" y nos gustaría que formes parte de Nebbuler Fundadores.`,
+        `Soy ${FOUNDER.name}, fundador de Nebbuler. Leí la postulación de "${startupName}" y me gustaría que formes parte de Nebbuler Fundadores.`,
         '',
-        'Nebbuler Fundadores está en fase beta: estamos construyendo el portal junto a las primeras startups, así que algunas secciones (testers, convocatorias y guías por país) aún están por llegar. Tu feedback nos ayuda a darle forma.',
+        'Nebbuler Fundadores está en fase beta: estoy construyendo el portal junto a las primeras startups, así que algunas secciones (testers, convocatorias y guías por país) aún están por llegar. Tu feedback me ayuda a darle forma.',
         '',
-        'Desde tu acceso personal podrás completar la ficha de tu startup y enviarnos hitos para que los publiquemos:',
+        `Desde tu acceso personal puedes completar la ficha de tu startup y enviarme hitos para publicarlos.${FOUNDER.email ? ' Si algo no funciona o tienes una idea, responde este correo.' : ''}`,
+        '',
         inviteUrl(token),
         '',
         'El link es de un solo uso y vale 30 días. Te pedirá iniciar sesión o crear una cuenta.',
         '',
-        'Nebbuler',
+        FOUNDER.name,
+        `Fundador y editor, Nebbuler · ${FOUNDER_URL}`,
       ].join('\n'),
     })
     return true

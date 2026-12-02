@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
-import { COMPETITORS } from '@/data/competitors'
-import { GUIDES } from '@/data/seo-guides'
 import { isAuthorizedCron } from '@/lib/cron-auth'
 
 export const runtime = 'nodejs'
@@ -14,21 +12,12 @@ const SITEMAP_URL = `${BASE_URL}/sitemap.xml`
 // URLs estáticas hardcoded + páginas pillar + comparativas + guías
 const STATIC_URLS: string[] = [
   BASE_URL,
-  `${BASE_URL}/monetizar`,
-  `${BASE_URL}/comparar`,
-  `${BASE_URL}/para-creadores`,
+  `${BASE_URL}/columnas`,
+  `${BASE_URL}/radar`,
+  `${BASE_URL}/fundadores`,
   `${BASE_URL}/precios`,
-  `${BASE_URL}/faq`,
-  `${BASE_URL}/blog/plataforma-newsletter-de-pago-espanol`,
-  `${BASE_URL}/blog/como-monetizar-conocimientos-economia`,
-  `${BASE_URL}/blog/newsletter-de-pago-para-abogados`,
-  `${BASE_URL}/blog/cobrar-analisis-financiero-online-latinoamerica`,
-  `${BASE_URL}/blog/crear-newsletter-pago-sin-conocimientos-tecnicos`,
+  `${BASE_URL}/noticias`,
   `${BASE_URL}/tendencia`,
-  // Comparativas /vs/*
-  ...COMPETITORS.map((c) => `${BASE_URL}/vs/${c.slug}`),
-  // Guías profesionales
-  ...GUIDES.map((g) => `${BASE_URL}/guia/${g.slug}`),
 ]
 
 // ---------------------------------------------------------------------------

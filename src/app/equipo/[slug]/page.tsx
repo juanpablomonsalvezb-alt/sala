@@ -127,17 +127,17 @@ export default async function NebbulerPostPage({
           <div className="border border-[#DEDEDE] bg-[#F7F7F7] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <p className="font-serif text-[15px] font-bold text-[#121212] mb-0.5">
-                ¿Eres profesional independiente?
+                ¿Estás construyendo una startup?
               </p>
               <p className="font-sans text-[12px] text-[#666]">
-                Abre tu sala y cobra por tu conocimiento. 0% comisión.
+                Postula a Nebbuler Fundadores y ganá visibilidad en el ecosistema LATAM.
               </p>
             </div>
             <Link
-              href="/abrir"
+              href="/fundadores/postular"
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#121212] text-white font-sans text-[12px] font-semibold uppercase tracking-[0.06em] hover:bg-[#333] transition-colors whitespace-nowrap"
             >
-              Abre tu sala →
+              Postular mi startup →
             </Link>
           </div>
 

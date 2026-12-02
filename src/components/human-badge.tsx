@@ -1,20 +1,17 @@
-import Link from 'next/link'
-
 /**
  * Sello "Sin IA". Solo se muestra en creadores con `verified = true` en
- * sala_creators (verificados a mano por Nebbuler, que además aceptaron la
- * política de /sin-ia). Nunca en perfiles de demostración.
+ * sala_creators (verificados a mano por Nebbuler). Nunca en perfiles de
+ * demostración.
  */
 export function HumanBadge({ className = '' }: { className?: string }) {
   return (
-    <Link
-      href="/sin-ia"
-      title="Qué significa este sello"
-      className={`inline-flex items-center gap-1.5 text-[10px] font-sans font-medium tracking-[0.04em] text-[#555] hover:text-[#121212] transition-colors ${className}`}
+    <span
+      title="Verificado a mano por Nebbuler"
+      className={`inline-flex items-center gap-1.5 text-[10px] font-sans font-medium tracking-[0.04em] text-[#555] ${className}`}
     >
       <PenIcon />
-      Escrito por un profesional verificado · Sin IA
-    </Link>
+      Escrito por un autor verificado · Sin IA
+    </span>
   )
 }
 

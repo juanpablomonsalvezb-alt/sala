@@ -49,7 +49,7 @@ File: `ph-thumbnail.svg` (240×240)
 *(Post within first 5 minutes. Copy-paste ready.)*
 
 ```
-Hey Product Hunt! 👋 I'm Juan Pablo, founder of Nebbuler.
+Hey Product Hunt! 👋 I'm Sebastián, founder of Nebbuler.
 
 I built this after spending a Sunday afternoon buried in Excel invoices, 
 chasing payments over WhatsApp, and fighting a CRM that didn't understand 

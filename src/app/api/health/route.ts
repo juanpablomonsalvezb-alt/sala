@@ -136,19 +136,19 @@ async function checkPaymentTables(): Promise<CheckResult> {
 
 function checkPrecios(): CheckResult {
   try {
-    const filePath = path.join(process.cwd(), 'src/app/precios/_components/PreciosClient.tsx')
+    const filePath = path.join(process.cwd(), 'src/app/precios/page.tsx')
     const content = fs.readFileSync(filePath, 'utf-8')
 
-    // Buscar el ctaHref en el archivo
-    const match = content.match(/ctaHref['":\s]+['"]([^'"]+)['"]/i)
-    const href = match?.[1] ?? 'no encontrado'
+    // /precios no debe referenciar rutas del sistema de membresías dado de baja
+    const deadRoutes = ['/abrir', '/suscribirse', '/para-creadores', '/directorio']
+    const found = deadRoutes.find((r) => content.includes(r))
 
-    if (content.includes('/abrir')) {
-      return { ok: false, href, error: 'El CTA de precios aún apunta a /abrir — debe apuntar a /registro o /entrar' }
+    if (found) {
+      return { ok: false, error: `/precios todavía referencia ${found}, una ruta dada de baja` }
     }
-    return { ok: true, href }
+    return { ok: true }
   } catch (e) {
-    return { ok: false, error: `No se pudo leer PreciosClient.tsx: ${String(e)}` }
+    return { ok: false, error: `No se pudo leer /precios/page.tsx: ${String(e)}` }
   }
 }
 

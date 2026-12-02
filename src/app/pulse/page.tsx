@@ -411,12 +411,6 @@ export default async function PulsePage() {
 
             <div className="mt-12 flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                href="/leaderboard"
-                className="inline-block px-8 py-4 border border-[#121212] text-[#121212] text-[12px] uppercase tracking-[0.25em] font-medium hover:bg-[#121212] hover:text-white transition-colors"
-              >
-                Ver ranking completo
-              </Link>
-              <Link
                 href="/registro"
                 className="inline-block px-8 py-4 bg-[#FF4F00] text-white text-[12px] uppercase tracking-[0.25em] font-medium hover:bg-[#A01818] transition-colors"
               >

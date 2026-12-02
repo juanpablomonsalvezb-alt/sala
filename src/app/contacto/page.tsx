@@ -251,10 +251,10 @@ function SuccessState() {
               Volver al inicio
             </Link>
             <Link
-              href="/directorio"
+              href="/columnas"
               className="inline-block border border-[#DEDEDE] text-[#121212] font-sans text-[11px] font-bold tracking-[0.15em] uppercase px-8 py-3 hover:border-[#121212] transition-colors"
             >
-              Ver directorio
+              Ver columnas
             </Link>
           </div>
         </div>

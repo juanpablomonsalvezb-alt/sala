@@ -77,7 +77,7 @@ export async function GET() {
               textTransform: 'uppercase',
             }}
           >
-            Programa Mundial 2026
+            Mundial 2026
           </span>
         </div>
 
@@ -100,7 +100,7 @@ export async function GET() {
               marginBottom: 24,
             }}
           >
-            La Sombra.
+            Mundial 2026.
           </span>
           <span
             style={{
@@ -110,10 +110,8 @@ export async function GET() {
               maxWidth: 920,
             }}
           >
-            Mientras Substack te cobra <span style={{ color: '#FF4F00', fontWeight: 700 }}>10%</span>{' '}
-            durante el Mundial, tú cobras{' '}
-            <span style={{ fontStyle: 'italic', color: 'white', fontWeight: 600 }}>en pesos</span>,
-            con <span style={{ color: '#FF4F00', fontWeight: 700 }}>0% comisión</span> hasta el 31 de julio.
+            Estadísticas, quiniela y seguimiento en vivo del Mundial 2026 para
+            hinchas de <span style={{ fontStyle: 'italic', color: 'white', fontWeight: 600 }}>América Latina</span>.
           </span>
         </div>
 
@@ -130,7 +128,7 @@ export async function GET() {
           }}
         >
           <span style={{ fontSize: 20, color: 'rgba(255,255,255,0.5)' }}>
-            nebbuler.com/mundial
+            nebbuler.com/mundial/estadisticas
           </span>
           <span
             style={{

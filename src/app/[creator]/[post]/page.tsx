@@ -16,6 +16,7 @@ import { AlsoReading } from '@/components/also-reading'
 import { QuoteHighlighter } from '@/components/quote-highlighter'
 import { QuoteSelector } from '@/components/QuoteSelector'
 import { postArticleSchema, breadcrumbListSchema } from '@/lib/json-ld'
+import { FOUNDER, FOUNDER_PATH, FOUNDER_URL, FOUNDER_INITIALS, founderRef } from '@/lib/founder'
 import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
 import PostMentions from '@/components/post-mentions'
 import PostComments from '@/components/comments/post-comments'
@@ -199,27 +200,44 @@ export async function generateMetadata({
     return { title: 'Artículo no encontrado' }
   }
 
+  // Lo que publican las cuentas oficiales lo escribe el fundador: firma con su nombre.
+  const official = isOfficialCreator(creator)
+  const metaAuthor = official ? FOUNDER.name : creator.name
+
   return {
-    title: `${post.title} — ${creator.name}`,
+    title: `${post.title} — ${metaAuthor}`,
     description: post.excerpt ?? undefined,
     alternates: {
       canonical: `https://nebbuler.com/${creator.slug}/${post.slug}`,
     },
     openGraph: {
-      title: `${post.title} — ${creator.name}`,
+      title: `${post.title} — ${metaAuthor}`,
       description: post.excerpt ?? undefined,
       url: `https://nebbuler.com/${creator.slug}/${post.slug}`,
       type: 'article',
       siteName: 'Nebbuler',
       publishedTime: post.published_at ?? undefined,
-      authors: [`https://nebbuler.com/${creator.slug}`],
+      authors: [official ? FOUNDER_URL : `https://nebbuler.com/${creator.slug}`],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} — ${creator.name}`,
+      title: `${post.title} — ${metaAuthor}`,
       description: post.excerpt ?? undefined,
     },
   }
+}
+
+// sala_creators.is_official no está en el tipo Creator, pero llega con select('*').
+function isOfficialCreator(creator: Creator): boolean {
+  return (creator as Creator & { is_official?: boolean }).is_official === true
+}
+
+type PostAuthor = { name: string; href: string; role: string; bio: string; initials: string; isFounder: boolean }
+
+function postAuthor(creator: Creator): PostAuthor {
+  return isOfficialCreator(creator)
+    ? { name: FOUNDER.name, href: FOUNDER_PATH, role: FOUNDER.role, bio: FOUNDER.shortBio, initials: FOUNDER_INITIALS, isFounder: true }
+    : { name: creator.name, href: `/${creator.slug}`, role: 'Analista, Mercados Tech LatAm', bio: creator.bio, initials: creator.name.charAt(0), isFounder: false }
 }
 
 // ─── Componentes ──────────────────────────────────────────────────────────────
@@ -235,7 +253,7 @@ function Nav({ creatorSlug, creatorName }: { creatorSlug: string; creatorName: s
           <hr className="nyt-rule w-full" />
           <nav className="flex items-center gap-1 text-[12px] font-sans text-[#666666]">
             {[
-              { label: 'Explorar', href: '/directorio' },
+              { label: 'Radar', href: '/radar' },
               { label: 'Columnas', href: '/columnas' },
               { label: 'Recibir noticias', href: '/#newsletter' },
             ].map((item, i) => (
@@ -256,7 +274,7 @@ function Nav({ creatorSlug, creatorName }: { creatorSlug: string; creatorName: s
   )
 }
 
-function CreatorSidebar({ creator }: { creator: Creator }) {
+function CreatorSidebar({ creator, author }: { creator: Creator; author: PostAuthor }) {
   return (
     <aside className="hidden lg:block w-[240px] flex-shrink-0">
       <div className="sticky top-8 border border-[#DEDEDE] p-5">
@@ -265,23 +283,23 @@ function CreatorSidebar({ creator }: { creator: Creator }) {
           aria-hidden="true"
         >
           <span className="font-serif text-[20px] font-bold text-[#121212]">
-            {creator.name.charAt(0)}
+            {author.initials}
           </span>
         </div>
         <h3
           className="font-serif text-[16px] font-bold text-[#121212] mb-1 leading-tight"
           style={{ letterSpacing: '-0.01em' }}
         >
-          {creator.name}
+          <Link href={author.href} className="hover:underline underline-offset-2">{author.name}</Link>
         </h3>
         <span
           className="font-sans text-[10px] font-semibold uppercase tracking-widest mb-3 block"
           style={{ color: '#FF4F00' }}
         >
-          {creator.specialty}
+          {author.isFounder ? author.role : creator.specialty}
         </span>
         <p className="font-sans text-[12px] text-[#666666] leading-relaxed mb-4">
-          {creator.bio}
+          {author.bio}
         </p>
         <hr className="nyt-rule mb-4" />
         <p className="font-sans text-[12px] text-[#666666] leading-relaxed mb-4">
@@ -501,12 +519,15 @@ export default async function PostPage({
     ? post.read_time_minutes
     : estimateReadTime(post.content)
 
+  const author = postAuthor(creator)
+
   // JSON-LD enriquecido para AEO (citación por IA)
   const jsonLd = postArticleSchema({
     title: post.title,
     slug: post.slug,
     creatorSlug: creator.slug,
-    creatorName: creator.name,
+    creatorName: author.name,
+    author: author.isFounder ? founderRef() : undefined,
     createdAt: post.published_at ?? post.created_at,
     description: post.excerpt ?? `Análisis de ${creator.specialty.toLowerCase()} por ${creator.name} en Nebbuler.`,
     keywords: creator.specialty.split(/[,·&]/).map((s) => s.trim()).filter(Boolean),
@@ -524,8 +545,8 @@ export default async function PostPage({
 
   const breadcrumbsJsonLd = breadcrumbListSchema([
     { name: 'Nebbuler', url: 'https://nebbuler.com' },
-    { name: 'Directorio', url: 'https://nebbuler.com/directorio' },
-    { name: creator.name, url: `https://nebbuler.com/${creator.slug}` },
+    { name: 'Columnas', url: 'https://nebbuler.com/columnas' },
+    { name: author.name, url: `https://nebbuler.com${author.href}` },
     { name: post.title, url: `https://nebbuler.com/${creator.slug}/${post.slug}` },
   ])
 
@@ -587,11 +608,13 @@ export default async function PostPage({
                   <span className="font-sans text-[13px] text-[#121212]">
                     Por{' '}
                     <Link
-                      href={`/${creator.slug}`}
+                      href={author.href}
+                      rel={author.isFounder ? 'author' : undefined}
                       className="font-semibold hover:underline underline-offset-2"
                     >
-                      {creator.name}
+                      {author.name}
                     </Link>
+                    <span className="text-[#767676]"> — {author.role}</span>
                   </span>
                   {post.published_at && (
                     <>
@@ -629,10 +652,43 @@ export default async function PostPage({
                 <ShareBar
                   url={`https://nebbuler.com/${creator.slug}/${post.slug}`}
                   title={post.title}
-                  authorName={creator.name}
+                  authorName={author.name}
                   excerpt={post.excerpt}
                 />
               </div>
+            )}
+
+            {/* Sobre el autor — solo columnas del fundador */}
+            {author.isFounder && (
+              <aside
+                aria-label="Sobre el autor"
+                className="mt-10 max-w-[680px] bg-white border border-[#DEDEDE] border-t-[3px] border-t-[#121212] p-6 flex gap-5 items-start"
+              >
+                <div
+                  aria-hidden="true"
+                  className="w-16 h-20 shrink-0 bg-[#E8E4DE] border border-[#DEDEDE] flex items-center justify-center font-serif font-bold text-[20px] text-[#121212]/70 overflow-hidden relative"
+                >
+                  {FOUNDER.photo ? (
+                    <Image src={FOUNDER.photo} alt="" fill className="object-cover" sizes="64px" />
+                  ) : (
+                    FOUNDER_INITIALS
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <p className="font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#666666] mb-1.5">
+                    Sobre el autor
+                  </p>
+                  <p className="font-serif font-bold text-[18px] text-[#121212] mb-1.5">{FOUNDER.name}</p>
+                  <p className="font-sans text-[14px] text-[#333] leading-relaxed mb-3">{FOUNDER.shortBio}</p>
+                  <Link
+                    href={FOUNDER_PATH}
+                    rel="author"
+                    className="font-sans text-[13px] font-semibold text-[#121212] hover:text-[#D43D00]"
+                  >
+                    Más columnas suyas →
+                  </Link>
+                </div>
+              </aside>
             )}
 
             {/* CTA inferior (solo si está bloqueado) */}
@@ -673,19 +729,19 @@ export default async function PostPage({
           </div>
 
           {/* Sidebar */}
-          <CreatorSidebar creator={creator} />
+          <CreatorSidebar creator={creator} author={author} />
         </div>
       </main>
 
       {/* Quote Highlighter — island client, solo en posts accesibles */}
       {showQuoteHighlighter && (
-        <QuoteHighlighter authorName={creator.name} />
+        <QuoteHighlighter authorName={author.name} />
       )}
 
       {/* Quote-as-Image Viral Engine — solo en posts accesibles */}
       {showQuoteHighlighter && (
         <QuoteSelector
-          authorName={creator.name}
+          authorName={author.name}
           authorUsername={creator.slug}
           creatorId={creator.id}
           postId={post.id}

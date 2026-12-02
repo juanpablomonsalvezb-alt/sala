@@ -47,10 +47,10 @@ export default function NotFound() {
           </Link>
           <span className="text-[#DEDEDE]">·</span>
           <Link
-            href="/directorio"
+            href="/columnas"
             className="hover:underline underline-offset-2 transition-colors duration-150"
           >
-            Explorar otras salas →
+            Explorar columnas →
           </Link>
         </nav>
       </main>

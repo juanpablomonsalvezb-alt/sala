@@ -1,7 +1,4 @@
 import { NextResponse } from 'next/server'
-import { COMPETITORS } from '@/data/competitors'
-import { MIGRATIONS } from '@/data/migrations'
-import { GUIDES } from '@/data/seo-guides'
 import { isAuthorizedCron } from '@/lib/cron-auth'
 
 export const runtime = 'nodejs'
@@ -14,19 +11,15 @@ const INDEXNOW_KEY = 'nebbuler-indexnow-2026'
 // en visibilidad orgánica e indexación por IAs
 const PRIORITY_URLS: string[] = [
   BASE,
-  `${BASE}/monetizar`,
-  `${BASE}/calculadora`,
-  `${BASE}/comparar`,
-  `${BASE}/informe-2026`,
+  `${BASE}/columnas`,
+  `${BASE}/radar`,
+  `${BASE}/fundadores`,
+  `${BASE}/noticias`,
   `${BASE}/roadmap`,
   `${BASE}/changelog`,
   `${BASE}/llms.txt`,
   `${BASE}/rss.xml`,
   `${BASE}/sitemap-news.xml`,
-  `${BASE}/faq`,
-  ...COMPETITORS.map((c) => `${BASE}/vs/${c.slug}`),
-  ...MIGRATIONS.map((m) => `${BASE}/migrar-desde/${m.slug}`),
-  ...GUIDES.map((g) => `${BASE}/guia/${g.slug}`),
 ]
 
 // Submit a IndexNow (Bing, Yandex, Seznam — protocolo unificado)

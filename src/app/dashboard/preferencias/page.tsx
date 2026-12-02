@@ -76,10 +76,10 @@ export default async function PreferenciasPage() {
       <div className="max-w-3xl mx-auto">
         <div className="mb-10">
           <Link
-            href="/mis-suscripciones"
+            href="/dashboard"
             className="text-[13px] text-[#666666] hover:text-[#121212] inline-flex items-center gap-1"
           >
-            ← Volver a mis suscripciones
+            ← Volver al dashboard
           </Link>
           <h1
             className="text-[34px] font-bold text-[#121212] tracking-tight mt-4"
@@ -148,12 +148,6 @@ export default async function PreferenciasPage() {
             <p className="text-[15px] text-[#666666]">
               Aún no estás suscrito/a a ningún creador.
             </p>
-            <Link
-              href="/explorar"
-              className="inline-block mt-4 bg-[#121212] text-white text-[13px] font-medium px-5 py-2.5"
-            >
-              Explorar creadores →
-            </Link>
           </div>
         ) : (
           <section className="space-y-6" id="cambiar-telefono">

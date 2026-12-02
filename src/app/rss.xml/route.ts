@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { GUIDES } from '@/data/seo-guides'
-import { COMPETITORS } from '@/data/competitors'
 
 export const runtime = 'nodejs'
 export const revalidate = 3600
@@ -27,28 +25,6 @@ type Item = {
 
 export async function GET() {
   const items: Item[] = []
-
-  // Guías
-  for (const g of GUIDES.slice(0, 50)) {
-    items.push({
-      title: g.title,
-      link: `${BASE}/guia/${g.slug}`,
-      description: g.description,
-      pubDate: new Date('2026-01-01').toUTCString(),
-      category: 'Guía',
-    })
-  }
-
-  // Comparativas
-  for (const c of COMPETITORS) {
-    items.push({
-      title: `Nebbuler vs ${c.name} — Comparativa para creadores LATAM`,
-      link: `${BASE}/vs/${c.slug}`,
-      description: c.migrationReason,
-      pubDate: new Date('2026-02-01').toUTCString(),
-      category: 'Comparativa',
-    })
-  }
 
   // Posts de creadores (último mes)
   try {
@@ -80,9 +56,9 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>Nebbuler — Membresías para creadores LATAM</title>
+    <title>Nebbuler — Startups de América Latina</title>
     <link>${BASE}</link>
-    <description>Contenido experto de América Latina: análisis sobre economía, derecho, impuestos, negocios y salud, escrito por profesionales de la región.</description>
+    <description>Columnas, noticias y rondas de inversión sobre el ecosistema de startups y venture capital de América Latina.</description>
     <language>es-419</language>
     <atom:link href="${BASE}/rss.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

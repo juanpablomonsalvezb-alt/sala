@@ -15,14 +15,14 @@ function adminClient() {
 
 // Queries de búsqueda para detectar oportunidades virales en LATAM
 const SEARCH_QUERIES = [
-  'monetizar conocimiento Chile Colombia México Argentina 2026',
-  'newsletter de pago creadores LATAM',
-  'cobrar por contenido profesional latinoamérica',
-  'substack alternativa español LATAM',
-  'creador de contenido membresía pesos',
-  'economista abogado psicólogo contenido pago',
-  'curso online LATAM membresía suscripción',
-  'monetizar audiencia LinkedIn Chile',
+  'startup levanta ronda Chile Colombia México Argentina 2026',
+  'venture capital LATAM noticias',
+  'startup latinoamericana financiamiento',
+  'fundador startup LATAM entrevista',
+  'ronda de inversión startup Chile',
+  'ecosistema emprendedor América Latina',
+  'startup early stage LATAM',
+  'venture capital español noticias',
 ]
 
 interface Opportunity {

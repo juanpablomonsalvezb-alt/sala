@@ -18,20 +18,6 @@ type Grupo = {
 
 const GRUPOS: Grupo[] = (mundialData as { grupos: Grupo[] }).grupos
 
-const LATAM_NAMES = new Set([
-  'Argentina',
-  'Brasil',
-  'Mexico',
-  'México',
-  'Colombia',
-  'Uruguay',
-  'Ecuador',
-  'Chile',
-  'Peru',
-  'Perú',
-  'Paraguay',
-])
-
 function findSeleccion(name: string) {
   return SELECCIONES_LATAM.find(
     (s) => s.pais.toLowerCase() === name.toLowerCase() || s.slug === name.toLowerCase(),
@@ -52,7 +38,7 @@ export async function generateMetadata({
   if (!grupo) return {}
 
   const title = `Grupo ${grupo.id} del Mundial 2026 · ${grupo.selecciones.join(' · ')}`
-  const description = `Todo el Grupo ${grupo.id} del Mundial 2026: ${grupo.selecciones.join(', ')}. Fixtures, análisis y los periodistas/podcasters LATAM que mejor lo van a cubrir. Programa Nebbuler La Sombra: 0% comisión para creadores deportivos.`
+  const description = `Todo el Grupo ${grupo.id} del Mundial 2026: ${grupo.selecciones.join(', ')}. Fixtures y análisis en español para LATAM, con Nebbuler.`
 
   return {
     title,
@@ -78,7 +64,6 @@ export default async function GrupoPage({
   const grupo = GRUPOS.find((g) => g.id.toLowerCase() === id.toLowerCase())
   if (!grupo) notFound()
 
-  const latamEnGrupo = grupo.selecciones.filter((s) => LATAM_NAMES.has(s))
   const otrosGrupos = GRUPOS.filter((g) => g.id !== grupo.id)
   const partidosGrupo = (partidosData as { slug: string; equipo1: string; equipo2: string; jornada: number; fecha: string; grupo: string | null }[])
     .filter((p) => p.grupo === grupo.id)
@@ -148,8 +133,8 @@ export default async function GrupoPage({
               <Link href="/">
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
-              <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
-                ← La Sombra · Mundial 2026
+              <Link href="/mundial/estadisticas" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
+                ← Mundial 2026
               </Link>
             </div>
           </div>
@@ -157,7 +142,7 @@ export default async function GrupoPage({
 
         <main className="max-w-5xl mx-auto px-6 py-12 md:py-20">
           <nav className="text-xs text-white/40 mb-6">
-            <Link href="/mundial" className="hover:text-white">Mundial 2026</Link>
+            <Link href="/mundial/estadisticas" className="hover:text-white">Mundial 2026</Link>
             {' / '}
             <span className="text-white/60">Grupo {grupo.id}</span>
           </nav>
@@ -193,14 +178,6 @@ export default async function GrupoPage({
                   >
                     {sel && <p className="text-3xl mb-2">{sel.bandera}</p>}
                     <p className="font-serif text-lg">{s}</p>
-                    {sel && (
-                      <Link
-                        href={`/mundial/${sel.slug}`}
-                        className="text-[#FF4F00] text-xs mt-2 inline-block hover:underline"
-                      >
-                        Creadores destacados →
-                      </Link>
-                    )}
                     {!sel && (
                       <p className="text-white/40 text-xs mt-2">Fase de grupos</p>
                     )}
@@ -209,34 +186,6 @@ export default async function GrupoPage({
               })}
             </div>
           </section>
-
-          {latamEnGrupo.length > 0 && (
-            <section className="mb-16 pt-12 border-t border-white/10">
-              <h2 className="font-serif text-2xl mb-6 tracking-tight">
-                {latamEnGrupo.length === 1
-                  ? `${latamEnGrupo[0]} en el Grupo ${grupo.id}`
-                  : `Selecciones LATAM en el Grupo ${grupo.id}`}
-              </h2>
-              <p className="text-white/70 leading-relaxed mb-6">
-                {latamEnGrupo.length} selección{latamEnGrupo.length > 1 ? 'es' : ''} de América
-                Latina en este grupo significa{' '}
-                <strong className="text-white">decenas de miles de hinchas hispanohablantes</strong>{' '}
-                buscando análisis pre y post-partido en su idioma, en su moneda, sin pasar por
-                plataformas gringas.
-              </p>
-              <p className="text-white/70 leading-relaxed mb-6">
-                El Programa La Sombra de Nebbuler permite que los periodistas, podcasters y
-                analistas tácticos que cubran este grupo cobren a su audiencia membresías en
-                pesos, sin comisión variable durante todo el Mundial.
-              </p>
-              <Link
-                href="/mundial#aplicar"
-                className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 font-medium hover:bg-white/90 transition-colors"
-              >
-                Aplicar al Programa La Sombra →
-              </Link>
-            </section>
-          )}
 
           {/* Partidos del grupo */}
           <section className="mb-16 pt-12 border-t border-white/10">
@@ -283,8 +232,7 @@ export default async function GrupoPage({
         <footer className="border-t border-white/10 py-8 px-6">
           <div className="max-w-5xl mx-auto text-xs text-white/40">
             <p>
-              © 2026 Nebbuler · La Sombra es un programa de Nebbuler para creadores deportivos
-              LATAM. No afiliado con FIFA ni con el Mundial 2026 oficial.
+              © 2026 Nebbuler · No afiliado con FIFA ni con el Mundial 2026 oficial.
             </p>
           </div>
         </footer>

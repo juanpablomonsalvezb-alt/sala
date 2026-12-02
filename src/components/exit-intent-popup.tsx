@@ -72,21 +72,20 @@ export function ExitIntentPopup() {
         </p>
 
         <h3 className="font-serif text-2xl md:text-3xl font-bold leading-tight mb-3 text-white">
-          ¿Sabías que pierdes hasta{' '}
-          <span className="text-[#FF4F00]">22% de cada pago</span> en plataformas gringas?
+          ¿Te interesan las <span className="text-[#FF4F00]">startups de LATAM</span>?
         </h3>
 
         <p className="text-white/60 text-sm leading-relaxed mb-6">
-          Comisión + Stripe + conversión cambiaria. Calcula tu pérdida real en 10 segundos.
+          Columnas de fundadores y rondas de inversión de la región, antes de que se vuelvan noticia.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/cuanto-te-quitan"
+            href="/columnas"
             className="inline-flex items-center justify-center gap-2 bg-[#FF4F00] text-white px-6 py-3 text-sm font-semibold hover:bg-[#A51616] transition-colors"
             onClick={() => setShow(false)}
           >
-            Calcular mi pérdida →
+            Ver columnas →
           </Link>
           <button
             onClick={() => setShow(false)}

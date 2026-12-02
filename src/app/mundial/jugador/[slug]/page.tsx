@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { safeJsonLd } from '@/lib/rateLimit'
-import { SELECCIONES_LATAM } from '@/data/mundial-bootstrap'
 import jugadoresData from '@/data/mundial-jugadores.json'
 import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
@@ -30,11 +29,6 @@ export async function generateStaticParams() {
   return JUGADORES.map((j) => ({ slug: j.slug }))
 }
 
-function findSeleccion(nombre: string) {
-  return SELECCIONES_LATAM.find(
-    (s) => s.pais.toLowerCase() === nombre.toLowerCase(),
-  )
-}
 
 export async function generateMetadata({
   params,
@@ -74,7 +68,6 @@ export default async function JugadorPage({
   const j = JUGADORES.find((x) => x.slug === slug)
   if (!j) notFound()
 
-  const seleccionLatam = findSeleccion(j.seleccion)
   const otrosJugadoresMismoEquipo = JUGADORES.filter(
     (x) => x.seleccion === j.seleccion && x.slug !== j.slug,
   ).slice(0, 5)
@@ -121,8 +114,8 @@ export default async function JugadorPage({
               <Link href="/">
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
-              <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
-                ← La Sombra
+              <Link href="/mundial/estadisticas" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
+                ← Mundial 2026
               </Link>
             </div>
           </div>
@@ -130,12 +123,8 @@ export default async function JugadorPage({
 
         <main className="max-w-5xl mx-auto px-6 py-12 md:py-16">
           <nav className="text-xs text-white/40 mb-6">
-            <Link href="/mundial" className="hover:text-white">Mundial 2026</Link> /{' '}
-            {seleccionLatam ? (
-              <Link href={`/mundial/${seleccionLatam.slug}`} className="hover:text-white">{j.seleccion}</Link>
-            ) : (
-              <span>{j.seleccion}</span>
-            )} /{' '}
+            <Link href="/mundial/estadisticas" className="hover:text-white">Mundial 2026</Link> /{' '}
+            <span>{j.seleccion}</span> /{' '}
             <span className="text-white/60">{j.nombre_completo}</span>
           </nav>
 
@@ -186,30 +175,6 @@ export default async function JugadorPage({
               </ul>
             </section>
           )}
-
-          <section className="mb-12 pt-12 border-t border-white/10">
-            <h2 className="font-serif text-2xl mb-4 tracking-tight">
-              ¿Cubrís a {j.nombre_completo.split(' ')[0]} en el Mundial?
-            </h2>
-            <p className="text-white/70 leading-relaxed mb-6">
-              Si eres periodista, analista táctico, podcaster o creador deportivo que cubre a{' '}
-              {j.nombre_completo.split(' ')[0]} o a la {j.bandera} {j.seleccion}, aplica al{' '}
-              <strong className="text-white">Programa La Sombra</strong>: 0% comisión variable hasta
-              el 31 de julio. Cobra en{' '}
-              {seleccionLatam?.moneda ? `${seleccionLatam.moneda} ` : 'tu moneda local '}
-              a tu hinchada. Setup en 24h.
-            </p>
-            <a
-              href={`https://wa.me/56992551416?text=${encodeURIComponent(
-                `Hola, cubro a ${j.nombre_completo} y la selección de ${j.seleccion}. Quiero aplicar al Programa La Sombra.`,
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 font-medium hover:bg-[#1ebd5b] transition-colors"
-            >
-              Aplicar por WhatsApp →
-            </a>
-          </section>
 
           {otrosJugadoresMismoEquipo.length > 0 && (
             <section className="mb-12 pt-12 border-t border-white/10">

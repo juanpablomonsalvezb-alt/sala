@@ -2,7 +2,6 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import type { Creator, Post, Subscription } from '@/types/database'
-import EmbedCodeCard from './_components/EmbedCodeCard'
 import WhatsAppStatsCard from './_components/WhatsAppStatsCard'
 import RetentionCard from './_components/RetentionCard'
 
@@ -125,11 +124,11 @@ function NoCreatorCTA() {
           Aún no tienes un perfil de creador. Toma 3 minutos crear tu sala y empezar a publicar para tus suscriptores.
         </p>
         <Link
-          href="/abrir"
+          href="/"
           className="inline-flex items-center gap-2 bg-[#FF4F00] text-white text-[13px] font-semibold px-6 py-3.5 hover:bg-[#D43D00] transition-colors"
           style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
         >
-          Configura tu sala →
+          Volver al inicio →
         </Link>
       </div>
     </main>
@@ -487,11 +486,6 @@ export default async function DashboardPage({
 
           {/* ── WhatsApp stats (solo si hay suscriptores) ── */}
           <WhatsAppStatsCard creatorId={creator.id} />
-
-          {/* ── Embed widget (solo planes pagos) ── */}
-          {creator.plan !== 'free' && (
-            <EmbedCodeCard slug={creator.slug} />
-          )}
 
           {/* ── CTA ── */}
           <section className="bg-white border border-[#DEDEDE] px-8 py-7 flex items-center justify-between">

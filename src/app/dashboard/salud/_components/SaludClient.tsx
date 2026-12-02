@@ -12,7 +12,7 @@ const CHECK_LABELS: Record<string, string> = {
   cron_secret: 'CRON_SECRET',
   social_tables: 'Tablas sociales',
   payment_tables: 'Tablas de pago',
-  precios_cta: 'CTA de precios',
+  precios_cta: '/precios sin rutas muertas',
   pages_count: 'Páginas generadas',
 }
 
@@ -26,7 +26,7 @@ const CHECK_DESCRIPTIONS: Record<string, string> = {
   cron_secret: 'CRON_SECRET para proteger crons',
   social_tables: 'social_images, social_opportunities, social_posted_content',
   payment_tables: 'sala_subscriptions, sala_creators, sala_profiles',
-  precios_cta: 'CTA no apunta a /abrir',
+  precios_cta: 'No referencia rutas dadas de baja',
   pages_count: 'Páginas SEO generadas en DB',
 }
 
@@ -40,7 +40,7 @@ const FIX_INSTRUCTIONS: Record<string, string> = {
   cron_secret: 'Agrega CRON_SECRET en Vercel → Settings → Environment Variables.',
   social_tables: 'Ejecuta la migration 20260514000000_social_monitor.sql en Supabase.',
   payment_tables: 'Verifica que las tablas sala_subscriptions, sala_creators y sala_profiles existan.',
-  precios_cta: 'En PreciosClient.tsx reemplaza /abrir por /registro en el ctaHref del plan de pago.',
+  precios_cta: 'Revisa src/app/precios/page.tsx — no debe referenciar /abrir, /suscribirse, /para-creadores ni /directorio.',
   pages_count: 'Verifica que la tabla generated_pages exista y el cron /api/cron/generate-pages funcione.',
 }
 

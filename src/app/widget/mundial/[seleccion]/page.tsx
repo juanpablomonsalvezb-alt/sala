@@ -49,7 +49,7 @@ export default async function WidgetMundialSeleccion({
       <body>
         <div className="widget">
           <div className="header">
-            <span className="brand">NEBBULER · LA SOMBRA</span>
+            <span className="brand">NEBBULER · MUNDIAL 2026</span>
             <span className="countdown">Faltan {dias} días</span>
           </div>
 
@@ -61,27 +61,17 @@ export default async function WidgetMundialSeleccion({
             </div>
           </div>
 
-          <div className="stat-grid">
+          <div className="stat-grid" style={{ gridTemplateColumns: '1fr' }}>
             <div className="stat">
               <p className="stat-label">Moneda</p>
               <p className="stat-value">{s.moneda}</p>
             </div>
-            <div className="stat">
-              <p className="stat-label">Creadores</p>
-              <p className="stat-value">~{s.creadores_potenciales}</p>
-            </div>
-            <div className="stat">
-              <p className="stat-label">Comisión</p>
-              <p className="stat-value" style={{ color: '#FF4F00' }}>
-                0%
-              </p>
-            </div>
           </div>
 
           <div className="footer">
-            <span>Programa La Sombra · Mundial 2026</span>
+            <span>Mundial 2026</span>
             <a
-              href={`https://nebbuler.com/mundial/${s.slug}?utm_source=widget&utm_medium=embed`}
+              href={`https://nebbuler.com/mundial/estadisticas?utm_source=widget&utm_medium=embed`}
               target="_blank"
               rel="noopener"
             >

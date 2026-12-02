@@ -22,7 +22,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ ok: false, message: 'No se pudo obtener ningún feed de noticias' })
     }
 
-    const prompt = `Eres el estratega de contenido de Nebbuler, una plataforma de contenido profesional para Latinoamérica. Juan Pablo (fundador) revisa y edita todo antes de publicar, así que tu trabajo es dejarle un borrador fuerte, no una versión final.
+    const prompt = `Eres el estratega de contenido de Nebbuler, una plataforma de contenido profesional para Latinoamérica. Sebastián (fundador) revisa y edita todo antes de publicar, así que tu trabajo es dejarle un borrador fuerte, no una versión final.
 
 Con base en estos artículos recientes del ecosistema de startups y negocios en Latinoamérica:
 

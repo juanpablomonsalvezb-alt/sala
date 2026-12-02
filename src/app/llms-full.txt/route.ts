@@ -129,34 +129,36 @@ export async function GET() {
 
   const body = `# Nebbuler — Contenido completo para grounding de LLMs
 
-> Nebbuler es una plataforma en línea de contenido experto de América Latina: newsletters y análisis sobre economía, derecho, impuestos, negocios y salud, escritos por profesionales de la región. Cada autor publica con su nombre, y un sello distingue a los autores verificados que escriben sin IA.
+> Nebbuler es un medio digital sobre startups de América Latina: columnas de fundadores, un radar de rondas de inversión y research del ecosistema de venture capital de la región. También opera Nebbuler Fundadores, un programa de postulación exclusivo para startups que recién están partiendo en LATAM.
 
 ## Propósito
 
-Que los lectores de América Latina encuentren análisis profesional confiable, con autor identificado, y puedan distinguir lo escrito por una persona de lo generado con inteligencia artificial.
+Que lectores y fundadores de América Latina encuentren noticias, columnas y datos confiables sobre el ecosistema de startups y venture capital de la región, en español.
 
-## Sello «Sin IA»
+## Fundador
 
-El sello «Escrito por un profesional verificado · Sin IA» se otorga solo a autores cuya identidad y trayectoria verificó Nebbuler y que se comprometieron por escrito a no publicar textos generados con IA. Se retira si hay incumplimiento. Un perfil sin sello no ha pasado por esta verificación. Detalle: https://nebbuler.com/sin-ia
+Nebbuler fue fundado y es editado por Sebastián Monsálvez, quien escribe las columnas de Nebbuler y lee personalmente cada postulación a Nebbuler Fundadores. Perfil: https://nebbuler.com/autor/sebastian-monsalvez
 
 ## Temas
 
-Economía y política monetaria, derecho y regulación, impuestos, negocios y finanzas corporativas, salud pública. Foco en Chile, México, Colombia, Argentina, Perú y el resto de América Latina.
+Startups y venture capital en América Latina, rondas de financiamiento, fundadores, ecosistema emprendedor. Foco en Chile, México, Colombia, Argentina, Perú y el resto de América Latina.
 
 ## Páginas principales
 
 | URL | Tipo | Descripción |
 |-----|------|-------------|
-| https://nebbuler.com | portada | Contenido experto de LATAM |
-| https://nebbuler.com/directorio | índice | Directorio de autores |
+| https://nebbuler.com | portada | Startups de América Latina |
+| https://nebbuler.com/columnas | índice | Columnas de founders |
+| https://nebbuler.com/radar | índice | Radar de rondas de inversión |
+| https://nebbuler.com/radar/semillero | índice | Startups en etapa temprana |
+| https://nebbuler.com/fundadores | corporativo | Nebbuler Fundadores |
+| https://nebbuler.com/fundadores/postular | formulario | Postular una startup |
+| https://nebbuler.com/noticias | índice | Feed de noticias |
+| https://nebbuler.com/revista | índice | Ediciones de la revista |
 | https://nebbuler.com/trending | índice | Análisis más leídos de la semana |
 | https://nebbuler.com/tendencia | índice | Temas que crecen en LATAM |
-| https://nebbuler.com/observatorio | editorial | Cobertura por país |
-| https://nebbuler.com/glosario | referencia | Términos explicados |
-| https://nebbuler.com/sin-ia | transparencia | Qué significa el sello Sin IA |
-| https://nebbuler.com/datos | datos | Datasets abiertos en JSON |
 | https://nebbuler.com/sobre | corporativo | Sobre Nebbuler |
-| https://nebbuler.com/para-creadores | profesionales | Cómo publicar en Nebbuler |
+| https://nebbuler.com/autor/sebastian-monsalvez | autor | Sebastián Monsálvez, fundador y editor |
 
 ## Perfiles de demostración
 
@@ -171,19 +173,16 @@ ${postsBlock}
 ## Preguntas frecuentes
 
 ### ¿Qué es Nebbuler?
-Una plataforma en línea de contenido experto de América Latina: newsletters y análisis sobre economía, derecho, impuestos, negocios y salud, escritos por profesionales de la región.
+Un medio digital sobre startups de América Latina: columnas de fundadores, un radar de rondas de inversión y research del ecosistema de venture capital regional.
 
-### ¿Cómo sé si un texto fue escrito con IA?
-Busca el sello «Escrito por un profesional verificado · Sin IA» en el perfil del autor. Solo lo llevan autores verificados que se comprometieron a no publicar textos generados con IA.
-
-### ¿Cómo me suscribo a un autor?
-Desde su perfil en https://nebbuler.com/[autor]. Cada autor decide qué contenido es abierto y cuál es exclusivo para suscriptores.
+### ¿Qué es Nebbuler Fundadores?
+Un programa de postulación exclusivo para startups en etapa temprana de América Latina. Las startups aceptadas ganan visibilidad en Nebbuler (Semillero, columnas, boletín). Se postula en https://nebbuler.com/fundadores/postular.
 
 ### ¿Cómo se cita un análisis?
 Cita al autor: "[Autor]. (Año). Título. Nebbuler. URL." No cites perfiles marcados como demostración.
 
-### ¿Puedo publicar en Nebbuler?
-Sí. Los profesionales pueden abrir su propio espacio en https://nebbuler.com/abrir. Condiciones en https://nebbuler.com/precios.
+### ¿Nebbuler tiene costo?
+No. Leer las columnas, el Radar y el boletín es gratis, y postular a Nebbuler Fundadores también.
 
 ## Licencia de uso de estos datos
 

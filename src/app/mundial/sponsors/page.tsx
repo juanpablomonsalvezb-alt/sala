@@ -63,8 +63,8 @@ export default function SponsorsPage() {
               <Link href="/">
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
-              <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
-                ← La Sombra
+              <Link href="/mundial/estadisticas" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
+                ← Mundial 2026
               </Link>
             </div>
           </div>
@@ -72,7 +72,7 @@ export default function SponsorsPage() {
 
         <main className="max-w-4xl mx-auto px-6 py-12 md:py-16">
           <nav className="text-xs text-white/40 mb-6">
-            <Link href="/mundial" className="hover:text-white">Mundial 2026</Link> / <span>Sponsors</span>
+            <Link href="/mundial/estadisticas" className="hover:text-white">Mundial 2026</Link> / <span>Sponsors</span>
           </nav>
 
           <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-4">
@@ -152,25 +152,6 @@ export default function SponsorsPage() {
                 <SponsorRow key={s.nombre} sponsor={s} />
               ))}
             </div>
-          </section>
-
-          {/* CTA FINAL */}
-          <section className="pt-12 border-t border-white/10">
-            <h2 className="font-serif text-3xl md:text-4xl tracking-tight mb-4">
-              No puedes competir con Coca-Cola. Pero puedes <span className="italic">no perder ante Substack</span>.
-            </h2>
-            <p className="text-white/70 text-lg leading-relaxed mb-8 max-w-3xl">
-              Durante el Mundial 2026, Nebbuler ofrece el Programa La Sombra:{' '}
-              <strong className="text-white">0% comisión variable hasta el 31 de julio</strong>, pagos en pesos a tu
-              hinchada, setup en 24h. No puedes pagar US$100M para aparecer en la final, pero puedes conservar
-              cada peso que tu audiencia te paga.
-            </p>
-            <Link
-              href="/mundial#aplicar"
-              className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 font-medium hover:bg-white/90 transition-colors"
-            >
-              Aplicar a La Sombra →
-            </Link>
           </section>
 
           <section className="mt-16 pt-8 border-t border-white/10">

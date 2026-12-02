@@ -12,7 +12,7 @@ const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports/soccer/fifa.world'
 
 const TITLE = 'Estadísticas Mundial FIFA 2026 — Tabla de posiciones, goleadores y resultados'
 const DESCRIPTION =
-  'Tabla de posiciones en tiempo real del Mundial 2026, goleadores, resultados por grupo y fixture completo. Seguí cada partido del Mundial FIFA 2026 con Nebbuler — La Sombra para periodistas deportivos LATAM.'
+  'Tabla de posiciones en tiempo real del Mundial 2026, goleadores, resultados por grupo y fixture completo. Seguí cada partido del Mundial FIFA 2026 con Nebbuler.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -174,8 +174,8 @@ export default async function EstadisticasPage() {
               <Link href="/">
                 <NebbulerWordmark size={22} variant="light" />
               </Link>
-              <Link href="/mundial" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
-                ← La Sombra · Mundial 2026
+              <Link href="/" className="text-xs text-white/60 hover:text-white tracking-[0.15em] uppercase">
+                ← Nebbuler
               </Link>
             </div>
           </div>
@@ -184,9 +184,9 @@ export default async function EstadisticasPage() {
         <main className="max-w-6xl mx-auto px-6 py-12">
           {/* Breadcrumb */}
           <nav className="text-xs text-white/40 mb-6">
-            <Link href="/mundial" className="hover:text-white">Mundial 2026</Link>
+            <Link href="/" className="hover:text-white">Nebbuler</Link>
             {' / '}
-            <span className="text-white/60">Estadísticas</span>
+            <span className="text-white/60">Mundial 2026 · Estadísticas</span>
           </nav>
 
           {/* Hero */}
@@ -404,28 +404,6 @@ export default async function EstadisticasPage() {
               </div>
             </section>
           )}
-
-          {/* CTA La Sombra */}
-          <section className="mb-16 border border-[#FF4F00]/30 p-8 bg-[#FF4F00]/5">
-            <p className="text-[#FF4F00] text-xs font-bold tracking-[0.2em] uppercase mb-3">
-              Programa La Sombra · Nebbuler
-            </p>
-            <h2 className="font-serif text-3xl mb-4">
-              ¿Cubrís el Mundial 2026?
-            </h2>
-            <p className="text-white/70 leading-relaxed mb-6 max-w-2xl">
-              104 partidos. Millones de búsquedas en español. Los periodistas, analistas y
-              podcasters deportivos de LATAM que usen Nebbuler cobran membresías en pesos a
-              su audiencia —{' '}
-              <strong className="text-white">sin comisión variable durante todo el Mundial</strong>.
-            </p>
-            <Link
-              href="/mundial#aplicar"
-              className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 font-medium hover:bg-white/90 transition-colors"
-            >
-              Aplicar al Programa La Sombra →
-            </Link>
-          </section>
 
           {/* Grupos nav */}
           <section className="mb-12 pt-12 border-t border-white/10">

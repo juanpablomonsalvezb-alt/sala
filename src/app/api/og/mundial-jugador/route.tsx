@@ -64,7 +64,7 @@ export async function GET(req: Request) {
             <div style={{ width: 12, height: 44, background: '#FF4F00' }} />
             <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: '0.08em' }}>NEBBULER</span>
           </div>
-          <span style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }}>Mundial 2026 · La Sombra</span>
+          <span style={{ fontSize: 16, color: 'rgba(255,255,255,0.6)' }}>Mundial 2026</span>
         </div>
 
         <div

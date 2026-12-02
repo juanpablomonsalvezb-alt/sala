@@ -21,7 +21,7 @@ export async function GET() {
   // Landing principal
   urls.push(`
     <url>
-      <loc>${BASE}/mundial</loc>
+      <loc>${BASE}/mundial/estadisticas</loc>
       <lastmod>${now}</lastmod>
       <changefreq>daily</changefreq>
       <priority>1.0</priority>
@@ -31,7 +31,7 @@ export async function GET() {
           <news:language>es</news:language>
         </news:publication>
         <news:publication_date>${pubDate}</news:publication_date>
-        <news:title>La Sombra · Programa Mundial 2026 para creadores deportivos LATAM</news:title>
+        <news:title>Mundial 2026 — Estadísticas en vivo</news:title>
       </news:news>
     </url>`)
 

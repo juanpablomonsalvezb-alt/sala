@@ -6,9 +6,9 @@ import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
-const TITLE = 'Quiniela Nebbuler Mundial 2026 · Predecí y compartí en 60 segundos'
+const TITLE = 'Quiniela Nebbuler Mundial 2026 · Predice y comparte en 60 segundos'
 const DESCRIPTION =
-  'Quiniela interactiva del Mundial 2026: predecí campeón, semifinalistas, goleador y partidos clave. Compartí tu pronóstico en WhatsApp y desafiá a tu hinchada. Gratis, sin registro.'
+  'Quiniela interactiva del Mundial 2026: predice campeón, semifinalistas, goleador y partidos clave. Comparte tu pronóstico en WhatsApp y desafía a tu hinchada. Gratis, sin registro.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://nebbuler.com/mundial/quiniela' },
   openGraph: {
     title: 'Quiniela Nebbuler Mundial 2026',
-    description: 'Predecí el Mundial y desafiá a tu hinchada. Gratis, sin registro.',
+    description: 'Predice el Mundial y desafía a tu hinchada. Gratis, sin registro.',
     url: 'https://nebbuler.com/mundial/quiniela',
     type: 'website',
     images: [{ url: '/api/og/mundial', width: 1200, height: 630 }],
@@ -64,11 +64,11 @@ export default function QuinielaPage() {
               Quiniela Nebbuler · Mundial 2026
             </p>
             <h1 className="font-serif text-5xl md:text-6xl leading-[1] tracking-tight mb-4">
-              Predecí el Mundial.<br />
-              <span className="italic text-white/70">Desafiá a tu hinchada.</span>
+              Predice el Mundial.<br />
+              <span className="italic text-white/70">Desafía a tu hinchada.</span>
             </h1>
             <p className="text-white/60 text-lg max-w-2xl">
-              5 preguntas, 60 segundos, sin registro. Compartí tu predicción en WhatsApp con tu
+              5 preguntas, 60 segundos, sin registro. Comparte tu predicción en WhatsApp con tu
               hinchada y veamos quién la pega más.
             </p>
           </div>

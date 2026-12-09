@@ -171,8 +171,8 @@ export default function FounderWizard() {
               <ul className="mt-10 grid gap-5 border-t border-white/10 pt-8">
                 {[
                   ['Lo revisamos con calma.', 'Cada postulación pasa por el equipo.'],
-                  ['Si encaja, te escribimos.', `A ${values.email.trim()}, para conocer más de tu proyecto.`],
-                  ['Sin costo y sin compromiso.', 'Postular no garantiza una respuesta positiva.'],
+                  ['Te respondemos en 72 horas.', `A ${values.email.trim()}, sea cual sea la decisión.`],
+                  ['Sin costo y sin compromiso.', 'Postular no garantiza ser seleccionado.'],
                 ].map(([title, text]) => (
                   <li key={title} className="flex gap-4">
                     <span className="mt-2 w-2 h-2 bg-[#FF4F00] shrink-0" />

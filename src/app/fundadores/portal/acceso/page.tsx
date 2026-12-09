@@ -58,7 +58,7 @@ export default async function AccesoPage({
         <p className="text-[14px] text-[#5B6068]">
           {invalid
             ? 'El link ya se usó, venció o está incompleto. Escríbenos y te enviamos uno nuevo.'
-            : 'Las startups que el equipo de Nebbuler selecciona reciben un correo con su acceso. Si aún no postulaste, puedes hacerlo y te respondemos en 24 horas.'}
+            : 'Las startups que el equipo de Nebbuler selecciona reciben un correo con su acceso. Si aún no postulaste, puedes hacerlo y te respondemos en 72 horas.'}
         </p>
         <div className="flex flex-wrap gap-3">
           <Link href="/fundadores/postular" className="inline-flex rounded-md bg-[#14161A] px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-[#FF4F00]">Postular mi startup</Link>

@@ -14,8 +14,20 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://nebbuler.com/columnas' },
 }
 
-export default async function ColumnasPage() {
-  const columns = await getFounderColumns(30)
+const FILTROS = [
+  { value: undefined, label: 'Todas', href: '/columnas' },
+  { value: 'analisis', label: 'Análisis', href: '/columnas?tipo=analisis' },
+  { value: 'opinion', label: 'Opinión', href: '/columnas?tipo=opinion' },
+] as const
+
+export default async function ColumnasPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tipo?: string }>
+}) {
+  const { tipo } = await searchParams
+  const kind = tipo === 'opinion' || tipo === 'analisis' ? tipo : undefined
+  const columns = await getFounderColumns(30, kind)
 
   return (
     <div className="min-h-screen bg-[#F6F4F1] text-[#111]">
@@ -31,13 +43,32 @@ export default async function ColumnasPage() {
           <p className="mt-4 text-[15px] text-[#555] max-w-xl leading-relaxed">
             Análisis y opinión sobre el ecosistema de startups de América Latina.
           </p>
+          <nav className="mt-8 flex gap-2" aria-label="Filtrar columnas">
+            {FILTROS.map((f) => {
+              const active = f.value === kind
+              return (
+                <Link
+                  key={f.label}
+                  href={f.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`px-4 py-2 text-[11px] font-bold uppercase tracking-[0.08em] border border-[#111] transition-colors ${
+                    active ? 'bg-[#111] text-white' : 'bg-white text-[#111] hover:bg-[#111] hover:text-white'
+                  }`}
+                >
+                  {f.label}
+                </Link>
+              )
+            })}
+          </nav>
         </div>
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-14">
         {columns.length === 0 ? (
           <p className="text-[14px] text-[#767676]">
-            Todavía no hay columnas publicadas.
+            {kind === 'opinion'
+              ? 'Todavía no hay columnas de opinión publicadas.'
+              : 'Todavía no hay columnas publicadas.'}
           </p>
         ) : (
           <div className="flex flex-col divide-y divide-[#E0E0E0]">
@@ -60,6 +91,13 @@ export default async function ColumnasPage() {
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
+                  <p
+                    className={`mb-2 text-[9px] font-bold uppercase tracking-[0.2em] ${
+                      column.columnKind === 'opinion' ? 'text-[#FF4F00]' : 'text-[#767676]'
+                    }`}
+                  >
+                    {column.columnKind === 'opinion' ? 'Opinión' : 'Análisis'}
+                  </p>
                   <h2 className="font-serif font-bold text-[22px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
                     {column.title}
                   </h2>

@@ -243,7 +243,7 @@ export function QuoteShareModal({
               Quote viral engine
             </div>
             <div className="font-serif text-[22px] text-[#121212] leading-tight mt-1">
-              Compartí esta cita
+              Comparte esta cita
             </div>
           </div>
           <button
@@ -313,7 +313,7 @@ export function QuoteShareModal({
             {imgError && (
               <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
                 <div className="text-[12px] text-[#FF4F00] font-sans">
-                  No pudimos generar la imagen. Intentá de nuevo en unos segundos.
+                  No pudimos generar la imagen. Inténtalo de nuevo en unos segundos.
                 </div>
               </div>
             )}

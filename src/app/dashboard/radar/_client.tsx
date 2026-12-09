@@ -2,7 +2,7 @@
 
 import { useCallback, useState, useTransition } from 'react'
 import Link from 'next/link'
-import { createRadarDeal, updateRadarDeal, deleteRadarDeal, type RadarDealInput } from './_actions'
+import { createRadarDeal, updateRadarDeal, deleteRadarDeal, setHomeDeals, type RadarDealInput } from './_actions'
 import { useFileUpload } from '@/components/use-file-upload'
 
 type Deal = {
@@ -18,6 +18,7 @@ type Deal = {
   description: string | null
   website_url: string | null
   logo_url: string | null
+  home_position: number | null
 }
 
 const SECTORS = [
@@ -90,7 +91,7 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
       if (editingId) {
         setDeals((prev) => prev.map((d) => (d.id === editingId ? { ...d, ...toRow(form) } : d)))
       } else {
-        setDeals((prev) => [...prev, { id: crypto.randomUUID(), ...toRow(form) }])
+        setDeals((prev) => [...prev, { id: result.id!, home_position: null, ...toRow(form) }])
       }
       resetForm()
     })
@@ -107,6 +108,36 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
     })
   }
 
+  const pinned = deals
+    .filter((d) => d.home_position !== null)
+    .sort((a, b) => a.home_position! - b.home_position!)
+  const pinnedIds = pinned.map((d) => d.id)
+  // Cupos libres (o de elegidas ocultas): se completan según el orden.
+  const fillers = deals
+    .filter((d) => d.is_active && d.home_position === null)
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .slice(0, Math.max(0, 4 - pinned.filter((d) => d.is_active).length))
+
+  function saveHome(ids: string[]) {
+    setError('')
+    startTransition(async () => {
+      const result = await setHomeDeals(ids)
+      if (result.error) {
+        setError(result.error)
+        return
+      }
+      setDeals((prev) => prev.map((d) => ({ ...d, home_position: ids.indexOf(d.id) + 1 || null })))
+    })
+  }
+
+  function move(index: number, dir: 1 | -1) {
+    const ids = [...pinnedIds]
+    ;[ids[index], ids[index + dir]] = [ids[index + dir], ids[index]]
+    saveHome(ids)
+  }
+
+  const smallButton = { fontSize: '12px', color: '#666', background: 'none', border: 'none', cursor: 'pointer' } as const
+
   return (
     <main className="flex-1 overflow-y-auto" style={{ maxWidth: '760px', width: '100%', margin: '0 auto', padding: '48px 24px', fontFamily: 'var(--font-sans, sans-serif)' }}>
       <Link href="/dashboard" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>
@@ -117,7 +148,7 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
         Radar de funding
       </h1>
       <p style={{ fontSize: '13px', color: '#666', marginBottom: '32px' }}>
-        Hasta 4 se ven en la grilla de la home. Todas las que marques "Visible" aparecen
+        En la grilla de la home se ven 4: las que elijas con ☆ y, si quedan cupos, las siguientes según el orden. Todas las que marques "Visible" aparecen
         además en el directorio público{' '}
         <Link href="/radar" style={{ color: '#FF4F00' }}>/radar</Link>.
         Para proyectos que aún no levantan ronda, usa el{' '}
@@ -127,6 +158,33 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
       {error && (
         <p style={{ fontSize: '13px', color: '#FF4F00', marginBottom: '16px' }}>{error}</p>
       )}
+
+      <div style={{ border: '1px solid #121212', padding: '20px', marginBottom: '32px' }}>
+        <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#666', marginBottom: '12px' }}>
+          En portada ({pinned.length} de 4 elegidas)
+        </p>
+        {pinned.map((deal, i) => (
+          <div key={deal.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '6px 0' }}>
+            <span style={{ fontSize: '13px', color: '#121212' }}>
+              {i + 1}. {deal.flag_emoji} <strong>{deal.startup_name}</strong> · {deal.amount_label}
+              {!deal.is_active && <span style={{ color: '#FF4F00', marginLeft: '8px' }}>(oculta: no se ve)</span>}
+            </span>
+            <span style={{ display: 'flex', gap: '4px', flexShrink: 0 }}>
+              <button aria-label="Subir" onClick={() => move(i, -1)} disabled={isPending || i === 0} style={{ ...smallButton, opacity: i === 0 ? 0.3 : 1 }}>↑</button>
+              <button aria-label="Bajar" onClick={() => move(i, 1)} disabled={isPending || i === pinned.length - 1} style={{ ...smallButton, opacity: i === pinned.length - 1 ? 0.3 : 1 }}>↓</button>
+              <button onClick={() => saveHome(pinnedIds.filter((id) => id !== deal.id))} disabled={isPending} style={smallButton}>Quitar</button>
+            </span>
+          </div>
+        ))}
+        {fillers.map((deal) => (
+          <p key={deal.id} style={{ fontSize: '13px', color: '#999', padding: '6px 0' }}>
+            {deal.flag_emoji} {deal.startup_name} · {deal.amount_label} (automática, por orden)
+          </p>
+        ))}
+        {pinned.length === 0 && fillers.length === 0 && (
+          <p style={{ fontSize: '13px', color: '#999' }}>No hay rondas visibles todavía.</p>
+        )}
+      </div>
 
       <div style={{ border: '1px solid #DEDEDE', padding: '20px', marginBottom: '32px' }}>
         <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#666', marginBottom: '16px' }}>
@@ -247,6 +305,20 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
               {!deal.is_active && <span style={{ color: '#999', marginLeft: '8px' }}>(oculto)</span>}
             </div>
             <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
+              {deal.home_position !== null ? (
+                <button onClick={() => saveHome(pinnedIds.filter((id) => id !== deal.id))} disabled={isPending} style={{ ...smallButton, color: '#FF4F00' }}>
+                  ★ En portada
+                </button>
+              ) : deal.is_active && (
+                <button
+                  onClick={() => saveHome([...pinnedIds, deal.id])}
+                  disabled={isPending || pinned.length >= 4}
+                  title={pinned.length >= 4 ? 'Ya hay 4 elegidas: quita una primero' : undefined}
+                  style={{ ...smallButton, opacity: pinned.length >= 4 ? 0.4 : 1, cursor: pinned.length >= 4 ? 'not-allowed' : 'pointer' }}
+                >
+                  ☆ Poner en portada
+                </button>
+              )}
               <button onClick={() => edit(deal)} style={{ fontSize: '12px', color: '#666', background: 'none', border: 'none', cursor: 'pointer' }}>
                 Editar
               </button>
@@ -261,7 +333,7 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
   )
 }
 
-function toRow(form: RadarDealInput): Omit<Deal, 'id'> {
+function toRow(form: RadarDealInput): Omit<Deal, 'id' | 'home_position'> {
   return {
     country_name: form.countryName,
     flag_emoji: form.flagEmoji,

@@ -6,7 +6,7 @@ import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 
 export const revalidate = 3600
 
-const TITLE = 'Los sponsors del Mundial 2026 pagaron US$1.000M. Vos pagás 10% a Substack.'
+const TITLE = 'Los sponsors del Mundial 2026 pagaron US$1.000M. Tú pagas 10% a Substack.'
 const DESCRIPTION =
   'Análisis honesto de cuánto pagaron los sponsors oficiales del Mundial 2026 vs lo que Substack y Patreon cobran a creadores LATAM. Datos públicos de Bloomberg, FT y SportBusiness.'
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://nebbuler.com/mundial/sponsors' },
   openGraph: {
-    title: 'Los sponsors del Mundial pagaron US$1.000M · vos pierdes 22%',
+    title: 'Los sponsors del Mundial pagaron US$1.000M · tú pierdes 22%',
     description: 'Análisis del dinero corporativo del Mundial 2026 vs lo que pierdes en Substack.',
     url: 'https://nebbuler.com/mundial/sponsors',
     type: 'article',
@@ -82,15 +82,15 @@ export default function SponsorsPage() {
             Los sponsors del Mundial 2026 pagaron{' '}
             <span className="italic text-[#FF4F00]">{fmtMillones(TOTALES.monto_total_estimado_usd)}</span>.
             <br />
-            Vos pagás 10% a Substack.
+            Tú pagas 10% a Substack.
           </h1>
 
           <p className="text-xl text-white/70 leading-relaxed mb-10">
             Cuando termine el Mundial 2026, FIFA habrá recaudado{' '}
             <strong className="text-white">~{fmtMillones(TOTALES.monto_total_estimado_usd)}</strong> de los{' '}
             <strong className="text-white">{TOTALES.sponsors_total} sponsors corporativos</strong> que pelean por aparecer
-            al lado del torneo. Mientras tanto, vos —que generás el contenido que la gente realmente quiere consumir—
-            cedés <strong className="text-white">22% de tus ingresos</strong> a plataformas que ni siquiera operan en
+            al lado del torneo. Mientras tanto, tú —que generas el contenido que la gente realmente quiere consumir—
+            cedes <strong className="text-white">22% de tus ingresos</strong> a plataformas que ni siquiera operan en
             tu país.
           </p>
 

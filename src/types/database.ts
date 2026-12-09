@@ -40,6 +40,7 @@ export type Post = {
   read_time_minutes: number
   slug: string
   post_type?: 'post' | 'revista'
+  column_kind?: 'analisis' | 'opinion'
   cover_image_url?: string | null
   cover_focus_x?: number
   cover_focus_y?: number

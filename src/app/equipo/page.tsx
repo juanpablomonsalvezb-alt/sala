@@ -107,7 +107,7 @@ export default function NebbulerPage() {
                 ¿Estás construyendo una startup?
               </p>
               <p className="font-sans text-[12px] text-[#666]">
-                Postula a Nebbuler Fundadores y ganá visibilidad en el ecosistema LATAM.
+                Postula a Nebbuler Fundadores y gana visibilidad en el ecosistema LATAM.
               </p>
             </div>
             <Link

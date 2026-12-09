@@ -96,7 +96,7 @@ export default async function FounderPage() {
 
           <div className="flex-1 min-w-0 flex flex-col gap-5">
             <p className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[#D43D00]">
-              Fundador y editor
+              Fundador y editor · {FOUNDER.location}
             </p>
             <h1 className="font-serif font-bold text-[clamp(38px,6vw,60px)] leading-[1.05] tracking-[-0.01em]">
               {FOUNDER.name}

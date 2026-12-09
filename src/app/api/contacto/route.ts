@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { rateLimit, getClientIp } from '@/lib/rateLimit'
+import { escapeHtml } from '@/lib/email-templates/onboarding/_shared'
 
 export const runtime = 'nodejs'
 
@@ -21,7 +22,6 @@ function isSafeEmail(email: string): boolean {
 }
 
 const INQUIRY_LABELS: Record<string, string> = {
-  'creador':  'Quiero abrir mi sala como creador',
   'lector':   'Soy lector con una consulta',
   'prensa':   'Consulta de prensa / medios',
   'empresa':  'Propuesta comercial',
@@ -112,11 +112,11 @@ function emailHtml(data: {
       <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 32px;">
         <tr>
           <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:12px;color:#999;width:120px;font-family:Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">Nombre</td>
-          <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:15px;color:#121212;font-family:Georgia,serif;font-weight:bold;">${data.nombre}</td>
+          <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:15px;color:#121212;font-family:Georgia,serif;font-weight:bold;">${escapeHtml(data.nombre)}</td>
         </tr>
         <tr>
           <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:12px;color:#999;font-family:Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">Email</td>
-          <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:15px;color:#FF4F00;font-family:Arial,sans-serif;"><a href="mailto:${data.email}" style="color:#FF4F00;text-decoration:none;">${data.email}</a></td>
+          <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:15px;color:#FF4F00;font-family:Arial,sans-serif;"><a href="mailto:${escapeHtml(data.email)}" style="color:#FF4F00;text-decoration:none;">${escapeHtml(data.email)}</a></td>
         </tr>
         <tr>
           <td style="padding:12px 0;border-bottom:1px solid #EEEEEE;font-size:12px;color:#999;font-family:Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;">Consulta</td>
@@ -126,11 +126,11 @@ function emailHtml(data: {
 
       <p style="margin:0 0 12px;font-size:12px;color:#999;letter-spacing:1px;text-transform:uppercase;font-family:Arial,sans-serif;">Mensaje</p>
       <div style="background:#FAFAFA;border-left:3px solid #FF4F00;padding:20px 24px;">
-        <p style="margin:0;font-size:15px;color:#333;line-height:1.7;font-family:Georgia,serif;white-space:pre-wrap;">${data.mensaje.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+        <p style="margin:0;font-size:15px;color:#333;line-height:1.7;font-family:Georgia,serif;white-space:pre-wrap;">${escapeHtml(data.mensaje)}</p>
       </div>
 
       <div style="margin-top:32px;padding-top:24px;border-top:1px solid #EEEEEE;">
-        <a href="mailto:${data.email}" style="display:inline-block;background:#121212;color:#FFFFFF;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;text-decoration:none;">Responder →</a>
+        <a href="mailto:${escapeHtml(data.email)}" style="display:inline-block;background:#121212;color:#FFFFFF;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;text-decoration:none;">Responder →</a>
       </div>
     </div>
   </div>
@@ -147,9 +147,9 @@ function confirmationHtml(nombre: string): string {
     <div style="height:4px;background:#FF4F00;"></div>
     <div style="padding:48px 40px;">
       <p style="margin:0 0 32px;font-family:Georgia,serif;font-size:11px;font-weight:bold;letter-spacing:3px;color:#999;text-transform:uppercase;">NEBBULER</p>
-      <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#121212;">Recibimos tu mensaje, ${nombre.split(' ')[0]}.</h1>
-      <p style="margin:0 0 24px;font-size:15px;color:#444;line-height:1.7;font-family:Arial,sans-serif;">Te responderemos a la brevedad. Mientras tanto, puedes explorar el directorio de profesionales verificados en Nebbuler.</p>
-      <a href="https://nebbuler.com/directorio" style="display:inline-block;background:#121212;color:#FFFFFF;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;text-decoration:none;">Ver directorio →</a>
+      <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#121212;">Recibimos tu mensaje, ${escapeHtml(nombre.split(' ')[0])}.</h1>
+      <p style="margin:0 0 24px;font-size:15px;color:#444;line-height:1.7;font-family:Arial,sans-serif;">Te responderemos a la brevedad. Mientras tanto, puedes leer las columnas sobre startups, tecnología y negocios en Latinoamérica.</p>
+      <a href="https://nebbuler.com/columnas" style="display:inline-block;background:#121212;color:#FFFFFF;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:12px 24px;text-decoration:none;">Leer columnas →</a>
       <div style="margin-top:40px;padding-top:24px;border-top:1px solid #EEEEEE;">
         <p style="margin:0;font-size:11px;color:#999;font-family:Arial,sans-serif;">nebbuler.com · hello@nebbuler.com</p>
       </div>

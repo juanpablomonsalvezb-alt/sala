@@ -7,10 +7,11 @@ export const FOUNDER = {
   name: 'Sebastián Monsálvez',
   slug: 'sebastian-monsalvez',
   role: 'Fundador y editor de Nebbuler',
+  location: 'Concepción, Chile',
   shortBio:
-    'Fundador y editor de Nebbuler. Sigue de cerca a las startups early-stage de América Latina y las cuenta.',
+    'Fundador y editor de Nebbuler. Desde Concepción, Chile, sigue de cerca y cuenta las historias de las startups en etapa temprana de América Latina.',
   bio:
-    'Sebastián Monsálvez es fundador y editor de Nebbuler, medio digital sobre startups y venture capital de América Latina. Escribe las columnas de Nebbuler y lee personalmente cada postulación a Nebbuler Fundadores, el programa para startups que recién están partiendo en la región.',
+    'Sebastián Monsálvez, chileno de la ciudad de Concepción, es fundador y editor de Nebbuler, medio digital sobre startups y venture capital de América Latina. Desde allí escribe las columnas del medio y lee personalmente cada postulación a Nebbuler Fundadores, el programa para startups de la región que están dando sus primeros pasos.',
   // Ruta en /public. null = todavía no hay foto; se muestran las iniciales.
   photo: null as string | null,
   // Correo al que llegan las respuestas (replyTo) y el botón "Escríbeme".
@@ -41,6 +42,10 @@ export function founderPersonSchema() {
     url: FOUNDER_URL,
     jobTitle: 'Fundador y editor',
     description: FOUNDER.bio,
+    homeLocation: {
+      '@type': 'Place',
+      address: { '@type': 'PostalAddress', addressLocality: 'Concepción', addressCountry: 'CL' },
+    },
     ...(FOUNDER.photo ? { image: `https://nebbuler.com${FOUNDER.photo}` } : {}),
     worksFor: { '@type': 'Organization', '@id': ORG_ID, name: 'Nebbuler', url: 'https://nebbuler.com' },
     knowsAbout: [

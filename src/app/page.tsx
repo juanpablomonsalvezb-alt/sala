@@ -18,6 +18,8 @@ import { getRadarStats } from "@/lib/ticker"
 import { getSemilleroProjects } from "@/lib/semillero"
 import SemilleroCard from "@/app/radar/semillero/_card"
 import { HumanBadge } from "@/components/human-badge"
+import { ColumnCarousel } from "@/components/column-carousel"
+import { FOUNDER, FOUNDER_INITIALS } from "@/lib/founder"
 
 /* ─── Page (Server Component) ───────────────────────────────────────────── */
 
@@ -26,7 +28,12 @@ export default async function Home() {
   // destacado ("Edición #N") más abajo — mostrarla también acá arriba
   // duplicaba el contenido y, al ser la imagen de una página de PDF, se veía
   // recortada en esta caja horizontal.
-  const officialPosts = await getFounderColumns(4)
+  const columnPosts = await getFounderColumns(8)
+  // El recuadro del hero destaca la última opinión del fundador; si todavía no
+  // hay ninguna, cae a la última columna.
+  const latestOpinion = columnPosts.find((p) => p.columnKind === 'opinion')
+    ?? (await getFounderColumns(1, 'opinion'))[0]
+  const officialPosts = latestOpinion ? [latestOpinion] : columnPosts.slice(0, 1)
   const radarDeals = await getRadarDeals(4)
   const radarStats = await getRadarStats()
   const semillero = await getSemilleroProjects(3)
@@ -130,13 +137,13 @@ export default async function Home() {
                 )}
                 <div className="min-w-0">
                   <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#FF4F00] mb-1.5">
-                    Última columna
+                    {officialPosts[0].columnKind === 'opinion' ? 'Opinión · La columna del fundador' : 'Última columna'}
                   </p>
                   <h3 className="font-serif font-bold text-[16px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
                     {officialPosts[0].title}
                   </h3>
                   <p className="mt-1 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
-                    {officialPosts[0].creatorName}
+                    {officialPosts[0].columnKind === 'opinion' ? FOUNDER.name : officialPosts[0].creatorName}
                     {officialPosts[0].category && ` · ${officialPosts[0].category}`}
                   </p>
                 </div>
@@ -197,38 +204,30 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── COLUMNAS — en orden de aparición, debajo del hero ───────────── */}
-      {officialPosts.length > 0 && (
-        <section className="border-b border-[#E0E0E0] bg-[#FAFAFA]">
-          <div className="max-w-7xl mx-auto px-6 py-10">
-            <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-5">
-              Nebbuler Oficial · Columnas
-            </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {officialPosts.map((post) => (
-                <Link key={post.id} href={`/${post.creatorSlug}/${post.slug}`} className="group">
-                  {post.coverImageUrl && (
-                    <div className="relative aspect-[4/3] mb-3 overflow-hidden border border-[#E0E0E0]">
-                      <Image
-                        src={post.coverImageUrl}
-                        alt={post.title}
-                        fill
-                        className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                        style={coverObjectPosition(post.coverFocusX, post.coverFocusY)}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      />
-                    </div>
-                  )}
-                  <h3 className="font-serif font-bold text-[17px] leading-tight text-[#111] group-hover:text-[#FF4F00] transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="mt-1.5 text-[10px] text-[#767676] uppercase tracking-[0.06em]">
-                    {post.creatorName}
-                    {post.category && ` · ${post.category}`}
-                  </p>
-                </Link>
-              ))}
+      {/* ── COLUMNAS — carrusel de análisis y opinión, debajo del hero ────── */}
+      {columnPosts.length > 0 && (
+        <section className="border-b border-[#111] bg-[#F6F4F1]">
+          <div className="max-w-7xl mx-auto px-6 py-12 overflow-hidden">
+            <div className="mb-8 pr-28">
+              <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#FF4F00] mb-2">
+                Nebbuler Oficial · Columnas
+              </p>
+              <h2 className="font-serif font-bold text-[clamp(24px,3vw,34px)] leading-tight tracking-[-0.01em]">
+                Análisis y opinión
+              </h2>
             </div>
+            <ColumnCarousel
+              posts={columnPosts}
+              founderName={FOUNDER.name}
+              founderInitials={FOUNDER_INITIALS}
+              founderPhoto={FOUNDER.photo}
+            />
+            <Link
+              href="/columnas"
+              className="mt-6 inline-block text-[12px] font-bold uppercase tracking-[0.06em] text-[#111] border-b border-[#111] hover:text-[#FF4F00] hover:border-[#FF4F00] transition-colors"
+            >
+              Ver todas las columnas →
+            </Link>
           </div>
         </section>
       )}
@@ -287,8 +286,8 @@ export default async function Home() {
               ?
             </h2>
             <p className="mt-6 text-[17px] text-[#BBBBBB] leading-relaxed max-w-md">
-              Cuéntanos qué estás construyendo. Revisamos cada caso con calma y, si encaja,
-              te escribimos para conocerte mejor.
+              Cuéntanos qué estás construyendo. Revisamos cada caso con calma y
+              te respondemos en 72 horas.
             </p>
             <Link
               href="/fundadores/postular"
@@ -343,7 +342,7 @@ export default async function Home() {
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#121212]">Explora el ecosistema</h2>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#DEDEDE]">
+          <div className="grid grid-cols-1 gap-px bg-[#DEDEDE]">
             {([
               {
                 tag: "DATOS",
@@ -351,13 +350,6 @@ export default async function Home() {
                 desc: "Rondas de financiamiento en toda América Latina, filtrables por país y sector.",
                 href: "/radar",
                 cta: "Explorar →",
-              },
-              {
-                tag: "SEMANAL",
-                title: "Pulse",
-                desc: "Lo que mueve a LATAM esta semana, en un resumen corto.",
-                href: "/pulse",
-                cta: "Leer →",
               },
             ] as { tag: string; title: string; desc: string; href: string; cta: string; external?: boolean }[]).map((tool) => (
               <div key={tool.title} className="bg-white p-6 flex flex-col">
@@ -461,10 +453,9 @@ export default async function Home() {
                 { label: "Radar de Startups", href: "/radar" },
                 { label: "Semillero",     href: "/radar/semillero" },
                 { label: "Noticias recientes", href: "/noticias" },
-                { label: "Pulse",         href: "/pulse" },
               ]},
               { title: "Fundadores", links: [
-                { label: "Nebbuler Fundadores", href: "/fundadores" },
+                { label: "Glosario", href: "/glosario" },
                 { label: "Postular mi startup", href: "/fundadores/postular" },
               ]},
               { title: "Empresa", links: [

@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) {
-    return fail('Tenés que iniciar sesión para subir archivos.', 401)
+    return fail('Tienes que iniciar sesión para subir archivos.', 401)
   }
 
   let body: { filename?: string; contentType?: string; size?: number; category?: string }
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
 
   if (error || !data) {
     console.error('[upload] no se pudo firmar la subida:', error)
-    return fail('No se pudo preparar la subida. Intentá de nuevo en un momento.', 502)
+    return fail('No se pudo preparar la subida. Inténtalo de nuevo en un momento.', 502)
   }
 
   // El bucket privado no tiene URL pública: la página firma una por lector.

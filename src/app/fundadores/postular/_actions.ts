@@ -1,5 +1,7 @@
 'use server'
 
+import { headers } from 'next/headers'
+import { rateLimit, getClientIp } from '@/lib/rateLimit'
 import { createClient } from '@/lib/supabase/server'
 import { getResend } from '@/lib/email'
 import { STAGES, type Stage } from './_stages'
@@ -52,7 +54,7 @@ async function notifyTeam(a: Application) {
         '',
         a.description,
         '',
-        'Objetivo: responderle en 24 horas. Estado en /dashboard/admin/postulaciones.',
+        'Objetivo: responderle en 72 horas. Estado en /dashboard/admin/postulaciones.',
       ].join('\n'),
     })
   } catch (err) {
@@ -60,15 +62,16 @@ async function notifyTeam(a: Application) {
   }
 }
 
-// Acuse de recibo al fundador, con la promesa de respuesta en 24 horas.
+// Acuse de recibo al fundador, con la promesa de respuesta en 72 horas.
 async function confirmToApplicant(a: Application) {
   if (!process.env.RESEND_API_KEY) return
   try {
     await getResend().emails.send({
       from: 'Nebbuler <notificaciones@nebbuler.com>',
       to: a.email,
+      replyTo: 'hello@nebbuler.com',
       subject: 'Recibimos tu postulación a Nebbuler Fundadores',
-      text: `Hola ${a.fullName.split(' ')[0]},\n\nRecibimos la postulación de "${a.companyName}". La revisamos con calma entre todo el equipo y te respondemos en las próximas 24 horas.\n\nNebbuler`,
+      text: `Hola ${a.fullName.split(' ')[0]},\n\nRecibimos la postulación de "${a.companyName}". La revisamos con calma entre todo el equipo y te respondemos en las próximas 72 horas.\n\nNebbuler`,
     })
   } catch (err) {
     console.error('[founder-applications] confirm failed:', err)
@@ -102,6 +105,14 @@ export async function submitFounderApplication(
   if (linkedin && !isHttpUrl(linkedin)) return { error: 'El link de LinkedIn no es válido.' }
   if (websiteUrl && !isHttpUrl(websiteUrl)) return { error: 'El link de la web no es válido.' }
   if (!consent) return { error: 'Necesitamos tu consentimiento para evaluar tu postulación.' }
+
+  // Frena el abuso del formulario para enviar correos a terceros.
+  // Va después de validar para que un error de tipeo no cuente.
+  const hour = 60 * 60 * 1000
+  const ip = getClientIp(await headers())
+  if (!rateLimit(`fundadores:ip:${ip}`, 5, hour).allowed || !rateLimit(`fundadores:email:${email}`, 2, hour).allowed) {
+    return { error: 'Recibimos demasiados envíos seguidos. Inténtalo de nuevo en una hora.' }
+  }
 
   const supabase = await createClient()
   const { error } = await supabase.from('sala_founder_applications').insert({

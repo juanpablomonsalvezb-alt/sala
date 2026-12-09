@@ -4,7 +4,7 @@ import FounderWizard from './_form'
 export const metadata: Metadata = {
   title: 'Postula tu startup o idea — Nebbuler',
   description:
-    'Cuéntanos qué estás construyendo. Revisamos cada postulación y, si encaja, nos ponemos en contacto para evaluar tu caso.',
+    'Cuéntanos qué estás construyendo. Revisamos cada postulación y te respondemos en 72 horas.',
   alternates: { canonical: 'https://nebbuler.com/fundadores/postular' },
   robots: { index: false, follow: true },
 }

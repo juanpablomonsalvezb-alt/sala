@@ -96,7 +96,6 @@ const nextConfig: NextConfig = {
       { source: '/honorarios/:path*', destination: '/', permanent: true },
       { source: '/cuanto-te-quitan', destination: '/', permanent: true },
       { source: '/cuanto-podrias-ganar', destination: '/', permanent: true },
-      { source: '/glosario/:path*', destination: '/', permanent: true },
       { source: '/expertos/:path*', destination: '/', permanent: true },
       { source: '/ai-faq', destination: '/', permanent: true },
       { source: '/guia/:path*', destination: '/', permanent: true },
@@ -111,6 +110,8 @@ const nextConfig: NextConfig = {
       { source: '/informe-2026', destination: '/', permanent: true },
       { source: '/observatorio/:path*', destination: '/', permanent: true },
       { source: '/explorar', destination: '/columnas', permanent: true },
+      { source: '/invitar', destination: '/', permanent: true },
+      { source: '/pulse', destination: '/', permanent: true },
       // Sistema de "creador abre su espacio y cobra membresía" — dado de baja junto
       // con /precios (ver commit de la misma fecha).
       { source: '/directorio', destination: '/columnas', permanent: true },
@@ -118,7 +119,9 @@ const nextConfig: NextConfig = {
       { source: '/construyendo', destination: '/autor/sebastian-monsalvez', permanent: true },
       { source: '/construyendo/:path*', destination: '/autor/sebastian-monsalvez', permanent: true },
       { source: '/abrir', destination: '/fundadores/postular', permanent: true },
-      { source: '/para-creadores', destination: '/fundadores', permanent: true },
+      { source: '/para-creadores', destination: '/fundadores/postular', permanent: true },
+      // Landing de Nebbuler Fundadores retirada mientras se rediseña.
+      { source: '/fundadores', destination: '/fundadores/postular', permanent: false },
       { source: '/suscribirse/:path*', destination: '/', permanent: true },
       { source: '/mis-suscripciones', destination: '/', permanent: true },
       { source: '/leaderboard', destination: '/radar', permanent: true },

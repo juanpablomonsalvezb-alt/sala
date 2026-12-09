@@ -10,6 +10,7 @@ type PostInitial = {
   isFree: boolean
   isPublished: boolean
   postType: 'post' | 'revista'
+  columnKind: 'analisis' | 'opinion'
   coverImageUrl: string | null
   revistaPdfPath: string | null
   revistaPdfName: string | null
@@ -55,7 +56,7 @@ export default async function NuevaPublicacionPage({
     if (edit && creator) {
       const { data: post } = await db
         .from('sala_posts')
-        .select('id, title, content, is_free, published_at, post_type, cover_image_url, cover_focus_x, cover_focus_y, revista_pdf_path, revista_pdf_name, revista_pdf_size')
+        .select('id, title, content, is_free, published_at, post_type, column_kind, cover_image_url, cover_focus_x, cover_focus_y, revista_pdf_path, revista_pdf_name, revista_pdf_size')
         .eq('id', edit)
         .eq('creator_id', creator.id)
         .maybeSingle()
@@ -77,6 +78,7 @@ export default async function NuevaPublicacionPage({
           isFree: !!post.is_free,
           isPublished: !!post.published_at,
           postType: post.post_type === 'revista' ? 'revista' : 'post',
+          columnKind: post.column_kind === 'opinion' ? 'opinion' : 'analisis',
           coverImageUrl: post.cover_image_url ?? null,
           revistaPdfPath: post.revista_pdf_path ?? null,
           revistaPdfName: post.revista_pdf_name ?? null,

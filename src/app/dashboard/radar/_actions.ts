@@ -19,6 +19,7 @@ export interface RadarDealInput {
 
 interface ActionResult {
   error?: string
+  id?: string
 }
 
 // Revalida is_official en el servidor en cada escritura — nunca confiar en
@@ -87,7 +88,7 @@ export async function createRadarDeal(input: RadarDealInput): Promise<ActionResu
   revalidatePath('/dashboard/radar')
   revalidatePath('/')
   revalidatePath('/radar')
-  return {}
+  return { id: data.id }
 }
 
 export async function updateRadarDeal(id: string, input: RadarDealInput): Promise<ActionResult> {
@@ -119,5 +120,27 @@ export async function deleteRadarDeal(id: string): Promise<ActionResult> {
   revalidatePath('/dashboard/radar')
   revalidatePath('/')
   revalidatePath('/radar')
+  return {}
+}
+
+// Reemplaza la selección de portada: ids en el orden en que deben verse.
+export async function setHomeDeals(ids: string[]): Promise<ActionResult> {
+  const { supabase, ok } = await requireOfficial()
+  if (!ok) return { error: 'No autorizado.' }
+  if (ids.length > 4 || new Set(ids).size !== ids.length) return { error: 'Selección no válida.' }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const table = () => (supabase as any).from('sala_radar_deals')
+  const failed = { error: 'Error al guardar la portada. Recarga la página y vuelve a intentarlo.' }
+
+  const { error: clearError } = await table().update({ home_position: null }).not('home_position', 'is', null)
+  if (clearError) return failed
+  for (const [i, id] of ids.entries()) {
+    const { error } = await table().update({ home_position: i + 1 }).eq('id', id)
+    if (error) return failed
+  }
+
+  revalidatePath('/dashboard/radar')
+  revalidatePath('/')
   return {}
 }

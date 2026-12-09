@@ -85,10 +85,12 @@ export function postArticleSchema(post: {
   keywords?: string[]
   /** Nodo Person a usar como autor (p. ej. founderRef()); si no, se arma desde el creador. */
   author?: Record<string, unknown>
+  /** Columna de opinión: se declara como OpinionNewsArticle. */
+  isOpinion?: boolean
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': post.isOpinion ? 'OpinionNewsArticle' : 'Article',
     headline: post.title,
     url: `https://nebbuler.com/${post.creatorSlug}/${post.slug}`,
     datePublished: post.createdAt,

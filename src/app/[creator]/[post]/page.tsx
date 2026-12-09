@@ -255,6 +255,7 @@ function Nav({ creatorSlug, creatorName }: { creatorSlug: string; creatorName: s
             {[
               { label: 'Radar', href: '/radar' },
               { label: 'Columnas', href: '/columnas' },
+              { label: 'Servicios', href: '/servicios' },
               { label: 'Recibir noticias', href: '/#newsletter' },
             ].map((item, i) => (
               <span key={item.label} className="flex items-center gap-1">
@@ -520,6 +521,7 @@ export default async function PostPage({
     : estimateReadTime(post.content)
 
   const author = postAuthor(creator)
+  const isOpinion = post.column_kind === 'opinion'
 
   // JSON-LD enriquecido para AEO (citación por IA)
   const jsonLd = postArticleSchema({
@@ -528,6 +530,7 @@ export default async function PostPage({
     creatorSlug: creator.slug,
     creatorName: author.name,
     author: author.isFounder ? founderRef() : undefined,
+    isOpinion: isOpinion,
     createdAt: post.published_at ?? post.created_at,
     description: post.excerpt ?? `Análisis de ${creator.specialty.toLowerCase()} por ${creator.name} en Nebbuler.`,
     keywords: creator.specialty.split(/[,·&]/).map((s) => s.trim()).filter(Boolean),
@@ -585,7 +588,14 @@ export default async function PostPage({
                 className="font-sans text-[11px] font-semibold uppercase tracking-widest mb-4 block"
                 style={{ color: '#FF4F00' }}
               >
-                {creator.specialty}
+                {isOpinion ? (
+                  <>
+                    <span className="bg-[#FF4F00] text-white px-2 py-1 mr-2 tracking-[0.2em]">Opinión</span>
+                    {author.name}
+                  </>
+                ) : (
+                  creator.specialty
+                )}
               </span>
               <hr className="nyt-rule mb-5" />
               <h1

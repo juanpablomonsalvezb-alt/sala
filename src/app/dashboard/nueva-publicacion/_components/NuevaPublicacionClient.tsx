@@ -18,6 +18,7 @@ type PostInitial = {
   isFree: boolean
   isPublished: boolean
   postType: 'post' | 'revista'
+  columnKind: 'analisis' | 'opinion'
   coverImageUrl: string | null
   revistaPdfPath: string | null
   revistaPdfName: string | null
@@ -52,6 +53,8 @@ const NebbulerEditor = dynamic(() => import('@/components/nebbuler-editor'), {
 
 type Visibility = 'gratuita' | 'suscriptores'
 type PostType = 'post' | 'revista'
+// Lo que elige quien escribe; se traduce a post_type + column_kind al guardar.
+type Formato = 'analisis' | 'opinion' | 'revista'
 
 export default function NuevaPublicacionClient({
   initial,
@@ -74,7 +77,11 @@ export default function NuevaPublicacionClient({
     initial?.isFree ? 'gratuita' : 'suscriptores'
   )
   const [content, setContent] = useState(initial?.content ?? '')
-  const [postType, setPostType] = useState<PostType>(initial?.postType ?? 'post')
+  const [formato, setFormato] = useState<Formato>(
+    initial?.postType === 'revista' ? 'revista' : (initial?.columnKind ?? 'analisis')
+  )
+  const postType: PostType = formato === 'revista' ? 'revista' : 'post'
+  const columnKind = formato === 'opinion' ? 'opinion' : 'analisis'
   const [coverImageUrl, setCoverImageUrl] = useState(initial?.coverImageUrl ?? '')
   const [revistaPdf, setRevistaPdf] = useState<RevistaPdf>(
     initial?.revistaPdfPath
@@ -104,6 +111,7 @@ export default function NuevaPublicacionClient({
             isFree: visibility === 'gratuita',
             publish: false,
             postType,
+            columnKind,
             coverImageUrl,
             coverFocus,
             revistaPdf,
@@ -115,6 +123,7 @@ export default function NuevaPublicacionClient({
             isFree: visibility === 'gratuita',
             publish: false,
             postType,
+            columnKind,
             coverImageUrl,
             coverFocus,
             revistaPdf,
@@ -127,7 +136,7 @@ export default function NuevaPublicacionClient({
         setTimeout(() => setSavedMsg(''), 3000)
       }
     })
-  }, [title, content, visibility, isEditing, initial, postType, coverImageUrl, coverFocus, revistaPdf, mentions])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions])
 
   const handlePublish = useCallback(() => {
     const plainText = content.replace(/<[^>]*>/g, '').trim()
@@ -136,7 +145,7 @@ export default function NuevaPublicacionClient({
     if (!title.trim() || !hasBody) {
       setError(
         postType === 'revista'
-          ? 'Para publicar una edición necesitás un título y el PDF (o texto en el cuerpo).'
+          ? 'Para publicar una edición necesitas un título y el PDF (o texto en el cuerpo).'
           : 'El título y el contenido son obligatorios para publicar.'
       )
       return
@@ -151,6 +160,7 @@ export default function NuevaPublicacionClient({
             isFree: visibility === 'gratuita',
             publish: true,
             postType,
+            columnKind,
             coverImageUrl,
             coverFocus,
             revistaPdf,
@@ -162,6 +172,7 @@ export default function NuevaPublicacionClient({
             isFree: visibility === 'gratuita',
             publish: true,
             postType,
+            columnKind,
             coverImageUrl,
             coverFocus,
             revistaPdf,
@@ -170,7 +181,7 @@ export default function NuevaPublicacionClient({
 
       if (result.error) setError(result.error)
     })
-  }, [title, content, visibility, isEditing, initial, postType, coverImageUrl, coverFocus, revistaPdf, mentions])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions])
 
   return (
     <main
@@ -391,9 +402,10 @@ export default function NuevaPublicacionClient({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                   {(
                     [
-                      { value: 'post', label: 'Columna' },
+                      { value: 'analisis', label: 'Análisis' },
+                      { value: 'opinion', label: 'Opinión' },
                       { value: 'revista', label: 'Edición de Revista' },
-                    ] as { value: PostType; label: string }[]
+                    ] as { value: Formato; label: string }[]
                   ).map((opt) => (
                     <label
                       key={opt.value}
@@ -404,25 +416,25 @@ export default function NuevaPublicacionClient({
                         cursor: 'pointer',
                         fontFamily: 'var(--font-sans, sans-serif)',
                         fontSize: '13px',
-                        color: postType === opt.value ? '#121212' : '#666',
-                        fontWeight: postType === opt.value ? 600 : 400,
+                        color: formato === opt.value ? '#121212' : '#666',
+                        fontWeight: formato === opt.value ? 600 : 400,
                       }}
-                      onClick={() => setPostType(opt.value)}
+                      onClick={() => setFormato(opt.value)}
                     >
                       <div
                         style={{
                           width: '16px',
                           height: '16px',
                           borderRadius: '50%',
-                          border: `1px solid ${postType === opt.value ? '#121212' : '#DEDEDE'}`,
-                          background: postType === opt.value ? '#121212' : '#fff',
+                          border: `1px solid ${formato === opt.value ? '#121212' : '#DEDEDE'}`,
+                          background: formato === opt.value ? '#121212' : '#fff',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           flexShrink: 0,
                         }}
                       >
-                        {postType === opt.value && (
+                        {formato === opt.value && (
                           <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#fff' }} />
                         )}
                       </div>
@@ -611,7 +623,7 @@ function CoverImageField({
             background: '#FAFAFA',
             display: 'block',
           }}
-          onError={() => setUploadError('No se pudo cargar esa imagen. Revisá la URL.')}
+          onError={() => setUploadError('No se pudo cargar esa imagen. Revisa la URL.')}
         />
       )}
 

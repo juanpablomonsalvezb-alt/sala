@@ -32,7 +32,7 @@ export async function uploadFile(file: File, category: UploadCategory): Promise<
 
   if (file.size > rules.maxSize) {
     throw new Error(
-      `"${file.name}" pesa ${formatMB(file.size)} — el límite es ${formatMB(rules.maxSize)}. Reducí el tamaño e intentá de nuevo.`
+      `"${file.name}" pesa ${formatMB(file.size)} — el límite es ${formatMB(rules.maxSize)}. Reduce el tamaño e inténtalo de nuevo.`
     )
   }
 
@@ -50,7 +50,7 @@ export async function uploadFile(file: File, category: UploadCategory): Promise<
       }),
     })
   } catch {
-    throw new Error('No hay conexión con el servidor. Revisá tu internet e intentá de nuevo.')
+    throw new Error('No hay conexión con el servidor. Revisa tu internet e inténtalo de nuevo.')
   }
 
   const payload = await res.json().catch(() => null)

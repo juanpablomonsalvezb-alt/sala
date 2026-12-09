@@ -7,7 +7,6 @@ import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 type FormState = 'idle' | 'sending' | 'success' | 'error'
 
 const INQUIRY_OPTIONS = [
-  { value: 'creador',  label: 'Quiero abrir mi sala como creador' },
   { value: 'lector',  label: 'Soy lector con una consulta' },
   { value: 'prensa',  label: 'Consulta de prensa / medios' },
   { value: 'empresa', label: 'Propuesta comercial' },
@@ -128,7 +127,7 @@ export default function ContactoPage() {
             <div className="relative">
               <select
                 name="tipo"
-                defaultValue="creador"
+                defaultValue="lector"
                 className="w-full bg-transparent border-0 border-b border-[#DEDEDE] pb-3 pt-1 font-sans text-[15px] text-[#121212] focus:outline-none focus:border-[#121212] transition-colors appearance-none cursor-pointer pr-6"
               >
                 {INQUIRY_OPTIONS.map(opt => (

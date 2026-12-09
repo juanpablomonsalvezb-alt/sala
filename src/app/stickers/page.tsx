@@ -120,10 +120,10 @@ export default function StickersPage() {
           <section className="pt-12 border-t border-white/10">
             <h2 className="font-serif text-2xl mb-4">Cómo usarlos en WhatsApp</h2>
             <ol className="space-y-3 text-white/70 list-decimal list-inside">
-              <li>Tocá cada sticker que quieras y descárgalo.</li>
+              <li>Toca cada sticker que quieras y descárgalo.</li>
               <li>Abre la app gratuita <strong>Sticker.ly</strong> o <strong>Top Stickers</strong> en tu teléfono.</li>
-              <li>Creá un nuevo pack llamado "Nebbuler Mundial 2026".</li>
-              <li>Subí las 12 imágenes que descargaste.</li>
+              <li>Crea un nuevo pack llamado "Nebbuler Mundial 2026".</li>
+              <li>Sube las 12 imágenes que descargaste.</li>
               <li>"Add to WhatsApp" → listo. Todos tus contactos pueden recibirlos.</li>
             </ol>
           </section>

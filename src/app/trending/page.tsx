@@ -412,7 +412,7 @@ export default async function TrendingPage() {
                     ¿Estás construyendo una startup?
                   </h3>
                   <p className="font-sans text-[14px] text-[#555] mb-5 leading-relaxed">
-                    Postula a Nebbuler Fundadores y ganá visibilidad en el ecosistema LATAM.
+                    Postula a Nebbuler Fundadores y gana visibilidad en el ecosistema LATAM.
                   </p>
                   <Link
                     href="/fundadores/postular"

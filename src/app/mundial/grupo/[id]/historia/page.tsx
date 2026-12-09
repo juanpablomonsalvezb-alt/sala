@@ -37,7 +37,7 @@ export async function generateMetadata({
 
   const equipos = g.selecciones.map((s) => s.pais).join(', ')
   const title = `Grupo ${g.id} del Mundial 2026 · Historia, enfrentamientos y datos · Nebbuler`
-  const description = `Todo lo que tenés que saber del Grupo ${g.id} del Mundial 2026 (${equipos}): historia mundialista de cada selección, enfrentamientos previos en Mundiales y datos para cubrir cada partido.`
+  const description = `Todo lo que tienes que saber del Grupo ${g.id} del Mundial 2026 (${equipos}): historia mundialista de cada selección, enfrentamientos previos en Mundiales y datos para cubrir cada partido.`
 
   return {
     title,

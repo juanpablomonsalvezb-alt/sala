@@ -19,6 +19,7 @@ interface CreatePostInput {
   isFree: boolean
   publish: boolean
   postType?: 'post' | 'revista'
+  columnKind?: 'analisis' | 'opinion'
   coverImageUrl?: string | null
   revistaPdf?: { path: string; name: string; size: number } | null
   mentionIds?: string[]
@@ -67,6 +68,7 @@ async function getCreatorForUser(userId: string) {
 // Se revalida acá, no basta con ocultar el control en el cliente.
 type SanitizedPostMeta = {
   postType: 'post' | 'revista'
+  columnKind: 'analisis' | 'opinion'
   coverImageUrl: string | null
   revistaPdfPath: string | null
   revistaPdfName: string | null
@@ -90,25 +92,29 @@ function sanitizePostType(
   creator: { is_official?: boolean },
   input: {
     postType?: 'post' | 'revista'
+    columnKind?: 'analisis' | 'opinion'
     coverImageUrl?: string | null
     revistaPdf?: { path: string; name: string; size: number } | null
   },
   userId: string
 ): SanitizedPostMeta {
   if (!creator.is_official) {
-    return { postType: 'post', coverImageUrl: null, ...EMPTY_REVISTA_PDF }
+    return { postType: 'post', columnKind: 'analisis', coverImageUrl: null, ...EMPTY_REVISTA_PDF }
   }
   const postType = input.postType === 'revista' ? 'revista' : 'post'
+  // La opinión solo existe para columnas; una edición de la Revista no la lleva.
+  const columnKind = postType === 'post' && input.columnKind === 'opinion' ? 'opinion' : 'analisis'
   const coverImageUrl = input.coverImageUrl?.trim() || null
 
   // El PDF solo tiene sentido en una edición de la Revista.
   const pdf = postType === 'revista' ? input.revistaPdf : null
   if (!pdf?.path || !isOwnPdfPath(pdf.path, userId)) {
-    return { postType, coverImageUrl, ...EMPTY_REVISTA_PDF }
+    return { postType, columnKind, coverImageUrl, ...EMPTY_REVISTA_PDF }
   }
 
   return {
     postType,
+    columnKind,
     coverImageUrl,
     revistaPdfPath: pdf.path,
     revistaPdfName: (pdf.name || 'edicion.pdf').slice(0, 200),
@@ -149,7 +155,7 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
   const safeHtml = sanitizeHtml(input.content)
   const excerpt = stripHtml(safeHtml).slice(0, 200)
   const uniqueSlug = `${baseSlug}-${Date.now().toString(36)}`
-  const { postType, coverImageUrl, revistaPdfPath, revistaPdfName, revistaPdfSize } =
+  const { postType, columnKind, coverImageUrl, revistaPdfPath, revistaPdfName, revistaPdfSize } =
     sanitizePostType(creator, input, user.id)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -166,6 +172,7 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
       read_time_minutes: estimateReadTime(safeHtml),
       published_at: input.publish ? new Date().toISOString() : null,
       post_type: postType,
+      column_kind: columnKind,
       cover_image_url: coverImageUrl,
       cover_focus_x: clampFocus(input.coverFocus?.x, 50),
       cover_focus_y: clampFocus(input.coverFocus?.y, 0),
@@ -230,7 +237,7 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
 
   const safeHtml = sanitizeHtml(input.content)
   const excerpt = stripHtml(safeHtml).slice(0, 200)
-  const { postType, coverImageUrl, revistaPdfPath, revistaPdfName, revistaPdfSize } =
+  const { postType, columnKind, coverImageUrl, revistaPdfPath, revistaPdfName, revistaPdfSize } =
     sanitizePostType(creator, input, user.id)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -257,6 +264,7 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     is_free: input.isFree,
     read_time_minutes: estimateReadTime(safeHtml),
     post_type: postType,
+    column_kind: columnKind,
     cover_image_url: coverImageUrl,
     cover_focus_x: clampFocus(input.coverFocus?.x, 50),
     cover_focus_y: clampFocus(input.coverFocus?.y, 0),

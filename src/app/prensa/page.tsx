@@ -98,7 +98,7 @@ export default function PrensaPage() {
                     Bio corta (para pie de foto / cita en nota)
                   </p>
                   <p className="font-sans text-[13px] text-[#444] leading-relaxed italic">
-                    "Sebastián Monsálvez es fundador y editor de Nebbuler, medio digital sobre startups y venture capital de América Latina, y de Nebbuler Fundadores, programa de postulación para startups en etapa temprana de la región."
+                    "Sebastián Monsálvez, de Concepción, Chile, es fundador y editor de Nebbuler, medio digital sobre startups y venture capital de América Latina, y de Nebbuler Fundadores, programa de postulación para startups en etapa temprana de la región."
                   </p>
                 </div>
               </div>

@@ -12,7 +12,7 @@ const ESPN_V2 = 'https://site.api.espn.com/apis/v2/sports/soccer/fifa.world'
 
 const TITLE = 'Estadísticas Mundial FIFA 2026 — Tabla de posiciones, goleadores y resultados'
 const DESCRIPTION =
-  'Tabla de posiciones en tiempo real del Mundial 2026, goleadores, resultados por grupo y fixture completo. Seguí cada partido del Mundial FIFA 2026 con Nebbuler.'
+  'Tabla de posiciones en tiempo real del Mundial 2026, goleadores, resultados por grupo y fixture completo. Sigue cada partido del Mundial FIFA 2026 con Nebbuler.'
 
 export const metadata: Metadata = {
   title: TITLE,

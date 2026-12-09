@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
   })
   if (!rl.ok) {
     return NextResponse.json(
-      { error: 'Demasiados intentos. Intentá de nuevo en unos minutos.', retryAfter: rl.resetIn },
+      { error: 'Demasiados intentos. Inténtalo de nuevo en unos minutos.', retryAfter: rl.resetIn },
       { status: 429, headers: { 'Retry-After': String(rl.resetIn) } },
     )
   }

@@ -17,7 +17,6 @@ const EXPLORE_LINKS: NavItem[] = [
   { label: 'Semillero', href: '/radar/semillero', desc: 'Proyectos que apenas empiezan, antes de su primera ronda' },
   { label: 'Glosario', href: '/glosario', desc: 'Términos de venture capital y startups explicados' },
   { label: 'Noticias recientes', href: '/noticias', desc: 'El feed completo de Nebbuler Oficial' },
-  { label: 'Nebbuler Fundadores', href: '/fundadores', desc: 'Programa de postulación para startups que recién parten en LATAM' },
 ];
 
 export function ExploreDropdown() {

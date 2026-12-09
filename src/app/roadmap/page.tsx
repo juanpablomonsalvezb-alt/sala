@@ -90,7 +90,7 @@ export default function RoadmapPage() {
         <h1 className="font-serif text-[2.5rem] font-bold leading-[1.1] mb-4">Qué estamos construyendo</h1>
         <p className="font-sans text-[17px] text-[#444] leading-relaxed mb-12">
           Todo lo que pensamos hacer, en qué orden, y por qué. Sin promesas — solo dirección.
-          Si algo te interesa o te falta, escribinos a <a href="mailto:hola@nebbuler.com" className="text-[#FF4F00] underline">hola@nebbuler.com</a>.
+          Si algo te interesa o te falta, escríbenos a <a href="mailto:hola@nebbuler.com" className="text-[#FF4F00] underline">hola@nebbuler.com</a>.
         </p>
 
         {(['shipped', 'in_progress', 'planned', 'considering'] as const).map((status) => (
@@ -121,8 +121,8 @@ export default function RoadmapPage() {
 
         <section className="mt-12 pt-8 border-t border-[#DEDEDE] text-center text-[14px] text-[#666]">
           <p>
-            ¿Falta algo importante? ¿Tenés feedback sobre prioridades?{' '}
-            <a href="mailto:hola@nebbuler.com" className="text-[#FF4F00] underline">Escribinos</a>.
+            ¿Falta algo importante? ¿Tienes feedback sobre prioridades?{' '}
+            <a href="mailto:hola@nebbuler.com" className="text-[#FF4F00] underline">Escríbenos</a>.
           </p>
         </section>
       </main>

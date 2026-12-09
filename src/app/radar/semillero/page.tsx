@@ -45,7 +45,7 @@ export default async function SemilleroPage() {
 
         <div className="mt-14 border border-[#111] bg-white p-6 flex flex-wrap items-center justify-between gap-4">
           <p className="text-[14px] text-[#444] max-w-md">
-            ¿Estás construyendo algo? Cuéntanos qué hace tu proyecto; si encaja, te escribimos.
+            ¿Estás construyendo algo? Cuéntanos qué hace tu proyecto; te respondemos en 72 horas.
           </p>
           <Link
             href="/fundadores/postular"

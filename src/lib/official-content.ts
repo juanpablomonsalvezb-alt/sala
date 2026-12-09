@@ -12,6 +12,7 @@ export type OfficialPost = {
   creatorName: string
   category: string | null
   postType: 'post' | 'revista'
+  columnKind: 'analisis' | 'opinion'
   coverImageUrl: string | null
   coverFocusX: number
   coverFocusY: number
@@ -30,7 +31,8 @@ function isSupabaseConfigured(): boolean {
 
 async function fetchOfficialPosts(
   limit: number,
-  postType?: 'post' | 'revista'
+  postType?: 'post' | 'revista',
+  columnKind?: 'analisis' | 'opinion'
 ): Promise<OfficialPost[]> {
   if (!isSupabaseConfigured()) return []
 
@@ -56,17 +58,28 @@ async function fetchOfficialPosts(
 
     const byId = new Map(officials.map((o) => [o.id, o]))
 
-    let query = supabase
-      .from('sala_posts')
-      .select('id, title, excerpt, slug, published_at, read_time_minutes, creator_id, post_type, cover_image_url, cover_focus_x, cover_focus_y')
-      .in('creator_id', officials.map((o) => o.id))
-      .not('published_at', 'is', null)
+    const BASE_COLUMNS =
+      'id, title, excerpt, slug, published_at, read_time_minutes, creator_id, post_type, cover_image_url, cover_focus_x, cover_focus_y'
+    const runQuery = (columns: string) => {
+      let query = supabase
+        .from('sala_posts')
+        .select(columns)
+        .in('creator_id', officials.map((o) => o.id))
+        .not('published_at', 'is', null)
+      if (postType) query = query.eq('post_type', postType)
+      if (columnKind) query = query.eq('column_kind', columnKind)
+      return query.order('published_at', { ascending: false }).limit(limit)
+    }
 
-    if (postType) query = query.eq('post_type', postType)
-
-    const { data: posts, error: postsError } = await query
-      .order('published_at', { ascending: false })
-      .limit(limit)
+    // Si la migración de column_kind todavía no se aplicó (42703 = columna
+    // inexistente), se reintenta sin ella en vez de vaciar la portada — mismo
+    // tipo de falla silenciosa que el bug PGRST200 del 2026-10-18.
+    let { data: posts, error: postsError } = await runQuery(`${BASE_COLUMNS}, column_kind`)
+    if (postsError?.code === '42703') {
+      if (columnKind === 'opinion') return []
+      columnKind = undefined
+      ;({ data: posts, error: postsError } = await runQuery(BASE_COLUMNS))
+    }
 
     if (postsError) {
       console.error('[official-content] fetchOfficialPosts posts query failed:', postsError)
@@ -74,7 +87,8 @@ async function fetchOfficialPosts(
     }
     if (!posts || posts.length === 0) return []
 
-    return posts.map((post) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return (posts as any[]).map((post) => {
       const creator = byId.get(post.creator_id)
       return {
         id: post.id,
@@ -87,6 +101,7 @@ async function fetchOfficialPosts(
         creatorName: creator?.publication_name ?? creator?.name ?? 'Nebbuler',
         category: null,
         postType: (post.post_type as 'post' | 'revista') ?? 'post',
+        columnKind: post.column_kind === 'opinion' ? 'opinion' : 'analisis',
         coverImageUrl: post.cover_image_url ?? null,
         coverFocusX: clampFocus(post.cover_focus_x, 50),
         coverFocusY: clampFocus(post.cover_focus_y, 0),
@@ -111,6 +126,10 @@ export async function getRevistaEditions(limit = 20): Promise<OfficialPost[]> {
 }
 
 // Solo las columnas regulares (post_type = 'post'), sin las ediciones de la Revista — usado en /columnas.
-export async function getFounderColumns(limit = 20): Promise<OfficialPost[]> {
-  return fetchOfficialPosts(limit, 'post')
+// `kind` filtra por formato: análisis (noticias/análisis) u opinión del fundador.
+export async function getFounderColumns(
+  limit = 20,
+  kind?: 'analisis' | 'opinion'
+): Promise<OfficialPost[]> {
+  return fetchOfficialPosts(limit, 'post', kind)
 }

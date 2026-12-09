@@ -51,12 +51,17 @@ export async function getRadarDeals(limit = 4): Promise<RadarDeal[]> {
 
   try {
     const supabase = await createClient()
-    const { data, error } = await supabase
-      .from('sala_radar_deals')
-      .select(DEAL_COLUMNS)
-      .eq('is_active', true)
+    const query = () =>
+      supabase.from('sala_radar_deals').select(DEAL_COLUMNS).eq('is_active', true)
+    // Primero las elegidas a mano para la portada; el resto por sort_order.
+    let { data, error } = await query()
+      .order('home_position', { ascending: true, nullsFirst: false })
       .order('sort_order', { ascending: true })
       .limit(limit)
+    // 42703 = la columna home_position aún no existe: no vaciar la portada.
+    if (error?.code === '42703') {
+      ;({ data, error } = await query().order('sort_order', { ascending: true }).limit(limit))
+    }
 
     if (error) {
       console.error('[radar] getRadarDeals failed:', error)

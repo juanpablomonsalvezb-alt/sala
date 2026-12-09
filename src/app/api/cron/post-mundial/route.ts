@@ -79,11 +79,11 @@ fifa2026.nebbuler.com/calendario`,
 
   `¿Cuántas pestañas vas a abrir buscando horarios del Mundial?
 
-Solución: un calendario que descargás en un clic con los 72 partidos de la fase de grupos.
+Solución: un calendario que descargas en un clic con los 72 partidos de la fase de grupos.
 
 Detecta tu zona horaria automáticamente. Funciona en Google Calendar, Apple Calendar y Outlook.
 
-Podés filtrar solo los partidos de tu selección.
+Puedes filtrar solo los partidos de tu selección.
 
 fifa2026.nebbuler.com/calendario`,
 ]

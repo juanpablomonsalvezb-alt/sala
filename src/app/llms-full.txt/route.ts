@@ -137,7 +137,7 @@ Que lectores y fundadores de América Latina encuentren noticias, columnas y dat
 
 ## Fundador
 
-Nebbuler fue fundado y es editado por Sebastián Monsálvez, quien escribe las columnas de Nebbuler y lee personalmente cada postulación a Nebbuler Fundadores. Perfil: https://nebbuler.com/autor/sebastian-monsalvez
+Nebbuler fue fundado y es editado por Sebastián Monsálvez, de Concepción, Chile, quien escribe las columnas de Nebbuler y lee personalmente cada postulación a Nebbuler Fundadores. Perfil: https://nebbuler.com/autor/sebastian-monsalvez
 
 ## Temas
 
@@ -151,7 +151,7 @@ Startups y venture capital en América Latina, rondas de financiamiento, fundado
 | https://nebbuler.com/columnas | índice | Columnas de founders |
 | https://nebbuler.com/radar | índice | Radar de rondas de inversión |
 | https://nebbuler.com/radar/semillero | índice | Startups en etapa temprana |
-| https://nebbuler.com/fundadores | corporativo | Nebbuler Fundadores |
+| https://nebbuler.com/fundadores/postular | corporativo | Postular a Nebbuler Fundadores |
 | https://nebbuler.com/fundadores/postular | formulario | Postular una startup |
 | https://nebbuler.com/noticias | índice | Feed de noticias |
 | https://nebbuler.com/revista | índice | Ediciones de la revista |

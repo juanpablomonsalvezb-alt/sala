@@ -62,7 +62,7 @@ export function QuinielaClient() {
 ⚽ Goleador: ${goleador}
 🎯 Sorpresa: ${sorpresa}
 
-Hacé la tuya en 60 segundos: nebbuler.com/mundial/quiniela`
+Haz la tuya en 60 segundos: nebbuler.com/mundial/quiniela`
   }, [campeon, finalista, tercero, goleador, sorpresa, nombre])
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`

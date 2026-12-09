@@ -33,7 +33,20 @@ export default async function Nav({ showMasthead = true }: { showMasthead?: bool
           >
             La Revista
           </Link>
+          <Link
+            href="/servicios"
+            className="h-full flex items-center px-5 text-[12px] font-medium tracking-[0.04em] text-[#555] hover:text-[#111] hover:bg-[#F0EEEA] border-r border-[#E5E2DC] transition-colors"
+          >
+            Servicios
+          </Link>
         </nav>
+
+        <Link
+          href="/servicios"
+          className="md:hidden ml-auto flex items-center px-2 text-[11px] font-medium text-[#555] hover:text-[#111]"
+        >
+          Servicios
+        </Link>
 
         <HomeAuthActions />
       </div>

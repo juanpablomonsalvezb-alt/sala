@@ -189,7 +189,7 @@ const BREADCRUMB_JSONLD = {
     { "@type": "ListItem", position: 1, name: "Inicio", item: "https://nebbuler.com" },
     { "@type": "ListItem", position: 2, name: "Columnas", item: "https://nebbuler.com/columnas" },
     { "@type": "ListItem", position: 3, name: "Radar de Startups", item: "https://nebbuler.com/radar" },
-    { "@type": "ListItem", position: 4, name: "Fundadores", item: "https://nebbuler.com/fundadores" },
+    { "@type": "ListItem", position: 4, name: "Glosario", item: "https://nebbuler.com/glosario" },
     { "@type": "ListItem", position: 5, name: "Revista", item: "https://nebbuler.com/revista" },
     { "@type": "ListItem", position: 6, name: "Sobre Nebbuler", item: "https://nebbuler.com/sobre" },
   ],

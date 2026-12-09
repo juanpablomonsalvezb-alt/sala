@@ -31,7 +31,7 @@ export function GrupoHero({ grupo }: { grupo: GrupoHistoria }) {
               Grupo <span className="text-[#FF4F00]">{grupo.id}</span>: historia y datos
             </h1>
             <p className="text-gray-500 text-sm md:text-base leading-relaxed">
-              Todo lo que necesitás saber para cubrir este grupo en el Mundial 2026
+              Todo lo que necesitas saber para cubrir este grupo en el Mundial 2026
             </p>
           </div>
         </div>

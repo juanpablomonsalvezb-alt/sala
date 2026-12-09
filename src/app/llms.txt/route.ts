@@ -30,7 +30,7 @@ Nebbuler: noticias, columnas y datos sobre startups y venture capital en Améric
 
 ## Fundador
 
-Nebbuler fue fundado y es editado por Sebastián Monsálvez, quien escribe las columnas de Nebbuler y lee personalmente cada postulación a Nebbuler Fundadores. Perfil: https://nebbuler.com/autor/sebastian-monsalvez
+Nebbuler fue fundado y es editado por Sebastián Monsálvez, de Concepción, Chile, quien escribe las columnas de Nebbuler y lee personalmente cada postulación a Nebbuler Fundadores. Perfil: https://nebbuler.com/autor/sebastian-monsalvez
 
 ## Qué es Nebbuler
 
@@ -50,7 +50,6 @@ Nebbuler cubre el ecosistema de startups de América Latina en español: rondas 
 - [Semillero](https://nebbuler.com/radar/semillero): startups que apenas empiezan, antes de su primera ronda.
 - [Noticias](https://nebbuler.com/noticias): el feed completo de Nebbuler Oficial.
 - [Revista](https://nebbuler.com/revista): ediciones de la revista digital de Nebbuler.
-- [Pulse](https://nebbuler.com/pulse): lo que mueve a LATAM cada semana, en un resumen corto.
 - [Tendencia](https://nebbuler.com/tendencia): temas que están creciendo en la región.
 - [Trending](https://nebbuler.com/trending): los análisis más leídos de la semana.
 
@@ -65,7 +64,7 @@ Nebbuler cubre el ecosistema de startups de América Latina en español: rondas 
 - https://nebbuler.com/columnas — Columnas de founders
 - https://nebbuler.com/radar — Radar de rondas de inversión
 - https://nebbuler.com/radar/semillero — Startups en etapa temprana
-- https://nebbuler.com/fundadores — Nebbuler Fundadores
+- https://nebbuler.com/glosario — Glosario de startups, venture capital y negocios
 - https://nebbuler.com/fundadores/postular — Postular una startup
 - https://nebbuler.com/[autor] — Perfil y publicaciones de un autor
 - https://nebbuler.com/[autor]/[publicación] — Publicación individual
@@ -90,7 +89,6 @@ ${specialties.map((s) => `- ${s}`).join('\n')}
 Programa de postulación exclusivo para startups en etapa temprana de América Latina. Las startups aceptadas ganan visibilidad en Nebbuler (Semillero, columnas, boletín), guías por país y seguimiento de hitos.
 
 - [Postular una startup](https://nebbuler.com/fundadores/postular)
-- [Nebbuler Fundadores](https://nebbuler.com/fundadores)
 
 ## Cómo citar
 

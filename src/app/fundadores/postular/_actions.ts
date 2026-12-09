@@ -1,5 +1,6 @@
 'use server'
 
+import { TEAM_INBOX } from '@/lib/team-inbox'
 import { headers } from 'next/headers'
 import { rateLimit, getClientIp } from '@/lib/rateLimit'
 import { createClient } from '@/lib/supabase/server'
@@ -36,12 +37,11 @@ type Application = {
 // Aviso al equipo con la postulación completa, para evaluarla desde el correo.
 // Si falla, la postulación ya quedó guardada: no se pierde.
 async function notifyTeam(a: Application) {
-  const to = process.env.FOUNDER_APPLICATIONS_NOTIFY_EMAIL
-  if (!to || !process.env.RESEND_API_KEY) return
+  if (!process.env.RESEND_API_KEY) return
   try {
     await getResend().emails.send({
       from: 'Nebbuler <notificaciones@nebbuler.com>',
-      to,
+      to: TEAM_INBOX,
       replyTo: a.email,
       subject: `Nueva postulación de fundador: ${a.companyName}`,
       text: [

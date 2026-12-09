@@ -1,3 +1,4 @@
+import { TEAM_INBOX } from '@/lib/team-inbox'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
 import { Resend } from 'resend'
@@ -156,7 +157,7 @@ export async function GET(request: Request) {
     try {
       await getResend().emails.send({
         from: 'Nebbuler Health <hola@nebbuler.com>',
-        to: 'juanpablo.monsalvezb@gmail.com',
+        to: TEAM_INBOX,
         subject,
         html: buildEmailHtml(failedChecks, checks),
       })

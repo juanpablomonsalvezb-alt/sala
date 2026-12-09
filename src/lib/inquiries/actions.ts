@@ -1,14 +1,12 @@
 'use server'
 
+import { TEAM_INBOX } from '@/lib/team-inbox'
 import { headers } from 'next/headers'
 import { z } from 'zod'
 import { getResend } from '@/lib/email'
 import { rateLimit, getClientIp } from '@/lib/rateLimit'
 import { createServiceClient } from '@/lib/supabase/server'
 import { INQUIRY_SERVICES, type InquiryResult, type InquiryService } from './types'
-
-// Solo en el servidor: el destinatario nunca llega al navegador.
-const RECIPIENT = process.env.SERVICE_INQUIRIES_EMAIL ?? 'sebamonsalvez05@gmail.com'
 
 const schema = z.object({
   service: z.enum(Object.keys(INQUIRY_SERVICES) as [InquiryService, ...InquiryService[]], {
@@ -36,7 +34,7 @@ async function notify(data: z.infer<typeof schema>): Promise<boolean> {
   try {
     const { error } = await getResend().emails.send({
       from: 'Nebbuler <notificaciones@nebbuler.com>',
-      to: RECIPIENT,
+      to: TEAM_INBOX,
       replyTo: data.email,
       subject: `[Nebbuler] ${INQUIRY_SERVICES[data.service]} — ${data.organization}`.replace(/[\r\n]+/g, ' '),
       text: [

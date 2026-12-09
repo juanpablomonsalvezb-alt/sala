@@ -1,3 +1,4 @@
+import { TEAM_INBOX } from '@/lib/team-inbox'
 import { redirect } from 'next/navigation'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { getResend } from '@/lib/email'
@@ -56,12 +57,11 @@ export async function requireOfficial() {
 
 // Avisa al equipo de algo que hizo un fundador. Si falla, el dato ya está guardado.
 export async function notifyTeam(subject: string, lines: string[]) {
-  const to = process.env.FOUNDER_APPLICATIONS_NOTIFY_EMAIL
-  if (!to || !process.env.RESEND_API_KEY) return
+  if (!process.env.RESEND_API_KEY) return
   try {
     await getResend().emails.send({
       from: 'Nebbuler <notificaciones@nebbuler.com>',
-      to,
+      to: TEAM_INBOX,
       subject,
       text: lines.join('\n'),
     })

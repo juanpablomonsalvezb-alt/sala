@@ -1,3 +1,4 @@
+import { TEAM_INBOX } from '@/lib/team-inbox'
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { rateLimit, getClientIp } from '@/lib/rateLimit'
@@ -10,8 +11,6 @@ function getResend(): Resend {
   if (!key) throw new Error('RESEND_API_KEY missing')
   return new Resend(key)
 }
-
-const RECIPIENT = 'juanpablo.monsalvezb@gmail.com'
 
 // Email injection: validar que no haya CRLF (header injection en SMTP headers)
 function isSafeEmail(email: string): boolean {
@@ -72,7 +71,7 @@ export async function POST(request: NextRequest) {
 
     await getResend().emails.send({
       from: 'Nebbuler Contacto <noreply@nebbuler.com>',
-      to: RECIPIENT,
+      to: TEAM_INBOX,
       replyTo: email,
       subject: `[Nebbuler] ${tipoLabel} — ${nombreLimpio}`,
       html: emailHtml({ nombre: nombreLimpio, email, tipo: tipoLabel, mensaje: mensajeLimpio }),

@@ -18,9 +18,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: '#F6F4F1', padding: 40 }}>
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#FBF9F4', border: '4px solid #14161A', padding: '44px 56px', boxShadow: '12px 12px 0 #14161A' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#E9E2D0', borderBottom: '6px solid #14161A', padding: '44px 56px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, letterSpacing: 4, textTransform: 'uppercase', color: '#5B6068' }}>
-            <span>Semillero · Ficha {p ? `N.º ${String(p.number).padStart(3, '0')}` : ''}</span>
+            <span>Semillero</span>
             <span style={{ color: '#FF4F00' }}>Nebbuler.</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>

@@ -49,7 +49,3 @@ export function Stamp({ children, tilt = -2 }: { children: React.ReactNode; tilt
     </span>
   )
 }
-
-export function catalogLabel(n: number): string {
-  return `N.º ${String(n).padStart(3, '0')}`
-}

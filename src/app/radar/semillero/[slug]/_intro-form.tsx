@@ -11,7 +11,7 @@ export default function IntroForm({ slug, name }: { slug: string; name: string }
 
   if (state.ok) {
     return (
-      <div role="status" className="border border-[#14161A] bg-[#FBF9F4] p-5 text-[14px] leading-relaxed">
+      <div role="status" className="bg-[#E9E2D0] p-5 text-[14px] leading-relaxed">
         <p className="font-serif text-[18px] font-bold">Recibido.</p>
         <p className="mt-1 text-[#2A2D33]">Revisamos tu mensaje y, si hay buen encaje, te presentamos con {name}. Te respondemos por correo.</p>
       </div>
@@ -19,7 +19,7 @@ export default function IntroForm({ slug, name }: { slug: string; name: string }
   }
 
   return (
-    <form action={action} className="border border-[#14161A] bg-[#FBF9F4] p-5 shadow-[4px_4px_0_#14161A]">
+    <form action={action} className="bg-[#E9E2D0] p-5 drop-shadow-[0_2px_0_rgba(20,22,26,0.18)]">
       <h2 className="font-serif text-[20px] font-bold leading-tight">Quiero conocerlos</h2>
       <p className="mt-1 mb-4 text-[13px] leading-snug text-[#5B6068]">Nebbuler te presenta con {name} si hay buen encaje.</p>
       <div className="flex flex-col gap-3">

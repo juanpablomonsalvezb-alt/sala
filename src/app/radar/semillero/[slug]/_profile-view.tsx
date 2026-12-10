@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Nav from '@/components/nav'
-import { StageGlyph, Stamp, catalogLabel } from '@/components/semillero/ornaments'
+import { StageGlyph, Stamp } from '@/components/semillero/ornaments'
 import { MILESTONE_KINDS } from '@/lib/fundadores/content'
 import type { SemilleroProfile } from '@/lib/semillero'
 import {
@@ -160,7 +160,7 @@ export default function ProfileView({ profile }: { profile: SemilleroProfile }) 
 function Header({ p }: { p: SemilleroProject }) {
   return (
     <header className="mt-8 grid gap-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-start">
-      <div className="relative h-28 w-28 shrink-0 overflow-hidden border-2 border-[#14161A] bg-white shadow-[4px_4px_0_#14161A]">
+      <div className="relative h-28 w-28 shrink-0 overflow-hidden border border-[#14161A] bg-white">
         {p.logoUrl ? (
           <Image src={p.logoUrl} alt={`Logo de ${p.name}`} fill className="object-contain p-2" sizes="112px" priority />
         ) : (
@@ -171,7 +171,6 @@ function Header({ p }: { p: SemilleroProject }) {
       </div>
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5B6068]">Ficha {catalogLabel(p.number)}</span>
           {p.badges.map((b, i) => <Stamp key={b} tilt={i % 2 ? 2 : -2}>{BADGE_LABEL[b] ?? b}</Stamp>)}
         </div>
         <h1 className="mt-3 font-serif text-[clamp(34px,6vw,60px)] font-bold leading-[1.04] tracking-[-0.015em] break-words">{p.name}</h1>

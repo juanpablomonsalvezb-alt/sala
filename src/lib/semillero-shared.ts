@@ -64,8 +64,6 @@ export type ProfileMilestone = { id: string; kind: string; title: string; body: 
 
 export type SemilleroProject = {
   id: string
-  /** N.º de ficha: orden de ingreso al Semillero (el más antiguo es el 1). */
-  number: number
   slug: string
   name: string
   tagline: string

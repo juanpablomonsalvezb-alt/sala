@@ -64,15 +64,9 @@ async function fetchRows(): Promise<Row[]> {
 
 type Resolved = { projects: SemilleroProject[]; milestones: Map<string, ProfileMilestone[]> }
 
-// N.º de ficha por orden de ingreso, calculado sobre todas las filas activas.
-function catalogNumbers(rows: Row[]): Map<string, number> {
-  const byAge = [...rows].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
-  return new Map(byAge.map((r, i) => [r.id as string, i + 1]))
-}
-
 // Une cada fila con la ficha del portal (si está vinculada), los hitos
 // aprobados y las insignias automáticas.
-async function resolve(rows: Row[], numbers: Map<string, number>): Promise<Resolved> {
+async function resolve(rows: Row[]): Promise<Resolved> {
   const client = db()
   const linked = rows.map((r) => r.startup_id as string | null).filter((x): x is string => !!x)
 
@@ -143,7 +137,6 @@ async function resolve(rows: Row[], numbers: Map<string, number>): Promise<Resol
 
     projects.push({
       id: r.id,
-      number: numbers.get(r.id) ?? 0,
       slug: r.slug || slugify(name) || r.id,
       name,
       tagline: r.tagline,
@@ -180,7 +173,7 @@ async function resolve(rows: Row[], numbers: Map<string, number>): Promise<Resol
 export async function getSemilleroProjects(limit?: number): Promise<SemilleroProject[]> {
   try {
     const rows = await fetchRows()
-    const { projects } = await resolve(limit ? rows.slice(0, limit) : rows, catalogNumbers(rows))
+    const { projects } = await resolve(limit ? rows.slice(0, limit) : rows)
     return projects
   } catch (err) {
     console.error('[semillero] unexpected error:', err)
@@ -203,7 +196,7 @@ export async function getSemilleroProfile(slugOrId: string): Promise<SemilleroPr
     const row = rows.find((r) => r.slug === slugOrId || r.id === slugOrId || (!r.slug && slugify(r.name) === slugOrId))
     if (!row) return null
 
-    const { projects, milestones } = await resolve([row], catalogNumbers(rows))
+    const { projects, milestones } = await resolve([row])
     const project = projects[0]
     if (!project) return null
 

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
-import { SEMILLERO_STAGES } from '@/lib/semillero-shared'
+import { LOOKING_FOR_OPTIONS, MANUAL_BADGES, SEMILLERO_STAGES, type Founder, type Metric } from '@/lib/semillero-shared'
 
 export interface SemilleroInput {
   name: string
@@ -18,6 +18,15 @@ export interface SemilleroInput {
   logoUrl: string
   sortOrder: number
   isActive: boolean
+  slug: string
+  problem: string
+  solution: string
+  founders: Founder[]
+  lookingFor: string[]
+  metrics: Metric[]
+  coverUrl: string
+  badges: string[]
+  isFeatured: boolean
 }
 
 interface ActionResult {
@@ -57,7 +66,11 @@ function validate(i: SemilleroInput): string | null {
   return null
 }
 
+const slugify = (v: string) =>
+  v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60)
+
 function toRow(i: SemilleroInput) {
+  const url = (v?: string) => (v && isHttpUrl(v.trim()) ? v.trim().slice(0, 500) : undefined)
   return {
     name: i.name.trim().slice(0, 80),
     tagline: i.tagline.trim().slice(0, 200),
@@ -72,12 +85,52 @@ function toRow(i: SemilleroInput) {
     logo_url: i.logoUrl.trim().slice(0, 500) || null,
     sort_order: i.sortOrder,
     is_active: i.isActive,
+    problem: i.problem.trim().slice(0, 1200) || null,
+    solution: i.solution.trim().slice(0, 1200) || null,
+    founders: (i.founders ?? [])
+      .filter((f) => f.name.trim())
+      .slice(0, 6)
+      .map((f) => ({
+        name: f.name.trim().slice(0, 80),
+        role: f.role?.trim().slice(0, 60) || undefined,
+        photoUrl: url(f.photoUrl),
+        linkedinUrl: url(f.linkedinUrl),
+      })),
+    looking_for: (i.lookingFor ?? []).filter((v) => LOOKING_FOR_OPTIONS.some((o) => o.value === v)),
+    metrics: (i.metrics ?? [])
+      .filter((m) => m.label.trim() && m.value.trim())
+      .slice(0, 6)
+      .map((m) => ({ label: m.label.trim().slice(0, 40), value: m.value.trim().slice(0, 24) })),
+    cover_url: i.coverUrl.trim().slice(0, 500) || null,
+    badges: (i.badges ?? []).filter((v) => MANUAL_BADGES.some((b) => b.value === v)),
+    is_featured: i.isFeatured,
+    updated_at: new Date().toISOString(),
   }
+}
+
+// Un solo ejemplar destacado a la vez.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function clearOtherFeatured(supabase: any, keepId: string) {
+  await supabase.from('sala_semillero').update({ is_featured: false }).neq('id', keepId).eq('is_featured', true)
+}
+
+// Slug único: el escrito a mano o el del nombre, con sufijo si ya existe.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function uniqueSlug(supabase: any, wanted: string, name: string, selfId?: string): Promise<string> {
+  const base = slugify(wanted) || slugify(name) || 'proyecto'
+  for (let n = 1; n < 20; n++) {
+    const candidate = n === 1 ? base : `${base}-${n}`
+    let q = supabase.from('sala_semillero').select('id').eq('slug', candidate)
+    if (selfId) q = q.neq('id', selfId)
+    const { data } = await q.maybeSingle()
+    if (!data) return candidate
+  }
+  return `${base}-${Date.now().toString(36)}`
 }
 
 function revalidateAll() {
   revalidatePath('/dashboard/semillero')
-  revalidatePath('/radar/semillero')
+  revalidatePath('/radar/semillero', 'layout')
   revalidatePath('/')
 }
 
@@ -87,11 +140,14 @@ export async function createSemilleroProject(input: SemilleroInput): Promise<Act
   const invalid = validate(input)
   if (invalid) return { error: invalid }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data, error } = await (supabase as any).from('sala_semillero').insert(toRow(input)).select('id').single()
+  const db = supabase as any
+  const slug = await uniqueSlug(db, input.slug, input.name)
+  const { data, error } = await db.from('sala_semillero').insert({ ...toRow(input), slug }).select('id').single()
   if (error || !data) {
     console.error('[semillero] create failed:', error)
     return { error: 'Error al guardar el proyecto.' }
   }
+  if (input.isFeatured) await clearOtherFeatured(db, data.id)
   revalidateAll()
   return { id: data.id }
 }
@@ -102,8 +158,11 @@ export async function updateSemilleroProject(id: string, input: SemilleroInput):
   const invalid = validate(input)
   if (invalid) return { error: invalid }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { error } = await (supabase as any).from('sala_semillero').update(toRow(input)).eq('id', id)
+  const db = supabase as any
+  const slug = await uniqueSlug(db, input.slug, input.name, id)
+  const { error } = await db.from('sala_semillero').update({ ...toRow(input), slug }).eq('id', id)
   if (error) return { error: 'Error al actualizar el proyecto.' }
+  if (input.isFeatured) await clearOtherFeatured(db, id)
   revalidateAll()
   return {}
 }

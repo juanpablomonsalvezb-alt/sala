@@ -5,6 +5,10 @@
 export const COUNTRIES = ['Argentina', 'Chile', 'México', 'Colombia', 'Perú', 'Uruguay'] as const
 export type Country = (typeof COUNTRIES)[number]
 
+export const COUNTRY_FLAGS: Record<Country, string> = {
+  Argentina: '🇦🇷', Chile: '🇨🇱', 'México': '🇲🇽', Colombia: '🇨🇴', 'Perú': '🇵🇪', Uruguay: '🇺🇾',
+}
+
 export const MILESTONE_KINDS = [
   { value: 'producto', label: 'Producto lanzado' },
   { value: 'cliente', label: 'Primer cliente o piloto' },

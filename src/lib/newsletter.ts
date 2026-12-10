@@ -101,7 +101,7 @@ export async function detectContent(): Promise<DetectedContent> {
       .limit(60),
     db()
       .from('sala_semillero')
-      .select('id, name, tagline, country_name, flag_emoji, stage, sector, logo_url, created_at')
+      .select('*')
       .eq('is_active', true)
       .order('created_at', { ascending: false })
       .limit(60),
@@ -142,7 +142,7 @@ export async function detectContent(): Promise<DetectedContent> {
         id: s.id,
         title: s.name,
         blurb: clip(s.tagline),
-        url: `${BASE_URL}/radar/semillero`,
+        url: `${BASE_URL}/radar/semillero/${s.slug ?? s.id}`,
         imageUrl: s.logo_url ?? null,
         flag: s.flag_emoji ?? '',
         country: s.country_name,

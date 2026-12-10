@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { createClient } from '@/lib/supabase/server'
+import { getSemilleroProjects } from '@/lib/semillero'
 import { creators as staticCreators } from '@/data/creators'
 import partidosData from '@/data/mundial-partidos.json'
 
@@ -51,6 +52,12 @@ function getStaticSitemapEntries(): MetadataRoute.Sitemap {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const semilleroRoutes: MetadataRoute.Sitemap = (await getSemilleroProjects()).map((p) => ({
+    url: `https://nebbuler.com/radar/semillero/${p.slug}`,
+    lastModified: new Date(p.updatedAt),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }))
   let dbEntries: MetadataRoute.Sitemap = []
   let trendingRoutes: MetadataRoute.Sitemap = []
   const supabase = await createClient()
@@ -140,6 +147,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/mundial/estadisticas`, lastModified: new Date(), changeFrequency: 'hourly' as const, priority: 0.95 },
     { url: `${BASE}/mundial/entradas`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.9 },
     ...trendingRoutes,
+    ...semilleroRoutes,
     ...mundialPartidoRoutes,
     ...dbEntries,
     ...staticEntries,

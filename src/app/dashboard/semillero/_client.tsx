@@ -6,7 +6,9 @@ import { useRouter } from 'next/navigation'
 import {
   createSemilleroProject, updateSemilleroProject, deleteSemilleroProject, type SemilleroInput,
 } from './_actions'
-import { SEMILLERO_STAGES, stageLabel } from '@/lib/semillero-shared'
+import { LOOKING_FOR_OPTIONS, MANUAL_BADGES, SEMILLERO_STAGES, stageLabel, type Founder, type Metric } from '@/lib/semillero-shared'
+import { pickFile, uploadFile } from '@/lib/upload-client'
+import { UPLOAD_CATEGORIES } from '@/lib/upload-config'
 import { useFileUpload } from '@/components/use-file-upload'
 
 type Project = {
@@ -14,6 +16,9 @@ type Project = {
   stage: string; sector: string | null; founder_name: string | null; milestone: string | null
   website_url: string | null; linkedin_url: string | null; logo_url: string | null
   sort_order: number; is_active: boolean
+  slug: string | null; problem: string | null; solution: string | null
+  founders: Founder[] | null; looking_for: string[] | null; metrics: Metric[] | null
+  cover_url: string | null; badges: string[] | null; is_featured: boolean; startup_id: string | null
 }
 
 const SECTORS = [
@@ -25,6 +30,8 @@ const EMPTY: SemilleroInput = {
   name: '', tagline: '', countryName: '', flagEmoji: '', stage: 'idea', sector: '',
   founderName: '', milestone: '', websiteUrl: '', linkedinUrl: '', logoUrl: '',
   sortOrder: 0, isActive: true,
+  slug: '', problem: '', solution: '', founders: [], lookingFor: [], metrics: [],
+  coverUrl: '', badges: [], isFeatured: false,
 }
 
 export default function SemilleroAdminClient({ initialProjects }: { initialProjects: Project[] }) {
@@ -40,6 +47,26 @@ export default function SemilleroAdminClient({ initialProjects }: { initialProje
   const { input: logoInput, open: openLogo, uploading: uploadingLogo } =
     useFileUpload('image', useCallback((r) => setForm((f) => ({ ...f, logoUrl: r.url })), []))
 
+  const { input: coverInput, open: openCover, uploading: uploadingCover } =
+    useFileUpload('image', useCallback((r) => setForm((f) => ({ ...f, coverUrl: r.url })), []))
+
+  const toggle = (k: 'lookingFor' | 'badges', v: string) =>
+    setForm((f) => ({ ...f, [k]: f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v] }))
+  const setFounder = (i: number, patch: Partial<Founder>) =>
+    setForm((f) => ({ ...f, founders: f.founders.map((x, k) => (k === i ? { ...x, ...patch } : x)) }))
+  const setMetric = (i: number, patch: Partial<Metric>) =>
+    setForm((f) => ({ ...f, metrics: f.metrics.map((x, k) => (k === i ? { ...x, ...patch } : x)) }))
+  async function uploadFounderPhoto(i: number) {
+    const file = await pickFile(UPLOAD_CATEGORIES.image.accept)
+    if (!file) return
+    try {
+      const res = await uploadFile(file, 'image')
+      setFounder(i, { photoUrl: res.url })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo subir la foto.')
+    }
+  }
+
   function reset() { setForm(EMPTY); setEditingId(null) }
 
   function edit(p: Project) {
@@ -49,6 +76,9 @@ export default function SemilleroAdminClient({ initialProjects }: { initialProje
       stage: p.stage, sector: p.sector ?? '', founderName: p.founder_name ?? '',
       milestone: p.milestone ?? '', websiteUrl: p.website_url ?? '', linkedinUrl: p.linkedin_url ?? '',
       logoUrl: p.logo_url ?? '', sortOrder: p.sort_order, isActive: p.is_active,
+      slug: p.slug ?? '', problem: p.problem ?? '', solution: p.solution ?? '',
+      founders: p.founders ?? [], lookingFor: p.looking_for ?? [], metrics: p.metrics ?? [],
+      coverUrl: p.cover_url ?? '', badges: p.badges ?? [], isFeatured: p.is_featured,
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -85,7 +115,7 @@ export default function SemilleroAdminClient({ initialProjects }: { initialProje
   )
 
   return (
-    <main className="flex-1 overflow-y-auto" style={{ maxWidth: '760px', width: '100%', margin: '0 auto', padding: '48px 24px', fontFamily: 'var(--font-sans, sans-serif)' }}>
+    <main className="flex-1 overflow-y-auto" style={{ maxWidth: '820px', width: '100%', margin: '0 auto', padding: '48px 24px', fontFamily: 'var(--font-sans, sans-serif)' }}>
       <Link href="/dashboard" style={{ fontSize: '13px', color: '#666', textDecoration: 'none' }}>← Dashboard</Link>
       <h1 style={{ fontFamily: "'Libre Baskerville', Georgia, serif", fontSize: '32px', fontWeight: 700, margin: '20px 0 8px' }}>
         Semillero
@@ -157,6 +187,85 @@ export default function SemilleroAdminClient({ initialProjects }: { initialProje
           </div>
         </div>
 
+
+        <div style={{ borderTop: '1px solid #EFEFEF', paddingTop: '16px', marginTop: '4px', marginBottom: '12px' }}>
+          <p style={{ ...label, fontWeight: 600, fontSize: '11px', letterSpacing: '0.08em', marginBottom: '4px' }}>Perfil público (lo que esté vacío no se muestra)</p>
+          <p style={{ fontSize: '12px', color: '#999', marginBottom: '12px' }}>
+            {form.slug ? <>Enlace: /radar/semillero/{form.slug}</> : 'El enlace se genera con el nombre al guardar.'}
+          </p>
+          {text('slug', 'Enlace (opcional)', 'mi-startup')}
+          <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', margin: '12px 0' }}>
+            <span style={label}>El problema</span>
+            <textarea rows={3} value={form.problem} maxLength={1200} onChange={(e) => setForm({ ...form, problem: e.target.value })} style={{ ...box, resize: 'vertical' }} />
+          </label>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '12px' }}>
+            <span style={label}>La solución</span>
+            <textarea rows={3} value={form.solution} maxLength={1200} onChange={(e) => setForm({ ...form, solution: e.target.value })} style={{ ...box, resize: 'vertical' }} />
+          </label>
+
+          <span style={{ ...label, display: 'block', marginBottom: '6px' }}>Qué busca ahora</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
+            {LOOKING_FOR_OPTIONS.map((o) => (
+              <label key={o.value} style={{ fontSize: '13px', display: 'flex', gap: '6px', alignItems: 'center' }}>
+                <input type="checkbox" checked={form.lookingFor.includes(o.value)} onChange={() => toggle('lookingFor', o.value)} /> {o.label}
+              </label>
+            ))}
+          </div>
+
+          <span style={{ ...label, display: 'block', marginBottom: '6px' }}>Sellos de Nebbuler (los de "Con columna" y "Hito verificado" se ponen solos)</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
+            {MANUAL_BADGES.map((b) => (
+              <label key={b.value} style={{ fontSize: '13px', display: 'flex', gap: '6px', alignItems: 'center' }}>
+                <input type="checkbox" checked={form.badges.includes(b.value)} onChange={() => toggle('badges', b.value)} /> {b.label}
+              </label>
+            ))}
+          </div>
+
+          <span style={{ ...label, display: 'block', marginBottom: '6px' }}>Fundadores</span>
+          {form.founders.map((f, i) => (
+            <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
+              <input placeholder="Nombre" value={f.name} onChange={(e) => setFounder(i, { name: e.target.value })} style={box} />
+              <input placeholder="Cargo" value={f.role ?? ''} onChange={(e) => setFounder(i, { role: e.target.value })} style={box} />
+              <input placeholder="LinkedIn https://" value={f.linkedinUrl ?? ''} onChange={(e) => setFounder(i, { linkedinUrl: e.target.value })} style={box} />
+              <span style={{ display: 'flex', gap: '8px', fontSize: '12px' }}>
+                <button type="button" onClick={() => uploadFounderPhoto(i)} style={{ background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer' }}>{f.photoUrl ? 'Foto ✓' : 'Foto'}</button>
+                <button type="button" onClick={() => setForm({ ...form, founders: form.founders.filter((_, k) => k !== i) })} style={{ background: 'none', border: 'none', color: '#FF4F00', cursor: 'pointer' }}>Quitar</button>
+              </span>
+            </div>
+          ))}
+          <button type="button" onClick={() => setForm({ ...form, founders: [...form.founders, { name: '' }] })} style={{ fontSize: '12px', background: 'none', border: '1px solid #DEDEDE', padding: '4px 10px', cursor: 'pointer', marginBottom: '14px' }}>+ Agregar fundador</button>
+
+          <span style={{ ...label, display: 'block', marginBottom: '6px' }}>Cifras (opcional, ej. "Clientes" / "12")</span>
+          {form.metrics.map((m, i) => (
+            <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '8px', marginBottom: '8px' }}>
+              <input placeholder="Qué mide" value={m.label} onChange={(e) => setMetric(i, { label: e.target.value })} style={box} />
+              <input placeholder="Valor" value={m.value} onChange={(e) => setMetric(i, { value: e.target.value })} style={box} />
+              <button type="button" onClick={() => setForm({ ...form, metrics: form.metrics.filter((_, k) => k !== i) })} style={{ background: 'none', border: 'none', color: '#FF4F00', cursor: 'pointer', fontSize: '12px' }}>Quitar</button>
+            </div>
+          ))}
+          <button type="button" onClick={() => setForm({ ...form, metrics: [...form.metrics, { label: '', value: '' }] })} style={{ fontSize: '12px', background: 'none', border: '1px solid #DEDEDE', padding: '4px 10px', cursor: 'pointer', marginBottom: '14px' }}>+ Agregar cifra</button>
+
+          <div style={{ marginBottom: '14px' }}>
+            {coverInput}
+            <span style={{ ...label, display: 'block', marginBottom: '6px' }}>Portada (opcional, horizontal)</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              {form.coverUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={form.coverUrl} alt="" style={{ width: 96, height: 40, objectFit: 'cover', border: '1px solid #DEDEDE' }} />
+              )}
+              <button type="button" onClick={openCover} disabled={uploadingCover} style={{ fontSize: '12px', background: '#fff', border: '1px solid #121212', padding: '6px 14px', cursor: 'pointer' }}>
+                {uploadingCover ? 'Subiendo…' : form.coverUrl ? 'Cambiar portada' : 'Subir portada'}
+              </button>
+              {form.coverUrl && <button type="button" onClick={() => setForm({ ...form, coverUrl: '' })} style={{ fontSize: '12px', color: '#999', background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer' }}>Quitar</button>}
+            </div>
+          </div>
+
+          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
+            <input type="checkbox" checked={form.isFeatured} onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })} />
+            Ejemplar destacado (solo uno a la vez; el anterior deja de serlo)
+          </label>
+        </div>
+
         <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#333', marginBottom: '16px' }}>
           <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
           Visible en /radar/semillero y en la portada
@@ -186,6 +295,9 @@ export default function SemilleroAdminClient({ initialProjects }: { initialProje
               {p.flag_emoji} <strong>{p.name}</strong> · {p.country_name} · {stageLabel(p.stage)}
               {p.sector && <span style={{ color: '#999' }}> · {p.sector}</span>}
               {!p.is_active && <span style={{ color: '#999', marginLeft: '8px' }}>(oculto)</span>}
+              {p.is_featured && <span style={{ color: '#FF4F00', marginLeft: '8px' }}>(destacado)</span>}
+              {p.startup_id && <span style={{ color: '#999', marginLeft: '8px' }}>(vinculada al portal)</span>}
+              {p.slug && p.is_active && <Link href={`/radar/semillero/${p.slug}`} style={{ color: '#FF4F00', marginLeft: '8px' }}>ver ficha</Link>}
             </div>
             <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
               <button onClick={() => edit(p)} style={{ fontSize: '12px', color: '#666', background: 'none', border: 'none', cursor: 'pointer' }}>Editar</button>

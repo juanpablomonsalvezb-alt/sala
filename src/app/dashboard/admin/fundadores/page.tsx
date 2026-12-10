@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { requireOfficial } from '@/lib/fundadores/server'
 import { MILESTONE_KINDS, TESTER_STATUS_LABEL } from '@/lib/fundadores/content'
 import { STAGES } from '@/app/fundadores/postular/_stages'
-import { createTestStartup, setMilestoneStatus, setTesterStatus } from './_actions'
+import { createTestStartup, publishToSemillero, setMilestoneStatus, setTesterStatus } from './_actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,13 +14,22 @@ type Startup = { id: string; name: string; founder_name: string | null; founder_
 type Milestone = { id: string; startup_id: string; kind: string; title: string; body: string; status: string; team_note: string | null; created_at: string }
 type TesterReq = { id: string; startup_id: string; profile: string; zone: string; task: string; quantity: number; status: string; team_note: string | null; created_at: string }
 
-export default async function AdminFundadoresPage() {
+const SEM_MESSAGES: Record<string, string> = {
+  consent: 'Esa startup todavía no autorizó mostrar su perfil en el portal.',
+  faltan: 'A esa ficha le falta el país o la descripción del problema.',
+  error: 'No se pudo crear la ficha del Semillero. Inténtalo de nuevo.',
+}
+
+export default async function AdminFundadoresPage({ searchParams }: { searchParams: Promise<{ sem?: string }> }) {
+  const { sem } = await searchParams
   const { admin } = await requireOfficial()
   const [{ data: startups }, { data: milestones }, { data: testers }] = await Promise.all([
     admin.from('sala_founder_startups').select('id, name, founder_name, founder_role, country, stage, sector, website_url, pitch, logo_url, showcase_consent, owner_user_id, invite_email, claimed_at, invited_at').order('created_at', { ascending: false }),
     admin.from('sala_founder_milestones').select('*').order('created_at', { ascending: false }).limit(100),
     admin.from('sala_founder_tester_requests').select('*').order('created_at', { ascending: false }).limit(100),
   ])
+  const { data: linkedRows } = await admin.from('sala_semillero').select('startup_id').not('startup_id', 'is', null)
+  const inSemillero = new Set(((linkedRows ?? []) as { startup_id: string }[]).map((r) => r.startup_id))
   const S = (startups ?? []) as Startup[]
   const M = (milestones ?? []) as Milestone[]
   const T = (testers ?? []) as TesterReq[]
@@ -33,6 +42,7 @@ export default async function AdminFundadoresPage() {
       <h1 className="font-serif font-bold text-[28px] mb-1">Nebbuler Fundadores</h1>
       <p className="text-[13px] text-[#666] mb-8">Startups, hitos y pedidos de testers. Las invitaciones se envían desde <Link href="/dashboard/admin/postulaciones" className="underline">Postulaciones</Link>.</p>
 
+      {sem && SEM_MESSAGES[sem] && <p role="alert" className="mb-6 border border-[#B42318] bg-[#FEF3F2] p-3 text-[13px] text-[#B42318]">{SEM_MESSAGES[sem]}</p>}
       <section className="mb-10">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-bold text-[17px]">Startups ({S.length})</h2>
@@ -44,6 +54,13 @@ export default async function AdminFundadoresPage() {
               <li key={s.id} className="border border-[#DEDEDE] bg-white p-4 text-[14px] flex flex-wrap justify-between gap-2">
                 <span><b>{s.name}</b> · {s.founder_name ?? '—'} · {s.country ?? 'sin país'}</span>
                 <span className="text-[12px] text-[#666]">{s.owner_user_id ? 'Acceso reclamado' : `Invitación enviada a ${s.invite_email ?? '—'}`}</span>
+                <span className="w-full text-[13px]">
+                  {inSemillero.has(s.id) ? (
+                    <Link href="/dashboard/semillero" className="underline">En el Semillero (editar)</Link>
+                  ) : (
+                    <form action={publishToSemillero}><input type="hidden" name="id" value={s.id} /><button type="submit" className={btn}>Crear ficha en el Semillero (queda oculta)</button></form>
+                  )}
+                </span>
                 <details className="w-full">
                   <summary className="cursor-pointer text-[13px] underline">Ver ficha completa</summary>
                   <div className="mt-3 flex flex-col gap-1.5 text-[13px]">

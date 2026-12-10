@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation'
 import { getResend } from '@/lib/email'
 import { requireOfficial } from '@/lib/fundadores/server'
 import { FOUNDER, FOUNDER_URL } from '@/lib/founder'
+import { COUNTRY_FLAGS, type Country } from '@/lib/fundadores/content'
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://nebbuler.com'
 const UUID = /^[0-9a-f-]{36}$/i
@@ -184,4 +185,61 @@ export async function setTesterStatus(formData: FormData): Promise<void> {
     .update({ status, team_note: note || null })
     .eq('id', id)
   revalidatePath('/dashboard/admin/fundadores')
+}
+
+const slugify = (v: string) =>
+  v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60)
+
+// Crea la ficha del Semillero a partir de la ficha del portal. Queda OCULTA
+// (is_active = false) para que la revises y completes antes de publicarla; desde
+// ahí, nombre, logo, país, sector, etapa, web y descripción se leen en vivo de la
+// ficha del portal, y los hitos aprobados alimentan el diario de avances.
+export async function publishToSemillero(formData: FormData): Promise<void> {
+  const id = String(formData.get('id') ?? '')
+  if (!UUID.test(id)) return
+  const { admin } = await requireOfficial()
+
+  const { data: s } = await admin
+    .from('sala_founder_startups')
+    .select('id, name, founder_name, founder_role, country, stage, sector, website_url, pitch, logo_url, showcase_consent')
+    .eq('id', id)
+    .maybeSingle()
+  if (!s) return
+  if (!s.showcase_consent) redirect('/dashboard/admin/fundadores?sem=consent')
+  if (!s.country || !s.pitch?.trim()) redirect('/dashboard/admin/fundadores?sem=faltan')
+
+  const { data: existing } = await admin.from('sala_semillero').select('id').eq('startup_id', id).maybeSingle()
+  if (existing) redirect('/dashboard/semillero')
+
+  const base = slugify(s.name) || 'proyecto'
+  let slug = base
+  for (let n = 2; n < 20; n++) {
+    const { data: taken } = await admin.from('sala_semillero').select('id').eq('slug', slug).maybeSingle()
+    if (!taken) break
+    slug = `${base}-${n}`
+  }
+
+  const pitch = String(s.pitch).trim()
+  const { error } = await admin.from('sala_semillero').insert({
+    startup_id: s.id,
+    slug,
+    name: s.name,
+    tagline: pitch.length > 200 ? `${pitch.slice(0, 197).trimEnd()}…` : pitch,
+    country_name: s.country,
+    flag_emoji: COUNTRY_FLAGS[s.country as Country] ?? '',
+    stage: s.stage ?? 'idea',
+    sector: s.sector,
+    founder_name: s.founder_name,
+    website_url: s.website_url,
+    logo_url: s.logo_url,
+    problem: pitch,
+    founders: s.founder_name ? [{ name: s.founder_name, role: s.founder_role ?? undefined }] : [],
+    is_active: false,
+  })
+  if (error) {
+    console.error('[admin-fundadores] publishToSemillero failed:', error)
+    redirect('/dashboard/admin/fundadores?sem=error')
+  }
+  revalidatePath('/dashboard/semillero')
+  redirect('/dashboard/semillero')
 }

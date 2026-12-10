@@ -4,6 +4,7 @@ import Nav from '@/components/nav'
 import { getSemilleroProjects } from '@/lib/semillero'
 import RadarTabs from '../_tabs'
 import SemilleroClient from './_client'
+import FeaturedProject from './_featured'
 
 export const revalidate = 300
 
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
 }
 
 export default async function SemilleroPage() {
-  const projects = await getSemilleroProjects()
+  const all = await getSemilleroProjects()
+  const featured = all.find((p) => p.isFeatured) ?? null
+  const projects = featured ? all.filter((p) => p.id !== featured.id) : all
+  const countries = new Set(all.map((p) => p.countryName)).size
 
   return (
     <div className="min-h-screen bg-[#F6F4F1] text-[#111]">
@@ -32,15 +36,21 @@ export default async function SemilleroPage() {
             Proyectos con grandes ideas que apenas están empezando. Los seleccionamos a mano para
             que tengan visibilidad desde el primer día, antes de su primera ronda.
           </p>
+          {all.length > 0 && (
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#14161A]">
+              {all.length} {all.length === 1 ? 'ficha' : 'fichas'} · {countries} {countries === 1 ? 'país' : 'países'} · selección a mano
+            </p>
+          )}
         </div>
       </header>
 
       <main className="max-w-6xl mx-auto px-6 py-14">
         <RadarTabs active="semillero" />
-        {projects.length === 0 ? (
+        {featured && <FeaturedProject p={featured} />}
+        {projects.length === 0 && !featured ? (
           <p className="text-[14px] text-[#767676]">Pronto vamos a mostrar acá los primeros proyectos.</p>
         ) : (
-          <SemilleroClient projects={projects} />
+          projects.length > 0 && <SemilleroClient projects={projects} />
         )}
 
         <div className="mt-14 border border-[#111] bg-white p-6 flex flex-wrap items-center justify-between gap-4">

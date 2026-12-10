@@ -14,7 +14,7 @@ export default async function SemilleroAdminPage() {
 
   const { data: projects } = await db
     .from('sala_semillero')
-    .select('id, name, tagline, country_name, flag_emoji, stage, sector, founder_name, milestone, website_url, linkedin_url, logo_url, sort_order, is_active')
+    .select('id, name, tagline, country_name, flag_emoji, stage, sector, founder_name, milestone, website_url, linkedin_url, logo_url, sort_order, is_active, slug, problem, solution, founders, looking_for, metrics, cover_url, badges, is_featured, startup_id')
     .order('sort_order', { ascending: true })
     .order('created_at', { ascending: false })
 

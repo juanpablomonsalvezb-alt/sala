@@ -9,6 +9,9 @@ type Edition = { number: number; subject: string; status: string; sent_at: strin
 
 const TYPE_LABEL = { columna: 'Columna', radar: 'Radar', semillero: 'Semillero' } as const
 const key = (i: NewsletterItem) => `${i.type}:${i.id}`
+// Cantidad sugerida por sección: las más recientes quedan preseleccionadas.
+const MIN_COLUMNS = 3 // debe coincidir con MIN_COLUMNS en src/lib/newsletter.ts
+const SUGGESTED = { columna: 5, radar: 3, semillero: 3 } as const
 const input = 'border border-[#DEDEDE] px-2 py-1.5 text-[13px] w-full bg-white'
 const btn = 'border border-[#121212] px-3 py-1.5 text-[13px] hover:bg-[#121212] hover:text-white disabled:opacity-50'
 
@@ -23,7 +26,11 @@ export default function BoletinClient({
   candidates: Candidate[]
   editions: Edition[]
 }) {
-  const [selected, setSelected] = useState<NewsletterItem[]>(() => candidates.filter((c) => c.isNew).map((c) => c.item))
+  const [selected, setSelected] = useState<NewsletterItem[]>(() =>
+    (['columna', 'radar', 'semillero'] as const).flatMap((t) =>
+      candidates.filter((c) => c.isNew && c.item.type === t).slice(0, SUGGESTED[t]).map((c) => c.item)
+    )
+  )
   const [number, setNumber] = useState(nextNumber)
   const [subject, setSubject] = useState(`Boletín de Nebbuler #${nextNumber}`)
   const [preheader, setPreheader] = useState('')
@@ -66,6 +73,9 @@ export default function BoletinClient({
       return c
     })
   const setBlurb = (i: number, v: string) => setSelected((s) => s.map((it, k) => (k === i ? { ...it, blurb: v.slice(0, 160) } : it)))
+
+  const columnCount = selected.filter((i) => i.type === 'columna').length
+  const missingColumns = columnCount < MIN_COLUMNS
 
   function runTest() {
     setMsg(null)
@@ -113,7 +123,17 @@ export default function BoletinClient({
         </section>
 
         <section>
-          <h2 className="font-bold text-[15px] mb-2">Incluidos ({selected.length})</h2>
+          <h2 className="font-bold text-[15px] mb-1">Incluidos ({selected.length})</h2>
+          <p className="text-[12px] mb-2">
+            {(['columna', 'radar', 'semillero'] as const).map((t) => {
+              const n = selected.filter((i) => i.type === t).length
+              return (
+                <span key={t} className={`mr-3 ${n > SUGGESTED[t] ? 'text-[#B54708] font-bold' : 'text-[#666]'}`}>
+                  {TYPE_LABEL[t]}: {n} (sugerido hasta {SUGGESTED[t]})
+                </span>
+              )
+            })}
+          </p>
           {selected.length === 0 && <p className="text-[13px] text-[#666]">Agrega ítems desde la lista de abajo.</p>}
           <ul className="flex flex-col gap-2">
             {selected.map((it, i) => (
@@ -169,10 +189,13 @@ export default function BoletinClient({
         <iframe title="Vista previa del boletín" srcDoc={html} sandbox="" className="w-full h-[640px] border border-[#DEDEDE] bg-[#0D0D0D]" />
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" className={btn} onClick={runTest} disabled={pending || !subject.trim()}>Enviarme prueba</button>
-          <button type="button" className="border border-[#E8521A] bg-[#E8521A] px-3 py-1.5 text-[13px] text-white disabled:opacity-50" onClick={askConfirm} disabled={pending || selected.length === 0 || !subject.trim()}>
+          <button type="button" className="border border-[#E8521A] bg-[#E8521A] px-3 py-1.5 text-[13px] text-white disabled:opacity-50" onClick={askConfirm} disabled={pending || missingColumns || !subject.trim()}>
             Enviar a suscriptores
           </button>
         </div>
+        {missingColumns && (
+          <p className="text-[12px] text-[#B54708]">Faltan {MIN_COLUMNS - columnCount} columna(s): cada edición lleva al menos {MIN_COLUMNS}. Radar y Semillero son opcionales.</p>
+        )}
         {msg && <p role={msg.ok ? 'status' : 'alert'} className={`text-[13px] ${msg.ok ? 'text-[#0E7A55]' : 'text-[#B42318]'}`}>{msg.text}</p>}
       </div>
 

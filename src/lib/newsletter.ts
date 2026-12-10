@@ -18,6 +18,9 @@ import {
   verifyUnsubscribeToken,
 } from '@/lib/newsletter-token'
 
+// Radar y Semillero no tienen mínimo: hay semanas sin novedades en ellos.
+export const MIN_COLUMNS = 3
+
 const FROM = process.env.NEWSLETTER_FROM ?? 'Nebbuler <boletin@nebbuler.com>'
 const REPLY_TO = 'hello@nebbuler.com'
 // Resend acepta hasta 100 correos por llamada a batch.send.
@@ -263,6 +266,9 @@ export async function sendEdition(input: EditionInput): Promise<SendResult> {
   }
   if (!input.subject.trim()) return { ok: false, error: 'Escribe el asunto.' }
   if (input.items.length === 0) return { ok: false, error: 'Selecciona al menos un ítem.' }
+  if (input.items.filter((i) => i.type === 'columna').length < MIN_COLUMNS) {
+    return { ok: false, error: `Una edición necesita al menos ${MIN_COLUMNS} columnas.` }
+  }
 
   const client = db()
   const { data: subs, error: subsError } = await client

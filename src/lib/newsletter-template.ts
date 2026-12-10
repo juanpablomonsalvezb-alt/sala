@@ -92,8 +92,19 @@ function button(href: string, label: string): string {
 </td></tr></table>`
 }
 
-function sectionTitle(label: string): string {
-  return `<tr><td style="padding:32px 32px 12px;font-family:${FONT};font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${ACCENT};">${esc(label)}</td></tr>`
+function sectionTitle(label: string, subtitle?: string): string {
+  return `<tr><td style="padding:36px 32px 14px;border-top:1px solid ${BORDER};">
+<p style="margin:0;font-family:${FONT};font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${ACCENT};">${esc(label)}</p>
+${subtitle ? `<p style="margin:6px 0 0;font-family:${SERIF};font-size:20px;line-height:1.35;color:${TEXT};">${esc(subtitle)}</p>` : ''}
+</td></tr>`
+}
+
+// Enlace de cierre de sección ("Ver todo el Radar"), con botón a prueba de balas.
+function sectionFooter(href: string, label: string): string {
+  return `<tr><td style="padding:6px 32px 4px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border:1px solid ${ACCENT};border-radius:6px;">
+<a href="${esc(href)}" target="_blank" style="display:inline-block;padding:10px 20px;font-family:${FONT};font-size:13px;font-weight:bold;line-height:1;color:${ACCENT};text-decoration:none;border-radius:6px;">${esc(label)} &rarr;</a>
+</td></tr></table></td></tr>`
 }
 
 function columnCard(it: NewsletterItem, number: number, variant: 'edition' | 'welcome'): string {
@@ -150,9 +161,21 @@ export function renderNewsletter(p: RenderParams): { html: string; text: string 
     : ''
 
   const sections: string[] = []
-  if (columns.length) sections.push(sectionTitle('Columnas') + columns.map((c) => columnCard(c, p.number, variant)).join(''))
-  if (radar.length) sections.push(sectionTitle('Radar') + radar.map((r) => startupRow(r, p.number, variant)).join(''))
-  if (semillero.length) sections.push(sectionTitle('Nuevas en el Semillero') + semillero.map((s) => startupRow(s, p.number, variant)).join(''))
+  if (columns.length) sections.push(sectionTitle('Columnas', 'Lo último que publicamos') + columns.map((c) => columnCard(c, p.number, variant)).join(''))
+  if (radar.length) {
+    sections.push(
+      sectionTitle('Radar', 'Rondas y movimientos de LATAM') +
+        radar.map((r) => startupRow(r, p.number, variant)).join('') +
+        sectionFooter(withUtm(`${BASE_URL}/radar`, p.number, variant), 'Ver todo el Radar')
+    )
+  }
+  if (semillero.length) {
+    sections.push(
+      sectionTitle('Nuevas en el Semillero', 'Proyectos que recién empiezan') +
+        semillero.map((s) => startupRow(s, p.number, variant)).join('') +
+        sectionFooter(withUtm(`${BASE_URL}/radar/semillero`, p.number, variant), 'Ver todo el Semillero')
+    )
+  }
 
   const sponsor = p.sponsor && p.sponsor.name.trim()
     ? `<tr><td style="padding:24px 32px 0;">

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Creator } from '@/types/database'
@@ -24,6 +24,16 @@ export default function SidebarWrapper({
 }) {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  // Menú lateral plegable en escritorio; la elección se recuerda en este navegador.
+  const [collapsed, setCollapsed] = useState(false)
+  useEffect(() => {
+    try { setCollapsed(localStorage.getItem('nebbuler:sidebar-collapsed') === '1') } catch {}
+  }, [])
+  const toggleCollapsed = () =>
+    setCollapsed((c) => {
+      try { localStorage.setItem('nebbuler:sidebar-collapsed', c ? '0' : '1') } catch {}
+      return !c
+    })
 
   const initials = creator?.name
     ? creator.name.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase()
@@ -252,9 +262,22 @@ export default function SidebarWrapper({
       </header>
 
       {/* Sidebar — desktop fijo, mobile drawer */}
-      <aside className="hidden md:flex w-[220px] flex-shrink-0 bg-white border-r border-[#DEDEDE] flex-col h-full">
-        {sidebarContent}
-      </aside>
+      {!collapsed && (
+        <aside className="hidden md:flex w-[220px] flex-shrink-0 bg-white border-r border-[#DEDEDE] flex-col h-full">
+          {sidebarContent}
+        </aside>
+      )}
+      <button
+        type="button"
+        onClick={toggleCollapsed}
+        aria-label={collapsed ? 'Mostrar menú lateral' : 'Ocultar menú lateral'}
+        aria-expanded={!collapsed}
+        title={collapsed ? 'Mostrar menú' : 'Ocultar menú'}
+        className="hidden md:flex fixed top-3 z-40 h-7 w-7 items-center justify-center border border-[#DEDEDE] bg-white text-[13px] text-[#666] hover:text-[#121212] hover:border-[#121212]"
+        style={{ left: collapsed ? 8 : 208 }}
+      >
+        {collapsed ? '»' : '«'}
+      </button>
 
       {/* Mobile drawer */}
       {mobileOpen && (

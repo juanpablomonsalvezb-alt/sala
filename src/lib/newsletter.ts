@@ -20,6 +20,7 @@ import {
 
 // Radar y Semillero no tienen mínimo: hay semanas sin novedades en ellos.
 export const MIN_COLUMNS = 3
+export const MAX_COLUMN_CANDIDATES = 7
 
 const FROM = process.env.NEWSLETTER_FROM ?? 'Nebbuler <boletin@nebbuler.com>'
 const REPLY_TO = 'hello@nebbuler.com'
@@ -75,8 +76,8 @@ export async function detectContent(): Promise<DetectedContent> {
   const isNew = (d: string) => !since || new Date(d) > new Date(since)
   const candidates: Candidate[] = []
 
-  const columns = await getFounderColumns(40)
-  const cols = columns.filter((c) => isNew(c.publishedAt)).concat(columns.filter((c) => !isNew(c.publishedAt)).slice(0, 10))
+  // Solo las últimas 7 columnas publicadas (nuevas o no): son las que se ofrecen.
+  const cols = await getFounderColumns(MAX_COLUMN_CANDIDATES)
   for (const c of cols) {
     candidates.push({
       isNew: isNew(c.publishedAt),

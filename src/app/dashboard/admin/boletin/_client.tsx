@@ -7,6 +7,8 @@ import type { NewsletterItem } from '@/lib/newsletter-template'
 type Candidate = { item: NewsletterItem; isNew: boolean; date: string }
 type Edition = { number: number; subject: string; status: string; sent_at: string | null; recipients_count: number }
 
+const TYPES = ['columna', 'radar', 'semillero'] as const
+const GROUP_LABEL = { columna: 'Columnas', radar: 'Radar', semillero: 'Semillero' } as const
 const TYPE_LABEL = { columna: 'Columna', radar: 'Radar', semillero: 'Semillero' } as const
 const key = (i: NewsletterItem) => `${i.type}:${i.id}`
 // Cantidad sugerida por sección: las más recientes quedan preseleccionadas.
@@ -64,9 +66,11 @@ export default function BoletinClient({
     return () => clearTimeout(t)
   }, [payload])
 
-  const move = (i: number, d: -1 | 1) =>
+  // Sube o baja dentro de su propia sección (columnas con columnas, etc.).
+  const move = (i: number, d: -1 | 1, type: NewsletterItem['type']) =>
     setSelected((s) => {
-      const j = i + d
+      let j = i + d
+      while (j >= 0 && j < s.length && s[j].type !== type) j += d
       if (j < 0 || j >= s.length) return s
       const c = [...s]
       ;[c[i], c[j]] = [c[j], c[i]]
@@ -135,35 +139,51 @@ export default function BoletinClient({
             })}
           </p>
           {selected.length === 0 && <p className="text-[13px] text-[#666]">Agrega ítems desde la lista de abajo.</p>}
-          <ul className="flex flex-col gap-2">
-            {selected.map((it, i) => (
-              <li key={key(it)} className="border border-[#DEDEDE] bg-white p-3">
-                <div className="flex items-center gap-2 mb-2">
-                  <input type="checkbox" checked onChange={() => setSelected((s) => s.filter((x) => key(x) !== key(it)))} aria-label={`Quitar ${it.title}`} />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8521A]">{TYPE_LABEL[it.type]}</span>
-                  <b className="text-[13px] flex-1 truncate">{it.title}</b>
-                  <button type="button" className={btn} onClick={() => move(i, -1)} disabled={i === 0} aria-label="Subir">↑</button>
-                  <button type="button" className={btn} onClick={() => move(i, 1)} disabled={i === selected.length - 1} aria-label="Bajar">↓</button>
-                </div>
-                <textarea value={it.blurb} rows={2} maxLength={160} onChange={(e) => setBlurb(i, e.target.value)} className={input} />
-                <span className="text-[11px] text-[#888]">{it.blurb.length}/160</span>
-              </li>
-            ))}
-          </ul>
+          {TYPES.map((t) => {
+            const rows = selected.map((it, i) => ({ it, i })).filter(({ it }) => it.type === t)
+            if (rows.length === 0) return null
+            return (
+              <div key={t} className="mt-6 first:mt-0">
+                <h3 className="mb-2 border-b border-[#DEDEDE] pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E8521A]">{GROUP_LABEL[t]}</h3>
+                <ul className="flex flex-col gap-2">
+                  {rows.map(({ it, i }) => (
+                    <li key={key(it)} className="border border-[#DEDEDE] bg-white p-3">
+                      <div className="flex items-center gap-2 mb-2">
+                        <input type="checkbox" checked onChange={() => setSelected((s) => s.filter((x) => key(x) !== key(it)))} aria-label={`Quitar ${it.title}`} />
+                        <b className="text-[13px] flex-1 truncate">{it.title}</b>
+                        <button type="button" className={btn} onClick={() => move(i, -1, t)} aria-label="Subir">↑</button>
+                        <button type="button" className={btn} onClick={() => move(i, 1, t)} aria-label="Bajar">↓</button>
+                      </div>
+                      <textarea value={it.blurb} rows={2} maxLength={160} onChange={(e) => setBlurb(i, e.target.value)} className={input} />
+                      <span className="text-[11px] text-[#888]">{it.blurb.length}/160</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
         </section>
 
         <section>
           <h2 className="font-bold text-[15px] mb-2">Disponibles ({available.length})</h2>
-          <ul className="flex flex-col gap-1.5">
-            {available.map((c) => (
-              <li key={key(c.item)} className="flex items-center gap-2 text-[13px]">
-                <input type="checkbox" checked={false} onChange={() => setSelected((s) => [...s, c.item])} aria-label={`Agregar ${c.item.title}`} />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#E8521A] w-16">{TYPE_LABEL[c.item.type]}</span>
-                <span className="flex-1 truncate">{c.item.title}</span>
-                <span className="text-[11px] text-[#888]">{c.isNew ? 'Nuevo' : new Date(c.date).toLocaleDateString('es-CL')}</span>
-              </li>
-            ))}
-          </ul>
+          {TYPES.map((t) => {
+            const rows = available.filter((c) => c.item.type === t)
+            if (rows.length === 0) return null
+            return (
+              <div key={t} className="mt-6 first:mt-0">
+                <h3 className="mb-2 border-b border-[#DEDEDE] pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#E8521A]">{GROUP_LABEL[t]}</h3>
+                <ul className="flex flex-col gap-1.5">
+                  {rows.map((c) => (
+                    <li key={key(c.item)} className="flex items-center gap-2 text-[13px]">
+                      <input type="checkbox" checked={false} onChange={() => setSelected((s) => [...s, c.item])} aria-label={`Agregar ${c.item.title}`} />
+                      <span className="flex-1 truncate">{c.item.title}</span>
+                      <span className="text-[11px] text-[#888]">{c.isNew ? 'Nuevo' : new Date(c.date).toLocaleDateString('es-CL')}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
         </section>
 
         <section className="grid gap-3">

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { suppressEmail } from '@/lib/email-suppression'
-import crypto from 'crypto'
+import { getResend } from '@/lib/email'
+import { createServiceClient } from '@/lib/supabase/server'
 
 export const runtime = 'nodejs'
 
@@ -14,16 +15,36 @@ export const runtime = 'nodejs'
  *   Signing secret → set en RESEND_WEBHOOK_SECRET
  */
 
-function verifySignature(body: string, signature: string | null, secret: string): boolean {
-  if (!signature) return false
-  // Resend usa svix para firmar — verificación simplificada por HMAC
-  // (svix tiene su propia librería pero hace lo mismo en el fondo)
+// Resend firma con Svix: `v1,<base64>` sobre `id.timestamp.body`. La
+// verificación la hace el SDK (la comparación HMAC simple anterior rechazaba
+// todos los eventos válidos en cuanto había un secreto configurado).
+function verifySignature(body: string, request: NextRequest, secret: string): boolean {
   try {
-    const expectedSig = crypto.createHmac('sha256', secret).update(body).digest('base64')
-    return crypto.timingSafeEqual(Buffer.from(expectedSig), Buffer.from(signature))
+    getResend().webhooks.verify({
+      payload: body,
+      headers: {
+        id: request.headers.get('svix-id') ?? '',
+        timestamp: request.headers.get('svix-timestamp') ?? '',
+        signature: request.headers.get('svix-signature') ?? '',
+      },
+      webhookSecret: secret,
+    })
+    return true
   } catch {
     return false
   }
+}
+
+// Además de la lista de supresión general, el boletín deja de enviar a quien
+// rebotó o se quejó (sala_newsletter_subscribers.status).
+async function markSubscribers(emails: string[], status: 'bounced' | 'unsubscribed') {
+  if (emails.length === 0) return
+  const patch = status === 'bounced' ? { status } : { status, unsubscribed_at: new Date().toISOString() }
+  const { error } = await createServiceClient()
+    .from('sala_newsletter_subscribers')
+    .update(patch)
+    .in('email', emails.map((e) => e.toLowerCase()))
+  if (error) console.error('[resend webhook] no se pudo actualizar suscriptores:', error)
 }
 
 export async function POST(request: NextRequest) {
@@ -32,8 +53,7 @@ export async function POST(request: NextRequest) {
 
   // En desarrollo / si no hay secret configurado, aceptamos sin firma pero logeamos
   if (secret) {
-    const sig = request.headers.get('svix-signature')
-    if (!verifySignature(body, sig, secret)) {
+    if (!verifySignature(body, request, secret)) {
       console.warn('[resend webhook] firma inválida')
       return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
     }
@@ -56,12 +76,14 @@ export async function POST(request: NextRequest) {
       if (bounceType === 'hard' || bounceType === 'permanent' || bounceType === 'undetermined') {
         await suppressEmail(email, 'bounce', `${bounceType}/${event.data?.bounce?.subType ?? ''}`)
         console.log(`[resend webhook] suprimido por bounce: ${email}`)
+        await markSubscribers([email], 'bounced')
       }
     }
   } else if (event.type === 'email.complained') {
     for (const email of recipients) {
       await suppressEmail(email, 'spam_complaint', 'user marked as spam')
       console.log(`[resend webhook] suprimido por spam complaint: ${email}`)
+      await markSubscribers([email], 'unsubscribed')
     }
   }
 

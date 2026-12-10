@@ -1,212 +1,384 @@
 import { createServiceClient } from '@/lib/supabase/server'
 import { getResend } from '@/lib/email'
 import { getFounderColumns } from '@/lib/official-content'
-import { getRadarDeals } from '@/lib/radar'
-import { FOUNDER, FOUNDER_URL } from '@/lib/founder'
+import { stageLabel } from '@/lib/semillero-shared'
+import {
+  BASE_URL,
+  MAX_BLURB,
+  UNSUBSCRIBE_PLACEHOLDER,
+  renderNewsletter,
+  type NewsletterItem,
+  type NewsletterSponsor,
+} from '@/lib/newsletter-template'
+import {
+  hasUnsubscribeSecret,
+  signUnsubscribeToken,
+  unsubscribeApiUrl,
+  unsubscribePageUrl,
+  verifyUnsubscribeToken,
+} from '@/lib/newsletter-token'
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://nebbuler.com'
-const FROM = 'Nebbuler <boletin@nebbuler.com>'
-
-// Resend acepta hasta 100 emails por llamada a batch.send — ver
-// node_modules/resend/dist/index.d.mts (CreateBatchOptions).
+const FROM = process.env.NEWSLETTER_FROM ?? 'Nebbuler <boletin@nebbuler.com>'
+const REPLY_TO = 'hello@nebbuler.com'
+// Resend acepta hasta 100 correos por llamada a batch.send.
 const BATCH_SIZE = 100
+// Resend permite ~2 solicitudes por segundo: se espera entre lotes.
+const BATCH_PAUSE_MS = 700
 
-type DigestPost = { title: string; excerpt: string | null; url: string; coverImageUrl: string | null }
-type DigestDeal = { startupName: string; countryName: string; flagEmoji: string; amountLabel: string; stage: string; url: string }
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = () => createServiceClient() as any
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-async function buildDigestContent(): Promise<{ posts: DigestPost[]; deals: DigestDeal[] }> {
-  const [columns, deals] = await Promise.all([
-    getFounderColumns(5),
-    getRadarDeals(5),
+// ─── Contenido nuevo ─────────────────────────────────────────────────────────
+
+export type Candidate = { item: NewsletterItem; isNew: boolean; date: string }
+
+export type DetectedContent = {
+  since: string | null
+  nextNumber: number
+  candidates: Candidate[]
+}
+
+function clip(text: string | null | undefined, max = MAX_BLURB): string {
+  const t = (text ?? '').replace(/\s+/g, ' ').trim()
+  return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t
+}
+
+export async function getNextEditionNumber(): Promise<number> {
+  const { data } = await db()
+    .from('sala_newsletter_editions')
+    .select('number')
+    .order('number', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  return ((data?.number as number | undefined) ?? 0) + 1
+}
+
+export async function getLastSentAt(): Promise<string | null> {
+  const { data } = await db()
+    .from('sala_newsletter_editions')
+    .select('sent_at')
+    .eq('status', 'sent')
+    .order('sent_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  return (data?.sent_at as string | undefined) ?? null
+}
+
+// Todo lo publicado desde el último envío (isNew) más los 10 anteriores de
+// cada tipo, para poder repetir algo si se quiere.
+export async function detectContent(): Promise<DetectedContent> {
+  const [since, nextNumber] = await Promise.all([getLastSentAt(), getNextEditionNumber()])
+  const isNew = (d: string) => !since || new Date(d) > new Date(since)
+  const candidates: Candidate[] = []
+
+  const columns = await getFounderColumns(40)
+  const cols = columns.filter((c) => isNew(c.publishedAt)).concat(columns.filter((c) => !isNew(c.publishedAt)).slice(0, 10))
+  for (const c of cols) {
+    candidates.push({
+      isNew: isNew(c.publishedAt),
+      date: c.publishedAt,
+      item: {
+        type: 'columna',
+        id: c.id,
+        title: c.title,
+        blurb: clip(c.excerpt),
+        url: `${BASE_URL}/${c.creatorSlug}/${c.slug}`,
+        imageUrl: c.coverImageUrl,
+      },
+    })
+  }
+
+  const [{ data: deals }, { data: seeds }] = await Promise.all([
+    db()
+      .from('sala_radar_deals')
+      .select('id, country_name, flag_emoji, amount_label, startup_name, stage, sector, description, logo_url, created_at')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false })
+      .limit(60),
+    db()
+      .from('sala_semillero')
+      .select('id, name, tagline, country_name, flag_emoji, stage, sector, logo_url, created_at')
+      .eq('is_active', true)
+      .order('created_at', { ascending: false })
+      .limit(60),
   ])
 
-  return {
-    posts: columns.map((c) => ({
-      title: c.title,
-      excerpt: c.excerpt,
-      url: `${BASE_URL}/${c.creatorSlug}/${c.slug}`,
-      coverImageUrl: c.coverImageUrl,
-    })),
-    deals: deals.map((d) => ({
-      startupName: d.startupName,
-      countryName: d.countryName,
-      flagEmoji: d.flagEmoji,
-      amountLabel: d.amountLabel,
-      stage: d.stage,
-      url: `${BASE_URL}/radar#deal-${d.id}`,
-    })),
-  }
-}
-
-// Mismo estilo editorial que el resto de los emails transaccionales
-// (src/lib/email.ts: barra naranja, Georgia, tarjeta blanca sobre gris) —
-// no se inventa un sistema visual nuevo para este correo.
-function buildDigestHtml(params: {
-  posts: DigestPost[]
-  deals: DigestDeal[]
-  unsubscribeUrl: string | null
-  /** Carta del editor (texto plano; párrafos separados por línea en blanco). Opcional. */
-  editorNote?: string | null
-}): string {
-  const note = params.editorNote?.trim()
-  const editorNoteHtml = note
-    ? `<tr><td style="padding:20px 32px 8px;">
-          <table width="100%" cellpadding="0" cellspacing="0" style="background:#F6F4F1;"><tr><td style="padding:24px;">
-            <p style="margin:0 0 12px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;color:#D43D00;text-transform:uppercase;">Carta del editor</p>
-            ${note
-              .split(/\n\s*\n/)
-              .map((para) => `<p style="margin:0 0 14px;font-family:Georgia,serif;font-size:16px;line-height:1.7;color:#121212;">${escapeHtml(para.trim()).replace(/\n/g, '<br>')}</p>`)
-              .join('')}
-            <p style="margin:6px 0 0;font-family:Georgia,serif;font-style:italic;font-size:17px;color:#121212;">${escapeHtml(FOUNDER.name)}</p>
-            <p style="margin:2px 0 0;font-family:Arial,sans-serif;font-size:12px;color:#666666;">Fundador y editor de Nebbuler</p>
-          </td></tr></table>
-        </td></tr>`
-    : ''
-
-  const postsHtml = params.posts.length
-    ? params.posts.map((p) => `
-      <tr><td style="padding:16px 0;border-bottom:1px solid #EFEFEF;">
-        <table width="100%" cellpadding="0" cellspacing="0"><tr>
-          ${p.coverImageUrl ? `
-          <td width="72" valign="top" style="padding-right:14px;">
-            <a href="${p.url}"><img src="${p.coverImageUrl}" alt="" width="72" height="72" style="display:block;width:72px;height:72px;object-fit:cover;object-position:top;border:1px solid #EFEFEF;" /></a>
-          </td>` : ''}
-          <td valign="top">
-            <a href="${p.url}" style="font-family:Georgia,serif;font-size:17px;font-weight:bold;color:#121212;text-decoration:none;line-height:1.3;">${escapeHtml(p.title)}</a>
-            ${p.excerpt ? `<p style="margin:6px 0 0;font-family:Arial,sans-serif;font-size:13px;color:#666666;line-height:1.5;">${escapeHtml(p.excerpt.slice(0, 140))}${p.excerpt.length > 140 ? '…' : ''}</p>` : ''}
-          </td>
-        </tr></table>
-      </td></tr>`).join('')
-    : `<tr><td style="padding:16px 0;font-family:Arial,sans-serif;font-size:13px;color:#999999;">Sin columnas nuevas esta semana.</td></tr>`
-
-  const dealsHtml = params.deals.length
-    ? params.deals.map((d) => `
-      <tr><td style="padding:12px 0;border-bottom:1px solid #EFEFEF;">
-        <a href="${d.url}" style="font-family:Arial,sans-serif;font-size:14px;font-weight:bold;color:#121212;text-decoration:none;">${d.flagEmoji} ${escapeHtml(d.startupName)}</a>
-        <span style="font-family:Arial,sans-serif;font-size:12px;color:#767676;"> — ${escapeHtml(d.countryName)} · ${escapeHtml(d.stage)} · <strong style="color:#FF4F00;">${escapeHtml(d.amountLabel)}</strong></span>
-      </td></tr>`).join('')
-    : `<tr><td style="padding:12px 0;font-family:Arial,sans-serif;font-size:13px;color:#999999;">Sin rondas nuevas en el Radar esta semana.</td></tr>`
-
-  const unsubscribeHtml = params.unsubscribeUrl
-    ? `<p style="margin:24px 0 0;font-family:Arial,sans-serif;font-size:11px;color:#999999;text-align:center;">
-         <a href="${params.unsubscribeUrl}" style="color:#999999;">Cancelar suscripción</a>
-       </p>`
-    : ''
-
-  return `<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nebbuler — Lo último</title>
-</head>
-<body style="margin:0;padding:0;background:#F7F7F7;font-family:Georgia,serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F7F7F7;padding:40px 20px;">
-    <tr><td>
-      <table width="600" cellpadding="0" cellspacing="0" align="center" style="background:#FFFFFF;max-width:600px;width:100%;border:1px solid #E8E8E8;">
-        <tr><td style="background:#FF4F00;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
-        <tr><td style="padding:32px 32px 8px;">
-          <p style="margin:0 0 4px;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:3px;color:#999999;text-transform:uppercase;">NEBBULER</p>
-          <h1 style="margin:0;font-family:Georgia,serif;font-size:22px;font-weight:bold;color:#121212;">Lo último en startups, tecnología y negocios de LATAM</h1>
-        </td></tr>
-        ${editorNoteHtml}
-        <tr><td style="padding:16px 32px 0;">
-          <p style="margin:0 0 8px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;color:#FF4F00;text-transform:uppercase;">Columnas</p>
-          <table width="100%" cellpadding="0" cellspacing="0">${postsHtml}</table>
-        </td></tr>
-        <tr><td style="padding:24px 32px 32px;">
-          <p style="margin:0 0 8px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:2px;color:#FF4F00;text-transform:uppercase;">Últimas rondas en el Radar</p>
-          <table width="100%" cellpadding="0" cellspacing="0">${dealsHtml}</table>
-          <a href="${BASE_URL}/radar" style="display:inline-block;margin-top:16px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1px;color:#FF4F00;text-decoration:none;">VER TODO EL RADAR &rarr;</a>
-        </td></tr>
-        <tr><td style="padding:0 32px 28px;">
-          <p style="margin:0;padding-top:16px;border-top:1px solid #EFEFEF;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:#666666;">Editado por <a href="${FOUNDER_URL}" style="color:#121212;font-weight:bold;">${escapeHtml(FOUNDER.name)}</a>.${FOUNDER.email ? ' ¿Comentarios o una startup que debería conocer? Responde este correo.' : ''}</p>
-        </td></tr>
-      </table>
-      ${unsubscribeHtml}
-    </td></tr>
-  </table>
-</body>
-</html>`
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-}
-
-// Envío de prueba: a una sola dirección, sin tocar la lista de suscriptores
-// ni el log. Para probar el render real por Resend antes de mandarlo en serio.
-export async function sendNewsletterTest(toEmail: string, editorNote?: string | null): Promise<{ ok: boolean; error?: string }> {
-  const { posts, deals } = await buildDigestContent()
-  const html = buildDigestHtml({ posts, deals, unsubscribeUrl: null, editorNote })
-  try {
-    await getResend().emails.send({
-      from: FROM,
-      ...(FOUNDER.email ? { replyTo: FOUNDER.email } : {}),
-      to: toEmail,
-      subject: '[PRUEBA] Nebbuler — Lo último en startups, tecnología y negocios',
-      html,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const dealRows = (deals ?? []) as any[]
+  const dealPick = dealRows.filter((d) => isNew(d.created_at)).concat(dealRows.filter((d) => !isNew(d.created_at)).slice(0, 10))
+  for (const d of dealPick) {
+    candidates.push({
+      isNew: isNew(d.created_at),
+      date: d.created_at,
+      item: {
+        type: 'radar',
+        id: d.id,
+        title: d.startup_name,
+        blurb: clip(d.description),
+        url: `${BASE_URL}/radar#deal-${d.id}`,
+        imageUrl: d.logo_url ?? null,
+        flag: d.flag_emoji ?? '',
+        country: d.country_name,
+        amount: d.amount_label,
+        stage: d.stage,
+        sector: d.sector ?? undefined,
+      },
     })
-    return { ok: true }
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const seedRows = (seeds ?? []) as any[]
+  const seedPick = seedRows.filter((s) => isNew(s.created_at)).concat(seedRows.filter((s) => !isNew(s.created_at)).slice(0, 10))
+  for (const s of seedPick) {
+    candidates.push({
+      isNew: isNew(s.created_at),
+      date: s.created_at,
+      item: {
+        type: 'semillero',
+        id: s.id,
+        title: s.name,
+        blurb: clip(s.tagline),
+        url: `${BASE_URL}/radar/semillero`,
+        imageUrl: s.logo_url ?? null,
+        flag: s.flag_emoji ?? '',
+        country: s.country_name,
+        stage: stageLabel(s.stage),
+        sector: s.sector ?? undefined,
+      },
+    })
+  }
+
+  return { since, nextNumber, candidates }
+}
+
+// ─── Suscriptores ────────────────────────────────────────────────────────────
+
+export async function countActiveSubscribers(): Promise<number> {
+  const { count } = await db()
+    .from('sala_newsletter_subscribers')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'active')
+    .is('unsubscribed_at', null)
+  return count ?? 0
+}
+
+// Baja por token firmado (HMAC). Devuelve true si el token era válido.
+export async function unsubscribeSigned(token: string): Promise<boolean> {
+  const id = verifyUnsubscribeToken(token)
+  if (!id) return false
+  const { error } = await db()
+    .from('sala_newsletter_subscribers')
+    .update({ status: 'unsubscribed', unsubscribed_at: new Date().toISOString() })
+    .eq('id', id)
+  return !error
+}
+
+// Baja por el token aleatorio antiguo (correos enviados antes del HMAC).
+export async function unsubscribeLegacy(token: string): Promise<boolean> {
+  if (!token || token.length < 20) return false
+  const { data, error } = await db()
+    .from('sala_newsletter_subscribers')
+    .update({ status: 'unsubscribed', unsubscribed_at: new Date().toISOString() })
+    .eq('unsubscribe_token', token)
+    .is('unsubscribed_at', null)
+    .select('id')
+    .maybeSingle()
+  return !error && !!data
+}
+
+// ─── Render de una edición ───────────────────────────────────────────────────
+
+export type EditionInput = {
+  number: number
+  subject: string
+  preheader: string
+  intro: string
+  items: NewsletterItem[]
+  sponsor?: NewsletterSponsor | null
+}
+
+export function cleanItems(items: NewsletterItem[]): NewsletterItem[] {
+  return items.slice(0, 40).map((i) => ({ ...i, blurb: clip(i.blurb) }))
+}
+
+export function renderEdition(input: EditionInput, unsubscribeUrl = UNSUBSCRIBE_PLACEHOLDER) {
+  return renderNewsletter({ ...input, items: cleanItems(input.items), unsubscribeUrl })
+}
+
+// ─── Envíos ──────────────────────────────────────────────────────────────────
+
+type SendResult = { ok: boolean; error?: string; recipients?: number }
+
+export async function sendEditionTest(input: EditionInput, toEmail: string): Promise<SendResult> {
+  try {
+    const { html, text } = renderEdition(input, `${BASE_URL}/baja`)
+    const { error } = await getResend().emails.send({
+      from: FROM,
+      replyTo: REPLY_TO,
+      to: toEmail,
+      subject: `[PRUEBA] ${input.subject}`,
+      html,
+      text,
+    })
+    return error ? { ok: false, error: error.message } : { ok: true }
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : 'Error desconocido' }
   }
 }
 
-// Envío real: a todos los suscriptores activos de sala_newsletter_subscribers,
-// cada uno con su propio link de baja. Registra el envío en el log.
-export async function sendNewsletterDigest(editorNote?: string | null): Promise<{ ok: boolean; recipients: number; error?: string }> {
-  const supabase = createServiceClient()
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const db = supabase as any
+type BatchEmail = {
+  from: string
+  replyTo: string
+  to: string
+  subject: string
+  html: string
+  text: string
+  headers: Record<string, string>
+}
 
-  const { data: subscribers, error: subsError } = await db
-    .from('sala_newsletter_subscribers')
-    .select('email, unsubscribe_token')
-    .is('unsubscribed_at', null)
-
-  if (subsError) {
-    return { ok: false, recipients: 0, error: subsError.message }
-  }
-  if (!subscribers || subscribers.length === 0) {
-    return { ok: true, recipients: 0 }
-  }
-
-  const { posts, deals } = await buildDigestContent()
-  const subject = 'Nebbuler — Lo último en startups, tecnología y negocios'
-
+async function sendBatchWithRetry(emails: BatchEmail[], idempotencyKey: string): Promise<string | null> {
   const resend = getResend()
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  type Subscriber = { email: string; unsubscribe_token: string }
-  const typed = subscribers as Subscriber[]
+  let lastError = 'Error desconocido'
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const { error } = await resend.batch.send(emails, { idempotencyKey })
+      if (!error) return null
+      lastError = error.message
+      const transient = error.statusCode === null || error.statusCode === 429 || error.statusCode >= 500
+      if (!transient) return lastError
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : lastError
+    }
+    await sleep(1500 * (attempt + 1))
+  }
+  return lastError
+}
 
-  for (let i = 0; i < typed.length; i += BATCH_SIZE) {
-    const chunk = typed.slice(i, i + BATCH_SIZE)
-    await resend.batch.send(
-      chunk.map((s) => ({
+// Envío real. Idempotente: el número de edición es único, solo se envía desde
+// "draft" y se marca "sending" de forma atómica antes de mandar nada.
+export async function sendEdition(input: EditionInput): Promise<SendResult> {
+  if (!hasUnsubscribeSecret()) {
+    return { ok: false, error: 'Falta UNSUBSCRIBE_SECRET en las variables de entorno (mínimo 16 caracteres). Sin eso no se puede firmar el enlace de baja.' }
+  }
+  if (!input.subject.trim()) return { ok: false, error: 'Escribe el asunto.' }
+  if (input.items.length === 0) return { ok: false, error: 'Selecciona al menos un ítem.' }
+
+  const client = db()
+  const { data: subs, error: subsError } = await client
+    .from('sala_newsletter_subscribers')
+    .select('id, email')
+    .eq('status', 'active')
+    .is('unsubscribed_at', null)
+    .order('subscribed_at', { ascending: true })
+  if (subsError) return { ok: false, error: subsError.message }
+  const subscribers = (subs ?? []) as { id: string; email: string }[]
+  if (subscribers.length === 0) return { ok: false, error: 'No hay suscriptores activos.' }
+
+  const archived = renderEdition(input, `${BASE_URL}/baja`)
+  const row = {
+    number: input.number,
+    subject: input.subject.trim(),
+    preheader: input.preheader.trim(),
+    intro: input.intro.trim(),
+    html: archived.html,
+    text: archived.text,
+    items: cleanItems(input.items),
+  }
+
+  // Reclama la edición. 23505 = el número ya existe.
+  const inserted = await client.from('sala_newsletter_editions').insert({ ...row, status: 'sending' }).select('id').maybeSingle()
+  let editionId: string | undefined = inserted.data?.id
+  if (inserted.error) {
+    if (inserted.error.code !== '23505') return { ok: false, error: inserted.error.message }
+    const claimed = await client
+      .from('sala_newsletter_editions')
+      .update({ ...row, status: 'sending' })
+      .eq('number', input.number)
+      .eq('status', 'draft')
+      .select('id')
+      .maybeSingle()
+    editionId = claimed.data?.id
+    if (!editionId) return { ok: false, error: `La edición ${input.number} ya fue enviada o se está enviando.` }
+  }
+
+  let sent = 0
+  for (let i = 0; i < subscribers.length; i += BATCH_SIZE) {
+    const chunk = subscribers.slice(i, i + BATCH_SIZE)
+    const emails: BatchEmail[] = chunk.map((s) => {
+      const token = signUnsubscribeToken(s.id)
+      const rendered = renderEdition(input, unsubscribePageUrl(token))
+      return {
         from: FROM,
-        ...(FOUNDER.email ? { replyTo: FOUNDER.email } : {}),
+        replyTo: REPLY_TO,
         to: s.email,
-        subject,
-        html: buildDigestHtml({
-          posts,
-          deals,
-          unsubscribeUrl: `${BASE_URL}/api/newsletter/unsubscribe?token=${s.unsubscribe_token}`,
-          editorNote,
-        }),
+        subject: row.subject,
+        html: rendered.html,
+        text: rendered.text,
         headers: {
-          'List-Unsubscribe': `<${BASE_URL}/api/newsletter/unsubscribe?token=${s.unsubscribe_token}>`,
+          'List-Unsubscribe': `<${unsubscribeApiUrl(token)}>`,
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
         },
-      }))
-    )
+      }
+    })
+    const failure = await sendBatchWithRetry(emails, `edition-${input.number}-batch-${i / BATCH_SIZE}`)
+    if (failure) {
+      await client.from('sala_newsletter_editions').update({ recipients_count: sent }).eq('id', editionId)
+      return {
+        ok: false,
+        recipients: sent,
+        error: `Se enviaron ${sent} de ${subscribers.length} y falló el siguiente lote: ${failure}. La edición queda en "enviando" para que no se duplique; revísala antes de reenviar.`,
+      }
+    }
+    sent += chunk.length
+    if (i + BATCH_SIZE < subscribers.length) await sleep(BATCH_PAUSE_MS)
   }
 
-  await db.from('sala_newsletter_digest_log').insert({
-    recipients_count: typed.length,
-    posts_included: posts.length,
-    deals_included: deals.length,
-  })
+  await client
+    .from('sala_newsletter_editions')
+    .update({ status: 'sent', sent_at: new Date().toISOString(), recipients_count: sent })
+    .eq('id', editionId)
+  return { ok: true, recipients: sent }
+}
 
-  return { ok: true, recipients: typed.length }
+// ─── Bienvenida ──────────────────────────────────────────────────────────────
+
+export async function sendWelcomeEmail(email: string, subscriberId: string): Promise<void> {
+  if (!process.env.RESEND_API_KEY || !hasUnsubscribeSecret()) return
+  try {
+    const columns = await getFounderColumns(3)
+    const items: NewsletterItem[] = columns.map((c) => ({
+      type: 'columna',
+      id: c.id,
+      title: c.title,
+      blurb: clip(c.excerpt),
+      url: `${BASE_URL}/${c.creatorSlug}/${c.slug}`,
+      imageUrl: c.coverImageUrl,
+    }))
+    const token = signUnsubscribeToken(subscriberId)
+    const { html, text } = renderNewsletter({
+      number: 0,
+      subject: 'Bienvenido a Nebbuler',
+      preheader: 'Estas son las últimas columnas para que empieces por algo bueno.',
+      intro:
+        'Gracias por suscribirte. Nebbuler cuenta las historias de las startups, la tecnología y los negocios de Latinoamérica.\n\nPara empezar, estas son nuestras tres columnas más recientes.',
+      items,
+      unsubscribeUrl: unsubscribePageUrl(token),
+      variant: 'welcome',
+    })
+    await getResend().emails.send({
+      from: FROM,
+      replyTo: REPLY_TO,
+      to: email,
+      subject: 'Bienvenido a Nebbuler',
+      html,
+      text,
+      headers: {
+        'List-Unsubscribe': `<${unsubscribeApiUrl(token)}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    })
+  } catch (err) {
+    console.error('[newsletter] welcome email failed:', err)
+  }
 }

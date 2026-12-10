@@ -33,10 +33,6 @@
       "schedule": "0 9 * * 1"
     },
     {
-      "path": "/api/cron/send-newsletter",
-      "schedule": "0 13 * * 4"
-    },
-    {
       "path": "/api/cron/health-check",
       "schedule": "0 6 * * *"
     },

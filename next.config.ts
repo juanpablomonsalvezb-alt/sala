@@ -81,6 +81,7 @@ const nextConfig: NextConfig = {
     return [
       // Narrativa vieja ("profesionales cobran por su conocimiento, 0% comisión")
       // y SEO programático sin dato real — dados de baja 2026-11-07.
+      { source: '/dashboard/boletin', destination: '/dashboard/admin/boletin', permanent: true },
       { source: '/salario/:path*', destination: '/', permanent: true },
       { source: '/newsletter/:path*', destination: '/columnas', permanent: true },
       { source: '/vs/:path*', destination: '/', permanent: true },

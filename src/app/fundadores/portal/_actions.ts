@@ -38,7 +38,6 @@ export async function saveStartup(_prev: ActionResult, formData: FormData): Prom
   const sector = str(formData, 'sector', 60)
   const website = str(formData, 'website_url', 300)
   const pitch = str(formData, 'pitch', 600)
-  const ask = str(formData, 'ask', 200)
   const logo = str(formData, 'logo_url', 500)
   const consent = formData.get('showcase_consent') === 'on'
 
@@ -59,7 +58,6 @@ export async function saveStartup(_prev: ActionResult, formData: FormData): Prom
       sector: sector || null,
       website_url: website || null,
       pitch: pitch || null,
-      ask: ask || null,
       logo_url: logo || null,
       showcase_consent: consent,
       updated_at: new Date().toISOString(),
@@ -70,6 +68,21 @@ export async function saveStartup(_prev: ActionResult, formData: FormData): Prom
     console.error('[founder-portal] saveStartup failed:', error)
     return { error: 'No pudimos guardar los cambios. Inténtalo de nuevo en unos minutos.' }
   }
+
+  await notifyTeam(`Ficha actualizada: ${name}`, [
+    `${founderName || 'Un fundador'}${founderRole ? ` (${founderRole})` : ''} guardó la ficha de "${name}".`,
+    '',
+    `País: ${country || '—'}`,
+    `Etapa: ${STAGES.find((s) => s.value === stage)?.label ?? '—'}`,
+    `Sector: ${sector || '—'}`,
+    `Web: ${website || '—'}`,
+    `Logo: ${logo || '—'}`,
+    `Autoriza mostrar el perfil: ${consent ? 'Sí' : 'No'}`,
+    '',
+    pitch || 'Sin descripción todavía.',
+    '',
+    'Revísala en /dashboard/admin/fundadores.',
+  ])
 
   revalidatePath('/fundadores/portal', 'layout')
   return { ok: true }

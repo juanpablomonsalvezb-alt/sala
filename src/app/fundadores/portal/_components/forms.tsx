@@ -25,7 +25,6 @@ export function StartupForm({ startup }: { startup: FounderStartup }) {
     sector: startup.sector ?? '',
     stage: startup.stage ?? '',
     pitch: startup.pitch ?? '',
-    ask: startup.ask ?? '',
   })
   const set = (k: keyof typeof live) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setLive((p) => ({ ...p, [k]: e.target.value }))
@@ -95,7 +94,6 @@ export function StartupForm({ startup }: { startup: FounderStartup }) {
           <Field label="¿Qué problema resuelves y para quién?" htmlFor="pitch" className="sm:col-span-2">
             <textarea id="pitch" name="pitch" value={live.pitch} onChange={set('pitch')} className={`${inputCls} min-h-[100px]`} maxLength={600} placeholder="Dos o tres frases claras." />
           </Field>
-          <Field label="¿Qué necesitas ahora?" htmlFor="ask" className="sm:col-span-2"><input id="ask" name="ask" value={live.ask} onChange={set('ask')} className={inputCls} maxLength={200} placeholder="5 pilotos, un primer cliente, una ronda pre-semilla…" /></Field>
         </div>
         <label className="flex items-start gap-2.5 text-[14px] text-[#14161A]">
           <input type="checkbox" name="showcase_consent" defaultChecked={startup.showcase_consent} className="mt-1 h-4 w-4 accent-[#FF4F00]" />
@@ -124,7 +122,6 @@ export function StartupForm({ startup }: { startup: FounderStartup }) {
           <h2 className="font-serif font-bold text-[20px] break-words">{live.name || 'Tu startup'}</h2>
           <p className="text-[13px] text-[#5B6068]">{[live.country, live.sector].filter(Boolean).join(' · ') || 'País · sector'}</p>
           <p className="text-[14px] text-[#14161A]">{live.pitch || 'Tu descripción aparecerá aquí.'}</p>
-          {live.ask && <p className="font-mono text-[12px] text-[#5B6068]">BUSCA: {live.ask}</p>}
         </div>
         <p className="text-[12px] text-[#5B6068]">El Semillero muestra solo startups que superaron el filtro de Nebbuler. Tu perfil sale cuando el equipo lo apruebe, no al guardar.</p>
       </div>

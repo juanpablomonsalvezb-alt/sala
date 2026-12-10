@@ -6,7 +6,7 @@ export function profileChecklist(s: FounderStartup) {
     { label: 'Logo de la startup', done: !!s.logo_url },
     { label: 'País y etapa', done: !!(s.country && s.stage) },
     { label: 'Descripción del problema', done: (s.pitch?.trim().length ?? 0) >= 20 },
-    { label: 'Sector y qué necesitas ahora', done: !!(s.sector?.trim() && s.ask?.trim()) },
+    { label: 'Sector', done: !!s.sector?.trim() },
     { label: 'Web o enlace', done: !!s.website_url?.trim() },
     { label: 'Autorización para mostrar tu perfil', done: s.showcase_consent },
   ]

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { requireOfficial } from '@/lib/fundadores/server'
 import { MILESTONE_KINDS, TESTER_STATUS_LABEL } from '@/lib/fundadores/content'
+import { STAGES } from '@/app/fundadores/postular/_stages'
 import { createTestStartup, setMilestoneStatus, setTesterStatus } from './_actions'
 
 export const dynamic = 'force-dynamic'
@@ -9,14 +10,14 @@ const MS_LABEL: Record<string, string> = {
   enviado: 'Enviado', en_revision: 'En revisión', columna: 'Columna', boletin: 'Boletín', descartado: 'Descartado',
 }
 
-type Startup = { id: string; name: string; founder_name: string | null; country: string | null; owner_user_id: string | null; invite_email: string | null; claimed_at: string | null; invited_at: string | null }
+type Startup = { id: string; name: string; founder_name: string | null; founder_role: string | null; country: string | null; stage: string | null; sector: string | null; website_url: string | null; pitch: string | null; logo_url: string | null; showcase_consent: boolean; owner_user_id: string | null; invite_email: string | null; claimed_at: string | null; invited_at: string | null }
 type Milestone = { id: string; startup_id: string; kind: string; title: string; body: string; status: string; team_note: string | null; created_at: string }
 type TesterReq = { id: string; startup_id: string; profile: string; zone: string; task: string; quantity: number; status: string; team_note: string | null; created_at: string }
 
 export default async function AdminFundadoresPage() {
   const { admin } = await requireOfficial()
   const [{ data: startups }, { data: milestones }, { data: testers }] = await Promise.all([
-    admin.from('sala_founder_startups').select('id, name, founder_name, country, owner_user_id, invite_email, claimed_at, invited_at').order('created_at', { ascending: false }),
+    admin.from('sala_founder_startups').select('id, name, founder_name, founder_role, country, stage, sector, website_url, pitch, logo_url, showcase_consent, owner_user_id, invite_email, claimed_at, invited_at').order('created_at', { ascending: false }),
     admin.from('sala_founder_milestones').select('*').order('created_at', { ascending: false }).limit(100),
     admin.from('sala_founder_tester_requests').select('*').order('created_at', { ascending: false }).limit(100),
   ])
@@ -43,6 +44,23 @@ export default async function AdminFundadoresPage() {
               <li key={s.id} className="border border-[#DEDEDE] bg-white p-4 text-[14px] flex flex-wrap justify-between gap-2">
                 <span><b>{s.name}</b> · {s.founder_name ?? '—'} · {s.country ?? 'sin país'}</span>
                 <span className="text-[12px] text-[#666]">{s.owner_user_id ? 'Acceso reclamado' : `Invitación enviada a ${s.invite_email ?? '—'}`}</span>
+                <details className="w-full">
+                  <summary className="cursor-pointer text-[13px] underline">Ver ficha completa</summary>
+                  <div className="mt-3 flex flex-col gap-1.5 text-[13px]">
+                    {s.logo_url && (
+                      <a href={s.logo_url} target="_blank" rel="noopener noreferrer" className="self-start">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.logo_url} alt={`Logo de ${s.name}`} className="h-16 w-16 border border-[#DEDEDE] object-contain" />
+                      </a>
+                    )}
+                    <p><b>Cargo:</b> {s.founder_role ?? '—'}</p>
+                    <p><b>Etapa:</b> {STAGES.find((e) => e.value === s.stage)?.label ?? '—'}</p>
+                    <p><b>Sector:</b> {s.sector ?? '—'}</p>
+                    <p><b>Web:</b> {s.website_url ? <a href={s.website_url} target="_blank" rel="noopener noreferrer" className="underline break-all">{s.website_url}</a> : '—'}</p>
+                    <p><b>Autoriza mostrar el perfil:</b> {s.showcase_consent ? 'Sí' : 'No'}</p>
+                    <p className="whitespace-pre-line"><b>Problema que resuelve:</b> {s.pitch ?? '—'}</p>
+                  </div>
+                </details>
               </li>
             ))}
           </ul>

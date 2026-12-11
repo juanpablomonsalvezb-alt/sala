@@ -6,31 +6,35 @@ import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
 import { safeJsonLd } from '@/lib/rateLimit'
 import { getFounderColumns } from '@/lib/official-content'
 import {
-  FOUNDER,
   FOUNDER_URL,
   FOUNDER_INITIALS,
   founderPersonSchema,
 } from '@/lib/founder'
+import { getFounder } from '@/lib/founder-server'
 
 export const revalidate = 3600
 
-const TITLE = `${FOUNDER.name} · Fundador de Nebbuler`
-
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: FOUNDER.bio,
-  alternates: { canonical: FOUNDER_URL },
-  openGraph: {
-    title: TITLE,
-    description: FOUNDER.shortBio,
-    url: FOUNDER_URL,
-    type: 'profile',
-    ...(FOUNDER.photo ? { images: [{ url: FOUNDER.photo }] } : {}),
-  },
-  twitter: { card: 'summary', title: TITLE, description: FOUNDER.shortBio },
+export async function generateMetadata(): Promise<Metadata> {
+  const FOUNDER = await getFounder()
+  const TITLE = `${FOUNDER.name} · Fundador de Nebbuler`
+  return {
+    title: { absolute: TITLE },
+    description: FOUNDER.bio,
+    alternates: { canonical: FOUNDER_URL },
+    openGraph: {
+      title: TITLE,
+      description: FOUNDER.shortBio,
+      url: FOUNDER_URL,
+      type: 'profile',
+      ...(FOUNDER.photo ? { images: [{ url: FOUNDER.photo }] } : {}),
+    },
+    twitter: { card: 'summary', title: TITLE, description: FOUNDER.shortBio },
+  }
 }
 
 export default async function FounderPage() {
+  const FOUNDER = await getFounder()
+  const TITLE = `${FOUNDER.name} · Fundador de Nebbuler`
   const columns = await getFounderColumns(9)
 
   const profileJsonLd = {
@@ -39,7 +43,7 @@ export default async function FounderPage() {
     url: FOUNDER_URL,
     name: TITLE,
     inLanguage: 'es',
-    mainEntity: founderPersonSchema(),
+    mainEntity: founderPersonSchema(FOUNDER),
     ...(columns.length
       ? {
           hasPart: columns.map((c) => ({
@@ -96,7 +100,7 @@ export default async function FounderPage() {
 
           <div className="flex-1 min-w-0 flex flex-col gap-5">
             <p className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[#D43D00]">
-              Fundador y editor · {FOUNDER.location}
+              {FOUNDER.role} · {FOUNDER.location}
             </p>
             <h1 className="font-serif font-bold text-[clamp(38px,6vw,60px)] leading-[1.05] tracking-[-0.01em]">
               {FOUNDER.name}

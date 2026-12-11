@@ -16,7 +16,8 @@ import { AlsoReading } from '@/components/also-reading'
 import { QuoteHighlighter } from '@/components/quote-highlighter'
 import { QuoteSelector } from '@/components/QuoteSelector'
 import { postArticleSchema, breadcrumbListSchema } from '@/lib/json-ld'
-import { FOUNDER, FOUNDER_PATH, FOUNDER_URL, FOUNDER_INITIALS, founderRef } from '@/lib/founder'
+import { type FounderData, FOUNDER_PATH, FOUNDER_URL, FOUNDER_INITIALS, founderRef } from '@/lib/founder'
+import { getFounder } from '@/lib/founder-server'
 import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
 import PostMentions from '@/components/post-mentions'
 import PostComments from '@/components/comments/post-comments'
@@ -201,6 +202,7 @@ export async function generateMetadata({
   }
 
   // Lo que publican las cuentas oficiales lo escribe el fundador: firma con su nombre.
+  const FOUNDER = await getFounder()
   const official = isOfficialCreator(creator)
   const metaAuthor = official ? FOUNDER.name : creator.name
 
@@ -234,7 +236,7 @@ function isOfficialCreator(creator: Creator): boolean {
 
 type PostAuthor = { name: string; href: string; role: string; bio: string; initials: string; isFounder: boolean }
 
-function postAuthor(creator: Creator): PostAuthor {
+function postAuthor(creator: Creator, FOUNDER: FounderData): PostAuthor {
   return isOfficialCreator(creator)
     ? { name: FOUNDER.name, href: FOUNDER_PATH, role: FOUNDER.role, bio: FOUNDER.shortBio, initials: FOUNDER_INITIALS, isFounder: true }
     : { name: creator.name, href: `/${creator.slug}`, role: 'Analista, Mercados Tech LatAm', bio: creator.bio, initials: creator.name.charAt(0), isFounder: false }
@@ -520,7 +522,8 @@ export default async function PostPage({
     ? post.read_time_minutes
     : estimateReadTime(post.content)
 
-  const author = postAuthor(creator)
+  const FOUNDER = await getFounder()
+  const author = postAuthor(creator, FOUNDER)
   const isOpinion = post.column_kind === 'opinion'
 
   // JSON-LD enriquecido para AEO (citación por IA)

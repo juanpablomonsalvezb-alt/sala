@@ -3,7 +3,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
-import { FOUNDER, FOUNDER_PATH, FOUNDER_INITIALS, ORG_ID, founderPersonSchema, founderRef } from '@/lib/founder'
+import { FOUNDER_PATH, FOUNDER_INITIALS, ORG_ID, founderPersonSchema, founderRef } from '@/lib/founder'
+import { getFounder } from '@/lib/founder-server'
 
 export const metadata: Metadata = {
   title: 'Sobre Nebbuler · Startups de América Latina',
@@ -17,11 +18,6 @@ export const metadata: Metadata = {
     url: 'https://nebbuler.com/sobre',
     type: 'website',
   },
-}
-
-const FOUNDER_JSONLD = {
-  '@context': 'https://schema.org',
-  ...founderPersonSchema(),
 }
 
 const ORG_JSONLD = {
@@ -156,7 +152,9 @@ const ORG_JSONLD = {
   },
 }
 
-export default function SobrePage() {
+export default async function SobrePage() {
+  const FOUNDER = await getFounder()
+  const FOUNDER_JSONLD = { '@context': 'https://schema.org', ...founderPersonSchema(FOUNDER) }
   return (
     <>
       <script

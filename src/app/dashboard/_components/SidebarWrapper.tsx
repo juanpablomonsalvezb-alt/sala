@@ -141,6 +141,7 @@ export default function SidebarWrapper({
               { href: '/dashboard/radar', icon: '◈', label: 'Radar de funding' },
               { href: '/dashboard/semillero', icon: '❋', label: 'Semillero' },
               { href: '/dashboard/admin/boletin', icon: '✉', label: 'Boletín' },
+              { href: '/dashboard/admin/fundador', icon: '☺', label: 'Mi página' },
               { href: '/dashboard/kit-social', icon: '▣', label: 'Kit social' },
               { href: '/dashboard/admin/postulaciones', icon: '✎', label: 'Postulaciones' },
               { href: '/dashboard/admin/fundadores', icon: '◆', label: 'Fundadores' },

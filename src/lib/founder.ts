@@ -3,7 +3,19 @@
 // JSON-LD, llms.txt) lee de acá, para que Google vea siempre el mismo nombre,
 // la misma URL y el mismo @id, y conecte la persona con Nebbuler.
 
-export const FOUNDER = {
+export type FounderData = {
+  name: string
+  slug: string
+  role: string
+  location: string
+  shortBio: string
+  bio: string
+  photo: string | null
+  email: string | null
+  links: { label: string; url: string }[]
+}
+
+export const FOUNDER: FounderData = {
   name: 'Sebastián Monsálvez',
   slug: 'sebastian-monsalvez',
   role: 'Fundador y editor de Nebbuler',
@@ -13,15 +25,15 @@ export const FOUNDER = {
   bio:
     'Sebastián Monsálvez, chileno de la ciudad de Concepción, es fundador y editor de Nebbuler, medio digital sobre startups y venture capital de América Latina. Desde allí escribe las columnas del medio y lee personalmente cada postulación a Nebbuler Fundadores, el programa para startups de la región que están dando sus primeros pasos.',
   // Ruta en /public. null = todavía no hay foto; se muestran las iniciales.
-  photo: null as string | null,
+  photo: null,
   // Correo al que llegan las respuestas (replyTo) y el botón "Escríbeme".
   // null = todavía no hay un buzón que el fundador lea: no se invita a responder.
-  email: null as string | null,
+  email: null,
   // Perfiles propios (LinkedIn, X…). Agregar las URLs reales cuando estén:
   // alimentan los botones de la página de autor y el `sameAs` del JSON-LD,
   // que es lo que le dice a Google que esos perfiles son la misma persona.
-  links: [] as { label: string; url: string }[],
-} as const
+  links: [],
+}
 
 export const FOUNDER_URL = `https://nebbuler.com/autor/${FOUNDER.slug}`
 export const FOUNDER_PATH = `/autor/${FOUNDER.slug}`
@@ -34,19 +46,19 @@ export const FOUNDER_INITIALS = FOUNDER.name
   .join('')
 
 /** Nodo Person completo. Usar en la página de autor; en el resto, referenciar con founderRef(). */
-export function founderPersonSchema() {
+export function founderPersonSchema(f: FounderData = FOUNDER) {
   return {
     '@type': 'Person',
     '@id': FOUNDER_ID,
-    name: FOUNDER.name,
+    name: f.name,
     url: FOUNDER_URL,
     jobTitle: 'Fundador y editor',
-    description: FOUNDER.bio,
+    description: f.bio,
     homeLocation: {
       '@type': 'Place',
       address: { '@type': 'PostalAddress', addressLocality: 'Concepción', addressCountry: 'CL' },
     },
-    ...(FOUNDER.photo ? { image: `https://nebbuler.com${FOUNDER.photo}` } : {}),
+    ...(f.photo ? { image: `https://nebbuler.com${f.photo}` } : {}),
     worksFor: { '@type': 'Organization', '@id': ORG_ID, name: 'Nebbuler', url: 'https://nebbuler.com' },
     knowsAbout: [
       'Startups de América Latina',
@@ -54,7 +66,7 @@ export function founderPersonSchema() {
       'Startups early-stage',
       'Medios digitales',
     ],
-    ...(FOUNDER.links.length ? { sameAs: FOUNDER.links.map((l) => l.url) } : {}),
+    ...(f.links.length ? { sameAs: f.links.map((l) => l.url) } : {}),
   }
 }
 

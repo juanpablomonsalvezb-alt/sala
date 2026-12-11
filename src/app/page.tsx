@@ -19,11 +19,13 @@ import { getSemilleroProjects } from "@/lib/semillero"
 import SemilleroCard from "@/app/radar/semillero/_card"
 import { HumanBadge } from "@/components/human-badge"
 import { ColumnCarousel } from "@/components/column-carousel"
-import { FOUNDER, FOUNDER_INITIALS } from "@/lib/founder"
+import { FOUNDER_INITIALS } from "@/lib/founder"
+import { getFounder } from "@/lib/founder-server"
 
 /* ─── Page (Server Component) ───────────────────────────────────────────── */
 
 export default async function Home() {
+  const FOUNDER = await getFounder()
   // Primera Plana: solo columnas. La Revista ya tiene su propio recuadro
   // destacado ("Edición #N") más abajo — mostrarla también acá arriba
   // duplicaba el contenido y, al ser la imagen de una página de PDF, se veía

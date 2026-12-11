@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Nav from '@/components/nav'
-import { FOUNDER, FOUNDER_PATH, FOUNDER_INITIALS } from '@/lib/founder'
+import { FOUNDER_PATH, FOUNDER_INITIALS } from '@/lib/founder'
+import { getFounder } from '@/lib/founder-server'
 
 export const metadata: Metadata = {
   title: 'Sala de prensa — Nebbuler',
@@ -39,7 +40,8 @@ const DATOS = [
   { cifra: 'Fundadores', descripcion: 'Programa de postulación para startups en etapa temprana de la región.' },
 ]
 
-export default function PrensaPage() {
+export default async function PrensaPage() {
+  const FOUNDER = await getFounder()
   return (
     <>
       <Nav />

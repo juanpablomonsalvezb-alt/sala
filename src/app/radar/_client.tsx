@@ -83,7 +83,14 @@ export default function RadarDirectoryClient({ deals }: { deals: RadarDeal[] }) 
                 )}
 
                 <div className="mt-auto pt-4 border-t border-[#EFEFEF]">
-                  <p className="font-serif text-[22px] font-bold text-[#111] mb-2">{deal.amountLabel}</p>
+                  <p className="font-serif text-[22px] font-bold text-[#111] mb-1">{deal.amountLabel}</p>
+                  {deal.announcedOn && (
+                    <p className="text-[11px] text-[#888] mb-2">
+                      <time dateTime={deal.announcedOn}>
+                        {new Date(deal.announcedOn + 'T12:00:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}
+                      </time>
+                    </p>
+                  )}
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#FF4F00] bg-[#FFF0E8] px-2 py-0.5">
                       {deal.stage}

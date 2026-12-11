@@ -11,10 +11,13 @@ export type RadarDeal = {
   description: string | null
   websiteUrl: string | null
   logoUrl: string | null
+  announcedOn: string | null
 }
 
 const DEAL_COLUMNS =
-  'id, country_name, flag_emoji, amount_label, startup_name, stage, sector, description, website_url, logo_url'
+  'id, country_name, flag_emoji, amount_label, startup_name, stage, sector, description, website_url, logo_url, announced_on'
+// Sin announced_on: si la migración aún no corrió (42703), la portada no se vacía.
+const DEAL_COLUMNS_LEGACY = DEAL_COLUMNS.replace(', announced_on', '')
 
 function isSupabaseConfigured(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
@@ -40,6 +43,7 @@ function toRadarDeal(row: any): RadarDeal {
     description: row.description ?? null,
     websiteUrl: row.website_url ?? null,
     logoUrl: row.logo_url ?? null,
+    announcedOn: row.announced_on ?? null,
   }
 }
 
@@ -51,8 +55,8 @@ export async function getRadarDeals(limit = 4): Promise<RadarDeal[]> {
 
   try {
     const supabase = await createClient()
-    const query = () =>
-      supabase.from('sala_radar_deals').select(DEAL_COLUMNS).eq('is_active', true)
+    const query = (cols = DEAL_COLUMNS) =>
+      supabase.from('sala_radar_deals').select(cols).eq('is_active', true)
     // Primero las elegidas a mano para la portada; el resto por sort_order.
     let { data, error } = await query()
       .order('home_position', { ascending: true, nullsFirst: false })
@@ -60,7 +64,7 @@ export async function getRadarDeals(limit = 4): Promise<RadarDeal[]> {
       .limit(limit)
     // 42703 = la columna home_position aún no existe: no vaciar la portada.
     if (error?.code === '42703') {
-      ;({ data, error } = await query().order('sort_order', { ascending: true }).limit(limit))
+      ;({ data, error } = await query(DEAL_COLUMNS_LEGACY).order('sort_order', { ascending: true }).limit(limit))
     }
 
     if (error) {
@@ -83,11 +87,20 @@ export async function getAllRadarDeals(): Promise<RadarDeal[]> {
 
   try {
     const supabase = await createClient()
-    const { data, error } = await supabase
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let { data, error } = (await supabase
       .from('sala_radar_deals')
       .select(DEAL_COLUMNS)
       .eq('is_active', true)
-      .order('created_at', { ascending: false })
+      .order('announced_on', { ascending: false, nullsFirst: false })
+      .order('created_at', { ascending: false })) as any
+    if (error?.code === '42703') {
+      ;({ data, error } = await supabase
+        .from('sala_radar_deals')
+        .select(DEAL_COLUMNS_LEGACY)
+        .eq('is_active', true)
+        .order('created_at', { ascending: false }))
+    }
 
     if (error) {
       console.error('[radar] getAllRadarDeals failed:', error)

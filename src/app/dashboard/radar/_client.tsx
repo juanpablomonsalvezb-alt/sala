@@ -18,12 +18,13 @@ type Deal = {
   description: string | null
   website_url: string | null
   logo_url: string | null
+  announced_on: string | null
   home_position: number | null
 }
 
 const SECTORS = [
   'Fintech', 'AI', 'SaaS', 'Edtech', 'Proptech', 'Healthtech',
-  'E-commerce', 'Logística', 'Agtech', 'Industria 4.0', 'Venture Capital', 'Otro',
+  'E-commerce', 'Logística', 'Agtech', 'EnergyTech', 'Industria 4.0', 'Venture Capital', 'Otro',
 ]
 
 const EMPTY: RadarDealInput = {
@@ -38,6 +39,7 @@ const EMPTY: RadarDealInput = {
   description: '',
   websiteUrl: '',
   logoUrl: '',
+  announcedOn: '',
 }
 
 export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) {
@@ -71,12 +73,17 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
       description: deal.description ?? '',
       websiteUrl: deal.website_url ?? '',
       logoUrl: deal.logo_url ?? '',
+      announcedOn: deal.announced_on ?? '',
     })
   }
 
   function save() {
     if (!form.countryName.trim() || !form.amountLabel.trim() || !form.startupName.trim()) {
       setError('País, monto y startup son obligatorios.')
+      return
+    }
+    if (!form.announcedOn) {
+      setError('Indica la fecha en que se hizo pública la ronda.')
       return
     }
     setError('')
@@ -194,6 +201,17 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
           <Field label="País" value={form.countryName} onChange={(v) => setForm({ ...form, countryName: v })} placeholder="Chile" />
           <Field label="Bandera (emoji)" value={form.flagEmoji} onChange={(v) => setForm({ ...form, flagEmoji: v })} placeholder="🇨🇱" />
           <Field label="Monto" value={form.amountLabel} onChange={(v) => setForm({ ...form, amountLabel: v })} placeholder="$12M" />
+          <label style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#999' }}>Fecha en que se hizo pública *</span>
+            <input
+              type="date"
+              required
+              value={form.announcedOn}
+              max={new Date().toISOString().slice(0, 10)}
+              onChange={(e) => setForm({ ...form, announcedOn: e.target.value })}
+              style={{ padding: '8px 10px', border: '1px solid #ddd', fontSize: '13px', background: '#fff' }}
+            />
+          </label>
           <Field label="Etapa" value={form.stage} onChange={(v) => setForm({ ...form, stage: v })} placeholder="Serie A" />
           <Field label="Startup" value={form.startupName} onChange={(v) => setForm({ ...form, startupName: v })} placeholder="Fintoc" />
           <Field
@@ -301,6 +319,7 @@ export default function RadarClient({ initialDeals }: { initialDeals: Deal[] }) 
           <div key={deal.id} style={{ background: '#fff', padding: '14px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
             <div style={{ fontSize: '13px', color: '#121212' }}>
               {deal.flag_emoji} <strong>{deal.country_name}</strong> · {deal.amount_label} · {deal.startup_name} · {deal.stage}
+              {deal.announced_on && <span style={{ color: '#999' }}> · {deal.announced_on.split('-').reverse().join('/')}</span>}
               {deal.sector && <span style={{ color: '#999' }}> · {deal.sector}</span>}
               {!deal.is_active && <span style={{ color: '#999', marginLeft: '8px' }}>(oculto)</span>}
             </div>
@@ -346,6 +365,7 @@ function toRow(form: RadarDealInput): Omit<Deal, 'id' | 'home_position'> {
     description: form.description || null,
     website_url: form.websiteUrl || null,
     logo_url: form.logoUrl || null,
+    announced_on: form.announcedOn || null,
   }
 }
 

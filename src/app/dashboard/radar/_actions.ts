@@ -15,6 +15,7 @@ export interface RadarDealInput {
   description: string
   websiteUrl: string
   logoUrl: string
+  announcedOn: string // YYYY-MM-DD
 }
 
 interface ActionResult {
@@ -53,6 +54,7 @@ function toRow(input: RadarDealInput) {
     description: input.description.trim().slice(0, 280) || null,
     website_url: input.websiteUrl.trim().slice(0, 300) || null,
     logo_url: input.logoUrl.trim().slice(0, 500) || null,
+    announced_on: input.announcedOn,
   }
 }
 
@@ -72,9 +74,14 @@ async function linkMentionCompanies(db: any, dealId: string, startupName: string
   if (error) console.error('[radar] linking mention companies failed:', error)
 }
 
+function validDate(v: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v))
+}
+
 export async function createRadarDeal(input: RadarDealInput): Promise<ActionResult> {
   const { supabase, ok } = await requireOfficial()
   if (!ok) return { error: 'No autorizado.' }
+  if (!validDate(input.announcedOn)) return { error: 'La fecha en que se hizo pública la ronda es obligatoria.' }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, error } = await (supabase as any)
@@ -94,6 +101,7 @@ export async function createRadarDeal(input: RadarDealInput): Promise<ActionResu
 export async function updateRadarDeal(id: string, input: RadarDealInput): Promise<ActionResult> {
   const { supabase, ok } = await requireOfficial()
   if (!ok) return { error: 'No autorizado.' }
+  if (!validDate(input.announcedOn)) return { error: 'La fecha en que se hizo pública la ronda es obligatoria.' }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { error } = await (supabase as any)

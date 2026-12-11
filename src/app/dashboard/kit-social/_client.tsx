@@ -7,15 +7,14 @@ type PostOption = { id: string; title: string; cover_image_url: string | null }
 // Reduce el fondo antes de subirlo: el límite de body en Vercel es 4.5MB.
 async function shrink(file: Blob): Promise<Blob> {
   const bmp = await createImageBitmap(file)
-  const scale = Math.min(1, 1440 / bmp.height, 1080 / bmp.width) || 1
-  const w = Math.max(1080, Math.round(bmp.width * scale))
-  const h = Math.max(1440, Math.round(bmp.height * scale))
-  const cover = Math.max(w / bmp.width, h / bmp.height)
+  // No recorta: el encuadre (arriba/abajo, izquierda/derecha) lo decide el servidor.
+  const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height))
+  const w = Math.round(bmp.width * scale)
+  const h = Math.round(bmp.height * scale)
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
-  const ctx = canvas.getContext('2d')!
-  ctx.drawImage(bmp, (w - bmp.width * cover) / 2, (h - bmp.height * cover) / 2, bmp.width * cover, bmp.height * cover)
+  canvas.getContext('2d')!.drawImage(bmp, 0, 0, w, h)
   return new Promise((res) => canvas.toBlob((b) => res(b!), 'image/jpeg', 0.88))
 }
 
@@ -25,6 +24,9 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
   const [title, setTitle] = useState('')
   const [subtitle, setSubtitle] = useState('')
   const [dim, setDim] = useState(0.35)
+  const [posX, setPosX] = useState(50)
+  const [posY, setPosY] = useState(50)
+  const fileRef = useRef<HTMLInputElement>(null)
   const [bg, setBg] = useState<Blob | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -47,6 +49,8 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
         fd.set('title', title)
         fd.set('subtitle', subtitle)
         fd.set('dim', String(dim))
+        fd.set('posX', String(posX))
+        fd.set('posY', String(posY))
         if (bg) fd.set('bg', bg, 'bg.jpg')
         const res = await fetch('/api/social/card', { method: 'POST', body: fd })
         if (!res.ok) throw new Error(await res.text() || `Error ${res.status}`)
@@ -59,7 +63,7 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
       }
     }, 600)
     return () => clearTimeout(t)
-  }, [kicker, title, subtitle, dim, bg])
+  }, [kicker, title, subtitle, dim, bg, posX, posY])
 
   async function pickPost(id: string) {
     setPostId(id)
@@ -67,6 +71,8 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
     const p = posts.find((x) => x.id === id)
     if (!p) return
     setTitle(p.title)
+    setPosX(50)
+    setPosY(50)
     if (p.cover_image_url) {
       try {
         const r = await fetch(p.cover_image_url)
@@ -76,7 +82,15 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
   }
 
   async function onFile(f: File | undefined) {
-    if (f) setBg(await shrink(f))
+    if (!f) return
+    setError(null)
+    try {
+      setBg(await shrink(f))
+      setPosX(50)
+      setPosY(50)
+    } catch {
+      setError('No se pudo leer esa imagen. Prueba con un JPG o PNG.')
+    }
   }
 
   async function genCaptions() {
@@ -131,9 +145,25 @@ export default function KitSocialClient({ posts }: { posts: PostOption[] }) {
           <label className="block text-sm">Texto inferior
             <textarea className={input} rows={4} value={subtitle} onChange={(e) => setSubtitle(e.target.value)} maxLength={320} />
           </label>
-          <label className="block text-sm">Fondo
-            <input type="file" accept="image/png,image/jpeg,image/webp" className={input} onChange={(e) => onFile(e.target.files?.[0])} />
+          <div className="text-sm">
+            Fondo
+            <div className="mt-1 flex items-center gap-3">
+              <button type="button" onClick={() => fileRef.current?.click()} className="rounded border border-[#DEDEDE] bg-white px-3 py-2 text-sm">
+                Subir otra imagen
+              </button>
+              <span className="text-xs text-[#888]">{bg ? 'Imagen cargada' : 'Sin imagen: se usa la portada de la columna'}</span>
+            </div>
+            <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = '' }} />
+          </div>
+          <label className="block text-sm">Mover horizontal: {posX < 45 ? 'izquierda' : posX > 55 ? 'derecha' : 'centro'}
+            <input type="range" min={0} max={100} step={1} value={posX} onChange={(e) => setPosX(Number(e.target.value))} className="w-full" disabled={!bg} />
           </label>
+          <label className="block text-sm">Mover vertical: {posY < 45 ? 'arriba' : posY > 55 ? 'abajo' : 'centro'}
+            <input type="range" min={0} max={100} step={1} value={posY} onChange={(e) => setPosY(Number(e.target.value))} className="w-full" disabled={!bg} />
+          </label>
+          {bg && (posX !== 50 || posY !== 50) && (
+            <button type="button" onClick={() => { setPosX(50); setPosY(50) }} className="text-xs underline">Centrar imagen</button>
+          )}
           <label className="block text-sm">Oscurecer fondo: {Math.round(dim * 100)}%
             <input type="range" min={0} max={0.85} step={0.05} value={dim} onChange={(e) => setDim(Number(e.target.value))} className="w-full" />
           </label>

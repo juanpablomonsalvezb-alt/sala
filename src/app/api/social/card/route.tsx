@@ -46,6 +46,9 @@ export async function POST(request: Request) {
   const subtitle = String(form.get('subtitle') ?? '').slice(0, 320)
   const dim = Math.min(0.9, Math.max(0, Number(form.get('dim') ?? 0.35)))
   const bg = form.get('bg')
+  const clampPct = (v: FormDataEntryValue | null) => Math.min(100, Math.max(0, Number(v ?? 50) || 0))
+  const posX = clampPct(form.get('posX'))
+  const posY = clampPct(form.get('posY'))
 
   let bgSrc: string | null = null
   if (bg instanceof File && bg.size > 0) {
@@ -81,7 +84,7 @@ export async function POST(request: Request) {
             alt=""
             width={W}
             height={H}
-            style={{ position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover' }}
+            style={{ position: 'absolute', top: 0, left: 0, width: W, height: H, objectFit: 'cover', objectPosition: `${posX}% ${posY}%` }}
           />
         )}
         <div

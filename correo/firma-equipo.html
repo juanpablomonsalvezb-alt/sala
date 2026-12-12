@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Firma de correo Nebbuler</title>
+<style>
+  body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#f4f4f2;color:#121212;margin:0;padding:40px 20px}
+  .wrap{max-width:640px;margin:0 auto}
+  h1{font-family:Georgia,serif;font-size:26px;margin:0 0 6px}
+  p.sub{color:#666;font-size:14px;margin:0 0 24px}
+  .card{background:#fff;border:1px solid #e3e3e0;padding:28px;margin-bottom:20px}
+  button{background:#121212;color:#fff;border:0;padding:12px 18px;font-size:14px;cursor:pointer;margin-right:8px}
+  button.alt{background:#fff;color:#121212;border:1px solid #121212}
+  ol{font-size:14px;line-height:1.7;color:#333;padding-left:20px}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form label{font-size:12px;color:#666;display:flex;flex-direction:column;gap:4px}
+  .form input{padding:8px;border:1px solid #ccc;font-size:14px}
+  .presets{display:flex;align-items:center;gap:8px;font-size:13px;color:#666;padding:14px 28px}
+  .presets button{padding:8px 12px;margin:0}
+  .ok{color:#2a7a2a;font-size:13px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Firma de correo</h1>
+  <p class="sub">Para todo el equipo: completa los datos de la persona, copia la firma y pégala en su Zoho Mail.</p>
+
+  <div class="card presets">
+    <span>Atajos:</span>
+    <button type="button" class="alt" data-p="sebastian">Sebastián</button>
+    <button type="button" class="alt" data-p="hello">hello@</button>
+    <button type="button" class="alt" data-p="hola">hola@</button>
+    <button type="button" class="alt" data-p="prensa">prensa@</button>
+  </div>
+
+  <div class="card form">
+    <label>Nombre<input id="f-name" value="Sebastián Monsálvez"></label>
+    <label>Cargo<input id="f-role" value="Fundador y editor"></label>
+    <label>Correo<input id="f-mail" value="hello@nebbuler.com"></label>
+    <label>Ciudad (opcional)<input id="f-city" value="Concepción, Chile"></label>
+    <label>Teléfono (opcional)<input id="f-tel" placeholder="+56 9 …"></label>
+  </div>
+
+  <div class="card">
+    <!-- ===== INICIO FIRMA ===== -->
+    <div id="firma">
+    <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;color:#121212;">
+      <tr>
+        <td style="padding:0 0 14px 0;">
+          <a href="https://nebbuler.com" style="text-decoration:none;"><img src="https://nebbuler.com/nebbuler-logo.png" alt="Nebbuler." width="150" style="display:block;border:0;width:150px;height:auto;"></a>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:0 0 12px 0;border-top:2px solid #E8602C;font-size:0;line-height:0;height:1px;">&nbsp;</td>
+      </tr>
+      <tr>
+        <td style="font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:bold;color:#121212;line-height:22px;" id="s-name">Sebastián Monsálvez</td>
+      </tr>
+      <tr>
+        <td style="font-size:13px;color:#E8602C;font-weight:bold;letter-spacing:0.6px;text-transform:uppercase;line-height:20px;padding-bottom:10px;" id="s-role">Fundador y editor</td>
+      </tr>
+      <tr>
+        <td style="font-size:13px;color:#444444;line-height:20px;">
+          <a id="s-mail" href="mailto:hello@nebbuler.com" style="color:#444444;text-decoration:none;">hello@nebbuler.com</a><br>
+          <span id="s-tel"></span>
+          <a href="https://nebbuler.com" style="color:#444444;text-decoration:none;">nebbuler.com</a><br>
+          <span id="s-city">Concepción, Chile</span>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding-top:12px;font-size:12px;line-height:18px;color:#777777;">
+          Startups y venture capital de América Latina &nbsp;·&nbsp;
+          <a href="https://nebbuler.com/columnas" style="color:#E8602C;text-decoration:none;">Columnas</a> &nbsp;·&nbsp;
+          <a href="https://nebbuler.com/radar" style="color:#E8602C;text-decoration:none;">Radar</a> &nbsp;·&nbsp;
+          <a href="https://nebbuler.com/fundadores" style="color:#E8602C;text-decoration:none;">Fundadores</a>
+        </td>
+      </tr>
+    </table>
+    </div>
+    <!-- ===== FIN FIRMA ===== -->
+  </div>
+
+  <button id="cp">Copiar firma</button>
+  <button id="cph" class="alt">Copiar como HTML</button><span id="msg" class="ok"></span>
+
+  <div class="card" style="margin-top:24px">
+    <strong>Cómo ponerla en Zoho</strong>
+    <ol>
+      <li>Zoho Mail → Configuración (engranaje) → <em>Firma</em> → <em>Agregar firma</em>.</li>
+      <li>Nómbrala "Nebbuler". Pega con "Copiar firma". Si el formato se rompe, usa el botón <code>&lt;&gt;</code> (código fuente) y pega ahí "Copiar como HTML".</li>
+      <li>Márcala como predeterminada para nuevos correos y para respuestas, en el mismo menú.</li>
+      <li>En <em>Mi perfil</em> pon el nombre visible "Nebbuler - Sebastián Monsálvez" y una foto de perfil.</li>
+    </ol>
+  </div>
+</div>
+<script>
+  const el = document.getElementById('firma'), msg = document.getElementById('msg')
+  const g = id => document.getElementById(id)
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+  function render() {
+    g('s-name').textContent = g('f-name').value
+    g('s-role').textContent = g('f-role').value
+    g('s-role').style.display = g('f-role').value.trim() ? '' : 'none'
+    const m = g('f-mail').value.trim()
+    g('s-mail').textContent = m; g('s-mail').href = 'mailto:' + m
+    const t = g('f-tel').value.trim()
+    g('s-tel').innerHTML = t ? esc(t) + '<br>' : ''
+    const c = g('f-city').value.trim()
+    g('s-city').textContent = c
+    g('s-city').style.display = c ? '' : 'none'
+  }
+  const PRESETS = {
+    sebastian: ['Sebastián Monsálvez', 'Fundador y editor', 'hello@nebbuler.com', 'Concepción, Chile'],
+    hello: ['Equipo Nebbuler', 'Consultas generales', 'hello@nebbuler.com', ''],
+    hola: ['Equipo Nebbuler', 'Lectores y comunidad', 'hola@nebbuler.com', ''],
+    prensa: ['Equipo Nebbuler', 'Prensa y medios', 'prensa@nebbuler.com', ''],
+  }
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    const [n, ro, m, c] = PRESETS[b.dataset.p]
+    g('f-name').value = n; g('f-role').value = ro; g('f-mail').value = m; g('f-city').value = c; g('f-tel').value = ''
+    render()
+  })
+  document.querySelectorAll('.form input').forEach(i => i.addEventListener('input', render))
+  render()
+  const done = t => { msg.textContent = t; setTimeout(() => msg.textContent = '', 2500) }
+  document.getElementById('cp').onclick = async () => {
+    const html = el.innerHTML
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], {type: 'text/html'}),
+        'text/plain': new Blob([el.innerText], {type: 'text/plain'})
+      })]); done('Copiada')
+    } catch (e) {
+      const r = document.createRange(); r.selectNode(el)
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r)
+      document.execCommand('copy'); done('Copiada')
+    }
+  }
+  document.getElementById('cph').onclick = async () => {
+    await navigator.clipboard.writeText(el.innerHTML.trim()); done('HTML copiado')
+  }
+</script>
+</body>
+</html>

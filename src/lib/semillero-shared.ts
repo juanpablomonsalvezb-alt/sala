@@ -12,12 +12,12 @@ export function stageLabel(stage: string): string {
   return SEMILLERO_STAGES.find((s) => s.value === stage)?.label ?? stage
 }
 
-// Nombre "de cuaderno de campo" de cada etapa: semilla, brote, plántula, planta.
+// Nombre "de cuaderno de campo" de cada etapa: semilla, brote, planta, árbol.
 export const STAGE_BOTANY: Record<SemilleroStage, string> = {
   idea: 'Semilla',
   prototipo: 'Brote',
-  primeros_clientes: 'Plántula',
-  operando: 'Planta',
+  primeros_clientes: 'Planta',
+  operando: 'Árbol',
 }
 
 export const LOOKING_FOR_OPTIONS = [

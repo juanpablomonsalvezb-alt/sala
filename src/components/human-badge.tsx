@@ -3,14 +3,14 @@
  * sala_creators (verificados a mano por Nebbuler). Nunca en perfiles de
  * demostración.
  */
-export function HumanBadge({ className = '' }: { className?: string }) {
+export function HumanBadge({ className = '', hideAiClaim = false }: { className?: string; hideAiClaim?: boolean }) {
   return (
     <span
       title="Verificado a mano por Nebbuler"
       className={`inline-flex items-center gap-1.5 text-[10px] font-sans font-medium tracking-[0.04em] text-[#555] ${className}`}
     >
       <PenIcon />
-      Escrito por un autor verificado · Sin IA
+      Escrito por un autor verificado{!hideAiClaim && ' · Sin IA'}
     </span>
   )
 }

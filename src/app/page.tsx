@@ -115,7 +115,7 @@ export default async function Home() {
 
           {heroDeals.length > 0 && (
             <section aria-labelledby="h-rondas" className="flex-1 basis-[240px] min-w-0 pr-7 border-r border-[#0D0D0D]/[0.12] flex flex-col">
-              <h2 id="h-rondas" className="m-0 pb-2.5 border-b border-[#0D0D0D] flex justify-between font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0D0D0D]">
+              <h2 id="h-rondas" className="m-0 pb-4 border-b border-[#0D0D0D] flex justify-between font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0D0D0D]">
                 <span><span className="text-sala-accent">✱</span>&nbsp; Últimas rondas</span>
                 <Link href="/radar" className="text-sala-accent-dark normal-case font-semibold tracking-normal">Radar →</Link>
               </h2>
@@ -123,23 +123,25 @@ export default async function Home() {
                 <Link
                   key={deal.id}
                   href="/radar"
-                  className={`group block py-4 ${i < heroDeals.length - 1 ? 'border-b border-[#0D0D0D]/[0.12]' : ''}`}
+                  className={`group flex items-start gap-3.5 pt-4 pb-4 ${i < heroDeals.length - 1 ? 'border-b border-[#0D0D0D]/[0.12]' : ''}`}
                 >
                   {deal.logoUrl && (
-                    <div className="relative aspect-[2/1] rounded-image overflow-hidden bg-[#0D0D0D] flex items-center justify-center">
-                      <Image src={deal.logoUrl} alt="" width={64} height={64} className="object-contain" />
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden border border-[#0D0D0D]/20 bg-white">
+                      <Image src={deal.logoUrl} alt="" fill className="object-contain p-1.5" sizes="56px" />
                     </div>
                   )}
-                  <div className="mt-3 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#6B6B6B]">
-                    {metaLine(deal.countryName, deal.sector, deal.stage)}
-                  </div>
-                  <div className="font-serif font-bold text-[15px] leading-[1.3] mt-1 group-hover:text-sala-accent-dark transition-colors">
-                    {deal.description ?? deal.startupName}
-                  </div>
-                  <div className="flex items-baseline gap-2 mt-2">
-                    <span className="font-sans font-bold text-[19px] text-sala-accent [font-variant-numeric:tabular-nums]">
-                      {deal.amountLabel}
-                    </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#6B6B6B]">
+                      {metaLine(deal.countryName, deal.sector, deal.stage)}
+                    </div>
+                    <div className="font-serif font-bold text-[15px] leading-[1.3] mt-1 group-hover:text-sala-accent-dark transition-colors">
+                      {deal.description ?? deal.startupName}
+                    </div>
+                    <div className="flex items-baseline gap-2 mt-2">
+                      <span className="font-sans font-bold text-[19px] text-sala-accent [font-variant-numeric:tabular-nums]">
+                        {deal.amountLabel}
+                      </span>
+                    </div>
                   </div>
                 </Link>
               ))}
@@ -148,7 +150,7 @@ export default async function Home() {
 
           {article && (
             <article className="flex-[2] basis-[420px] min-w-0 px-7 flex flex-col">
-              <div className="pb-2.5 border-b border-[#0D0D0D] font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0D0D0D]">
+              <div className="pb-4 border-b border-[#0D0D0D] font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0D0D0D]">
                 <span className="text-sala-accent">✱</span>&nbsp; Artículo de la semana
               </div>
               <Link href={`/${article.creatorSlug}/${article.slug}`} className="group block pt-4">
@@ -191,7 +193,7 @@ export default async function Home() {
 
           {otherColumns.length > 0 && (
             <section aria-labelledby="h-cols" className="flex-1 basis-[240px] min-w-0 pl-7 border-l border-[#0D0D0D]/[0.12] flex flex-col">
-              <h2 id="h-cols" className="m-0 pb-2.5 border-b border-[#0D0D0D] flex justify-between font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0D0D0D]">
+              <h2 id="h-cols" className="m-0 pb-4 border-b border-[#0D0D0D] flex justify-between font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#0D0D0D]">
                 <span><span className="text-sala-accent">✱</span>&nbsp; Últimas columnas</span>
                 <Link href="/columnas" className="text-sala-accent-dark normal-case font-semibold tracking-normal">Ver todas →</Link>
               </h2>
@@ -199,28 +201,28 @@ export default async function Home() {
                 <Link
                   key={post.id}
                   href={`/${post.creatorSlug}/${post.slug}`}
-                  className={`flex-1 flex items-start gap-3 py-4 ${i < otherColumns.length - 1 ? 'border-b border-[#0D0D0D]/[0.12]' : ''}`}
+                  className={`group block pt-4 pb-4 ${i < otherColumns.length - 1 ? 'border-b border-[#0D0D0D]/[0.12]' : ''}`}
                 >
                   {post.coverImageUrl && (
-                    <div className="relative shrink-0 w-[60px] h-[60px] rounded-[8px] overflow-hidden">
+                    <div className="relative aspect-[2/1] rounded-image overflow-hidden bg-[#0D0D0D]">
                       <Image
                         src={post.coverImageUrl}
                         alt=""
                         fill
                         className="object-cover"
                         style={coverObjectPosition(post.coverFocusX, post.coverFocusY)}
-                        sizes="60px"
+                        sizes="(max-width: 1024px) 100vw, 360px"
                       />
                     </div>
                   )}
-                  <div className="min-w-0">
-                    <div className="font-serif font-bold text-[14px] leading-[1.3]">{post.title}</div>
-                    {post.excerpt && (
-                      <div className="text-[12.5px] leading-[1.45] text-[#4A4A4A] mt-[3px]">{post.excerpt}</div>
-                    )}
-                    <div className="font-sans text-[11.5px] text-[#6B6B6B] mt-[5px] [font-variant-numeric:tabular-nums]">
-                      {formatShortDateEs(post.publishedAt)}
-                    </div>
+                  <div className="font-serif font-bold text-[15px] leading-[1.3] mt-3 group-hover:text-sala-accent-dark transition-colors">
+                    {post.title}
+                  </div>
+                  {post.excerpt && (
+                    <div className="text-[12.5px] leading-[1.45] text-[#4A4A4A] mt-[3px]">{post.excerpt}</div>
+                  )}
+                  <div className="font-sans text-[11.5px] text-[#6B6B6B] mt-[5px] [font-variant-numeric:tabular-nums]">
+                    {formatShortDateEs(post.publishedAt)}
                   </div>
                 </Link>
               ))}
@@ -435,7 +437,7 @@ export default async function Home() {
       {/* ── SEMILLERO — proyectos que apenas empiezan; oculto si no hay ──── */}
       {semillero.length > 0 && (
         <section className="bg-[#F7F4EF]">
-          <div className="max-w-7xl mx-auto px-6 pt-14 pb-28 sm:pb-32">
+          <div className="max-w-7xl mx-auto px-6 pt-14 pb-14 sm:pb-16">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-8">
               <div>
                 <h2 className="font-serif font-bold text-[#0D0D0D] text-[clamp(30px,4vw,44px)] leading-tight tracking-[-0.01em] mb-2 flex items-center gap-3">
@@ -465,7 +467,10 @@ export default async function Home() {
                   {i > 0 && <span aria-hidden="true" className="text-[#9A9384]">→</span>}
                   <span className="flex items-center gap-1.5">
                     <StageGlyph stage={s.value} size={28} className="text-sala-accent" />
-                    <span className="text-[12.5px] font-semibold text-[#0D0D0D]">{STAGE_BOTANY[s.value]}</span>
+                    <span>
+                      <span className="block text-[12.5px] font-semibold leading-tight text-[#0D0D0D]">{STAGE_BOTANY[s.value]}</span>
+                      <span className="block text-[10.5px] leading-tight text-[#6B6B6B]">{s.label}</span>
+                    </span>
                   </span>
                 </span>
               ))}
@@ -665,7 +670,7 @@ export default async function Home() {
 
           <p className="mt-10 text-[11px] text-[#8F8F8F] flex flex-wrap items-center gap-x-1.5 gap-y-1">
             Busca el sello
-            <HumanBadge className="bg-white border border-white/15 px-1.5 py-0.5" />
+            <HumanBadge className="bg-white border border-white/15 px-1.5 py-0.5" hideAiClaim />
             en los autores verificados.
           </p>
 

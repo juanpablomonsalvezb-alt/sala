@@ -164,32 +164,46 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const supabaseAny = supabase as any
-  const { data: postRaw, error: insertError } = await supabaseAny
+  const basePayload = {
+    creator_id: creator.id,
+    title: input.title.slice(0, 200),
+    content: safeHtml,
+    excerpt,
+    is_free: input.isFree,
+    slug: uniqueSlug,
+    read_time_minutes: estimateReadTime(safeHtml),
+    published_at: input.publish ? new Date().toISOString() : null,
+    post_type: postType,
+    column_kind: columnKind,
+    cover_image_url: coverImageUrl,
+    cover_focus_x: clampFocus(input.coverFocus?.x, 50),
+    cover_focus_y: clampFocus(input.coverFocus?.y, 0),
+    revista_pdf_path: revistaPdfPath,
+    revista_pdf_name: revistaPdfName,
+    revista_pdf_size: revistaPdfSize,
+  }
+  const seoPayload = {
+    category: input.category?.trim() || null,
+    sector: input.sector?.trim() || null,
+    tags: input.tags ?? [],
+    meta_description: input.metaDescription?.trim() || null,
+  }
+  let { data: postRaw, error: insertError } = await supabaseAny
     .from('sala_posts')
-    .insert({
-      creator_id: creator.id,
-      title: input.title.slice(0, 200),
-      content: safeHtml,
-      excerpt,
-      is_free: input.isFree,
-      slug: uniqueSlug,
-      read_time_minutes: estimateReadTime(safeHtml),
-      published_at: input.publish ? new Date().toISOString() : null,
-      post_type: postType,
-      column_kind: columnKind,
-      cover_image_url: coverImageUrl,
-      cover_focus_x: clampFocus(input.coverFocus?.x, 50),
-      cover_focus_y: clampFocus(input.coverFocus?.y, 0),
-      revista_pdf_path: revistaPdfPath,
-      revista_pdf_name: revistaPdfName,
-      revista_pdf_size: revistaPdfSize,
-      category: input.category?.trim() || null,
-      sector: input.sector?.trim() || null,
-      tags: input.tags ?? [],
-      meta_description: input.metaDescription?.trim() || null,
-    })
+    .insert({ ...basePayload, ...seoPayload })
     .select('id')
     .single()
+
+  // Si la migración de category/sector/tags/meta_description todavía no se
+  // aplicó (42703 = columna inexistente), reintenta sin esos campos en vez
+  // de romper la publicación entera.
+  if (insertError?.code === '42703') {
+    ;({ data: postRaw, error: insertError } = await supabaseAny
+      .from('sala_posts')
+      .insert(basePayload)
+      .select('id')
+      .single())
+  }
 
   const post = postRaw as Pick<Post, 'id'> | null
 
@@ -289,11 +303,22 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     updatePayload.published_at = new Date().toISOString()
   }
 
-  const { error: updateError } = await supabaseAny
+  let { error: updateError } = await supabaseAny
     .from('sala_posts')
     .update(updatePayload)
     .eq('id', input.postId)
     .eq('creator_id', creator.id)
+
+  // Mismo reintento que en createPost: si la migración de category/sector/
+  // tags/meta_description todavía no se aplicó, actualiza sin esos campos.
+  if (updateError?.code === '42703') {
+    const { category: _c, sector: _s, tags: _t, meta_description: _m, ...payloadWithoutSeo } = updatePayload
+    ;({ error: updateError } = await supabaseAny
+      .from('sala_posts')
+      .update(payloadWithoutSeo)
+      .eq('id', input.postId)
+      .eq('creator_id', creator.id))
+  }
 
   if (updateError) {
     console.error('Error updating post:', updateError)

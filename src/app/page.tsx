@@ -62,7 +62,9 @@ export default async function Home() {
   // "Artículo de la semana": la opinión más reciente del fundador, o la
   // última columna si todavía no hay ninguna de ese tipo.
   const article = columnPosts.find((p) => p.columnKind === 'opinion') ?? columnPosts[0] ?? null
-  const otherColumns = columnPosts.filter((p) => p.id !== article?.id).slice(0, 4)
+  // La columna derecha nunca debe alargarse más que "Últimas rondas" (izquierda):
+  // su cantidad de ítems queda acotada al largo de heroDeals.
+  const otherColumns = columnPosts.filter((p) => p.id !== article?.id).slice(0, heroDeals.length)
   const now = new Date()
 
   return (
@@ -270,7 +272,7 @@ export default async function Home() {
             BOLETÍN NEBBULER
             <span aria-hidden="true" className="w-6 h-px bg-sala-accent" />
           </div>
-          <h2 id="h-news" className="font-serif font-bold text-[28px] leading-[1.2] tracking-[-0.01em] mt-2.5 max-w-[760px]">
+          <h2 id="h-news" className="font-serif font-bold text-white text-[28px] leading-[1.2] tracking-[-0.01em] mt-2.5 max-w-[760px]">
             El venture capital de LATAM,{" "}
             <span className="bg-sala-accent text-[#0D0D0D] px-[0.15em]" style={{ boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>
               cada semana

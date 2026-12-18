@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { BADGE_LABEL, STAGE_BOTANY, stageLabel, type SemilleroProject } from '@/lib/semillero-shared'
-import { StageGlyph, Stamp, WebsitePreviewMock } from '@/components/semillero/ornaments'
+import { StageGlyph, Stamp, WebsitePreview } from '@/components/semillero/ornaments'
 
 // Etiqueta de herbario: papel kraft con la esquina cortada y un ojal.
 // El logo y el nombre llevan al sitio de la startup; "Ver perfil" a su ficha en Nebbuler.
@@ -44,7 +44,7 @@ export default function SemilleroCard({ p }: { p: SemilleroProject }) {
         </div>
 
         <div className="relative mt-3.5 aspect-video overflow-hidden rounded-[8px] bg-[#0D0D0D]">
-          <WebsitePreviewMock seed={p.id} />
+          <WebsitePreview websiteUrl={p.websiteUrl} seed={p.id} />
         </div>
 
         <div className="mt-3.5 group/id flex items-center gap-2.5">{identity}</div>

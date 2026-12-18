@@ -77,6 +77,36 @@ export function WebsitePreviewMock({ seed = '' }: { seed?: string }) {
   )
 }
 
+// Preview real del sitio de la startup, vía mshots (el servicio de capturas
+// de WordPress.com, sin API key). La primera vez que se pide la URL de un
+// sitio puede devolver una imagen "default" mientras procesa la captura real
+// en segundo plano; de ahí en más queda cacheada. Si no hay sitio, cae al
+// mock ilustrado.
+export function WebsitePreview({ websiteUrl, seed = '' }: { websiteUrl: string | null; seed?: string }) {
+  if (!websiteUrl) return <WebsitePreviewMock seed={seed} />
+
+  const shotUrl = `https://s0.wp.com/mshots/v1/${encodeURIComponent(websiteUrl)}?w=960&h=640`
+
+  return (
+    <>
+      {/* Mock ilustrado de fondo: si la captura real falla o tarda, igual se ve algo. */}
+      <WebsitePreviewMock seed={seed} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- hotlink a servicio externo de capturas, no un asset propio */}
+      <img
+        src={shotUrl}
+        alt=""
+        loading="lazy"
+        className="absolute inset-x-0 bottom-0 top-[22px] h-[calc(100%-22px)] w-full object-cover object-top"
+      />
+      <div className="absolute inset-x-0 top-0 z-10 flex h-[22px] items-center gap-1.5 bg-[#E4DED2] px-3">
+        <span className="h-[6px] w-[6px] rounded-full bg-[#B9B2A2]" />
+        <span className="h-[6px] w-[6px] rounded-full bg-[#B9B2A2]" />
+        <span className="h-[6px] w-[6px] rounded-full bg-[#B9B2A2]" />
+      </div>
+    </>
+  )
+}
+
 // Sello de goma: borde doble, ligeramente girado, como estampado a mano.
 export function Stamp({ children, tilt = -2 }: { children: React.ReactNode; tilt?: number }) {
   return (

@@ -49,6 +49,11 @@ export type Post = {
   revista_pdf_path?: string | null
   revista_pdf_name?: string | null
   revista_pdf_size?: number | null
+  // Clasificación/SEO simple: sin país, no aplica a columnas.
+  category?: string | null
+  sector?: string | null
+  tags?: string[]
+  meta_description?: string | null
 }
 
 export type Subscription = {

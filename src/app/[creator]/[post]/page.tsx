@@ -206,15 +206,20 @@ export async function generateMetadata({
   const official = isOfficialCreator(creator)
   const metaAuthor = official ? FOUNDER.name : creator.name
 
+  // La meta descripción (pensada para SEO) manda sobre el excerpt (pensado
+  // para pantalla) cuando existe.
+  const seoDescription = post.meta_description ?? post.excerpt ?? undefined
+
   return {
     title: `${post.title} — ${metaAuthor}`,
-    description: post.excerpt ?? undefined,
+    description: seoDescription,
+    keywords: post.tags && post.tags.length > 0 ? post.tags : undefined,
     alternates: {
       canonical: `https://nebbuler.com/${creator.slug}/${post.slug}`,
     },
     openGraph: {
       title: `${post.title} — ${metaAuthor}`,
-      description: post.excerpt ?? undefined,
+      description: seoDescription,
       url: `https://nebbuler.com/${creator.slug}/${post.slug}`,
       type: 'article',
       siteName: 'Nebbuler',
@@ -224,7 +229,7 @@ export async function generateMetadata({
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} — ${metaAuthor}`,
-      description: post.excerpt ?? undefined,
+      description: seoDescription,
     },
   }
 }
@@ -535,8 +540,12 @@ export default async function PostPage({
     author: author.isFounder ? founderRef() : undefined,
     isOpinion: isOpinion,
     createdAt: post.published_at ?? post.created_at,
-    description: post.excerpt ?? `Análisis de ${creator.specialty.toLowerCase()} por ${creator.name} en Nebbuler.`,
-    keywords: creator.specialty.split(/[,·&]/).map((s) => s.trim()).filter(Boolean),
+    description:
+      post.meta_description ?? post.excerpt ?? `Análisis de ${creator.specialty.toLowerCase()} por ${creator.name} en Nebbuler.`,
+    keywords:
+      post.tags && post.tags.length > 0
+        ? post.tags
+        : creator.specialty.split(/[,·&]/).map((s) => s.trim()).filter(Boolean),
   })
 
   const showQuoteHighlighter = post.is_free || isSubscribed
@@ -658,6 +667,29 @@ export default async function PostPage({
                 isAuthenticated={isAuthenticated}
               />
             </div>
+
+            {(post.category || post.sector || (post.tags && post.tags.length > 0)) && (
+              <div className="max-w-[680px] mt-8 pt-6 border-t border-[#DEDEDE] flex flex-wrap items-center gap-2">
+                {post.category && (
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white bg-[#121212] px-2.5 py-1">
+                    {post.category}
+                  </span>
+                )}
+                {post.sector && (
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#121212] border border-[#121212] px-2.5 py-1">
+                    {post.sector}
+                  </span>
+                )}
+                {post.tags?.map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-sans text-[11.5px] text-[#666666] bg-[#F3F1EC] px-2.5 py-1"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* Share bar — visible siempre en artículos libres, solo antes del paywall en los de pago */}
             {(post.is_free || isSubscribed) && (

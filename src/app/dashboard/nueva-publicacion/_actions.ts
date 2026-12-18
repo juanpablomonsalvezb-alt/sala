@@ -24,6 +24,10 @@ interface CreatePostInput {
   revistaPdf?: { path: string; name: string; size: number } | null
   mentionIds?: string[]
   coverFocus?: { x: number; y: number }
+  category?: string | null
+  sector?: string | null
+  tags?: string[]
+  metaDescription?: string | null
 }
 
 interface UpdatePostInput extends CreatePostInput {
@@ -179,6 +183,10 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
       revista_pdf_path: revistaPdfPath,
       revista_pdf_name: revistaPdfName,
       revista_pdf_size: revistaPdfSize,
+      category: input.category?.trim() || null,
+      sector: input.sector?.trim() || null,
+      tags: input.tags ?? [],
+      meta_description: input.metaDescription?.trim() || null,
     })
     .select('id')
     .single()
@@ -271,6 +279,10 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     revista_pdf_path: revistaPdfPath,
     revista_pdf_name: revistaPdfName,
     revista_pdf_size: revistaPdfSize,
+    category: input.category?.trim() || null,
+    sector: input.sector?.trim() || null,
+    tags: input.tags ?? [],
+    meta_description: input.metaDescription?.trim() || null,
   }
   // Solo establecer published_at la primera vez que se publica
   if (!wasPublished && willPublish) {

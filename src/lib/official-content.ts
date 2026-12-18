@@ -11,6 +11,9 @@ export type OfficialPost = {
   creatorSlug: string
   creatorName: string
   category: string | null
+  sector: string | null
+  tags: string[]
+  metaDescription: string | null
   postType: 'post' | 'revista'
   columnKind: 'analisis' | 'opinion'
   coverImageUrl: string | null
@@ -71,10 +74,15 @@ async function fetchOfficialPosts(
       return query.order('published_at', { ascending: false }).limit(limit)
     }
 
-    // Si la migración de column_kind todavía no se aplicó (42703 = columna
-    // inexistente), se reintenta sin ella en vez de vaciar la portada — mismo
-    // tipo de falla silenciosa que el bug PGRST200 del 2026-10-18.
-    let { data: posts, error: postsError } = await runQuery(`${BASE_COLUMNS}, column_kind`)
+    // Si la migración de column_kind y/o la de category/sector/tags/meta_description
+    // todavía no se aplicó (42703 = columna inexistente), se reintenta con menos
+    // columnas en vez de vaciar la portada — mismo tipo de falla silenciosa que
+    // el bug PGRST200 del 2026-10-18.
+    const SEO_COLUMNS = ', category, sector, tags, meta_description'
+    let { data: posts, error: postsError } = await runQuery(`${BASE_COLUMNS}, column_kind${SEO_COLUMNS}`)
+    if (postsError?.code === '42703') {
+      ;({ data: posts, error: postsError } = await runQuery(`${BASE_COLUMNS}, column_kind`))
+    }
     if (postsError?.code === '42703') {
       if (columnKind === 'opinion') return []
       columnKind = undefined
@@ -99,7 +107,10 @@ async function fetchOfficialPosts(
         readTimeMinutes: post.read_time_minutes,
         creatorSlug: creator?.slug ?? '',
         creatorName: creator?.publication_name ?? creator?.name ?? 'Nebbuler',
-        category: null,
+        category: post.category ?? null,
+        sector: post.sector ?? null,
+        tags: post.tags ?? [],
+        metaDescription: post.meta_description ?? null,
         postType: (post.post_type as 'post' | 'revista') ?? 'post',
         columnKind: post.column_kind === 'opinion' ? 'opinion' : 'analisis',
         coverImageUrl: post.cover_image_url ?? null,

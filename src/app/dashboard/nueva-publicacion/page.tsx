@@ -18,6 +18,10 @@ type PostInitial = {
   mentions: MentionCompany[]
   coverFocusX: number
   coverFocusY: number
+  category: string | null
+  sector: string | null
+  tags: string[]
+  metaDescription: string | null
 }
 
 export default async function NuevaPublicacionPage({
@@ -54,12 +58,25 @@ export default async function NuevaPublicacionPage({
     }
 
     if (edit && creator) {
-      const { data: post } = await db
+      const BASE_EDIT_COLUMNS =
+        'id, title, content, is_free, published_at, post_type, column_kind, cover_image_url, cover_focus_x, cover_focus_y, revista_pdf_path, revista_pdf_name, revista_pdf_size'
+      let { data: post, error: postError } = await db
         .from('sala_posts')
-        .select('id, title, content, is_free, published_at, post_type, column_kind, cover_image_url, cover_focus_x, cover_focus_y, revista_pdf_path, revista_pdf_name, revista_pdf_size')
+        .select(`${BASE_EDIT_COLUMNS}, category, sector, tags, meta_description`)
         .eq('id', edit)
         .eq('creator_id', creator.id)
         .maybeSingle()
+
+      // Si la migración de category/sector/tags/meta_description todavía no
+      // se aplicó (42703 = columna inexistente), reintenta sin ellas.
+      if (postError?.code === '42703') {
+        ;({ data: post } = await db
+          .from('sala_posts')
+          .select(BASE_EDIT_COLUMNS)
+          .eq('id', edit)
+          .eq('creator_id', creator.id)
+          .maybeSingle())
+      }
 
       if (post) {
         const { data: mentionRows } = await db
@@ -86,6 +103,10 @@ export default async function NuevaPublicacionPage({
           mentions,
           coverFocusX: clampFocus(post.cover_focus_x, 50),
           coverFocusY: clampFocus(post.cover_focus_y, 0),
+          category: post.category ?? null,
+          sector: post.sector ?? null,
+          tags: post.tags ?? [],
+          metaDescription: post.meta_description ?? null,
         }
       }
     }

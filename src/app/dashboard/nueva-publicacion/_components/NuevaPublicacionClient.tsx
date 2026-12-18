@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useTransition } from 'react'
+import { useState, useCallback, useTransition, type CSSProperties } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { createPost, updatePost } from '../_actions'
@@ -26,6 +26,10 @@ type PostInitial = {
   mentions: MentionCompany[]
   coverFocusX: number
   coverFocusY: number
+  category: string | null
+  sector: string | null
+  tags: string[]
+  metaDescription: string | null
 }
 
 // Guardamos el path dentro del bucket privado, no una URL: la URL se firma
@@ -83,6 +87,11 @@ export default function NuevaPublicacionClient({
   const postType: PostType = formato === 'revista' ? 'revista' : 'post'
   const columnKind = formato === 'opinion' ? 'opinion' : 'analisis'
   const [coverImageUrl, setCoverImageUrl] = useState(initial?.coverImageUrl ?? '')
+  const [category, setCategory] = useState(initial?.category ?? '')
+  const [sector, setSector] = useState(initial?.sector ?? '')
+  const [tagsInput, setTagsInput] = useState((initial?.tags ?? []).join(', '))
+  const [metaDescription, setMetaDescription] = useState(initial?.metaDescription ?? '')
+  const tags = tagsInput.split(',').map((t) => t.trim()).filter(Boolean)
   const [revistaPdf, setRevistaPdf] = useState<RevistaPdf>(
     initial?.revistaPdfPath
       ? {
@@ -116,6 +125,10 @@ export default function NuevaPublicacionClient({
             coverFocus,
             revistaPdf,
             mentionIds: mentions.map((m) => m.id),
+            category,
+            sector,
+            tags,
+            metaDescription,
           })
         : await createPost({
             title: title.trim(),
@@ -128,6 +141,10 @@ export default function NuevaPublicacionClient({
             coverFocus,
             revistaPdf,
             mentionIds: mentions.map((m) => m.id),
+            category,
+            sector,
+            tags,
+            metaDescription,
           })
 
       if (result.error) setError(result.error)
@@ -136,7 +153,7 @@ export default function NuevaPublicacionClient({
         setTimeout(() => setSavedMsg(''), 3000)
       }
     })
-  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription])
 
   const handlePublish = useCallback(() => {
     const plainText = content.replace(/<[^>]*>/g, '').trim()
@@ -165,6 +182,10 @@ export default function NuevaPublicacionClient({
             coverFocus,
             revistaPdf,
             mentionIds: mentions.map((m) => m.id),
+            category,
+            sector,
+            tags,
+            metaDescription,
           })
         : await createPost({
             title: title.trim(),
@@ -177,11 +198,15 @@ export default function NuevaPublicacionClient({
             coverFocus,
             revistaPdf,
             mentionIds: mentions.map((m) => m.id),
+            category,
+            sector,
+            tags,
+            metaDescription,
           })
 
       if (result.error) setError(result.error)
     })
-  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription])
 
   return (
     <main
@@ -466,6 +491,17 @@ export default function NuevaPublicacionClient({
                 onChange={setMentions}
                 onOptionAdded={(c) => setCompanies((prev) => [...prev, c])}
               />
+
+              <SeoFields
+                category={category}
+                onCategoryChange={setCategory}
+                sector={sector}
+                onSectorChange={setSector}
+                tagsInput={tagsInput}
+                onTagsInputChange={setTagsInput}
+                metaDescription={metaDescription}
+                onMetaDescriptionChange={setMetaDescription}
+              />
             </div>
           )}
 
@@ -477,6 +513,111 @@ export default function NuevaPublicacionClient({
         </div>
       </div>
     </main>
+  )
+}
+
+// ─── Detalles de la publicación ────────────────────────────────────────────────
+// Categoría, sector, etiquetas y meta descripción — sin país, no aplica a
+// columnas. La meta descripción alimenta el <meta name="description"> real;
+// las demás solo se muestran como detalle en la publicación ya online.
+
+const SEO_LABEL_STYLE: CSSProperties = {
+  fontSize: '11px',
+  textTransform: 'uppercase',
+  letterSpacing: '0.12em',
+  color: '#666',
+  fontWeight: 600,
+  fontFamily: 'var(--font-sans, sans-serif)',
+}
+
+const SEO_INPUT_STYLE: CSSProperties = {
+  width: '100%',
+  fontFamily: 'var(--font-sans, sans-serif)',
+  fontSize: '14px',
+  color: '#121212',
+  background: '#fff',
+  border: '1px solid #DEDEDE',
+  borderRadius: '6px',
+  padding: '9px 12px',
+  outline: 'none',
+}
+
+function SeoFields({
+  category,
+  onCategoryChange,
+  sector,
+  onSectorChange,
+  tagsInput,
+  onTagsInputChange,
+  metaDescription,
+  onMetaDescriptionChange,
+}: {
+  category: string
+  onCategoryChange: (v: string) => void
+  sector: string
+  onSectorChange: (v: string) => void
+  tagsInput: string
+  onTagsInputChange: (v: string) => void
+  metaDescription: string
+  onMetaDescriptionChange: (v: string) => void
+}) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <span style={SEO_LABEL_STYLE}>Detalles de la publicación</span>
+
+      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+        <div style={{ flex: '1 1 200px' }}>
+          <label style={{ ...SEO_LABEL_STYLE, display: 'block', marginBottom: '6px', fontSize: '10px' }}>
+            Categoría
+          </label>
+          <input
+            type="text"
+            value={category}
+            onChange={(e) => onCategoryChange(e.target.value)}
+            placeholder="Startups y Negocios"
+            style={SEO_INPUT_STYLE}
+          />
+        </div>
+        <div style={{ flex: '1 1 160px' }}>
+          <label style={{ ...SEO_LABEL_STYLE, display: 'block', marginBottom: '6px', fontSize: '10px' }}>
+            Sector
+          </label>
+          <input
+            type="text"
+            value={sector}
+            onChange={(e) => onSectorChange(e.target.value)}
+            placeholder="AI"
+            style={SEO_INPUT_STYLE}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label style={{ ...SEO_LABEL_STYLE, display: 'block', marginBottom: '6px', fontSize: '10px' }}>
+          Etiquetas (separadas por coma)
+        </label>
+        <input
+          type="text"
+          value={tagsInput}
+          onChange={(e) => onTagsInputChange(e.target.value)}
+          placeholder="Venture Capital, Decision Intelligence, Seed, LATAM"
+          style={SEO_INPUT_STYLE}
+        />
+      </div>
+
+      <div>
+        <label style={{ ...SEO_LABEL_STYLE, display: 'block', marginBottom: '6px', fontSize: '10px' }}>
+          Meta descripción ({metaDescription.length}/160)
+        </label>
+        <textarea
+          value={metaDescription}
+          onChange={(e) => onMetaDescriptionChange(e.target.value.slice(0, 160))}
+          placeholder="Resumen para buscadores: qué pasó, con qué monto, y por qué importa."
+          rows={2}
+          style={{ ...SEO_INPUT_STYLE, resize: 'vertical', fontFamily: 'var(--font-sans, sans-serif)' }}
+        />
+      </div>
+    </div>
   )
 }
 

@@ -34,27 +34,15 @@ export default function SemilleroCard({ p }: { p: SemilleroProject }) {
 
         <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#14161A] pb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5B6068]">
           <span className="truncate">{place}</span>
-          {tag && <span className="shrink-0 pr-6 text-[#FF4F00]">● {tag}</span>}
+          {tag && <span className="shrink-0 pr-6 text-sala-accent-dark">● {tag}</span>}
         </div>
 
-        {p.websiteUrl ? (
-          <a
-            href={p.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Sitio de ${p.name} (se abre en otra pestaña)`}
-            className="group/id mb-4 flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4F00]"
-          >
-            {identity}
-          </a>
-        ) : (
-          <div className="group/id mb-4 flex items-center gap-3">{identity}</div>
-        )}
+        <div className="group/id mb-4 flex items-center gap-3">{identity}</div>
 
         <p className="font-serif text-[14px] italic leading-[1.6] text-[#14161A]">{p.tagline}</p>
 
         {(p.latestMilestone?.title || p.milestone) && (
-          <p className="mt-3 border-l-2 border-[#FF4F00] pl-2.5 text-[12px] leading-snug text-[#5B6068]">
+          <p className="mt-3 border-l-2 border-sala-accent pl-2.5 text-[12px] leading-snug text-[#5B6068]">
             <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#14161A]">Último hito </span>
             {p.latestMilestone?.title ?? p.milestone}
           </p>
@@ -66,21 +54,33 @@ export default function SemilleroCard({ p }: { p: SemilleroProject }) {
           </div>
         )}
 
-        <div className="h-5" aria-hidden />
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t border-dotted border-[#14161A] pt-3">
-          <div className="flex items-center gap-2.5 min-w-[9.5rem]">
-            <StageGlyph stage={p.stage} size={34} className="shrink-0 text-[#FF4F00]" />
+        <div className="mt-auto pt-3.5 border-t border-dotted border-[#14161A]/60">
+          <div className="flex items-center gap-2.5">
+            <StageGlyph stage={p.stage} size={28} className="shrink-0 text-sala-accent" />
             <div>
-              <p className="text-[12px] font-bold leading-tight text-[#14161A]">{stageLabel(p.stage)}</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5B6068]">{STAGE_BOTANY[p.stage]}</p>
+              <p className="text-[12.5px] font-bold leading-tight text-[#14161A]">{stageLabel(p.stage)}</p>
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#5B6068]">{STAGE_BOTANY[p.stage]}</p>
             </div>
           </div>
-          <Link
-            href={`/radar/semillero/${p.slug}`}
-            className="shrink-0 pb-0.5 text-[12px] font-bold text-[#FF4F00] underline-offset-4 hover:text-[#D43D00] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4F00]"
-          >
-            Ver perfil en Nebbuler →
-          </Link>
+          <div className="mt-3.5 flex gap-2">
+            <Link
+              href={`/radar/semillero/${p.slug}`}
+              className="flex-1 h-[38px] flex items-center justify-center rounded-full bg-[#0D0D0D] text-white text-[12.5px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sala-accent"
+            >
+              Ver perfil en Nebbuler →
+            </Link>
+            {p.websiteUrl && (
+              <a
+                href={p.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visitar el sitio web de ${p.name}`}
+                className="shrink-0 h-[38px] w-[38px] flex items-center justify-center rounded-full border border-[#14161A] text-[15px] hover:bg-white/60 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sala-accent"
+              >
+                ↗
+              </a>
+            )}
+          </div>
         </div>
       </article>
     </div>

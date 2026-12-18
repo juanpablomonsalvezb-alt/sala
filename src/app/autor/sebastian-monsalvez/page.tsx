@@ -105,7 +105,7 @@ export default async function FounderPage() {
             <h1 className="font-serif font-bold text-[clamp(38px,6vw,60px)] leading-[1.05] tracking-[-0.01em]">
               {FOUNDER.name}
             </h1>
-            <p className="font-serif text-[19px] sm:text-[21px] leading-[1.55] max-w-2xl">
+            <p className="font-serif text-[19px] sm:text-[21px] leading-[1.55] max-w-2xl whitespace-pre-line">
               {FOUNDER.bio}
             </p>
             <div className="flex flex-wrap gap-3 pt-1">

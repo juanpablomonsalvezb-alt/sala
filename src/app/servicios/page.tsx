@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { SignalShell, eyebrow } from '@/components/signal/shell'
 import { InquiryForm } from '@/components/signal/inquiry-form'
 import type { InquiryService } from '@/lib/inquiries/types'
@@ -19,11 +20,11 @@ const SERVICES: { id: InquiryService; title: string; description: string; audien
     audience: 'Universidades, gremios, organismos multilaterales, agencias públicas y fondos.',
   },
   {
-    id: 'radar-trimestral',
-    title: 'Reporte Radar LATAM por suscripción trimestral',
+    id: 'radar-mensual',
+    title: 'Informe Radar LATAM por suscripción mensual',
     description:
-      'Cada trimestre, una lectura de las rondas de inversión de la región por país, sector y etapa, con análisis editorial.',
-    audience: 'Fondos de venture capital, corporate venture, aceleradoras y equipos de estrategia.',
+      'Cada mes, el detalle completo de las rondas de inversión de la región por país, sector y etapa, con inversionistas, contexto investigado y análisis editorial.',
+    audience: 'Fondos de venture capital, corporate venture, family offices y equipos de estrategia.',
   },
   {
     id: 'workshops',
@@ -55,6 +56,14 @@ export default function ServiciosPage() {
             <p className="mt-4 max-w-2xl text-[16px] text-white/75">{s.description}</p>
             <p className={`${eyebrow} mt-6`}>Para quién</p>
             <p className="mt-2 max-w-2xl text-[15px] text-white/75">{s.audience}</p>
+            {s.id === 'radar-mensual' && (
+              <Link
+                href="/radar-report"
+                className="mt-6 inline-block border border-[#E8521A] px-6 py-3 text-[14px] font-bold text-white hover:bg-[#E8521A] hover:text-[#0D0D0D]"
+              >
+                Ver planes y edición de muestra →
+              </Link>
+            )}
             <details className="group mt-8">
               <summary className="inline-block cursor-pointer list-none border border-[#E8521A] px-6 py-3 text-[14px] font-bold text-white hover:bg-[#E8521A] hover:text-[#0D0D0D] [&::-webkit-details-marker]:hidden">
                 Conversemos <span className="inline-block group-open:rotate-90">→</span>

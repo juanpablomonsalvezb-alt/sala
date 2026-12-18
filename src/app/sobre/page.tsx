@@ -231,7 +231,7 @@ export default async function SobrePage() {
               </div>
               <div>
                 <p className="font-serif text-lg font-bold text-[#121212] mb-2">{FOUNDER.name}</p>
-                <p className="font-sans text-base text-[#444] leading-relaxed mb-3">{FOUNDER.bio}</p>
+                <p className="font-sans text-base text-[#444] leading-relaxed mb-3 whitespace-pre-line">{FOUNDER.bio}</p>
                 <Link href={FOUNDER_PATH} rel="author" className="font-sans text-sm font-semibold text-[#121212] hover:text-[#D43D00]">
                   Conoce a {FOUNDER.name.split(' ')[0]} y lee sus columnas →
                 </Link>

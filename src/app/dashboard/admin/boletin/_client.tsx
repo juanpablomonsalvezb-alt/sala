@@ -40,6 +40,7 @@ export default function BoletinClient({
   const [sponsorName, setSponsorName] = useState('')
   const [sponsorUrl, setSponsorUrl] = useState('')
   const [sponsorText, setSponsorText] = useState('')
+  const [sponsorLogoUrl, setSponsorLogoUrl] = useState('')
   const [html, setHtml] = useState('')
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null)
   const [pending, start] = useTransition()
@@ -53,9 +54,9 @@ export default function BoletinClient({
   const payload = useMemo(
     () => ({
       number, subject, preheader, intro, items: selected,
-      sponsor: sponsorName.trim() ? { name: sponsorName, url: sponsorUrl, text: sponsorText } : null,
+      sponsor: sponsorName.trim() ? { name: sponsorName, url: sponsorUrl, text: sponsorText, logoUrl: sponsorLogoUrl.trim() || undefined } : null,
     }),
-    [number, subject, preheader, intro, selected, sponsorName, sponsorUrl, sponsorText]
+    [number, subject, preheader, intro, selected, sponsorName, sponsorUrl, sponsorText, sponsorLogoUrl]
   )
 
   // Vista previa: se vuelve a renderizar en el servidor cuando cambia algo.
@@ -191,6 +192,7 @@ export default function BoletinClient({
           <input placeholder="Nombre" value={sponsorName} maxLength={80} onChange={(e) => setSponsorName(e.target.value)} className={input} />
           <input placeholder="https://enlace" value={sponsorUrl} onChange={(e) => setSponsorUrl(e.target.value)} className={input} />
           <input placeholder="Texto corto" value={sponsorText} maxLength={200} onChange={(e) => setSponsorText(e.target.value)} className={input} />
+          <input placeholder="https://logo-del-patrocinador.png (opcional)" value={sponsorLogoUrl} onChange={(e) => setSponsorLogoUrl(e.target.value)} className={input} />
         </section>
 
         {editions.length > 0 && (

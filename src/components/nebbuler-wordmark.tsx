@@ -46,11 +46,13 @@ export function NebbulerWordmark({
   textClassName = "",
   size = 24,
   variant = "dark",
+  accentColor = "#FF4F00",
 }: {
   className?: string;
   textClassName?: string;
   size?: number;
   variant?: "dark" | "light";
+  accentColor?: string;
 }) {
   const textColor = variant === "dark" ? "#121212" : "#FFFFFF";
 
@@ -79,8 +81,8 @@ export function NebbulerWordmark({
             }}
             aria-hidden="true"
           >
-            <path d={STAR_BIG} fill="#FF4F00" />
-            <path d={STAR_SMALL} fill="#FF4F00" />
+            <path d={STAR_BIG} fill={accentColor} />
+            <path d={STAR_SMALL} fill={accentColor} />
           </svg>
         </span>
         uler
@@ -90,7 +92,7 @@ export function NebbulerWordmark({
         style={{
           width: size * 0.16,
           height: size * 0.16,
-          backgroundColor: "#FF4F00",
+          backgroundColor: accentColor,
           marginLeft: size * 0.04,
           // Alineado a la línea de base (como un punto final), no centrado.
           alignSelf: "baseline",

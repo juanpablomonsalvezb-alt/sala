@@ -19,6 +19,13 @@
   --color-sala-rule:    #DEDEDE;
   --color-sala-alt:     #F7F7F7;
 
+  /* Paleta de design/refs/home-reference.html (DESIGN.md §0) — usada por la
+     home portada y el nav compartido. Las páginas aún no portadas siguen
+     con --color-sala-orange/--color-sala-red sin cambios. */
+  --color-sala-accent:      #E8521A;
+  --color-sala-accent-dark: #C8420F;
+  --radius-image: 10px;
+
   --color-background:   #F6F4F1;
   --color-foreground:   #121212;
   --color-border:       #DEDEDE;

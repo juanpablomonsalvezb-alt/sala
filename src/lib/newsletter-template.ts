@@ -36,7 +36,7 @@ export type NewsletterItem = {
   sector?: string
 }
 
-export type NewsletterSponsor = { name: string; url: string; text: string }
+export type NewsletterSponsor = { name: string; url: string; text: string; logoUrl?: string }
 
 export type RenderParams = {
   number: number
@@ -177,12 +177,16 @@ export function renderNewsletter(p: RenderParams): { html: string; text: string 
     )
   }
 
+  const sponsorLink = p.sponsor ? esc(p.sponsor.url ? withUtm(p.sponsor.url, p.number, variant) : BASE_URL) : ''
   const sponsor = p.sponsor && p.sponsor.name.trim()
-    ? `<tr><td style="padding:24px 32px 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px dashed ${BORDER};border-radius:8px;"><tr><td style="padding:16px 20px;">
+    ? `<tr><td style="padding:4px 32px 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px dashed ${BORDER};border-radius:8px;"><tr>
+${p.sponsor.logoUrl ? `<td width="56" valign="top" style="padding:16px 0 16px 20px;"><a href="${sponsorLink}" target="_blank"><img src="${esc(p.sponsor.logoUrl)}" width="40" height="40" alt="${esc(p.sponsor.name)}" style="display:block;width:40px;height:40px;border-radius:50%;border:0;object-fit:cover;"></a></td>` : ''}
+<td style="padding:16px 20px 16px ${p.sponsor.logoUrl ? '12px' : '20px'};">
 <p style="margin:0 0 6px;font-family:${FONT};font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${MUTED};">Presentado por</p>
-<a href="${esc(p.sponsor.url ? withUtm(p.sponsor.url, p.number, variant) : BASE_URL)}" target="_blank" style="font-family:${FONT};font-size:16px;font-weight:bold;color:${TEXT};text-decoration:none;">${esc(p.sponsor.name)}</a>
+<a href="${sponsorLink}" target="_blank" style="font-family:${FONT};font-size:16px;font-weight:bold;color:${TEXT};text-decoration:none;">${esc(p.sponsor.name)}</a>
 ${p.sponsor.text ? `<p style="margin:6px 0 0;font-family:${FONT};font-size:13px;line-height:1.55;color:${MUTED};">${esc(p.sponsor.text)}</p>` : ''}
+<a href="${sponsorLink}" target="_blank" style="display:inline-block;margin-top:8px;font-family:${FONT};font-size:12px;font-weight:bold;color:${ACCENT};text-decoration:none;">Conocer más →</a>
 </td></tr></table></td></tr>`
     : ''
 
@@ -215,8 +219,8 @@ Recibes este correo porque te suscribiste en nebbuler.com.<br>
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:${BG};">
 ${header}
 ${introBlock}
-${sections.join('\n')}
 ${sponsor}
+${sections.join('\n')}
 ${closing}
 </table>
 </td></tr></table>
@@ -236,12 +240,12 @@ ${closing}
       lines.push(withUtm(it.url, p.number, variant), '')
     }
   }
-  block('Columnas', columns)
-  block('Radar', radar)
-  block('Nuevas en el Semillero', semillero)
   if (p.sponsor && p.sponsor.name.trim()) {
     lines.push(`PRESENTADO POR ${p.sponsor.name}`, p.sponsor.text, p.sponsor.url ? withUtm(p.sponsor.url, p.number, variant) : '', '')
   }
+  block('Columnas', columns)
+  block('Radar', radar)
+  block('Nuevas en el Semillero', semillero)
   if (variant === 'edition') lines.push(`Léelo en la web: ${withUtm(web, p.number)}`, '')
   lines.push('--', 'Nebbuler · Startups, tecnología y negocios de LATAM', `Cancelar suscripción: ${p.unsubscribeUrl}`)
 

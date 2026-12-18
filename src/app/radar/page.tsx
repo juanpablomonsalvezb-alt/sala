@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import Nav from '@/components/nav'
 import { getAllRadarDeals } from '@/lib/radar'
 import RadarDirectoryClient from './_client'
@@ -53,6 +54,21 @@ export default async function RadarPage() {
           )}
         </div>
       </header>
+
+      <div className="border-b border-[#111] bg-[#121212]">
+        <div className="max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[14px] sm:text-[15px] text-white leading-snug max-w-xl">
+            <span className="text-[#FF4F00] font-bold">Esta página muestra las rondas.</span>
+            {' '}El Informe Radar mensual añade quién invirtió, por qué, y nuestro análisis.
+          </p>
+          <Link
+            href="/radar-report"
+            className="shrink-0 inline-flex items-center gap-2 bg-[#FF4F00] text-white px-6 py-3 text-[12px] font-bold uppercase tracking-[0.04em] hover:bg-white hover:text-[#121212] transition-colors"
+          >
+            Reservar mi copia →
+          </Link>
+        </div>
+      </div>
 
       <main className="max-w-6xl mx-auto px-6 py-14">
         <RadarTabs active="rondas" />

@@ -88,9 +88,9 @@ export function HomeAuthActions() {
   const { user, creatorSlug, isFounder, isOfficial, loading } = useSessionUser()
 
   const linkCls =
-    'h-full flex items-center px-3 sm:px-5 text-[11px] sm:text-[12px] font-medium text-[#555] hover:text-[#111] border-l border-[#E0E0E0] transition-colors whitespace-nowrap'
+    'h-full flex items-center px-3 sm:px-4 text-[11px] sm:text-[12.5px] font-medium text-[#0D0D0D] hover:bg-[#F8F7F5] transition-colors whitespace-nowrap'
   const ctaCls =
-    'h-full flex items-center px-3 sm:px-6 bg-[#FF4F00] text-white text-[11px] sm:text-[12px] font-bold tracking-[0.04em] uppercase hover:bg-[#D43D00] transition-colors whitespace-nowrap'
+    'h-full flex items-center px-3 sm:px-6 bg-sala-accent-dark text-white text-[11px] sm:text-[11.5px] font-bold tracking-[0.08em] uppercase hover:opacity-90 transition-opacity whitespace-nowrap'
 
   if (!loading && user) {
     const avatar = user.user_metadata?.avatar_url as string | undefined
@@ -105,7 +105,7 @@ export function HomeAuthActions() {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={avatar} alt="" width={22} height={22} className="rounded-full" referrerPolicy="no-referrer" />
           ) : (
-            <span className="w-[22px] h-[22px] rounded-full bg-[#111] text-white text-[10px] font-bold flex items-center justify-center">
+            <span className="w-[22px] h-[22px] rounded-full bg-[#9B4FC4] text-white text-[10px] font-bold flex items-center justify-center">
               {displayName(user).charAt(0).toUpperCase()}
             </span>
           )}

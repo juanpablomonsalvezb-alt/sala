@@ -125,7 +125,7 @@ export default function FounderEditor({ name, path, initial, defaults }: { name:
             <p className="mt-1 font-serif text-[24px] font-bold leading-tight">{name}</p>
           </div>
         </div>
-        <p className="mt-4 font-serif text-[15px] leading-[1.6]">{v.bio}</p>
+        <p className="mt-4 font-serif text-[15px] leading-[1.6] whitespace-pre-line">{v.bio}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <span className="bg-[#FF4F00] px-3 py-2 text-[12px] font-bold">Recibir sus columnas</span>
           {links.filter((l) => l.label && /^https?:\/\//i.test(l.url)).map((l, i) => <span key={i} className="border border-[#121212] px-3 py-2 text-[12px] font-semibold">{l.label}</span>)}

@@ -36,3 +36,31 @@ export async function getRadarStats(): Promise<RadarStat[]> {
   stats.push({ label: countries.size === 1 ? 'País' : 'Países', value: String(countries.size) })
   return stats
 }
+
+export type RadarHeroStats = {
+  roundsThisWeek: number
+  roundsThisMonth: number
+  totalCapitalLabel: string | null // null = sin dato parseable → placeholder explícito
+  totalStartups: number
+}
+
+// Cifras reales para la fila de 4 tarjetas del hero. Nada inventado: sin
+// monto parseable, totalCapitalLabel queda null y la UI muestra un placeholder.
+export async function getRadarHeroStats(): Promise<RadarHeroStats> {
+  const deals = await getAllRadarDeals()
+  const amounts = deals.map((d) => parseAmountUsd(d.amountLabel)).filter((a): a is number => a !== null)
+  const totalCapitalLabel =
+    deals.length > 0 && amounts.length === deals.length
+      ? formatUsd(amounts.reduce((a, b) => a + b, 0))
+      : null
+  const DAY = 24 * 60 * 60 * 1000
+  const now = Date.now()
+  const within = (days: number) =>
+    deals.filter((d) => d.announcedOn && now - new Date(d.announcedOn).getTime() <= days * DAY).length
+  return {
+    roundsThisWeek: within(7),
+    roundsThisMonth: within(30),
+    totalCapitalLabel,
+    totalStartups: deals.length,
+  }
+}

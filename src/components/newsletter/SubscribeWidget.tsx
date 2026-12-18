@@ -12,6 +12,8 @@ interface SubscribeWidgetProps {
   placeholder?: string
   ctaLabel?: string
   compact?: boolean
+  /** Píldora oscura de design/refs/home-reference.html (sección Boletín) — solo input + botón, sin título/descripción propios. */
+  darkPill?: boolean
 }
 
 export default function SubscribeWidget({
@@ -20,6 +22,7 @@ export default function SubscribeWidget({
   placeholder = 'tu@email.com',
   ctaLabel = 'Suscribirme',
   compact = false,
+  darkPill = false,
 }: SubscribeWidgetProps) {
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
@@ -52,6 +55,35 @@ export default function SubscribeWidget({
       setStatus('error')
       setMessage('Error de conexión. Intenta de nuevo.')
     }
+  }
+
+  if (darkPill) {
+    return (
+      <form onSubmit={handleSubmit} className="flex flex-wrap gap-2 w-full max-w-[460px]">
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder={placeholder}
+          required
+          disabled={status === 'loading' || status === 'success'}
+          className="flex-1 basis-[220px] min-w-0 h-[46px] box-border px-5 rounded-full border border-[#3A3A3A] bg-[#161616] text-white font-sans text-[14px] outline-none placeholder:text-[#6B6B6B] disabled:opacity-60"
+        />
+        <button
+          type="submit"
+          disabled={status === 'loading' || status === 'success'}
+          className="shrink-0 h-[46px] px-6 rounded-full border-0 bg-sala-accent text-[#0D0D0D] font-sans text-[14px] font-bold cursor-pointer disabled:opacity-60 transition-opacity"
+        >
+          {status === 'loading' ? '...' : status === 'success' ? '¡Listo!' : `${ctaLabel} →`}
+        </button>
+        {status === 'error' && (
+          <span className="w-full text-center font-sans text-[12px] text-red-400">{message}</span>
+        )}
+        {status === 'success' && (
+          <span className="w-full text-center font-sans text-[12px] text-[#A0A0A0]">{message}</span>
+        )}
+      </form>
+    )
   }
 
   if (compact) {

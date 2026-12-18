@@ -11,7 +11,7 @@ export function SignalShell({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className="flex gap-6 text-[13px] text-white/70">
             <Link href="/servicios" className="hover:text-white">Servicios</Link>
-            <Link href="/radar-report" className="hover:text-white">Reporte Q4</Link>
+            <Link href="/radar-report" className="hover:text-white">Informe Radar</Link>
           </nav>
         </div>
       </header>

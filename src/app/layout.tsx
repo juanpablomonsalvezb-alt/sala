@@ -1,6 +1,6 @@
 import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata, Viewport } from "next"
-import { Libre_Baskerville, Public_Sans, Inter, Playfair_Display } from "next/font/google"
+import { Libre_Baskerville, Public_Sans, Inter, Playfair_Display, IBM_Plex_Mono } from "next/font/google"
 import { founderRef, ORG_ID } from "@/lib/founder"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -43,6 +43,14 @@ const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
   weight: ["400", "700"],
+  display: "swap",
+})
+
+// Monospace para los lectores de datos (cifras del Informe Radar, numeración de documento).
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["500", "600"],
   display: "swap",
 })
 
@@ -248,7 +256,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${publicSans.variable} ${libreBaskerville.variable} ${inter.variable} ${playfair.variable} h-full`}
+      className={`${publicSans.variable} ${libreBaskerville.variable} ${inter.variable} ${playfair.variable} ${plexMono.variable} h-full`}
     >
       <head>
         <link rel="alternate" type="application/rss+xml" title="Nebbuler RSS" href="/rss.xml" />

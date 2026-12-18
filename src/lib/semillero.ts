@@ -181,6 +181,18 @@ export async function getSemilleroProjects(limit?: number): Promise<SemilleroPro
   }
 }
 
+// Conteo liviano para el hero: no resuelve founders/milestones por fila
+// (eso es lo que hace getSemilleroProjects), solo cuenta.
+export async function getSemilleroCount(): Promise<number> {
+  try {
+    const { count } = await db().from('sala_semillero').select('id', { count: 'exact', head: true }).eq('is_active', true)
+    return count ?? 0
+  } catch (err) {
+    console.error('[semillero] getSemilleroCount unexpected error:', err)
+    return 0
+  }
+}
+
 export type RelatedPost = { id: string; title: string; excerpt: string | null; url: string; publishedAt: string }
 
 export type SemilleroProfile = {

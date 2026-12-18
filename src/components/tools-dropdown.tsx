@@ -46,7 +46,7 @@ function NavDropdown({ label, title, items }: { label: string; title: string; it
     >
       <button
         onClick={() => setOpen(!open)}
-        className="h-full flex items-center gap-1 px-5 text-[12px] font-medium tracking-[0.04em] text-[#555] hover:text-[#111] hover:bg-[#F8F7F5] border-r border-[#F0F0F0] transition-colors"
+        className="h-full flex items-center gap-1 px-5 text-[12.5px] font-medium text-[#0D0D0D] hover:bg-[#F8F7F5] transition-colors"
       >
         {label}
         <svg width="10" height="10" viewBox="0 0 10 10" className={`transition-transform ${open ? 'rotate-180' : ''}`}>
@@ -74,7 +74,7 @@ function NavDropdown({ label, title, items }: { label: string; title: string; it
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-[12px] font-semibold text-[#222] group-hover:text-[#FF4F00] transition-colors">
+                    <span className="text-[12px] font-semibold text-[#222] group-hover:text-sala-accent-dark transition-colors">
                       {item.label}
                     </span>
                     {item.external && (
@@ -84,7 +84,7 @@ function NavDropdown({ label, title, items }: { label: string; title: string; it
                   <p className="text-[11px] text-[#888] mt-0.5">{item.desc}</p>
                 </div>
                 {item.tag && (
-                  <span className="text-[8px] font-bold uppercase tracking-[0.15em] text-[#FF4F00]/60 bg-[#FF4F00]/5 px-1.5 py-0.5 shrink-0 mt-0.5">
+                  <span className="text-[8px] font-bold uppercase tracking-[0.15em] text-sala-accent-dark/60 bg-sala-accent/5 px-1.5 py-0.5 shrink-0 mt-0.5">
                     {item.tag}
                   </span>
                 )}

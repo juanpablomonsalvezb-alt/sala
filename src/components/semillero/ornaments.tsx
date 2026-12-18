@@ -42,7 +42,7 @@ export function StageGlyph({ stage, size = 32, className = '' }: { stage: Semill
 export function Stamp({ children, tilt = -2 }: { children: React.ReactNode; tilt?: number }) {
   return (
     <span
-      className="inline-block border-[1.5px] border-[#FF4F00] px-2 py-[3px] font-mono text-[10px] font-bold uppercase leading-none tracking-[0.12em] text-[#FF4F00] outline outline-1 outline-offset-[2px] outline-[#FF4F00]/60"
+      className="inline-block border-[1.5px] border-sala-accent px-2 py-[3px] font-mono text-[10px] font-bold uppercase leading-none tracking-[0.12em] text-sala-accent-dark outline outline-1 outline-offset-[2px] outline-sala-accent/60"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       {children}

@@ -1,9 +1,9 @@
 export const INQUIRY_SERVICES = {
   'white-label': 'Contenido white-label para instituciones',
-  'radar-trimestral': 'Reporte Radar LATAM por suscripción trimestral',
+  'radar-mensual': 'Informe Radar LATAM — consulta general',
   workshops: 'Workshops de ecosistema tech e IA',
-  'report-individual': 'Estado del Venture en LATAM Q4 2026 — Individual (USD 500)',
-  'report-institucional': 'Estado del Venture en LATAM Q4 2026 — Institucional (USD 1.500)',
+  'radar-informe-individual': 'Informe Radar mensual — Individual (USD 95/mes)',
+  'radar-informe-equipo': 'Informe Radar mensual — Institucional (USD 250/mes)',
 } as const
 
 export type InquiryService = keyof typeof INQUIRY_SERVICES

@@ -88,7 +88,7 @@ export default async function PrensaPage() {
                   Fundador y editor de Nebbuler · Startups y venture capital en América Latina
                 </p>
                 <div className="space-y-3 font-sans text-[14px] text-[#555] leading-relaxed mb-5">
-                  <p>
+                  <p className="whitespace-pre-line">
                     {FOUNDER.bio}
                   </p>
                   <p>

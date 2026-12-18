@@ -1,26 +1,25 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { BADGE_LABEL, STAGE_BOTANY, stageLabel, type SemilleroProject } from '@/lib/semillero-shared'
-import { StageGlyph, Stamp } from '@/components/semillero/ornaments'
+import { StageGlyph, Stamp, WebsitePreviewMock } from '@/components/semillero/ornaments'
 
 // Etiqueta de herbario: papel kraft con la esquina cortada y un ojal.
 // El logo y el nombre llevan al sitio de la startup; "Ver perfil" a su ficha en Nebbuler.
 export default function SemilleroCard({ p }: { p: SemilleroProject }) {
   const tag = p.isNew ? 'Nueva' : p.isUpdated ? 'Actualizada' : null
-  const place = [p.countryName, p.sector].filter(Boolean).join(' · ')
 
   const identity = (
     <>
-      <div className="relative h-14 w-14 shrink-0 overflow-hidden border border-[#14161A] bg-white">
+      <div className="relative h-10 w-10 shrink-0 overflow-hidden border border-[#14161A] bg-white">
         {p.logoUrl ? (
-          <Image src={p.logoUrl} alt="" fill className="object-contain p-1" sizes="56px" />
+          <Image src={p.logoUrl} alt="" fill className="object-contain p-1" sizes="40px" />
         ) : (
-          <span className="grid h-full w-full place-items-center font-serif text-[24px] font-bold text-[#14161A]" aria-hidden>
+          <span className="grid h-full w-full place-items-center font-serif text-[18px] font-bold text-[#14161A]" aria-hidden>
             {p.name.trim().charAt(0).toUpperCase()}
           </span>
         )}
       </div>
-      <h3 className="min-w-0 font-serif text-[20px] font-bold leading-tight text-[#14161A] break-words group-hover/id:underline">{p.name}</h3>
+      <h3 className="min-w-0 font-serif text-[17px] font-bold leading-tight text-[#14161A] break-words group-hover/id:underline">{p.name}</h3>
     </>
   )
 
@@ -32,14 +31,25 @@ export default function SemilleroCard({ p }: { p: SemilleroProject }) {
       >
         <span className="absolute left-1/2 top-3 h-3 w-3 -translate-x-1/2 rounded-full bg-[#F6F4F1] shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]" aria-hidden />
 
-        <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#14161A] pb-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5B6068]">
-          <span className="truncate">{place}</span>
-          {tag && <span className="shrink-0 pr-6 text-sala-accent-dark">● {tag}</span>}
+        <div className="mb-3.5 flex items-center justify-between gap-2 border-b border-[#14161A] pb-1.5 text-[12px] font-bold">
+          <span className="flex min-w-0 items-center gap-1.5 truncate">
+            <svg aria-hidden="true" width="11" height="13" viewBox="0 0 12 14" className="shrink-0">
+              <path d="M6 0C2.9 0 .8 2.3.8 5c0 3.6 5.2 9 5.2 9s5.2-5.4 5.2-9C11.2 2.3 9.1 0 6 0Z" className="fill-sala-accent" />
+              <circle cx="6" cy="5" r="2" fill="#E9E2D0" />
+            </svg>
+            <span className="truncate">{p.countryName}</span>
+            {p.sector && <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#6B6B6B]">· {p.sector}</span>}
+          </span>
+          {tag && <span className="shrink-0 pr-6 font-mono text-[10px] uppercase tracking-[0.14em] text-sala-accent-dark">● {tag}</span>}
         </div>
 
-        <div className="group/id mb-4 flex items-center gap-3">{identity}</div>
+        <div className="relative mt-3.5 aspect-video overflow-hidden rounded-[8px] bg-[#0D0D0D]">
+          <WebsitePreviewMock seed={p.id} />
+        </div>
 
-        <p className="font-serif text-[14px] italic leading-[1.6] text-[#14161A]">{p.tagline}</p>
+        <div className="mt-3.5 group/id flex items-center gap-2.5">{identity}</div>
+
+        <p className="mt-2.5 font-serif text-[13px] italic leading-[1.55] text-[#14161A]">{p.tagline}</p>
 
         {(p.latestMilestone?.title || p.milestone) && (
           <p className="mt-3 border-l-2 border-sala-accent pl-2.5 text-[12px] leading-snug text-[#5B6068]">

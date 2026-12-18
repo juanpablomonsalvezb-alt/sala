@@ -38,6 +38,45 @@ export function StageGlyph({ stage, size = 32, className = '' }: { stage: Semill
   )
 }
 
+// Preview decorativo de "un sitio web": no es la captura real del sitio de la
+// startup (eso requeriría scraping), es un motivo ilustrado consistente con la
+// marca. El seed solo varía el acento para que las tarjetas no se vean clonadas.
+export function WebsitePreviewMock({ seed = '' }: { seed?: string }) {
+  const n = seed.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
+  const variant = n % 3
+
+  return (
+    <svg aria-hidden="true" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+      <rect width="320" height="180" fill="#0D0D0D" />
+      <rect x="12" y="10" width="296" height="160" rx="6" fill="#FAF8F4" />
+      <path d="M12 16a6 6 0 0 1 6-6h284a6 6 0 0 1 6 6v12H12z" fill="#E4DED2" />
+      <g fill="#B9B2A2">
+        <circle cx="24" cy="19" r="2.5" />
+        <circle cx="33" cy="19" r="2.5" />
+        <circle cx="42" cy="19" r="2.5" />
+      </g>
+      <rect x="58" y="14" width="150" height="10" rx="5" fill="#fff" />
+      <rect x="24" y="38" width="34" height="5" rx="2" fill="#0D0D0D" />
+      <rect x="210" y="39" width="22" height="4" rx="2" fill="#0D0D0D" fillOpacity="0.35" />
+      <rect x="240" y="39" width="22" height="4" rx="2" fill="#0D0D0D" fillOpacity="0.35" />
+      <rect x="270" y="39" width="22" height="4" rx="2" fill="#0D0D0D" fillOpacity="0.35" />
+      <rect x="24" y="66" width="112" height="10" rx="2" fill="#0D0D0D" />
+      <rect x="24" y="82" width="92" height="10" rx="2" fill="#0D0D0D" />
+      <rect x="24" y="102" width="124" height="4" rx="2" fill="#0D0D0D" fillOpacity="0.35" />
+      <rect x="24" y="110" width="100" height="4" rx="2" fill="#0D0D0D" fillOpacity="0.35" />
+      <rect x="24" y="126" width="54" height="16" rx="8" fill="#E8521A" />
+      <rect x="170" y="56" width="126" height="102" rx="5" fill="#0D0D0D" />
+      {variant === 0 && <circle cx="233" cy="96" r="19" fill="#E8521A" />}
+      {variant === 1 && <rect x="200" y="74" width="66" height="44" rx="6" fill="#E8521A" />}
+      {variant === 2 && (
+        <path d="M187 120L212 86L233 104L260 70" stroke="#E8521A" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+      <rect x="190" y="126" width="86" height="6" rx="3" fill="#fff" fillOpacity=".5" />
+      <rect x="204" y="138" width="58" height="6" rx="3" fill="#fff" fillOpacity=".3" />
+    </svg>
+  )
+}
+
 // Sello de goma: borde doble, ligeramente girado, como estampado a mano.
 export function Stamp({ children, tilt = -2 }: { children: React.ReactNode; tilt?: number }) {
   return (

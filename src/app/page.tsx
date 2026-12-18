@@ -131,7 +131,7 @@ export default async function Home() {
                   <div className="mt-3 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#6B6B6B]">
                     {metaLine(deal.countryName, deal.sector, deal.stage)}
                   </div>
-                  <div className="font-serif font-bold text-[15px] leading-[1.3] mt-1 group-hover:underline underline-offset-4 decoration-1">
+                  <div className="font-serif font-bold text-[15px] leading-[1.3] mt-1 group-hover:text-sala-accent-dark transition-colors">
                     {deal.description ?? deal.startupName}
                   </div>
                   <div className="flex items-baseline gap-2 mt-2">
@@ -166,7 +166,7 @@ export default async function Home() {
                 <div className="mt-4 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-sala-accent-dark">
                   {article.category ?? (article.columnKind === 'opinion' ? 'Opinión' : 'Análisis')}
                 </div>
-                <h1 className="font-serif font-bold text-[28px] leading-[1.2] tracking-[-0.01em] mt-1.5 group-hover:underline underline-offset-4 decoration-1">
+                <h1 className="font-serif font-bold text-[28px] leading-[1.2] tracking-[-0.01em] mt-1.5 group-hover:text-sala-accent-dark transition-colors">
                   {article.title}
                 </h1>
               </Link>

@@ -16,7 +16,6 @@ import { getRadarDeals } from "@/lib/radar"
 import { getSemilleroProjects, stageLabel, SEMILLERO_STAGES, STAGE_BOTANY } from "@/lib/semillero"
 import SemilleroCard from "@/app/radar/semillero/_card"
 import { StageGlyph } from "@/components/semillero/ornaments"
-import { HumanBadge } from "@/components/human-badge"
 import { getFounder } from "@/lib/founder-server"
 
 /* ─── Fecha del hero — se calcula a mano (sin Intl) para que el formato
@@ -673,13 +672,7 @@ export default async function Home() {
             ))}
           </div>
 
-          <p className="mt-10 text-[11px] text-[#8F8F8F] flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            Busca el sello
-            <HumanBadge className="bg-white border border-white/15 px-1.5 py-0.5" hideAiClaim />
-            en los autores verificados.
-          </p>
-
-          <p className="mt-4 text-[10px] text-[#777] leading-[1.8] max-w-[640px]">
+          <p className="mt-10 text-[10px] text-[#777] leading-[1.8] max-w-[640px]">
             Nebbuler es un medio editorial independiente de inteligencia sobre venture capital
             y tecnología en América Latina. El contenido publicado es informativo y periodístico
             — no constituye asesoría de inversión, oferta de valores ni recomendación de compra

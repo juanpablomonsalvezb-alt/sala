@@ -10,7 +10,7 @@ import { ProfileShare } from '@/components/profile-share'
 import { creatorProfilePageSchema } from '@/lib/json-ld'
 import { AlsoReading } from '@/components/also-reading'
 import { NebbulerWordmark } from '@/components/nebbuler-wordmark'
-import { HumanBadge, DemoProfileLabel } from '@/components/human-badge'
+import { DemoProfileLabel } from '@/components/human-badge'
 
 // Forzado a dinámico: la página necesita auth.getUser() (cookies()) por
 // request para saber si el lector está suscrito. Combinar eso con
@@ -278,12 +278,8 @@ function HeroSection({
             por <span className="font-bold text-[#121212]">{creator.name}</span>
           </p>
         )}
-        {/* Sello humano solo para creadores reales verificados; los de ejemplo se marcan como tales */}
-        {isDemoCreator ? (
-          <DemoProfileLabel className="mb-2" />
-        ) : creator.verified ? (
-          <p className="mb-1"><HumanBadge /></p>
-        ) : null}
+        {/* Etiqueta de ejemplo para creadores demo (el sello de autor verificado se quitó de la plataforma) */}
+        {isDemoCreator && <DemoProfileLabel className="mb-2" />}
         <p className="text-xs font-sans text-[#999] mb-6">
           Publicado en Nebbuler · plataforma de conocimiento profesional
         </p>

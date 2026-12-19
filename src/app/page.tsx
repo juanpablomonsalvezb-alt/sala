@@ -141,6 +141,11 @@ export default async function Home() {
                       <span className="font-sans font-bold text-[19px] text-sala-accent [font-variant-numeric:tabular-nums]">
                         {deal.amountLabel}
                       </span>
+                      {deal.announcedOn && (
+                        <span className="font-sans text-[11px] text-[#6B6B6B] [font-variant-numeric:tabular-nums]">
+                          {formatShortDateEs(deal.announcedOn)}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </Link>

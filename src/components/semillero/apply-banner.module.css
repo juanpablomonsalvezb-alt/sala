@@ -1,0 +1,101 @@
+/* Banner "Postulaciones al Semillero". Valores copiados de design/reference/postulacion-semillero-referencia.html.
+   Los colores viven como variables por tema (data-theme). */
+
+.sp {
+  --panel: #F6F3EE; --bd: #DDD6CA; --h: #0D0D0D; --eyebrow: #C8420F; --mk: #C8420F; --mkc: #fff;
+  --cta: #C8420F; --ctac: #fff; --cd: #0D0D0D; --cda: #C8420F; --dt: #4A4742; --chip: #E8E1D4; --chipc: #0D0D0D;
+  --ring: .22; --paper: #FFFEFA; --sh: drop-shadow(0 0 .8px rgba(13, 13, 13, .5));
+  --sp-step: 252px;
+  position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--bd); border-radius: 24px;
+  padding: 48px 48px 44px; display: flex; flex-direction: column; align-items: center;
+  max-width: 1360px; width: calc(100% - 80px); box-sizing: border-box; margin: 40px auto;
+  font-family: var(--font-sans), 'Public Sans', sans-serif;
+}
+.sp[data-theme="dark"] {
+  --panel: #0D0D0D; --bd: #2A2A2A; --h: #fff; --eyebrow: #E8521A; --mk: #E8521A; --mkc: #0D0D0D;
+  --cta: #E8521A; --ctac: #0D0D0D; --cd: #fff; --cda: #E8521A; --dt: #A8A29A; --chip: #2A2A2A; --chipc: #fff;
+  --ring: .3; --paper: #F4EFE6; --sh: none;
+}
+.sp :where(button) { font-family: inherit; cursor: pointer; padding: 0; text-align: left; border: 0; background: none; }
+
+.rings { position: absolute; pointer-events: none; }
+.ringsA { left: -250px; top: -300px; }
+.ringsB { right: -250px; bottom: -330px; }
+.ringStroke { fill: none; stroke: #E8521A; stroke-opacity: var(--ring); }
+
+.eyebrow { position: relative; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--eyebrow); }
+.heading { position: relative; margin: 18px 0 0; text-align: center; font-family: var(--font-serif), 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 48px; line-height: 1.18; color: var(--h); }
+.heading mark { background: var(--mk); color: var(--mkc); padding: 0 10px; border-radius: 4px; }
+
+.stage { position: relative; width: 100%; height: 480px; margin-top: 20px; }
+.card { position: absolute; left: 50%; top: 24px; width: 224px; margin-left: -112px; filter: var(--sh); }
+.stw { filter: drop-shadow(0 10px 18px rgba(232, 82, 26, .2)); }
+.stw:focus-within { filter: drop-shadow(0 0 2px #E8521A) drop-shadow(0 0 2px #E8521A); }
+.stk {
+  display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; width: 224px; height: 304px; padding: 12px;
+  background: var(--paper); color: #0D0D0D;
+  -webkit-mask: radial-gradient(circle at 8px 0, #0000 4.6px, #000 5px) 0 0/16px 100% repeat-x, radial-gradient(circle at 8px 100%, #0000 4.6px, #000 5px) 0 0/16px 100% repeat-x, radial-gradient(circle at 0 8px, #0000 4.6px, #000 5px) 0 0/100% 16px repeat-y, radial-gradient(circle at 100% 8px, #0000 4.6px, #000 5px) 0 0/100% 16px repeat-y;
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at 8px 0, #0000 4.6px, #000 5px) 0 0/16px 100% repeat-x, radial-gradient(circle at 8px 100%, #0000 4.6px, #000 5px) 0 0/16px 100% repeat-x, radial-gradient(circle at 0 8px, #0000 4.6px, #000 5px) 0 0/100% 16px repeat-y, radial-gradient(circle at 100% 8px, #0000 4.6px, #000 5px) 0 0/100% 16px repeat-y;
+  mask-composite: intersect;
+}
+.stk:focus-visible { outline: none; }
+.stk svg { display: block; flex: none; overflow: hidden; }
+.ttl { font-family: var(--font-serif), 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 18px; line-height: 1.2; padding: 2px 4px 0; }
+.dsc { font-size: 13px; line-height: 1.45; color: #3B3834; padding: 0 4px; }
+.chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 14px; transition: opacity .3s; }
+.chp { font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; white-space: nowrap; background: var(--chip); color: var(--chipc); }
+
+.ctaWrap { position: relative; width: 300px; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cta {
+  width: 300px; max-width: 100%; height: 56px; box-sizing: border-box; border-radius: 999px; background: var(--cta); color: var(--ctac);
+  font-weight: 700; font-size: 17px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform .2s ease, filter .2s ease;
+}
+.sp .cta { text-align: center; }
+.cta:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.1); }
+.cta:focus-visible { outline: 3px solid #E8521A; outline-offset: 3px; }
+.cta:disabled { opacity: .55; cursor: not-allowed; }
+.count { font-size: 13px; font-weight: 600; color: var(--cd); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.count b { color: var(--cda); font-weight: 600; }
+.date { font-size: 12px; color: var(--dt); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.rg { animation: spin 140s linear infinite; transform-origin: 50% 50%; }
+.neb { animation: spin 16s linear infinite; }
+.neb2 { animation: spinr 24s linear infinite; }
+.blob { animation: drift 7s ease-in-out infinite; }
+.star { animation: tw 2.4s ease-in-out infinite; }
+.neb, .neb2, .blob, .star { animation-play-state: paused; }
+.launching .neb, .launching .neb2, .launching .blob, .launching .star { animation-play-state: running; }
+
+.nebula { position: absolute; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; background: #0D0D0D; visibility: hidden; clip-path: circle(0px at 50% 88%); transition: clip-path 1.2s cubic-bezier(.6, 0, .2, 1); }
+.launching .nebula { visibility: visible; clip-path: circle(150% at 50% 88%); }
+.nebLayer1 { position: absolute; left: 50%; top: 88%; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; background: conic-gradient(from 0deg, #E8521A, #0D0D0D 22%, #F2A65A 42%, #0D0D0D 58%, #C8420F 78%, #E8521A); filter: blur(70px); opacity: .8; }
+.nebLayer2 { position: absolute; left: 50%; top: 88%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; background: conic-gradient(from 90deg, transparent, #7A2E12 20%, transparent 40%, #F2A65A 65%, transparent 85%); filter: blur(50px); opacity: .55; }
+.nebBlob { position: absolute; inset: 0; background: radial-gradient(circle at 28% 42%, rgba(242, 166, 90, .55), transparent 38%), radial-gradient(circle at 72% 58%, rgba(232, 82, 26, .6), transparent 42%), radial-gradient(circle at 50% 24%, rgba(122, 46, 18, .75), transparent 48%); }
+.nebCore { position: absolute; inset: 0; background: radial-gradient(circle at 50% 88%, rgba(255, 214, 170, .85), rgba(242, 166, 90, .35) 8%, transparent 22%); }
+.nebStars { position: absolute; left: 0; top: 0; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 120px 80px #fff, 340px 210px #F2A65A, 610px 60px #fff, 880px 150px #fff, 1130px 90px #F2A65A, 1290px 260px #fff, 210px 380px #fff, 470px 520px #F2A65A, 760px 430px #fff, 1010px 560px #fff, 1230px 470px #F2A65A, 90px 640px #fff, 380px 700px #fff, 660px 640px #F2A65A, 940px 720px #fff, 1180px 690px #fff, 540px 300px #fff, 820px 330px #F2A65A, 1380px 140px #fff, 60px 220px #F2A65A; }
+.nebShade { position: absolute; inset: 0; background: radial-gradient(circle at 50% 88%, transparent 25%, rgba(13, 13, 13, .78) 100%); }
+.nebTxtWrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; opacity: 0; transition: opacity .6s ease .8s; }
+.launching .nebTxtWrap { opacity: 1; }
+.nebTitle { font-family: var(--font-serif), 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 40px; color: #fff; }
+.nebSub { font-size: 16px; color: #F2D9C4; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinr { to { transform: rotate(-360deg); } }
+@keyframes drift { 0%, 100% { transform: scale(1) translate(0, 0); } 50% { transform: scale(1.12) translate(2%, -2%); } }
+@keyframes tw { 0%, 100% { opacity: .9; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) {
+  .rg, .neb, .neb2, .blob, .star { animation: none; }
+  .cta { transition: none; }
+}
+
+/* Móvil (propuesta, no está en la referencia): la pegatina central con las vecinas asomando, y el botón al ancho disponible. */
+@media (max-width: 720px) {
+  .sp { --sp-step: 168px; width: calc(100% - 24px); margin: 24px auto; padding: 36px 16px 32px; border-radius: 20px; }
+  .eyebrow { font-size: 11px; letter-spacing: .1em; text-align: center; }
+  .heading { font-size: 30px; text-wrap: balance; }
+  .count, .date { white-space: normal; text-align: center; }
+  .nebTitle { font-size: 28px; padding: 0 16px; }
+  .nebSub { padding: 0 16px; }
+}

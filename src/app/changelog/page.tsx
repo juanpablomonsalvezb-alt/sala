@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { execSync } from 'child_process'
 
-export const revalidate = 3600
+// git solo existe al compilar: la página se genera una vez por deploy
+export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
   title: 'Changelog — Nebbuler',

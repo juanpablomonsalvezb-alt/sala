@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
 import jugadoresData from '@/data/mundial-jugadores.json'
 
-export const runtime = 'edge'
 
 interface Jugador {
   slug: string

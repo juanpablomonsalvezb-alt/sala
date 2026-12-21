@@ -43,3 +43,8 @@ next-env.d.ts
 
 # Social listener logs
 automation/social-listener/*.log
+
+# cloudflare
+.open-next
+.wrangler
+.dev.vars

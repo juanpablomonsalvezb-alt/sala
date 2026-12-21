@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
 import sedesData from '@/data/mundial-sedes-detalle.json'
 
-export const runtime = 'edge'
 
 interface Sede {
   slug: string

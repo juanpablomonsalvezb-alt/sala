@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/server'
-import fs from 'fs'
-import path from 'path'
 
 export const runtime = 'nodejs'
 export const maxDuration = 10
@@ -28,7 +26,6 @@ interface HealthResponse {
     cron_secret: CheckResult
     social_tables: CheckResult
     payment_tables: CheckResult
-    precios_cta: CheckResult
     pages_count: CheckResult
   }
 }
@@ -134,24 +131,6 @@ async function checkPaymentTables(): Promise<CheckResult> {
   }
 }
 
-function checkPrecios(): CheckResult {
-  try {
-    const filePath = path.join(process.cwd(), 'src/app/precios/page.tsx')
-    const content = fs.readFileSync(filePath, 'utf-8')
-
-    // /precios no debe referenciar rutas del sistema de membresías dado de baja
-    const deadRoutes = ['/abrir', '/suscribirse', '/para-creadores', '/directorio']
-    const found = deadRoutes.find((r) => content.includes(r))
-
-    if (found) {
-      return { ok: false, error: `/precios todavía referencia ${found}, una ruta dada de baja` }
-    }
-    return { ok: true }
-  } catch (e) {
-    return { ok: false, error: `No se pudo leer /precios/page.tsx: ${String(e)}` }
-  }
-}
-
 async function checkPagesCount(): Promise<CheckResult> {
   try {
     const supabase = createServiceClient()
@@ -218,7 +197,6 @@ export async function GET(request: Request) {
   const mp_access_token = checkEnvVar('MERCADOPAGO_ACCESS_TOKEN')
   const mp_app_credentials = checkMpAppCredentials()
   const cron_secret = checkEnvVar('CRON_SECRET')
-  const precios_cta = checkPrecios()
 
   // Críticos: database, mp_webhook_secret, mp_access_token, payment_tables
   const allOk =
@@ -254,7 +232,6 @@ export async function GET(request: Request) {
       cron_secret,
       social_tables,
       payment_tables,
-      precios_cta,
       pages_count,
     },
   }

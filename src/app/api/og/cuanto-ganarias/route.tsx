@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { estimarIngresos, PROFESSIONS_CONFIG, COUNTRIES_CONFIG, formatLocal } from '@/lib/ingresos-estimator'
 
-export const runtime = 'edge'
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)

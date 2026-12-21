@@ -16,6 +16,7 @@ import { getRadarDeals } from "@/lib/radar"
 import { getSemilleroProjects, stageLabel, SEMILLERO_STAGES, STAGE_BOTANY } from "@/lib/semillero"
 import SemilleroCard from "@/app/radar/semillero/_card"
 import { StageGlyph } from "@/components/semillero/ornaments"
+import SemilleroApplyBanner from "@/components/semillero/apply-banner"
 import { getFounder } from "@/lib/founder-server"
 
 /* ─── Fecha del hero — se calcula a mano (sin Intl) para que el formato
@@ -482,6 +483,11 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      {/* ── POSTULACIONES AL SEMILLERO — banner con cuenta regresiva ─────── */}
+      <div className="bg-white">
+        <SemilleroApplyBanner />
+      </div>
 
       {/* ── REPORTES — informes del Radar; solo lo que existe hoy ─────────── */}
       <section className="relative overflow-hidden bg-white text-[#0D0D0D] font-sans">

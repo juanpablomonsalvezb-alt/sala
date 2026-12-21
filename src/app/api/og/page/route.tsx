@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og'
 
-export const runtime = 'edge'
 
 // OG dinámico genérico — usa ?title=...&kicker=...&accent=...
 export async function GET(req: Request) {

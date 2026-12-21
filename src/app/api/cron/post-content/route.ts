@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import sharp from 'sharp'
 import { postOriginalTweet } from '@/lib/x-client'
 import { publishLinkedInPost } from '@/lib/linkedin-client'
-import { canPublish, incrementRateLimit, getNextImage, markImageUsed } from '@/lib/social'
+import { canPublish, incrementRateLimit } from '@/lib/social'
 import { getTodayTemplate } from '@/lib/content-posts'
 import { isAuthorizedCron } from '@/lib/cron-auth'
 
@@ -11,6 +10,30 @@ function adminClient() {
   const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY!
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, key)
 }
+
+// Archivos de public/social-images/posters
+const POSTERS = [
+  'nebbuler_1.png',
+  'nebbuler_10.png',
+  'nebbuler_2.png',
+  'nebbuler_3.png',
+  'nebbuler_4.png',
+  'nebbuler_5.png',
+  'nebbuler_6.png',
+  'nebbuler_7.png',
+  'nebbuler_8.png',
+  'nebbuler_9.png',
+  'nebbuler_v2_1.png',
+  'nebbuler_v2_10.png',
+  'nebbuler_v2_2.png',
+  'nebbuler_v2_3.png',
+  'nebbuler_v2_4.png',
+  'nebbuler_v2_5.png',
+  'nebbuler_v2_6.png',
+  'nebbuler_v2_7.png',
+  'nebbuler_v2_8.png',
+  'nebbuler_v2_9.png',
+]
 
 export async function GET(req: Request) {
   if (!isAuthorizedCron(req)) {
@@ -28,30 +51,11 @@ export async function GET(req: Request) {
   let imageUrl: string | undefined
 
   try {
-    const { readdir, readFile } = await import('fs/promises')
-    const { join } = await import('path')
-    const postersDir = join(process.cwd(), 'public/social-images/posters')
-    const posterFiles = (await readdir(postersDir).catch(() => []))
-      .filter(f => /\.(png|jpg|jpeg|webp)$/i.test(f))
-      .sort()
-
-    if (posterFiles.length > 0) {
-      const file = posterFiles[Math.floor(Math.random() * posterFiles.length)]
-      const filePath = join(postersDir, file)
-      const rawBuffer = await readFile(filePath)
-      pngBuffer = await sharp(rawBuffer).resize(1200, 675).png().toBuffer()
-      imageUrl = `https://nebbuler.com/social-images/posters/${file}`
-    } else {
-      const imageRecord = await getNextImage(template.imageTone)
-      if (imageRecord?.storage_url) {
-        imageUrl = imageRecord.storage_url
-        const svgBuffer = await fetch(imageRecord.storage_url)
-          .then(r => r.arrayBuffer())
-          .then(b => Buffer.from(b))
-        pngBuffer = await sharp(svgBuffer).resize(1200, 675).png().toBuffer()
-        await markImageUsed(imageRecord.id)
-      }
-    }
+    const file = POSTERS[Math.floor(Math.random() * POSTERS.length)]
+    imageUrl = `https://nebbuler.com/social-images/posters/${file}`
+    const res = await fetch(imageUrl)
+    if (!res.ok) throw new Error(`No se pudo descargar el afiche (${res.status})`)
+    pngBuffer = Buffer.from(await res.arrayBuffer())
   } catch (imgErr) {
     console.error('[post-content] Error procesando imagen:', imgErr)
   }

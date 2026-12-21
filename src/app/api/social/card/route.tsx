@@ -3,8 +3,7 @@
 // PNG 1080x1440 (3:4). Solo para el creador oficial.
 
 import { ImageResponse } from 'next/og'
-import { readFile } from 'node:fs/promises'
-import path from 'node:path'
+import { libreBaskerville700, jetBrainsMono400, jetBrainsMono500 } from '@/assets/fonts/inline'
 import { createClient } from '@/lib/supabase/server'
 
 export const runtime = 'nodejs'
@@ -14,7 +13,6 @@ const H = 1440
 const ORANGE = '#E8602C'
 const MAX_BG_BYTES = 4 * 1024 * 1024
 
-const fontPath = (name: string) => path.join(process.cwd(), 'src/assets/fonts', name)
 
 const STAR =
   'M239.9 66 C251.9 250, 299.9 299.1, 479.9 311.4 C299.9 323.7, 251.9 372.8, 239.9 556.8 ' +
@@ -57,11 +55,7 @@ export async function POST(request: Request) {
     bgSrc = `data:${mime};base64,${Buffer.from(await bg.arrayBuffer()).toString('base64')}`
   }
 
-  const [bold, mono, monoMed] = await Promise.all([
-    readFile(fontPath('LibreBaskerville-700.woff')),
-    readFile(fontPath('JetBrainsMono-400.woff')),
-    readFile(fontPath('JetBrainsMono-500.woff')),
-  ])
+  const [bold, mono, monoMed] = [libreBaskerville700, jetBrainsMono400, jetBrainsMono500]
 
   return new ImageResponse(
     (

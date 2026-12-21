@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebbuler · Banner de postulaciones al Semillero (referencia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* REFERENCIA VISUAL. Aprobada tal cual. Los textos de ejemplo salen del copy final; la fecha de cierre y la URL del formulario son configurables (ver data-* en <section>). */
+body{margin:0;background:#fff;font-family:'Public Sans',sans-serif}
+button{font-family:'Public Sans',sans-serif;cursor:pointer;padding:0;text-align:left;border:0;background:none}
+.sp{--panel:#F6F3EE;--bd:#DDD6CA;--h:#0D0D0D;--eyebrow:#C8420F;--mk:#C8420F;--mkc:#fff;--cta:#C8420F;--ctac:#fff;--cd:#0D0D0D;--cda:#C8420F;--dt:#4A4742;--chip:#E8E1D4;--chipc:#0D0D0D;--ring:.22;--paper:#FFFEFA;--sh:drop-shadow(0 0 .8px rgba(13,13,13,.5));position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--bd);border-radius:24px;padding:48px 48px 44px;display:flex;flex-direction:column;align-items:center;max-width:1360px;width:calc(100% - 80px);box-sizing:border-box;margin:40px auto}
+.sp[data-theme="dark"]{--panel:#0D0D0D;--bd:#2A2A2A;--h:#fff;--eyebrow:#E8521A;--mk:#E8521A;--mkc:#0D0D0D;--cta:#E8521A;--ctac:#0D0D0D;--cd:#fff;--cda:#E8521A;--dt:#A8A29A;--chip:#2A2A2A;--chipc:#fff;--ring:.3;--paper:#F4EFE6;--sh:none}
+.sp-eyebrow{position:relative;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--eyebrow)}
+.sp-h{position:relative;margin:18px 0 0;text-align:center;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:48px;line-height:1.18;color:var(--h)}
+.sp-h mark{background:var(--mk);color:var(--mkc);padding:0 10px;border-radius:4px}
+.sp-stage{position:relative;width:100%;height:480px;margin-top:20px}
+.sp-card{position:absolute;left:50%;top:24px;width:224px;margin-left:-112px;filter:var(--sh)}
+.stw{filter:drop-shadow(0 10px 18px rgba(232,82,26,.2))}
+.stw:focus-within{filter:drop-shadow(0 0 2px #E8521A) drop-shadow(0 0 2px #E8521A)}
+.stk{display:flex;flex-direction:column;gap:6px;box-sizing:border-box;width:224px;height:304px;padding:12px;background:var(--paper);color:#0D0D0D;-webkit-mask:radial-gradient(circle at 8px 0,#0000 4.6px,#000 5px) 0 0/16px 100% repeat-x,radial-gradient(circle at 8px 100%,#0000 4.6px,#000 5px) 0 0/16px 100% repeat-x,radial-gradient(circle at 0 8px,#0000 4.6px,#000 5px) 0 0/100% 16px repeat-y,radial-gradient(circle at 100% 8px,#0000 4.6px,#000 5px) 0 0/100% 16px repeat-y;-webkit-mask-composite:source-in;mask:radial-gradient(circle at 8px 0,#0000 4.6px,#000 5px) 0 0/16px 100% repeat-x,radial-gradient(circle at 8px 100%,#0000 4.6px,#000 5px) 0 0/16px 100% repeat-x,radial-gradient(circle at 0 8px,#0000 4.6px,#000 5px) 0 0/100% 16px repeat-y,radial-gradient(circle at 100% 8px,#0000 4.6px,#000 5px) 0 0/100% 16px repeat-y;mask-composite:intersect}
+.stk:focus-visible{outline:none}
+.stk svg{display:block;flex:none;overflow:hidden}
+.ttl{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:18px;line-height:1.2;padding:2px 4px 0}
+.dsc{font-size:13px;line-height:1.45;color:#3B3834;padding:0 4px}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px;transition:opacity .3s}
+.chp{font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px;white-space:nowrap;background:var(--chip);color:var(--chipc)}
+.sp-cta-wrap{position:relative;width:300px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cta{width:300px;height:56px;box-sizing:border-box;border-radius:999px;background:var(--cta);color:var(--ctac);font-weight:700;font-size:17px;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s ease,filter .2s ease}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.cta:focus-visible{outline:3px solid #E8521A;outline-offset:3px}
+.sp-count{font-size:13px;font-weight:600;color:var(--cd);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-count b{color:var(--cda);font-weight:600}
+.sp-date{font-size:12px;color:var(--dt);white-space:nowrap}
+.rg{animation:spin 140s linear infinite;transform-origin:50% 50%}
+.neb{animation:spin 16s linear infinite}
+.neb2{animation:spinr 24s linear infinite}
+.blob{animation:drift 7s ease-in-out infinite}
+.star{animation:tw 2.4s ease-in-out infinite}
+.neb,.neb2,.blob,.star{animation-play-state:paused}
+.sp.is-launching .neb,.sp.is-launching .neb2,.sp.is-launching .blob,.sp.is-launching .star{animation-play-state:running}
+.sp-neb{position:absolute;inset:0;z-index:50;pointer-events:none;overflow:hidden;background:#0D0D0D;visibility:hidden;clip-path:circle(0px at 50% 88%);transition:clip-path 1.2s cubic-bezier(.6,0,.2,1)}
+.sp.is-launching .sp-neb{visibility:visible;clip-path:circle(150% at 50% 88%)}
+.sp-nebtxt{opacity:0;transition:opacity .6s ease .8s}
+.sp.is-launching .sp-nebtxt{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes drift{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.12) translate(2%,-2%)}}
+@keyframes tw{0%,100%{opacity:.9}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.rg,.neb,.neb2,.blob,.star{animation:none}.cta{transition:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><pattern id="hh" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V3.6" stroke="#000" stroke-width=".9" stroke-opacity=".28"/></pattern><pattern id="hw" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V3.6" stroke="#fff" stroke-width=".8" stroke-opacity=".45"/></pattern><radialGradient id="vg" cx="50%" cy="48%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".32"/></radialGradient><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><path id="pmk" d="M164 106m-13 0a13 13 0 1 1 26 0a13 13 0 1 1 -26 0"/></defs></svg>
+<!--
+  Sección "Postulaciones al Semillero".
+  data-theme="light" | "dark" (las dos versiones están aprobadas).
+  data-deadline: cierre en hora de Chile (ISO con offset).
+  data-form-url: destino tras la animación de nebulosa.
+-->
+<section class="sp" id="postular-semillero" data-theme="light" data-deadline="2027-01-29T23:59:00-03:00" data-form-url="">
+<svg aria-hidden="true" width="760" height="760" viewBox="0 0 760 760" style="position:absolute;left:-250px;top:-300px;pointer-events:none"><g class="rg"><circle cx="380" cy="380" r="360" fill="none" stroke="#E8521A" stroke-opacity="var(--ring)" stroke-dasharray="2 10"/><circle cx="380" cy="380" r="280" fill="none" stroke="#E8521A" stroke-opacity="var(--ring)"/><circle cx="380" cy="380" r="200" fill="none" stroke="#E8521A" stroke-opacity="var(--ring)" stroke-dasharray="1 7"/></g></svg>
+<svg aria-hidden="true" width="760" height="760" viewBox="0 0 760 760" style="position:absolute;right:-250px;bottom:-330px;pointer-events:none"><g class="rg"><circle cx="380" cy="380" r="360" fill="none" stroke="#E8521A" stroke-opacity="var(--ring)" stroke-dasharray="2 10"/><circle cx="380" cy="380" r="280" fill="none" stroke="#E8521A" stroke-opacity="var(--ring)"/><circle cx="380" cy="380" r="200" fill="none" stroke="#E8521A" stroke-opacity="var(--ring)" stroke-dasharray="1 7"/></g></svg>
+<div class="sp-eyebrow"><span aria-hidden="true">✱</span>Postulaciones al Semillero · Primera cohorte</div>
+<h2 class="sp-h">¿Construyes en <mark>LATAM</mark>?<br>Nebbuler ya cuenta tu región.</h2>
+<div class="sp-stage" id="sp-stage"></div>
+<div class="sp-cta-wrap">
+<button class="cta" type="button" id="sp-cta">Postular mi startup <span aria-hidden="true">→</span></button>
+<div class="sp-count" id="sp-count" aria-live="off">Cierra en <b>-- d</b> · -- h · -- min · -- s</div>
+<div class="sp-date">Viernes 29 ene 2027 · 23:59 (Chile)</div>
+</div>
+<div class="sp-neb" aria-hidden="true">
+<div class="neb" style="position:absolute;left:50%;top:88%;width:1600px;height:1600px;margin:-800px 0 0 -800px;background:conic-gradient(from 0deg,#E8521A,#0D0D0D 22%,#F2A65A 42%,#0D0D0D 58%,#C8420F 78%,#E8521A);filter:blur(70px);opacity:.8"></div>
+<div class="neb2" style="position:absolute;left:50%;top:88%;width:1100px;height:1100px;margin:-550px 0 0 -550px;background:conic-gradient(from 90deg,transparent,#7A2E12 20%,transparent 40%,#F2A65A 65%,transparent 85%);filter:blur(50px);opacity:.55"></div>
+<div class="blob" style="position:absolute;inset:0;background:radial-gradient(circle at 28% 42%,rgba(242,166,90,.55),transparent 38%),radial-gradient(circle at 72% 58%,rgba(232,82,26,.6),transparent 42%),radial-gradient(circle at 50% 24%,rgba(122,46,18,.75),transparent 48%)"></div>
+<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 88%,rgba(255,214,170,.85),rgba(242,166,90,.35) 8%,transparent 22%)"></div>
+<div class="star" style="position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:120px 80px #fff,340px 210px #F2A65A,610px 60px #fff,880px 150px #fff,1130px 90px #F2A65A,1290px 260px #fff,210px 380px #fff,470px 520px #F2A65A,760px 430px #fff,1010px 560px #fff,1230px 470px #F2A65A,90px 640px #fff,380px 700px #fff,660px 640px #F2A65A,940px 720px #fff,1180px 690px #fff,540px 300px #fff,820px 330px #F2A65A,1380px 140px #fff,60px 220px #F2A65A"></div>
+<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 88%,transparent 25%,rgba(13,13,13,.78) 100%)"></div>
+<div class="sp-nebtxt" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;"><div style="font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:40px;color:#fff">Abriendo el formulario…</div><div style="font-size:16px;color:#F2D9C4">Tu startup, en el Semillero de Nebbuler.</div></div>
+</div>
+</div>
+</section>
+<script>
+(function(){
+  var root=document.getElementById('postular-semillero');
+  var stage=document.getElementById('sp-stage');
+  var ARTS=["<g><rect width=\"200\" height=\"140\" fill=\"#E8DFCB\"/><g transform=\"rotate(-4 90 78)\"><rect x=\"40\" y=\"26\" width=\"104\" height=\"92\" fill=\"#fff\" stroke=\"#0D0D0D\" stroke-width=\"1.4\"/><rect x=\"48\" y=\"34\" width=\"26\" height=\"26\" fill=\"#0D0D0D\"/><rect x=\"48\" y=\"34\" width=\"26\" height=\"26\" fill=\"url(#hw)\"/><circle cx=\"61\" cy=\"47\" r=\"6\" fill=\"#E8521A\"/><rect x=\"80\" y=\"36\" width=\"48\" height=\"6\" fill=\"#0D0D0D\"/><rect x=\"80\" y=\"46\" width=\"36\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"80\" y=\"52\" width=\"42\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"48\" y=\"68\" width=\"28\" height=\"9\" fill=\"#E8521A\"/><rect x=\"80\" y=\"68\" width=\"24\" height=\"9\" fill=\"none\" stroke=\"#0D0D0D\"/><rect x=\"108\" y=\"68\" width=\"26\" height=\"9\" fill=\"none\" stroke=\"#0D0D0D\"/><rect x=\"48\" y=\"84\" width=\"86\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"48\" y=\"91\" width=\"68\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"48\" y=\"100\" width=\"42\" height=\"10\" rx=\"5\" fill=\"#0D0D0D\"/></g><path d=\"M152 20c-8 0-13 6-13 12 0 9 13 20 13 20s13-11 13-20c0-6-5-12-13-12Z\" fill=\"#E8521A\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><circle cx=\"152\" cy=\"32\" r=\"4.5\" fill=\"#fff\" stroke=\"#0D0D0D\"/></g>", "<g><rect width=\"200\" height=\"140\" fill=\"#1A1A1A\"/><g transform=\"rotate(-6 93 54)\"><rect x=\"56\" y=\"26\" width=\"76\" height=\"54\" fill=\"#fff\" stroke=\"#0D0D0D\"/><rect x=\"63\" y=\"33\" width=\"34\" height=\"6\" fill=\"#0D0D0D\"/><rect x=\"63\" y=\"44\" width=\"60\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"63\" y=\"50\" width=\"52\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"63\" y=\"57\" width=\"26\" height=\"8\" fill=\"#E8521A\"/></g><rect x=\"38\" y=\"60\" width=\"110\" height=\"58\" fill=\"#F3EFE8\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><rect x=\"38\" y=\"60\" width=\"110\" height=\"58\" fill=\"url(#hh)\"/><path d=\"M38 60L93 98L148 60M38 118L76 88M148 118L110 88\" fill=\"none\" stroke=\"#0D0D0D\" stroke-width=\"1.3\"/><circle cx=\"93\" cy=\"99\" r=\"10\" fill=\"#E8521A\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><text x=\"93\" y=\"104\" text-anchor=\"middle\" font-family=\"Libre Baskerville,Georgia,serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0D0D0D\">N</text><path d=\"M170 38l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z\" fill=\"#F3EFE8\"/><path d=\"M24 40l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z\" fill=\"#F3EFE8\"/></g>", "<g><rect width=\"200\" height=\"140\" fill=\"#E8521A\"/><path d=\"M100 10L58 134H142Z\" fill=\"#FFF4EC\" fill-opacity=\".26\"/><ellipse cx=\"100\" cy=\"122\" rx=\"46\" ry=\"7\" fill=\"#0D0D0D\" fill-opacity=\".25\"/><circle cx=\"100\" cy=\"62\" r=\"16\" fill=\"#0D0D0D\"/><path d=\"M68 120c0-22 14-32 32-32s32 10 32 32Z\" fill=\"#0D0D0D\"/><circle cx=\"100\" cy=\"62\" r=\"16\" fill=\"url(#hw)\"/><path d=\"M68 120c0-22 14-32 32-32s32 10 32 32Z\" fill=\"url(#hw)\"/><path d=\"M146 24l4.8 10 11 1.6-8 7.7 1.9 11-9.7-5.2-9.7 5.2 1.9-11-8-7.7 11-1.6Z\" fill=\"#F3EFE8\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><rect x=\"26\" y=\"96\" width=\"9\" height=\"20\" fill=\"#FFF4EC\" stroke=\"#0D0D0D\"/><rect x=\"38\" y=\"82\" width=\"9\" height=\"34\" fill=\"#FFF4EC\" stroke=\"#0D0D0D\"/><rect x=\"50\" y=\"68\" width=\"9\" height=\"48\" fill=\"#FFF4EC\" stroke=\"#0D0D0D\"/><path d=\"M24 116H62\" stroke=\"#0D0D0D\" stroke-width=\"1.4\"/></g>", "<g><rect width=\"200\" height=\"140\" fill=\"#E6D5B8\"/><g transform=\"rotate(3 96 76)\"><rect x=\"42\" y=\"24\" width=\"96\" height=\"98\" fill=\"#fff\" stroke=\"#0D0D0D\" stroke-width=\"1.4\"/><rect x=\"50\" y=\"32\" width=\"50\" height=\"6\" fill=\"#0D0D0D\"/><text x=\"52\" y=\"72\" font-family=\"Libre Baskerville,Georgia,serif\" font-size=\"40\" font-weight=\"700\" fill=\"#E8521A\">“</text><rect x=\"76\" y=\"46\" width=\"54\" height=\"7\" fill=\"#0D0D0D\"/><rect x=\"76\" y=\"56\" width=\"44\" height=\"7\" fill=\"#0D0D0D\"/><rect x=\"76\" y=\"66\" width=\"38\" height=\"9\" fill=\"#E8521A\"/><rect x=\"77\" y=\"69\" width=\"34\" height=\"2.4\" fill=\"#0D0D0D\"/><rect x=\"50\" y=\"86\" width=\"80\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"50\" y=\"93\" width=\"68\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"50\" y=\"100\" width=\"80\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/><rect x=\"50\" y=\"107\" width=\"56\" height=\"2.2\" fill=\"#0D0D0D\" fill-opacity=\".65\"/></g><g transform=\"rotate(32 152 62)\"><rect x=\"148.5\" y=\"26\" width=\"7\" height=\"50\" fill=\"#E8521A\" stroke=\"#0D0D0D\" stroke-width=\"1\"/><rect x=\"148.5\" y=\"26\" width=\"7\" height=\"6\" fill=\"#0D0D0D\"/><path d=\"M148.5 76H155.5L152 86Z\" fill=\"#F3EFE8\" stroke=\"#0D0D0D\" stroke-width=\"1\"/><path d=\"M150.7 82H153.3L152 86Z\" fill=\"#0D0D0D\"/></g></g>", "<g><rect width=\"200\" height=\"140\" fill=\"#A63A0F\"/><rect x=\"26\" y=\"88\" width=\"17\" height=\"26\" fill=\"#FFF4EC\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><rect x=\"46\" y=\"72\" width=\"17\" height=\"42\" fill=\"#FFF4EC\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><rect x=\"66\" y=\"54\" width=\"17\" height=\"60\" fill=\"#FFF4EC\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><rect x=\"86\" y=\"40\" width=\"17\" height=\"74\" fill=\"#FFF4EC\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><rect x=\"26\" y=\"88\" width=\"17\" height=\"26\" fill=\"url(#hh)\"/><rect x=\"46\" y=\"72\" width=\"17\" height=\"42\" fill=\"url(#hh)\"/><rect x=\"66\" y=\"54\" width=\"17\" height=\"60\" fill=\"url(#hh)\"/><rect x=\"86\" y=\"40\" width=\"17\" height=\"74\" fill=\"url(#hh)\"/><path d=\"M20 114H112\" stroke=\"#0D0D0D\" stroke-width=\"1.6\"/><circle cx=\"118\" cy=\"58\" r=\"21\" fill=\"#E8521A\" fill-opacity=\".35\" stroke=\"#0D0D0D\" stroke-width=\"3.2\"/><path d=\"M133 73L152 94\" stroke=\"#0D0D0D\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M106 50a14 14 0 0 1 10-10\" fill=\"none\" stroke=\"#F3EFE8\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M118 49l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z\" fill=\"#F3EFE8\"/></g>", "<g><rect width=\"200\" height=\"140\" fill=\"#F6C9A8\"/><path d=\"M52 36h68l24 30-24 30H52Z\" fill=\"#fff\" stroke=\"#0D0D0D\" stroke-width=\"1.4\"/><path d=\"M52 36h68l24 30-24 30H52Z\" fill=\"url(#hh)\" fill-opacity=\".5\"/><circle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#F6C9A8\" stroke=\"#0D0D0D\" stroke-width=\"1.2\"/><path d=\"M64 66C58 52 44 48 36 30\" fill=\"none\" stroke=\"#0D0D0D\" stroke-width=\"1.4\"/><text x=\"96\" y=\"76\" text-anchor=\"middle\" font-family=\"Libre Baskerville,Georgia,serif\" font-size=\"25\" font-weight=\"700\" fill=\"#0D0D0D\">US$0</text><rect x=\"74\" y=\"82\" width=\"46\" height=\"5\" fill=\"#E8521A\"/><path d=\"M148 122V98\" stroke=\"#0D0D0D\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M148 108C148 96 140 92 132 93C132 103 138 109 148 108Z\" fill=\"#E8521A\" stroke=\"#0D0D0D\" stroke-width=\"1.1\"/><path d=\"M148 100C148 90 156 86 164 87C164 96 158 102 148 100Z\" fill=\"#E8521A\" stroke=\"#0D0D0D\" stroke-width=\"1.1\"/><path d=\"M128 122H170\" stroke=\"#0D0D0D\" stroke-width=\"1.6\"/></g>", "<g><rect width=\"200\" height=\"140\" fill=\"#D5CEC0\"/><path d=\"M62 124V62a38 38 0 0 1 76 0V124Z\" fill=\"#0D0D0D\"/><path d=\"M72 124V64a28 28 0 0 1 56 0V124Z\" fill=\"#2B2B2B\"/><path d=\"M72 124V64a28 28 0 0 1 56 0V124Z\" fill=\"url(#hw)\"/><circle cx=\"100\" cy=\"84\" r=\"8\" fill=\"#F3EFE8\"/><path d=\"M96 90h8l3 18H93Z\" fill=\"#F3EFE8\"/><g transform=\"rotate(-35 150 92)\"><circle cx=\"134\" cy=\"92\" r=\"9\" fill=\"none\" stroke=\"#0D0D0D\" stroke-width=\"3.4\"/><circle cx=\"134\" cy=\"92\" r=\"9\" fill=\"none\" stroke=\"#E8521A\" stroke-width=\"1.8\"/><path d=\"M143 92H176\" stroke=\"#0D0D0D\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M143 92H176\" stroke=\"#E8521A\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M166 92v9M174 92v7\" stroke=\"#0D0D0D\" stroke-width=\"3.4\" stroke-linecap=\"round\"/></g><path d=\"M30 40l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z\" fill=\"#0D0D0D\"/></g>"];
+  var DEFS=[
+    {ln:'#0D0D0D',title:'Tu ficha en Nebbuler',desc:'Una página con logo, descripción, etapa, país y enlace a tu sitio.',t1:'Página propia',t2:'Etapa visible'},
+    {ln:'#F3EFE8',title:'En el boletín semanal',desc:'Tu startup puede aparecer en el boletín que llega cada semana al correo.',t1:'Boletín',t2:'Cada semana'},
+    {ln:'#0D0D0D',title:'Fundador destacado',desc:'Cada cierto tiempo, un fundador ocupa el banner de la portada con sus cifras.',t1:'Portada',t2:'Tus números'},
+    {ln:'#0D0D0D',title:'Tu historia, en columna',desc:'Si tu caso lo merece, lo analizamos con criterio editorial propio.',t1:'Análisis propio',t2:'Independiente'},
+    {ln:'#F3EFE8',title:'Visible para inversionistas',desc:'Tu ficha queda a la vista de fondos que siguen el ecosistema de la región.',t1:'Fondos VC',t2:'Ficha pública'},
+    {ln:'#0D0D0D',title:'Gratis y sin pagos',desc:'Entrar no cuesta en la primera cohorte, y la cobertura nunca se compra.',t1:'US$0',t2:'Sin pagos editoriales'},
+    {ln:'#0D0D0D',title:'Portal de fundadores',desc:'Acceso a la beta del portal exclusivo para fundadores del Semillero.',t1:'Beta',t2:'Solo fundadores'}
+  ];
+  var N=DEFS.length, active=0, prev=0, paused=false, tick=0;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var p2=function(n){return String(n).padStart(2,'0');};
+  function overlay(ln,n){return `<rect width="200" height="140" fill="url(#vg)"/><rect width="200" height="140" filter="url(#gr)" opacity=".17" style="mix-blend-mode:multiply"/><rect x="5.5" y="5.5" width="189" height="129" fill="none" stroke="${ln}" stroke-opacity=".38" stroke-width=".9"/><g fill="none" stroke="${ln}" stroke-opacity=".5" stroke-width="1"><circle cx="164" cy="106" r="17"/><circle cx="164" cy="106" r="10"/><path d="M112 98q6-5 12 0t12 0t12 0M112 106q6-5 12 0t12 0t12 0M112 114q6-5 12 0t12 0t12 0"/></g><text font-family="Public Sans,sans-serif" font-size="4.3" font-weight="700" letter-spacing=".5" fill="${ln}" fill-opacity=".6"><textPath href="#pmk">NEBBULER · LATAM · 2026 · NEBBULER ·</textPath></text><text x="14" y="18" font-family="Public Sans,sans-serif" font-size="6" font-weight="700" letter-spacing="1.1" fill="${ln}" fill-opacity=".85">NEBBULER</text><text x="186" y="18" text-anchor="end" font-family="Public Sans,sans-serif" font-size="6.5" font-weight="700" fill="${ln}" fill-opacity=".85">N.º ${n}</text>`;}
+  var els=DEFS.map(function(c,i){
+    var d=document.createElement('div'); d.className='sp-card';
+    d.innerHTML='<div class="stw"><button class="stk" type="button" aria-label="'+c.title+'"><svg aria-hidden="true" viewBox="0 0 200 140" width="200" height="140">'+ARTS[i]+overlay(c.ln,p2(i+1))+'</svg><span class="ttl">'+c.title+'</span><span class="dsc">'+c.desc+'</span></button><div class="chips"><span class="chp">'+c.t1+'</span><span class="chp">'+c.t2+'</span></div></div>';
+    d.querySelector('button').addEventListener('click',function(){go(i);});
+    stage.appendChild(d); return d;
+  });
+  function offOf(i,a){var d=(i-a+N)%N;return d>3?d-N:d;}
+  function layout(){
+    els.forEach(function(el,i){
+      var off=offOf(i,active), jump=Math.abs(off-offOf(i,prev))>2, ab=Math.abs(off), hid=ab>2;
+      var sc=off===0?1.08:1-ab*0.04;
+      el.style.transform='translateX('+off*252+'px) translateY('+off*off*16+'px) rotate('+off*7+'deg) scale('+sc+')';
+      el.style.zIndex=10-ab*2; el.style.opacity=hid?0:1; el.style.visibility=hid?'hidden':'visible';
+      el.style.transition=jump?'none':'transform .6s cubic-bezier(.3,.9,.3,1),opacity .4s';
+      el.querySelector('.chips').style.opacity=off===0?1:0;
+    });
+  }
+  function go(n){prev=active;active=n;layout();}
+  stage.addEventListener('mouseenter',function(){paused=true;});
+  stage.addEventListener('mouseleave',function(){paused=false;});
+  var END=Date.parse(root.getAttribute('data-deadline'));
+  var out=document.getElementById('sp-count');
+  function clock(){
+    var diff=Math.max(0,END-Date.now());
+    out.innerHTML='Cierra en <b>'+p2(Math.floor(diff/864e5))+' d</b> · '+p2(Math.floor(diff/36e5)%24)+' h · '+p2(Math.floor(diff/6e4)%60)+' min · '+p2(Math.floor(diff/1e3)%60)+' s';
+  }
+  setInterval(function(){
+    tick++; clock();
+    if(!reduce&&!paused&&!root.classList.contains('is-launching')&&tick%5===0) go((active+1)%N);
+  },1000);
+  clock(); layout();
+  var cta=document.getElementById('sp-cta'), launching=false;
+  cta.addEventListener('click',function(){
+    if(launching) return; launching=true; root.classList.add('is-launching');
+    var url=root.getAttribute('data-form-url');
+    setTimeout(function(){
+      if(url){ location.href=url; }
+      else { root.classList.remove('is-launching'); launching=false; } /* demo: sin URL, la animación se reinicia */
+    },url?1600:3600);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
 import mundialData from '@/data/mundial-2026.json'
 
-export const runtime = 'edge'
 
 type Grupo = { id: string; selecciones: string[]; cabeza_serie: string }
 const GRUPOS: Grupo[] = (mundialData as { grupos: Grupo[] }).grupos

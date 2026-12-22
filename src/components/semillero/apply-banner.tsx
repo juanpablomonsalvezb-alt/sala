@@ -34,6 +34,8 @@ function offOf(i: number, a: number) {
   return d > 3 ? d - N : d
 }
 
+import { trackEvent } from '@/lib/analytics'
+
 export default function SemilleroApplyBanner({
   theme = 'light',
   deadline = SEMILLERO_APPLY_DEADLINE,
@@ -92,6 +94,7 @@ export default function SemilleroApplyBanner({
 
   function onCta() {
     if (launching || closed) return
+    trackEvent('postular_click')
     if (reduce) { router.push(formUrl); return }
     setLaunching(true)
     timer.current = setTimeout(() => router.push(formUrl), 1600)

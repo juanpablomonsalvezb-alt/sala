@@ -5,6 +5,7 @@
 // POSTs to /api/listmonk/subscribe
 
 import { useState } from 'react'
+import { trackEvent } from '@/lib/analytics'
 
 interface SubscribeWidgetProps {
   title?: string
@@ -44,6 +45,7 @@ export default function SubscribeWidget({
 
       if (data.ok) {
         setStatus('success')
+        trackEvent('boletin_suscripcion')
         setMessage(data.message ?? '¡Listo! Te llega el próximo boletín.')
         setEmail('')
         setName('')

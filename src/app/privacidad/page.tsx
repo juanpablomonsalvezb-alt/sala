@@ -129,7 +129,7 @@ export default function PrivacidadPage() {
             <p className="mb-3">Usamos las siguientes cookies y mecanismos de almacenamiento:</p>
             <ul className="space-y-2 list-disc pl-5">
               <li><strong>Esenciales (sin consentimiento previo):</strong> mantienen tu sesión iniciada y aseguran el funcionamiento del sitio. Sin estas, la plataforma no opera.</li>
-              <li><strong>De analítica agregada:</strong> nos permiten medir tráfico de forma anónima. No identifican usuarios individualmente.</li>
+              <li><strong>De analítica agregada:</strong> usamos Google Analytics 4 para medir el tráfico y el uso del sitio (páginas vistas, clics en postulaciones, suscripciones al boletín y clics en empresas mencionadas). Anonimizamos la dirección IP y no usamos estos datos para publicidad personalizada. Puedes bloquearlas desde tu navegador o con la extensión oficial de exclusión de Google Analytics.</li>
               <li><strong>De terceros:</strong> impuestas por Google y LinkedIn solo durante el flujo de autenticación OAuth (si eliges esa vía).</li>
             </ul>
             <p className="mt-3">Puedes configurar tu navegador para bloquear o eliminar cookies. Tener en cuenta que bloquear las cookies esenciales impedirá iniciar sesión.</p>

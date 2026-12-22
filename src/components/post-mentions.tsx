@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import MentionLink from '@/components/mention-link'
 import { createClient } from '@/lib/supabase/server'
 import { COMPANY_COLUMNS, toMentionCompany, type MentionCompany } from '@/lib/mentions'
 
@@ -67,16 +68,9 @@ function MentionRow({ label, items }: { label: string; items: MentionCompany[] }
         const web = safeWebsite(c.websiteUrl)
         if (web) {
           return (
-            <a
-              key={c.id}
-              href={web}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${c.name} (abre su sitio web en otra pestaña)`}
-              className="hover:opacity-80"
-            >
+            <MentionLink key={c.id} href={web} name={c.name}>
               {chip}
-            </a>
+            </MentionLink>
           )
         }
         if (c.radarDealId) {

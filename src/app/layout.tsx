@@ -1,5 +1,6 @@
 import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata, Viewport } from "next"
+import GoogleAnalytics from "@/components/google-analytics"
 import { Libre_Baskerville, Public_Sans, Inter, Playfair_Display, IBM_Plex_Mono } from "next/font/google"
 import { founderRef, ORG_ID } from "@/lib/founder"
 import { Analytics } from "@vercel/analytics/next"
@@ -278,6 +279,7 @@ export default function RootLayout({
         <meta name="ai-keywords" content="startups América Latina, venture capital LATAM, rondas de inversión LATAM, fundadores LATAM, ecosistema emprendedor América Latina, noticias de startups en español, Nebbuler Fundadores, startup news latin america, venture capital latin america" />
       </head>
       <body className="min-h-full flex flex-col bg-[#F6F4F1] text-[#121212] font-sans antialiased">
+        <GoogleAnalytics />
         {UMAMI_ENABLED && (
           <script
             defer

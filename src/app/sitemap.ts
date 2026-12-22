@@ -2,7 +2,6 @@ import type { MetadataRoute } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { getSemilleroProjects } from '@/lib/semillero'
 import { creators as staticCreators } from '@/data/creators'
-import partidosData from '@/data/mundial-partidos.json'
 
 export const revalidate = 3600
 
@@ -59,7 +58,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
   let dbEntries: MetadataRoute.Sitemap = []
-  let trendingRoutes: MetadataRoute.Sitemap = []
   const supabase = await createClient()
 
   try {
@@ -94,20 +92,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
 
     dbEntries = [...dbEntries, ...dbPosts]
-
-    // Trending pages
-    const { data: trendingPages } = await supabase
-      .from('generated_pages')
-      .select('keyword, created_at, status')
-      .eq('status', 'draft')
-      .order('created_at', { ascending: false })
-
-    trendingRoutes = (trendingPages ?? []).map((page: { keyword: string; created_at: string }) => ({
-      url: `${BASE}/tendencia/${encodeURIComponent(page.keyword.toLowerCase().replace(/\s+/g, '-'))}`,
-      lastModified: new Date(page.created_at),
-      changeFrequency: 'weekly' as const,
-      priority: 0.85,
-    }))
   } catch {
     // Supabase no responde — usaremos solo static
   }
@@ -116,14 +100,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // De lo contrario priorizamos DB sobre static, pero unimos para que ambos aparezcan
   const sitemapUrls = new Set(dbEntries.map((e) => e.url))
   const staticEntries = getStaticSitemapEntries().filter((e) => !sitemapUrls.has(e.url))
-
-  // 104 páginas de partido Mundial 2026
-  const mundialPartidoRoutes: MetadataRoute.Sitemap = (partidosData as { slug: string; fecha: string }[]).map((p) => ({
-    url: `${BASE}/mundial/partido/${p.slug}`,
-    lastModified: new Date(p.fecha),
-    changeFrequency: 'weekly' as const,
-    priority: 0.85,
-  }))
 
   return [
     { url: BASE, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
@@ -138,17 +114,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/revista`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE}/roadmap`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/changelog`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.7 },
-    { url: `${BASE}/tendencia`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: `${BASE}/prensa`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.75 },
     { url: `${BASE}/autor/sebastian-monsalvez`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE}/precios`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/terminos`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.2 },
     { url: `${BASE}/privacidad`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.2 },
-    { url: `${BASE}/mundial/estadisticas`, lastModified: new Date(), changeFrequency: 'hourly' as const, priority: 0.95 },
-    { url: `${BASE}/mundial/entradas`, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.9 },
-    ...trendingRoutes,
     ...semilleroRoutes,
-    ...mundialPartidoRoutes,
     ...dbEntries,
     ...staticEntries,
   ]

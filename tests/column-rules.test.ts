@@ -37,7 +37,6 @@ describe('validateColumn', () => {
     ['hecho antiguo sin confirmar', { factDate: '2026-11-01' }, 'factDate'],
     ['país', { country: '' }, 'country'],
     ['sector', { sectorMain: '' }, 'sector'],
-    ['etapa', { stage: '' }, 'stage'],
     ['una sola fuente', { sources: ok.sources.slice(0, 1) }, 'sources'],
     ['mencionados', { mentions: [] }, 'mentions'],
     ['mencionado sin web', { mentions: [{ name: 'X', websiteUrl: null }] }, 'mentions'],
@@ -51,10 +50,12 @@ describe('validateColumn', () => {
 
   it('hecho antiguo pasa si se confirma vigencia', () =>
     expect(validateColumn({ ...ok, factDate: '2026-11-01', factDateConfirmed: true }, today)).toEqual([]))
-  it('"No aplica" solo en Opinión', () => {
-    expect(validateColumn({ ...ok, stage: 'No aplica' }, today).length).toBe(1)
-    expect(validateColumn({ ...ok, stage: 'No aplica', columnKind: 'opinion' }, today)).toEqual([])
+  it('la etapa es opcional', () => {
+    expect(validateColumn({ ...ok, stage: '' }, today)).toEqual([])
+    expect(validateColumn({ ...ok, stage: 'Semilla' }, today)).toEqual([])
   })
+  it('una etapa fuera de la lista no pasa', () =>
+    expect(validateColumn({ ...ok, stage: 'Inventada' }, today).some((i) => i.field === 'stage')).toBe(true))
   it('solo fuentes declaradas no publica', () => {
     const s = ok.sources.map((x) => ({ ...x, kind: 'declarado' as const }))
     expect(validateColumn({ ...ok, sources: s }, today).some((i) => /declarado/.test(i.message))).toBe(true)

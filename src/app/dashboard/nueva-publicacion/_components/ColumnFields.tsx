@@ -103,7 +103,7 @@ export function ColumnFields({
   const stale = value.factDate ? daysBetween(value.factDate, new Date()) > FACT_STALE_DAYS : false
   const sectorOptions: string[] = [...COLUMN_SECTORS]
   if (sector && !sectorOptions.includes(sector)) sectorOptions.unshift(sector)
-  const stages: readonly string[] = columnKind === 'opinion' ? COLUMN_STAGES : COLUMN_STAGES.filter((s) => s !== 'No aplica')
+  const stages: readonly string[] = COLUMN_STAGES
 
   function setSource(i: number, patch: Partial<ColumnSource>) {
     set('sources', value.sources.map((s, j) => (j === i ? { ...s, ...patch } : s)))
@@ -187,9 +187,9 @@ export function ColumnFields({
             </select>
           </div>
           <div style={{ flex: '1 1 180px' }} id="field-stage">
-            <label style={LABEL} htmlFor="stage-select">Etapa</label>
+            <label style={LABEL} htmlFor="stage-select">Etapa (opcional)</label>
             <select id="stage-select" value={value.stage} onChange={(e) => set('stage', e.target.value)} style={INPUT}>
-              <option value="">— Elige —</option>
+              <option value="">Sin etapa (columna general)</option>
               {stages.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>

@@ -116,10 +116,10 @@ export function validateColumn(d: ColumnDraft, today: Date = new Date()): Column
     add('country', 'field-country', 'Falta el país principal.')
   if (!d.sectorMain || !(COLUMN_SECTORS as readonly string[]).includes(d.sectorMain))
     add('sector', 'field-sector', 'Falta el sector principal.')
-  if (!d.stage || !(COLUMN_STAGES as readonly string[]).includes(d.stage))
-    add('stage', 'field-stage', 'Falta la etapa.')
-  else if (d.stage === 'No aplica' && d.columnKind !== 'opinion')
-    add('stage', 'field-stage', '"No aplica" solo se permite en columnas de Opinión.')
+  // La etapa es opcional (hay columnas generales, p. ej. el lanzamiento de un modelo de IA).
+  // Si se indica, debe ser una de la lista.
+  if (d.stage && !(COLUMN_STAGES as readonly string[]).includes(d.stage))
+    add('stage', 'field-stage', 'La etapa elegida no es válida.')
 
   // Fuentes
   const filled = d.sources.filter((s) => s.url.trim() || s.title.trim())

@@ -173,9 +173,9 @@ export function ColumnFields({
         <span style={LABEL}>Clasificación</span>
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <div style={{ flex: '1 1 180px' }} id="field-country">
-            <label style={LABEL} htmlFor="country-select">País principal</label>
+            <label style={LABEL} htmlFor="country-select">País principal (opcional)</label>
             <select id="country-select" value={value.country} onChange={(e) => set('country', e.target.value)} style={INPUT}>
-              <option value="">— Elige —</option>
+              <option value="">Sin país (columna general)</option>
               {COLUMN_COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>

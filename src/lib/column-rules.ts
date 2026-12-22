@@ -112,8 +112,9 @@ export function validateColumn(d: ColumnDraft, today: Date = new Date()): Column
   else if (daysBetween(d.factDate, today) > FACT_STALE_DAYS && !d.factDateConfirmed)
     add('factDate', 'field-fact-date', `El hecho tiene más de ${FACT_STALE_DAYS} días: marca "Confirmo que sigue vigente".`)
 
-  if (!d.country || !(COLUMN_COUNTRIES as readonly string[]).includes(d.country))
-    add('country', 'field-country', 'Falta el país principal.')
+  // País y mencionados son opcionales (columnas generales u de opinión). Si se indica país, debe ser de la lista.
+  if (d.country && !(COLUMN_COUNTRIES as readonly string[]).includes(d.country))
+    add('country', 'field-country', 'El país elegido no es válido.')
   if (!d.sectorMain || !(COLUMN_SECTORS as readonly string[]).includes(d.sectorMain))
     add('sector', 'field-sector', 'Falta el sector principal.')
   // La etapa es opcional (hay columnas generales, p. ej. el lanzamiento de un modelo de IA).
@@ -141,13 +142,6 @@ export function validateColumn(d: ColumnDraft, today: Date = new Date()): Column
   })
   if (filled.length >= 2 && !hasReliable)
     add('sources', 'field-sources', 'Al menos una fuente debe ser primaria o de prensa. Con solo "declarado" no se publica.')
-
-  // Mencionados
-  if (d.mentions.length < 1) add('mentions', 'field-mentions', 'Falta al menos 1 mencionado.')
-  d.mentions.forEach((m) => {
-    if (!m.websiteUrl || !isHttpUrl(m.websiteUrl))
-      add('mentions', 'field-mentions', `"${m.name}" no tiene un sitio web válido.`)
-  })
 
   return out
 }

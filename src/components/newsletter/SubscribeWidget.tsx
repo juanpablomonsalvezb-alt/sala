@@ -59,7 +59,7 @@ export default function SubscribeWidget({
 
   if (darkPill) {
     return (
-      <form onSubmit={handleSubmit} className="flex flex-wrap gap-2 w-full max-w-[460px]">
+      <form onSubmit={handleSubmit} className="flex flex-wrap justify-center gap-2 w-full max-w-[460px] mx-auto">
         <input
           type="email"
           value={email}

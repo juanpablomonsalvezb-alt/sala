@@ -35,11 +35,8 @@ describe('validateColumn', () => {
     ['resumen largo', { summary: ['a', 'b', 'x'.repeat(141)] }, 'summary'],
     ['fecha del hecho', { factDate: '' }, 'factDate'],
     ['hecho antiguo sin confirmar', { factDate: '2026-11-01' }, 'factDate'],
-    ['país', { country: '' }, 'country'],
     ['sector', { sectorMain: '' }, 'sector'],
     ['una sola fuente', { sources: ok.sources.slice(0, 1) }, 'sources'],
-    ['mencionados', { mentions: [] }, 'mentions'],
-    ['mencionado sin web', { mentions: [{ name: 'X', websiteUrl: null }] }, 'mentions'],
   ]
   for (const [name, patch, field] of cases) {
     it(`bloquea si falta: ${name}`, () => {
@@ -50,6 +47,12 @@ describe('validateColumn', () => {
 
   it('hecho antiguo pasa si se confirma vigencia', () =>
     expect(validateColumn({ ...ok, factDate: '2026-11-01', factDateConfirmed: true }, today)).toEqual([]))
+  it('país y mencionados son opcionales', () => {
+    expect(validateColumn({ ...ok, country: '', mentions: [] }, today)).toEqual([])
+    expect(validateColumn({ ...ok, mentions: [{ name: 'X', websiteUrl: null }] }, today)).toEqual([])
+  })
+  it('un país fuera de la lista no pasa', () =>
+    expect(validateColumn({ ...ok, country: 'Narnia' }, today).some((i) => i.field === 'country')).toBe(true))
   it('la etapa es opcional', () => {
     expect(validateColumn({ ...ok, stage: '' }, today)).toEqual([])
     expect(validateColumn({ ...ok, stage: 'Semilla' }, today)).toEqual([])

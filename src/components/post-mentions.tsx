@@ -49,12 +49,36 @@ function MentionRow({ label, items }: { label: string; items: MentionCompany[] }
       {items.map((c) => {
         const chip = (
           <span className="inline-flex items-center gap-2 border border-[#DEDEDE] rounded-full px-3 py-1.5 font-sans text-[14px] text-[#121212] bg-white">
-            {c.logoUrl && (
+            {c.logoUrl ? (
               <Image src={c.logoUrl} alt="" width={18} height={18} className="object-contain" />
+            ) : (
+              <span
+                aria-hidden
+                className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[#F1F1F1] text-[10px] font-semibold text-[#666666]"
+              >
+                {c.name.trim().charAt(0).toUpperCase()}
+              </span>
             )}
             {c.name}
           </span>
         )
+        // El sitio web manda: logo y nombre abren la web de la entidad en otra
+        // pestaña. Sin web, cae a su ficha del Radar (si existe).
+        const web = safeWebsite(c.websiteUrl)
+        if (web) {
+          return (
+            <a
+              key={c.id}
+              href={web}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${c.name} (abre su sitio web en otra pestaña)`}
+              className="hover:opacity-80"
+            >
+              {chip}
+            </a>
+          )
+        }
         if (c.radarDealId) {
           return (
             <Link key={c.id} href={`/radar#deal-${c.radarDealId}`} className="hover:opacity-80">
@@ -66,4 +90,14 @@ function MentionRow({ label, items }: { label: string; items: MentionCompany[] }
       })}
     </div>
   )
+}
+
+function safeWebsite(url: string | null): string | null {
+  if (!url) return null
+  try {
+    const u = new URL(url.trim())
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.toString() : null
+  } catch {
+    return null
+  }
 }

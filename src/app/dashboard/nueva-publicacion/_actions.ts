@@ -11,6 +11,7 @@ import {
 } from '@/lib/whatsapp'
 import { sanitizeHtml, stripHtml } from '@/lib/sanitize'
 import { clampFocus } from '@/lib/cover-focus'
+import { validateColumn, type ColumnSource } from '@/lib/column-rules'
 import type { Creator, Post } from '@/types/database'
 
 interface CreatePostInput {
@@ -28,6 +29,17 @@ interface CreatePostInput {
   sector?: string | null
   tags?: string[]
   metaDescription?: string | null
+  // Columnas completas (entrega 1)
+  subtitle?: string
+  coverAlt?: string
+  summary?: string[]
+  factDate?: string
+  factDateConfirmed?: boolean
+  country?: string
+  countriesExtra?: string[]
+  sectorsExtra?: string[]
+  stage?: string
+  sources?: ColumnSource[]
 }
 
 interface UpdatePostInput extends CreatePostInput {
@@ -142,6 +154,97 @@ async function saveMentions(db: any, postId: string, mentionIds: string[]) {
   if (error) console.error('Error saving mentions:', error)
 }
 
+// ── Puerta de publicación de columnas ─────────────────────────────────────────
+// Solo aplica a columnas (no a la Revista) de Nebbuler Oficial. "Guardar
+// borrador" nunca pasa por acá; sí al publicar y al guardar una ya publicada.
+function cleanList(list: string[] | undefined, max: number): string[] {
+  return [...new Set((list ?? []).map((x) => x.trim()).filter(Boolean))].slice(0, max)
+}
+
+function cleanSources(sources: ColumnSource[] | undefined): ColumnSource[] {
+  return (sources ?? [])
+    .filter((s) => s.url?.trim() || s.title?.trim())
+    .slice(0, 20)
+    .map((s) => ({
+      title: (s.title ?? '').trim().slice(0, 300),
+      publisher: (s.publisher ?? '').trim().slice(0, 150),
+      url: (s.url ?? '').trim().slice(0, 1000),
+      sourceDate: /^\d{4}-\d{2}-\d{2}$/.test(s.sourceDate ?? '') ? s.sourceDate : '',
+      kind: s.kind,
+    }))
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function checkPublishGate(db: any, input: CreatePostInput, coverImageUrl: string | null): Promise<string | null> {
+  let mentions: { name: string; websiteUrl: string | null }[] = []
+  const ids = [...new Set((input.mentionIds ?? []).filter((id) => typeof id === 'string'))].slice(0, 30)
+  if (ids.length > 0) {
+    const { data } = await db.from('sala_companies').select('name, website_url').in('id', ids)
+    mentions = ((data ?? []) as { name: string; website_url: string | null }[]).map((c) => ({
+      name: c.name,
+      websiteUrl: c.website_url,
+    }))
+  }
+  const summary = (input.summary ?? []).slice(0, 3)
+  while (summary.length < 3) summary.push('')
+  const issues = validateColumn({
+    title: input.title ?? '',
+    subtitle: input.subtitle ?? '',
+    coverImageUrl: coverImageUrl ?? '',
+    coverAlt: input.coverAlt ?? '',
+    summary,
+    columnKind: input.columnKind === 'opinion' ? 'opinion' : 'analisis',
+    factDate: input.factDate ?? '',
+    factDateConfirmed: !!input.factDateConfirmed,
+    country: input.country ?? '',
+    sectorMain: input.sector ?? '',
+    sectorsExtra: input.sectorsExtra ?? [],
+    stage: input.stage ?? '',
+    sources: cleanSources(input.sources),
+    mentions,
+  })
+  if (issues.length === 0) return null
+  return `Falta completar la columna: ${issues.map((i) => i.message).join(' ')}`
+}
+
+function columnExtraPayload(input: CreatePostInput) {
+  const summary = (input.summary ?? []).map((x) => x.trim())
+  return {
+    subtitle: input.subtitle?.trim() || null,
+    cover_alt: input.coverAlt?.trim() || null,
+    summary: summary.some(Boolean) ? summary : null,
+    fact_date: /^\d{4}-\d{2}-\d{2}$/.test(input.factDate ?? '') ? input.factDate : null,
+    fact_date_confirmed: input.factDate ? !!input.factDateConfirmed : null,
+    country: input.country?.trim() || null,
+    countries_extra: cleanList(input.countriesExtra, 6),
+    sectors_extra: cleanList(input.sectorsExtra, 2),
+    stage: input.stage?.trim() || null,
+  }
+}
+
+// Reemplaza las fuentes del post (mismo patrón que las menciones).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function saveSources(db: any, postId: string, sources: ColumnSource[] | undefined) {
+  if (!sources) return
+  const { error: delError } = await db.from('sala_post_sources').delete().eq('post_id', postId)
+  if (delError) {
+    console.error('Error clearing sources:', delError)
+    return
+  }
+  const rows = cleanSources(sources).map((s, i) => ({
+    post_id: postId,
+    position: i,
+    title: s.title,
+    publisher: s.publisher || null,
+    url: s.url,
+    source_date: s.sourceDate || null,
+    kind: s.kind,
+  }))
+  if (rows.length === 0) return
+  const { error } = await db.from('sala_post_sources').insert(rows)
+  if (error) console.error('Error saving sources:', error)
+}
+
 export async function createPost(input: CreatePostInput): Promise<PostResult> {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -164,6 +267,11 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const supabaseAny = supabase as any
+  const gated = !!creator.is_official && postType === 'post' && input.publish
+  if (gated) {
+    const gateError = await checkPublishGate(supabaseAny, input, coverImageUrl)
+    if (gateError) return { error: gateError }
+  }
   const basePayload = {
     creator_id: creator.id,
     title: input.title.slice(0, 200),
@@ -186,7 +294,8 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
     category: input.category?.trim() || null,
     sector: input.sector?.trim() || null,
     tags: input.tags ?? [],
-    meta_description: input.metaDescription?.trim() || null,
+    meta_description: input.metaDescription?.trim() || input.subtitle?.trim() || null,
+    ...columnExtraPayload(input),
   }
   let { data: postRaw, error: insertError } = await supabaseAny
     .from('sala_posts')
@@ -197,6 +306,9 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
   // Si la migración de category/sector/tags/meta_description todavía no se
   // aplicó (42703 = columna inexistente), reintenta sin esos campos en vez
   // de romper la publicación entera.
+  if (insertError?.code === '42703' && gated) {
+    return { error: 'Falta aplicar la migración de columnas completas en la base de datos.' }
+  }
   if (insertError?.code === '42703') {
     ;({ data: postRaw, error: insertError } = await supabaseAny
       .from('sala_posts')
@@ -215,6 +327,7 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
   if (post && input.mentionIds) {
     await saveMentions(supabaseAny, post.id, input.mentionIds)
   }
+  if (post) await saveSources(supabaseAny, post.id, input.sources)
 
   if (input.publish && post) {
     await notifySubscribers({
@@ -279,6 +392,13 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
   const wasPublished = !!existing.published_at
   const willPublish = input.publish
 
+  // Se exige completitud al publicar y al volver a guardar una columna ya publicada.
+  const gated = !!creator.is_official && postType === 'post' && (willPublish || wasPublished)
+  if (gated) {
+    const gateError = await checkPublishGate(supabaseAny, input, coverImageUrl)
+    if (gateError) return { error: gateError }
+  }
+
   const updatePayload: Record<string, unknown> = {
     title: input.title.slice(0, 200),
     content: safeHtml,
@@ -296,7 +416,8 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     category: input.category?.trim() || null,
     sector: input.sector?.trim() || null,
     tags: input.tags ?? [],
-    meta_description: input.metaDescription?.trim() || null,
+    meta_description: input.metaDescription?.trim() || input.subtitle?.trim() || null,
+    ...columnExtraPayload(input),
   }
   // Solo establecer published_at la primera vez que se publica
   if (!wasPublished && willPublish) {
@@ -311,8 +432,16 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
 
   // Mismo reintento que en createPost: si la migración de category/sector/
   // tags/meta_description todavía no se aplicó, actualiza sin esos campos.
+  if (updateError?.code === '42703' && gated) {
+    return { error: 'Falta aplicar la migración de columnas completas en la base de datos.' }
+  }
   if (updateError?.code === '42703') {
-    const { category: _c, sector: _s, tags: _t, meta_description: _m, ...payloadWithoutSeo } = updatePayload
+    const {
+      category: _c, sector: _s, tags: _t, meta_description: _m,
+      subtitle: _1, cover_alt: _2, summary: _3, fact_date: _4, fact_date_confirmed: _5,
+      country: _6, countries_extra: _7, sectors_extra: _8, stage: _9,
+      ...payloadWithoutSeo
+    } = updatePayload
     ;({ error: updateError } = await supabaseAny
       .from('sala_posts')
       .update(payloadWithoutSeo)
@@ -328,6 +457,7 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
   if (input.mentionIds) {
     await saveMentions(supabaseAny, input.postId, input.mentionIds)
   }
+  await saveSources(supabaseAny, input.postId, input.sources)
 
   // Notificar solo si recién pasó a publicada
   if (!wasPublished && willPublish) {

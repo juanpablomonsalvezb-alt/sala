@@ -10,6 +10,8 @@ import { generatePdfCoverFile } from '@/lib/pdf-thumbnail'
 import type { MentionCompany } from '@/lib/mentions'
 import { coverObjectPosition, type CoverFocus } from '@/lib/cover-focus'
 import MentionsField from './MentionsField'
+import { ColumnFields, type ColumnFieldsValue } from './ColumnFields'
+import { validateColumn } from '@/lib/column-rules'
 
 type PostInitial = {
   id: string
@@ -30,6 +32,16 @@ type PostInitial = {
   sector: string | null
   tags: string[]
   metaDescription: string | null
+  subtitle?: string | null
+  coverAlt?: string | null
+  summary?: string[] | null
+  factDate?: string | null
+  factDateConfirmed?: boolean | null
+  country?: string | null
+  countriesExtra?: string[] | null
+  sectorsExtra?: string[] | null
+  stage?: string | null
+  sources?: ColumnFieldsValue['sources']
 }
 
 // Guardamos el path dentro del bucket privado, no una URL: la URL se firma
@@ -91,6 +103,51 @@ export default function NuevaPublicacionClient({
   const [sector, setSector] = useState(initial?.sector ?? '')
   const [tagsInput, setTagsInput] = useState((initial?.tags ?? []).join(', '))
   const [metaDescription, setMetaDescription] = useState(initial?.metaDescription ?? '')
+  const [cf, setCf] = useState<ColumnFieldsValue>({
+    subtitle: initial?.subtitle ?? '',
+    coverAlt: initial?.coverAlt ?? '',
+    summary: initial?.summary ?? ['', '', ''],
+    factDate: initial?.factDate ?? '',
+    factDateConfirmed: !!initial?.factDateConfirmed,
+    country: initial?.country ?? '',
+    countriesExtra: initial?.countriesExtra ?? [],
+    sectorsExtra: initial?.sectorsExtra ?? [],
+    stage: initial?.stage ?? '',
+    sources: initial?.sources ?? [],
+  })
+  const columnExtra = {
+    subtitle: cf.subtitle,
+    coverAlt: cf.coverAlt,
+    summary: cf.summary,
+    factDate: cf.factDate,
+    factDateConfirmed: cf.factDateConfirmed,
+    country: cf.country,
+    countriesExtra: cf.countriesExtra,
+    sectorsExtra: cf.sectorsExtra,
+    stage: cf.stage,
+    sources: cf.sources,
+  }
+  // La puerta de publicación solo aplica a columnas de Nebbuler Oficial.
+  const gateActive = isOfficial && postType === 'post'
+  const issues = gateActive
+    ? validateColumn({
+        title,
+        subtitle: cf.subtitle,
+        coverImageUrl,
+        coverAlt: cf.coverAlt,
+        summary: [0, 1, 2].map((i) => cf.summary[i] ?? ''),
+        columnKind,
+        factDate: cf.factDate,
+        factDateConfirmed: cf.factDateConfirmed,
+        country: cf.country,
+        sectorMain: sector,
+        sectorsExtra: cf.sectorsExtra,
+        stage: cf.stage,
+        sources: cf.sources,
+        mentions: mentions.map((m) => ({ name: m.name, websiteUrl: m.websiteUrl })),
+      })
+    : []
+  const publishBlocked = gateActive && issues.length > 0
   const tags = tagsInput.split(',').map((t) => t.trim()).filter(Boolean)
   const [revistaPdf, setRevistaPdf] = useState<RevistaPdf>(
     initial?.revistaPdfPath
@@ -129,6 +186,7 @@ export default function NuevaPublicacionClient({
             sector,
             tags,
             metaDescription,
+            ...columnExtra,
           })
         : await createPost({
             title: title.trim(),
@@ -145,6 +203,7 @@ export default function NuevaPublicacionClient({
             sector,
             tags,
             metaDescription,
+            ...columnExtra,
           })
 
       if (result.error) setError(result.error)
@@ -153,7 +212,7 @@ export default function NuevaPublicacionClient({
         setTimeout(() => setSavedMsg(''), 3000)
       }
     })
-  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription, columnExtra])
 
   const handlePublish = useCallback(() => {
     const plainText = content.replace(/<[^>]*>/g, '').trim()
@@ -186,6 +245,7 @@ export default function NuevaPublicacionClient({
             sector,
             tags,
             metaDescription,
+            ...columnExtra,
           })
         : await createPost({
             title: title.trim(),
@@ -202,11 +262,12 @@ export default function NuevaPublicacionClient({
             sector,
             tags,
             metaDescription,
+            ...columnExtra,
           })
 
       if (result.error) setError(result.error)
     })
-  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription, columnExtra])
 
   return (
     <main
@@ -270,7 +331,7 @@ export default function NuevaPublicacionClient({
 
           <button
             onClick={handleSaveDraft}
-            disabled={isPending}
+            disabled={isPending || (publishBlocked && !!initial?.isPublished)}
             style={{
               fontSize: '13px',
               fontWeight: 500,
@@ -288,7 +349,8 @@ export default function NuevaPublicacionClient({
 
           <button
             onClick={handlePublish}
-            disabled={isPending}
+            disabled={isPending || publishBlocked}
+            title={publishBlocked ? 'Completa los pendientes para publicar' : undefined}
             style={{
               fontSize: '13px',
               fontWeight: 600,
@@ -296,8 +358,8 @@ export default function NuevaPublicacionClient({
               background: '#121212',
               border: '1px solid #121212',
               padding: '7px 20px',
-              cursor: isPending ? 'not-allowed' : 'pointer',
-              opacity: isPending ? 0.5 : 1,
+              cursor: isPending || publishBlocked ? 'not-allowed' : 'pointer',
+              opacity: isPending || publishBlocked ? 0.5 : 1,
               fontFamily: 'var(--font-sans, sans-serif)',
             }}
           >
@@ -312,7 +374,39 @@ export default function NuevaPublicacionClient({
 
       <div style={{ flex: 1, overflowY: 'auto' }}>
         <div style={{ maxWidth: '780px', margin: '0 auto', padding: '0 52px' }}>
+          {publishBlocked && (
+            <div
+              role="status"
+              data-testid="pending-list"
+              style={{
+                margin: '20px 0 0', padding: '12px 16px', border: '1px solid #DEDEDE',
+                borderLeft: '3px solid #FF4F00', background: '#FAFAFA',
+                fontFamily: 'var(--font-sans, sans-serif)', fontSize: '13px', color: '#121212',
+              }}
+            >
+              <strong style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                Pendiente para publicar ({issues.length})
+              </strong>
+              <ul style={{ margin: '8px 0 0', paddingLeft: '18px', lineHeight: 1.6 }}>
+                {issues.map((it, i) => (
+                  <li key={`${it.field}-${i}`}>
+                    <a
+                      href={`#${it.anchor}`}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        document.getElementById(it.anchor)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                      }}
+                      style={{ color: '#121212', textDecoration: 'underline' }}
+                    >
+                      {it.message}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <input
+            id="field-title"
             type="text"
             value={title}
             onChange={(e) => {
@@ -469,12 +563,27 @@ export default function NuevaPublicacionClient({
                 </div>
               </div>
 
-              <CoverImageField
-                value={coverImageUrl}
-                onChange={setCoverImageUrl}
-                focus={coverFocus}
-                onFocusChange={setCoverFocus}
-              />
+              <div id="field-cover">
+                <CoverImageField
+                  value={coverImageUrl}
+                  onChange={setCoverImageUrl}
+                  focus={coverFocus}
+                  onFocusChange={setCoverFocus}
+                />
+              </div>
+              {postType === 'post' && (
+                <div id="field-cover-alt">
+                  <label style={{ ...SEO_LABEL_STYLE, display: 'block', marginBottom: '6px', fontSize: '10px' }} htmlFor="cover-alt-input">
+                    Texto alternativo de la portada
+                  </label>
+                  <input
+                    id="cover-alt-input" type="text" value={cf.coverAlt}
+                    onChange={(e) => setCf({ ...cf, coverAlt: e.target.value })}
+                    placeholder="Describe lo que se ve en la imagen"
+                    style={SEO_INPUT_STYLE}
+                  />
+                </div>
+              )}
 
               {postType === 'revista' && (
                 <RevistaPdfField
@@ -485,18 +594,28 @@ export default function NuevaPublicacionClient({
                 />
               )}
 
-              <MentionsField
-                options={companies}
-                value={mentions}
-                onChange={setMentions}
-                onOptionAdded={(c) => setCompanies((prev) => [...prev, c])}
-              />
+              <div id="field-mentions">
+                <MentionsField
+                  options={companies}
+                  value={mentions}
+                  onChange={setMentions}
+                  onOptionAdded={(c) => setCompanies((prev) => [...prev, c])}
+                />
+              </div>
+
+              {postType === 'post' && (
+                <ColumnFields
+                  value={cf}
+                  onChange={setCf}
+                  sector={sector}
+                  onSectorChange={setSector}
+                  columnKind={columnKind}
+                />
+              )}
 
               <SeoFields
                 category={category}
                 onCategoryChange={setCategory}
-                sector={sector}
-                onSectorChange={setSector}
                 tagsInput={tagsInput}
                 onTagsInputChange={setTagsInput}
                 metaDescription={metaDescription}
@@ -545,8 +664,6 @@ const SEO_INPUT_STYLE: CSSProperties = {
 function SeoFields({
   category,
   onCategoryChange,
-  sector,
-  onSectorChange,
   tagsInput,
   onTagsInputChange,
   metaDescription,
@@ -554,8 +671,6 @@ function SeoFields({
 }: {
   category: string
   onCategoryChange: (v: string) => void
-  sector: string
-  onSectorChange: (v: string) => void
   tagsInput: string
   onTagsInputChange: (v: string) => void
   metaDescription: string
@@ -575,18 +690,6 @@ function SeoFields({
             value={category}
             onChange={(e) => onCategoryChange(e.target.value)}
             placeholder="Startups y Negocios"
-            style={SEO_INPUT_STYLE}
-          />
-        </div>
-        <div style={{ flex: '1 1 160px' }}>
-          <label style={{ ...SEO_LABEL_STYLE, display: 'block', marginBottom: '6px', fontSize: '10px' }}>
-            Sector
-          </label>
-          <input
-            type="text"
-            value={sector}
-            onChange={(e) => onSectorChange(e.target.value)}
-            placeholder="AI"
             style={SEO_INPUT_STYLE}
           />
         </div>
@@ -612,7 +715,7 @@ function SeoFields({
         <textarea
           value={metaDescription}
           onChange={(e) => onMetaDescriptionChange(e.target.value.slice(0, 160))}
-          placeholder="Resumen para buscadores: qué pasó, con qué monto, y por qué importa."
+          placeholder="Opcional. Si la dejas vacía se usa la bajada."
           rows={2}
           style={{ ...SEO_INPUT_STYLE, resize: 'vertical', fontFamily: 'var(--font-sans, sans-serif)' }}
         />

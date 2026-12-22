@@ -20,6 +20,7 @@ import { type FounderData, FOUNDER_PATH, FOUNDER_URL, FOUNDER_INITIALS, founderR
 import { getFounder } from '@/lib/founder-server'
 import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
 import PostMentions from '@/components/post-mentions'
+import PostSources from '@/components/post-sources'
 import PostComments from '@/components/comments/post-comments'
 
 // ISR: revalidate each article every 1 hour on-demand
@@ -558,6 +559,16 @@ export default async function PostPage({
       ? await signRevistaPdf(post.revista_pdf_path)
       : null
 
+  // Bajada y resumen en 3 líneas (columnas completas). Las columnas antiguas
+  // no los tienen y se muestran igual que antes.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rawPost = post as any
+  const postSubtitle: string | null = rawPost.subtitle?.trim() || null
+  const summaryLines: string[] = Array.isArray(rawPost.summary)
+    ? rawPost.summary.map((l: unknown) => String(l ?? '').trim()).filter(Boolean)
+    : []
+  const postSummary: string[] | null = summaryLines.length > 0 ? summaryLines : null
+
   const breadcrumbsJsonLd = breadcrumbListSchema([
     { name: 'Nebbuler', url: 'https://nebbuler.com' },
     { name: 'Columnas', url: 'https://nebbuler.com/columnas' },
@@ -620,6 +631,24 @@ export default async function PostPage({
               >
                 {post.title}
               </h1>
+              {postSubtitle && (
+                <p className="font-serif text-[1.2rem] leading-snug text-[#444444] mb-5">{postSubtitle}</p>
+              )}
+              {postSummary && (
+                <aside
+                  aria-label="Resumen en 3 líneas"
+                  className="mb-5 border border-[#DEDEDE] bg-[#FAFAFA] px-5 py-4"
+                >
+                  <ol className="font-sans text-[14px] leading-relaxed text-[#121212] space-y-1.5 list-none p-0 m-0">
+                    {postSummary.map((line, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="text-[#FF4F00] font-semibold [font-variant-numeric:tabular-nums]">{i + 1}</span>
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </aside>
+              )}
               {/* El excerpt es siempre los primeros 200 caracteres del cuerpo
                   (ver _actions.ts) — mostrarlo acá como bajada repetía
                   textual el arranque del artículo. Se sigue usando en
@@ -752,6 +781,7 @@ export default async function PostPage({
               </div>
             )}
 
+            <PostSources postId={post.id} />
             <PostMentions postId={post.id} />
 
             {(post.is_free || isSubscribed) && (

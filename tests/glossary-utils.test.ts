@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { GLOSSARY, slugifyTerm } from '../src/lib/glossary'
-import { isPublished, termWords, getTermBySlug, indexableTerms, isIndexable, pageHeading, publicTerms, relatedTerms } from '../src/lib/glossary-utils'
+import { countWords, isPublished, termWords, getTermBySlug, indexableTerms, isIndexable, pageHeading, publicTerms, relatedTerms } from '../src/lib/glossary-utils'
 
 describe('glosario', () => {
   it('los slugs son únicos', () => {
@@ -34,12 +34,32 @@ describe('glosario', () => {
   })
   it('los términos con explicación están completos y sus relacionados existen', () => {
     const names = new Set(GLOSSARY.map((t) => t.term))
-    const drafts = GLOSSARY.filter((t) => t.explanation) // tandas 1 y 2
-    expect(drafts.length).toBe(14)
+    const drafts = GLOSSARY.filter((t) => t.explanation)
+    expect(drafts.length).toBe(7)
     for (const d of drafts) {
       expect(d.explanation && d.formula && d.example).toBeTruthy()
       expect(termWords(d)).toBeGreaterThanOrEqual(120)
       for (const r of d.related ?? []) expect(names.has(r)).toBe(true)
     }
+  })
+  it('la tanda 2 sigue con su versión corta publicada y el texto nuevo pendiente en `proposed`', () => {
+    const names = new Set(GLOSSARY.map((t) => t.term))
+    const pend = GLOSSARY.filter((t) => t.proposed)
+    expect(pend.map((t) => t.term).sort()).toEqual(['ARR', 'Burn rate', 'Cap table', 'Churn', 'Runway', 'SAFE', 'Term sheet'])
+    for (const t of pend) {
+      expect(isPublished(t)).toBe(true)
+      expect(t.explanation).toBeUndefined()
+      expect(countWords(t.proposed!.def) + countWords(t.proposed!.explanation)).toBeGreaterThanOrEqual(120)
+      for (const r of t.proposed!.related ?? []) expect(names.has(r)).toBe(true)
+    }
+  })
+  it('el texto pendiente no trae cifras de referencia sin fuente', () => {
+    const txt = GLOSSARY.filter((t) => t.proposed).map((t) => t.proposed!.explanation).join(' ')
+    for (const bad of ['18 y 24', '18 a 24', '2 a 3 %', 'uno o dos millones', 'Lo habitual hoy']) expect(txt).not.toContain(bad)
+  })
+  it('el SAFE aclara que el ejemplo es post-money y que existen versiones pre-money', () => {
+    const t = GLOSSARY.find((x) => x.term === 'SAFE')!.proposed!
+    expect(t.example).toContain('post-money')
+    expect(t.explanation).toContain('pre-money')
   })
 })

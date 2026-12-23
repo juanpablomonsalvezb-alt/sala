@@ -13,7 +13,7 @@ describe('glosario', () => {
     expect(isIndexable(d)).toBe(false)
   })
   it('un término corto es público pero no indexable', () => {
-    const t = getTermBySlug('runway')!
+    const t = getTermBySlug('mvp')!
     expect(t).toBeTruthy()
     expect(isIndexable(t)).toBe(false)
   })
@@ -32,10 +32,10 @@ describe('glosario', () => {
       expect(r.every((x) => x.term !== t.term)).toBe(true)
     }
   })
-  it('los términos de valoración están completos y sus relacionados existen', () => {
+  it('los términos con explicación están completos y sus relacionados existen', () => {
     const names = new Set(GLOSSARY.map((t) => t.term))
-    const drafts = GLOSSARY.filter((t) => t.explanation)
-    expect(drafts.length).toBe(7)
+    const drafts = GLOSSARY.filter((t) => t.explanation) // tandas 1 y 2
+    expect(drafts.length).toBe(14)
     for (const d of drafts) {
       expect(d.explanation && d.formula && d.example).toBeTruthy()
       expect(termWords(d)).toBeGreaterThanOrEqual(120)

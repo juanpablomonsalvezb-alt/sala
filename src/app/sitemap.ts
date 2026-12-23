@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { indexableTerms } from '@/lib/glossary-utils'
 import { createClient } from '@/lib/supabase/server'
 import { getSemilleroProjects } from '@/lib/semillero'
 import { creators as staticCreators } from '@/data/creators'
@@ -119,6 +120,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/precios`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/terminos`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.2 },
     { url: `${BASE}/privacidad`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.2 },
+    ...indexableTerms().map((t) => ({ url: `${BASE}/glosario/${t.slug}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...semilleroRoutes,
     ...dbEntries,
     ...staticEntries,

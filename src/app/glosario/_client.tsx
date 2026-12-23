@@ -1,17 +1,28 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { GLOSSARY, GLOSSARY_CATEGORIES, slugifyTerm, type GlossaryCategory } from '@/lib/glossary'
+import { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { GLOSSARY_CATEGORIES, type GlossaryCategory } from '@/lib/glossary'
+
+type Item = { term: string; slug: string; def: string; alt?: string; category: GlossaryCategory }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
-export default function GlossaryClient() {
+export default function GlossaryClient({ terms }: { terms: Item[] }) {
+  const router = useRouter()
   const [q, setQ] = useState('')
   const [cat, setCat] = useState<GlossaryCategory | 'Todas'>('Todas')
 
+  // Enlaces viejos /glosario#termino → /glosario/termino
+  useEffect(() => {
+    const h = decodeURIComponent(window.location.hash.replace(/^#/, ''))
+    if (h && terms.some((t) => t.slug === h)) router.replace(`/glosario/${h}`)
+  }, [terms, router])
+
   const sorted = useMemo(
-    () => [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term, 'es')),
-    [],
+    () => [...terms].sort((a, b) => a.term.localeCompare(b.term, 'es')),
+    [terms],
   )
 
   const filtered = useMemo(() => {
@@ -32,8 +43,6 @@ export default function GlossaryClient() {
     }
     return [...map.entries()]
   }, [filtered])
-
-  const known = useMemo(() => new Set(GLOSSARY.map((t) => t.term)), [])
 
   return (
     <div>
@@ -93,40 +102,19 @@ export default function GlossaryClient() {
           <h2 className="font-serif font-bold text-[32px] text-[#FF4F00] border-b border-[#111] pb-2 mb-2">{l}</h2>
           <dl>
             {items.map((t) => (
-              <div key={t.term} id={slugifyTerm(t.term)} className="py-5 border-b border-[#E4E0DA] scroll-mt-24">
+              <div key={t.slug} className="py-5 border-b border-[#E4E0DA]">
                 <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <a href={`#${slugifyTerm(t.term)}`} className="font-serif font-bold text-[20px] text-[#111] hover:text-[#FF4F00]">
+                  <Link href={`/glosario/${t.slug}`} className="font-serif font-bold text-[20px] text-[#111] hover:text-[#C8420F]">
                     {t.term}
-                  </a>
+                  </Link>
                   {t.alt && <span className="text-[12px] italic text-[#767676]">{t.alt}</span>}
                   <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#767676] border border-[#CFCAC3] px-1.5 py-0.5">
                     {t.category}
                   </span>
                 </dt>
                 <dd className="mt-2 text-[15px] leading-relaxed text-[#333] max-w-2xl">
-                  {t.def}
-                  {t.related && t.related.length > 0 && (
-                    <span className="block mt-2 text-[12px] text-[#767676]">
-                      Ver también:{' '}
-                      {t.related
-                        .filter((r) => known.has(r))
-                        .map((r, i) => (
-                          <span key={r}>
-                            {i > 0 && ', '}
-                            <a
-                              href={`#${slugifyTerm(r)}`}
-                              onClick={() => {
-                                setQ('')
-                                setCat('Todas')
-                              }}
-                              className="underline hover:text-[#FF4F00]"
-                            >
-                              {r}
-                            </a>
-                          </span>
-                        ))}
-                    </span>
-                  )}
+                  {t.def}{' '}
+                  <Link href={`/glosario/${t.slug}`} className="whitespace-nowrap text-[13px] underline hover:text-[#C8420F]">Ver más</Link>
                 </dd>
               </div>
             ))}

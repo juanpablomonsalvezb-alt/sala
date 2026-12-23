@@ -16,6 +16,14 @@ export interface GlossaryTerm {
   alt?: string
   /** Otros términos del glosario relacionados. */
   related?: string[]
+  /** Explicación larga (párrafos separados por línea en blanco; **negrita** para encabezados). */
+  explanation?: string
+  /** Fórmula, si aplica. */
+  formula?: string
+  /** Ejemplo latinoamericano con cifras ilustrativas. */
+  example?: string
+  /** 'borrador' no se muestra en el sitio. Por defecto: 'publicado'. */
+  status?: 'borrador' | 'publicado'
 }
 
 export const GLOSSARY_CATEGORIES: GlossaryCategory[] = [
@@ -217,6 +225,12 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'Vanity metric', category: 'Jerga y cultura', alt: 'Métrica de vanidad', def: 'Cifra que luce bien pero no refleja salud del negocio, como descargas totales o seguidores.' },
   { term: 'Unicorn hunting', category: 'Jerga y cultura', def: 'Fondos o medios que buscan solo al próximo unicornio, ignorando negocios sólidos pero más pequeños.' },
   { term: 'Hype cycle', category: 'Jerga y cultura', alt: 'Ciclo de expectativas', def: 'Ciclo en que una tecnología pasa de expectativas infladas a desilusión antes de madurar. Ayuda a leer olas como cripto, metaverso o IA.' },
+  // ── Borradores (sin contenido: no se muestran ni van al sitemap hasta completarlos) ──
+  { term: 'Enterprise value (EV)', category: 'Salida y valoración', alt: 'Valor empresa', def: '', status: 'borrador' },
+  { term: 'Equity value', category: 'Salida y valoración', alt: 'Valor patrimonial', def: '', status: 'borrador' },
+  { term: 'EBIT', category: 'Métricas', alt: 'Resultado operativo', def: '', status: 'borrador' },
+  { term: 'EV/EBITDA', category: 'Salida y valoración', def: '', status: 'borrador' },
+  { term: 'EV/EBIT', category: 'Salida y valoración', def: '', status: 'borrador' },
 ]
 
 export function slugifyTerm(term: string): string {

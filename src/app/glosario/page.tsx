@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Nav from '@/components/nav'
-import { GLOSSARY, slugifyTerm } from '@/lib/glossary'
+import { indexableTerms, publicTerms } from '@/lib/glossary-utils'
 import GlossaryClient from './_client'
 
 export const metadata: Metadata = {
@@ -17,11 +17,12 @@ export default function GlosarioPage() {
     name: 'Glosario Nebbuler',
     url: 'https://nebbuler.com/glosario',
     inLanguage: 'es',
-    hasDefinedTerm: GLOSSARY.map((t) => ({
+    // Solo los términos indexables: los cortos quedan fuera del marcado igual que del sitemap.
+    hasDefinedTerm: indexableTerms().map((t) => ({
       '@type': 'DefinedTerm',
       name: t.term,
       description: t.def,
-      url: `https://nebbuler.com/glosario#${slugifyTerm(t.term)}`,
+      url: `https://nebbuler.com/glosario/${t.slug}`,
       inDefinedTermSet: 'https://nebbuler.com/glosario',
     })),
   }
@@ -40,7 +41,7 @@ export default function GlosarioPage() {
         </div>
       </header>
       <main className="max-w-4xl mx-auto px-6 py-12">
-        <GlossaryClient />
+        <GlossaryClient terms={publicTerms().map(({ term, slug, def, alt, category }) => ({ term, slug, def, alt, category }))} />
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>

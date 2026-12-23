@@ -23,7 +23,7 @@ export default function PrivacidadPage() {
       <main className="max-w-3xl mx-auto px-6 py-16">
         <p className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#999] mb-4">Legal</p>
         <h1 className="font-serif text-[36px] font-bold text-[#121212] mb-2">Política de Privacidad</h1>
-        <p className="font-sans text-[13px] text-[#999] mb-12">Última actualización: 11 de mayo de 2026 · Versión 1.0</p>
+        <p className="font-sans text-[13px] text-[#999] mb-12">Última actualización: 22 de diciembre de 2026</p>
 
         <div className="max-w-none font-sans text-[15px] text-[#333] leading-relaxed space-y-10">
 
@@ -129,10 +129,19 @@ export default function PrivacidadPage() {
             <p className="mb-3">Usamos las siguientes cookies y mecanismos de almacenamiento:</p>
             <ul className="space-y-2 list-disc pl-5">
               <li><strong>Esenciales (sin consentimiento previo):</strong> mantienen tu sesión iniciada y aseguran el funcionamiento del sitio. Sin estas, la plataforma no opera.</li>
-              <li><strong>De analítica agregada:</strong> usamos Google Analytics 4 para medir el tráfico y el uso del sitio (páginas vistas, clics en postulaciones, suscripciones al boletín y clics en empresas mencionadas). Anonimizamos la dirección IP y no usamos estos datos para publicidad personalizada. Puedes bloquearlas desde tu navegador o con la extensión oficial de exclusión de Google Analytics.</li>
+              <li><strong>De analítica:</strong> las usa Google Analytics para medir visitas. Ver la sección «Medición de visitas (Google Analytics)» más abajo.</li>
               <li><strong>De terceros:</strong> impuestas por Google y LinkedIn solo durante el flujo de autenticación OAuth (si eliges esa vía).</li>
             </ul>
             <p className="mt-3">Puedes configurar tu navegador para bloquear o eliminar cookies. Tener en cuenta que bloquear las cookies esenciales impedirá iniciar sesión.</p>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-4">Medición de visitas (Google Analytics)</h2>
+            <p className="mb-3">Usamos Google Analytics 4, un servicio de Google, para saber cuántas personas visitan Nebbuler, qué páginas leen y desde dónde llegan (por ejemplo, desde Google, desde un enlace en redes o desde el boletín). Así decidimos qué contenidos publicar y mejorar.</p>
+            <p className="mb-3">Para esto se recogen datos como las páginas visitadas, el tipo de dispositivo y navegador, la ubicación aproximada (país y ciudad) y la fuente de la visita. También registramos algunas acciones, como pulsar &quot;Postular mi startup&quot;, suscribirse al boletín o abrir el sitio de una empresa mencionada en una columna. En esos registros no enviamos nombres ni correos electrónicos.</p>
+            <p className="mb-3">Google Analytics usa cookies propias (por ejemplo, <code className="font-sans">_ga</code>) para distinguir visitas. Conservamos estos datos durante [PLAZO DE RETENCIÓN, a confirmar en Analytics].</p>
+            <p className="mb-3">Puedes evitar la medición configurando tu navegador para bloquear cookies, o instalando el complemento de inhabilitación de Google Analytics para navegadores. Para ejercer tus derechos sobre tus datos personales, escríbenos a <a href="mailto:hello@nebbuler.com" className="text-[#FF4F00] underline">hello@nebbuler.com</a>.</p>
+            <p>[BASE LEGAL Y ACTUALIZACIÓN POR LEY 21.719: a completar tras revisión legal.]</p>
           </section>
 
           <section>
@@ -165,6 +174,8 @@ export default function PrivacidadPage() {
             <p>Para cualquier consulta de privacidad: <a href="mailto:hello@nebbuler.com" className="text-[#FF4F00] underline">hello@nebbuler.com</a></p>
           </section>
         </div>
+
+        <p className="mt-12 font-sans text-[13px] text-[#999]">Última actualización: 22 de diciembre de 2026</p>
 
         <div className="mt-16 pt-8 border-t border-[#DEDEDE]">
           <Link href="/" className="font-sans text-[13px] text-[#666] hover:text-[#121212] transition-colors">← Volver al inicio</Link>

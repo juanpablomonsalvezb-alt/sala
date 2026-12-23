@@ -21,7 +21,7 @@ describe('glosario', () => {
     const t = { term: 'X', category: 'Métricas' as const, def: 'a '.repeat(50), explanation: 'b '.repeat(80) }
     expect(isIndexable(t)).toBe(true)
   })
-  it('solo los 7 términos de valoración son indexables por ahora', () => expect(indexableTerms().map((t) => t.slug).sort()).toEqual(['ebit','ebitda','enterprise-value-ev','equity-value','ev-ebit','ev-ebitda','multiplo-de-valoracion']))
+  it('son indexables los 7 de valoración y los 7 de la tanda 2', () => expect(indexableTerms().map((t) => t.slug).sort()).toEqual(['arr','burn-rate','cap-table','churn','ebit','ebitda','enterprise-value-ev','equity-value','ev-ebit','ev-ebitda','multiplo-de-valoracion','runway','safe','term-sheet']))
   it('título singular y plural', () => {
     expect(pageHeading({ term: 'Runway', category: 'Métricas', def: 'x' })).toBe('Qué es Runway')
     expect(pageHeading({ term: 'Unit economics', category: 'Métricas', def: 'x' })).toBe('Qué son Unit economics')
@@ -35,30 +35,30 @@ describe('glosario', () => {
   it('los términos con explicación están completos y sus relacionados existen', () => {
     const names = new Set(GLOSSARY.map((t) => t.term))
     const drafts = GLOSSARY.filter((t) => t.explanation)
-    expect(drafts.length).toBe(7)
+    expect(drafts.length).toBe(14)
     for (const d of drafts) {
       expect(d.explanation && d.formula && d.example).toBeTruthy()
       expect(termWords(d)).toBeGreaterThanOrEqual(120)
       for (const r of d.related ?? []) expect(names.has(r)).toBe(true)
     }
   })
-  it('la tanda 2 sigue con su versión corta publicada y el texto nuevo pendiente en `proposed`', () => {
-    const names = new Set(GLOSSARY.map((t) => t.term))
-    const pend = GLOSSARY.filter((t) => t.proposed)
-    expect(pend.map((t) => t.term).sort()).toEqual(['ARR', 'Burn rate', 'Cap table', 'Churn', 'Runway', 'SAFE', 'Term sheet'])
-    for (const t of pend) {
-      expect(isPublished(t)).toBe(true)
-      expect(t.explanation).toBeUndefined()
-      expect(countWords(t.proposed!.def) + countWords(t.proposed!.explanation)).toBeGreaterThanOrEqual(120)
-      for (const r of t.proposed!.related ?? []) expect(names.has(r)).toBe(true)
+  it('la tanda 2 está aprobada: explicación completa y relacionados existentes', () => {
+    const names = new Set(GLOSSARY.map((x) => x.term))
+    const tanda2 = ['SAFE', 'Runway', 'ARR', 'Churn', 'Burn rate', 'Cap table', 'Term sheet']
+    for (const name of tanda2) {
+      const x = GLOSSARY.find((g) => g.term === name)!
+      expect(x.proposed).toBeUndefined()
+      expect(isIndexable(x)).toBe(true)
+      expect(x.formula && x.example).toBeTruthy()
+      for (const r of x.related ?? []) expect(names.has(r)).toBe(true)
     }
   })
-  it('el texto pendiente no trae cifras de referencia sin fuente', () => {
-    const txt = GLOSSARY.filter((t) => t.proposed).map((t) => t.proposed!.explanation).join(' ')
-    for (const bad of ['18 y 24', '18 a 24', '2 a 3 %', 'uno o dos millones', 'Lo habitual hoy']) expect(txt).not.toContain(bad)
+  it('el texto largo no trae cifras de referencia sin fuente', () => {
+    const txt = GLOSSARY.filter((t) => t.explanation).map((t) => `${t.def} ${t.explanation}`).join(' ')
+    for (const bad of ['18 y 24', '18 a 24', '2 a 3 %', 'uno o dos millones', 'Lo habitual hoy', 'críticas más comunes', 'Quien invirtió']) expect(txt).not.toContain(bad)
   })
   it('el SAFE aclara que el ejemplo es post-money y que existen versiones pre-money', () => {
-    const t = GLOSSARY.find((x) => x.term === 'SAFE')!.proposed!
+    const t = GLOSSARY.find((x) => x.term === 'SAFE')!
     expect(t.example).toContain('post-money')
     expect(t.explanation).toContain('pre-money')
   })

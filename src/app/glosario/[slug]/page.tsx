@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Nav from '@/components/nav'
-import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
+import NewsletterBanner from '@/components/newsletter/NewsletterBanner'
 import { createClient } from '@/lib/supabase/server'
 import { getTermBySlug, isIndexable, pageHeading, publicTerms, relatedTerms } from '@/lib/glossary-utils'
 
@@ -170,11 +170,7 @@ export default async function TermPage({ params }: { params: Promise<{ slug: str
           </section>
         )}
 
-        <section className="mt-12 bg-[#0D0D0D] text-white px-6 py-8">
-          <p className="font-serif font-bold text-[22px] mb-1">El venture capital de LATAM, cada semana en tu correo</p>
-          <p className="font-sans text-[14px] text-[#A0A0A0] mb-4">Rondas, startups y análisis, sin relleno. Gratis y puedes salir cuando quieras.</p>
-          <SubscribeWidget darkPill placeholder="tu@correo.com" ctaLabel="Suscribirme" />
-        </section>
+        <NewsletterBanner />
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>

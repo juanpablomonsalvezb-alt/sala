@@ -139,9 +139,9 @@ export default function PrivacidadPage() {
             <h2 className="font-serif text-[22px] font-bold text-[#121212] mb-4">Medición de visitas (Google Analytics)</h2>
             <p className="mb-3">Usamos Google Analytics 4, un servicio de Google, para saber cuántas personas visitan Nebbuler, qué páginas leen y desde dónde llegan (por ejemplo, desde Google, desde un enlace en redes o desde el boletín). Así decidimos qué contenidos publicar y mejorar.</p>
             <p className="mb-3">Para esto se recogen datos como las páginas visitadas, el tipo de dispositivo y navegador, la ubicación aproximada (país y ciudad) y la fuente de la visita. También registramos algunas acciones, como pulsar &quot;Postular mi startup&quot;, suscribirse al boletín o abrir el sitio de una empresa mencionada en una columna. En esos registros no enviamos nombres ni correos electrónicos.</p>
-            <p className="mb-3">Google Analytics usa cookies propias (por ejemplo, <code className="font-sans">_ga</code>) para distinguir visitas. Conservamos estos datos durante [PLAZO DE RETENCIÓN, a confirmar en Analytics].</p>
+            <p className="mb-3">Google Analytics usa cookies propias (por ejemplo, <code className="font-sans">_ga</code>) para distinguir visitas. Conservamos estos datos durante 14 meses.</p>
             <p className="mb-3">Puedes evitar la medición configurando tu navegador para bloquear cookies, o instalando el complemento de inhabilitación de Google Analytics para navegadores. Para ejercer tus derechos sobre tus datos personales, escríbenos a <a href="mailto:hello@nebbuler.com" className="text-[#FF4F00] underline">hello@nebbuler.com</a>.</p>
-            <p>[BASE LEGAL Y ACTUALIZACIÓN POR LEY 21.719: a completar tras revisión legal.]</p>
+            {/* TODO(legal): completar base legal y actualización por Ley 21.719 tras revisión de un abogado. Texto aún sin revisar. */}
           </section>
 
           <section>

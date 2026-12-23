@@ -53,13 +53,24 @@ async function relatedColumns(term: string, alt?: string): Promise<RelatedColumn
   }
 }
 
+// Párrafos separados por línea en blanco. **Texto** va en negrita (encabezado en línea o de línea completa).
+function Bold({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+        part.startsWith('**') ? <strong key={i} className="font-semibold text-[#111]">{part.slice(2, -2)}</strong> : part,
+      )}
+    </>
+  )
+}
+
 function Prose({ text }: { text: string }) {
   return (
     <>
       {text.split(/\n{2,}/).map((block, i) => {
         const m = block.match(/^\*\*(.+?)\*\*\s*$/)
         if (m) return <h2 key={i} className="font-serif font-bold text-[22px] mt-8 mb-2 text-[#111]">{m[1]}</h2>
-        return <p key={i} className="mb-4">{block}</p>
+        return <p key={i} className="mb-4"><Bold text={block} /></p>
       })}
     </>
   )
@@ -118,7 +129,7 @@ export default async function TermPage({ params }: { params: Promise<{ slug: str
           {t.formula && (
             <section className="mt-8">
               <h2 className="font-serif font-bold text-[22px] mb-2 text-[#111]">Fórmula</h2>
-              <p className="font-sans text-[17px] bg-white border border-[#E4E0DA] px-4 py-3 [font-variant-numeric:tabular-nums]">{t.formula}</p>
+              <p className="font-sans text-[17px] bg-white border border-[#E4E0DA] px-4 py-3 whitespace-pre-line [font-variant-numeric:tabular-nums]">{t.formula}</p>
             </section>
           )}
 

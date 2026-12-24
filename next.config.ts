@@ -79,6 +79,10 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Glosario: términos cortos unificados en una sola página (2026-12-24). 301 explícito: `permanent` responde 308.
+      { source: '/glosario/pre-money', destination: '/glosario/pre-money-y-post-money', statusCode: 301 },
+      { source: '/glosario/post-money', destination: '/glosario/pre-money-y-post-money', statusCode: 301 },
+      { source: '/glosario/clausula-de-liquidacion', destination: '/glosario/preferencia-de-liquidacion', statusCode: 301 },
       // Narrativa vieja ("profesionales cobran por su conocimiento, 0% comisión")
       // y SEO programático sin dato real — dados de baja 2026-11-07.
       { source: '/dashboard/boletin', destination: '/dashboard/admin/boletin', permanent: true },

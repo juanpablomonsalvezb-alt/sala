@@ -21,7 +21,7 @@ describe('glosario', () => {
     const t = { term: 'X', category: 'Métricas' as const, def: 'a '.repeat(50), explanation: 'b '.repeat(80) }
     expect(isIndexable(t)).toBe(true)
   })
-  it('son indexables los 7 de valoración y los 7 de la tanda 2', () => expect(indexableTerms().map((t) => t.slug).sort()).toEqual(['arr','burn-rate','cap-table','churn','ebit','ebitda','enterprise-value-ev','equity-value','ev-ebit','ev-ebitda','multiplo-de-valoracion','runway','safe','term-sheet']))
+  it('son indexables las tandas 1, 2 y 3', () => expect(indexableTerms().map((t) => t.slug).sort()).toEqual(['arr','burn-rate','cac','cap-table','churn','dilucion','due-diligence','ebit','ebitda','enterprise-value-ev','equity-value','ev-ebit','ev-ebitda','ltv','mrr','multiplo-de-valoracion','nota-convertible','pre-money-y-post-money','preferencia-de-liquidacion','ronda-puente','runway','safe','term-sheet','valuation-cap']))
   it('título singular y plural', () => {
     expect(pageHeading({ term: 'Runway', category: 'Métricas', def: 'x' })).toBe('Qué es Runway')
     expect(pageHeading({ term: 'Unit economics', category: 'Métricas', def: 'x' })).toBe('Qué son Unit economics')
@@ -35,9 +35,10 @@ describe('glosario', () => {
   it('los términos con explicación están completos y sus relacionados existen', () => {
     const names = new Set(GLOSSARY.map((t) => t.term))
     const drafts = GLOSSARY.filter((t) => t.explanation)
-    expect(drafts.length).toBe(14)
+    expect(drafts.length).toBe(24)
     for (const d of drafts) {
-      expect(d.explanation && d.formula && d.example).toBeTruthy()
+      expect(d.explanation && d.example).toBeTruthy()
+      if (d.term !== 'Due diligence') expect(d.formula).toBeTruthy() // no lleva fórmula
       expect(termWords(d)).toBeGreaterThanOrEqual(120)
       for (const r of d.related ?? []) expect(names.has(r)).toBe(true)
     }
@@ -61,5 +62,14 @@ describe('glosario', () => {
     const t = GLOSSARY.find((x) => x.term === 'SAFE')!
     expect(t.example).toContain('post-money')
     expect(t.explanation).toContain('pre-money')
+  })
+  it('ningún término apunta a las páginas cortas retiradas', () => {
+    const all = GLOSSARY.flatMap((t) => t.related ?? [])
+    for (const old of ['Pre-money', 'Post-money', 'Cláusula de liquidación']) expect(all).not.toContain(old)
+  })
+  it('las páginas cortas unificadas ya no existen', () => {
+    for (const s of ['pre-money', 'post-money', 'clausula-de-liquidacion']) expect(getTermBySlug(s)).toBeNull()
+    expect(getTermBySlug('pre-money-y-post-money')).toBeTruthy()
+    expect(getTermBySlug('preferencia-de-liquidacion')).toBeTruthy()
   })
 })

@@ -6,7 +6,7 @@ import { GLOSSARY, slugifyTerm, type GlossaryTerm } from './glossary'
 export const MIN_INDEXABLE_WORDS = 120
 
 // Términos cuyo nombre es plural ("Qué son…").
-const PLURAL = new Set(['Unit economics', 'Fondos no dilutivos', 'Use of funds', 'Serie C y posteriores'])
+const PLURAL = new Set(['Unit economics', 'Fondos no dilutivos', 'Use of funds', 'Serie C y posteriores', 'Pre-money y post-money'])
 
 export type TermWithSlug = GlossaryTerm & { slug: string }
 

@@ -41,10 +41,16 @@ Una auditoría que no hace click en los botones no es una auditoría.
 
 ## Deploy (OBLIGATORIO usar este proceso)
 
-NUNCA usar `npx vercel --prod` directamente. SIEMPRE usar:
+El sitio está en Cloudflare. No usar Vercel.
+
+Publicar solo con `./deploy.sh`, desde `main` y con el visto bueno del usuario:
 
 ```bash
 cd /Users/sebastianmonsalvez/Desktop/Nebbuler/sala && ./deploy.sh
 ```
 
-Este script: construye → despliega a preview → valida health check → solo si todo está verde publica en nebbuler.com.
+Valida rama y código sin commit, anota la versión publicada, publica con `./deploy-cloudflare.sh`, revisa `/api/health` y la portada, y muestra cómo volver atrás. Si la revisión falla no vuelve atrás solo: avisar al usuario.
+
+`./deploy.sh --solo-validar` y `./deploy.sh --verificar` no publican.
+
+**Volver a una versión anterior (`wrangler rollback`) no deshace los cambios de la base de datos** ni de Storage.

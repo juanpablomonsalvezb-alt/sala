@@ -1,60 +1,80 @@
 #!/bin/bash
-set -e
+# Publica nebbuler.com en Cloudflare y revisa el resultado.
+#   ./deploy.sh                 valida, publica y verifica
+#   ./deploy.sh --solo-validar  solo las validaciones previas, no publica
+#   ./deploy.sh --verificar     solo revisa el sitio publicado, no publica
+set -euo pipefail
+cd "$(dirname "$0")"
 
-# Colores
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
+export CLOUDFLARE_ACCOUNT_ID=792599bb51d380b5c4774c2bf6665063 WRANGLER_HIDE_BANNER=true
+SITIO="${SITIO:-https://nebbuler.com}"   # solo lo usa --verificar
+ESPERA="${ESPERA:-120}"                  # segundos de reintentos
 
-echo "🚀 Nebbuler Deploy Pipeline"
-echo "=========================="
+fallar() { echo "❌ $*" >&2; exit 1; }
 
-# 1. Build
-echo "\n📦 Paso 1/4: Build..."
-npm run build || { echo "${RED}❌ Build falló — deploy abortado${NC}"; exit 1; }
-echo "${GREEN}✅ Build OK${NC}"
+validar() {
+  local rama cambios
+  rama=$(git branch --show-current)
+  [ "$rama" = "main" ] || fallar "Estás en '$rama'. Solo se publica desde main."
+  # Se ignoran los archivos que generan la compilación y las herramientas.
+  cambios=$(git status --porcelain -- . ':(exclude)public/sw.js' ':(exclude)supabase/.temp' ':(exclude).claude')
+  [ -z "$cambios" ] || fallar "Hay código sin commit:
+$cambios"
+  echo "✅ En main y sin código pendiente"
+}
 
-# 2. Deploy a preview
-echo "\n☁️  Paso 2/4: Desplegando a preview..."
-VERCEL_OUTPUT=$(npx vercel --yes --scope jpmonzab-2949s-projects 2>&1) || { echo "$VERCEL_OUTPUT"; echo "${RED}❌ Deploy a preview falló — ver salida de Vercel arriba${NC}"; exit 1; }
-PREVIEW_URL=$(echo "$VERCEL_OUTPUT" | grep -oE 'https://[a-zA-Z0-9.-]+\.vercel\.app' | head -1)
-if [ -z "$PREVIEW_URL" ]; then
-  echo "${RED}❌ No se pudo extraer la URL del preview${NC}"
-  echo "$VERCEL_OUTPUT"
-  exit 1
-fi
-echo "Preview: $PREVIEW_URL"
+version_publicada() {
+  npx wrangler deployments status --name nebbuler --json 2>/dev/null |
+    node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8"));console.log(d.versions.sort((a,b)=>b.percentage-a.percentage)[0].version_id)'
+}
 
-# Esperar 15 segundos para que el deploy esté listo
-sleep 15
+comando_vuelta_atras() {
+  echo
+  echo "Para volver a la versión anterior (no deshace cambios en la base de datos):"
+  echo "  cd $(pwd) && CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID npx wrangler rollback $1 --name nebbuler"
+}
 
-# 3. Health check en preview
-echo "\n🏥 Paso 3/4: Verificando sistema en preview..."
-HEALTH=$(npx vercel curl "$PREVIEW_URL/api/health" --scope jpmonzab-2949s-projects 2>/dev/null | grep -o '{.*}' | tail -1)
-ALL_OK=$(echo "$HEALTH" | python3 -c "import sys,json; d=json.load(sys.stdin); print('true' if d.get('ok') else 'false')" 2>/dev/null || echo false)
+# Reintenta: la versión nueva puede tardar en llegar a todos los servidores.
+verificar() {
+  local sitio="$1" limite=$((SECONDS + ESPERA)) salud portada problema
+  while true; do
+    problema=""
+    salud=$(curl -s -m 20 "$sitio/api/health" || true)
+    grep -q '"ok":true' <<<"$salud" || problema="/api/health no responde ok"
+    portada=$(curl -sf -m 30 "$sitio/?verificacion=$RANDOM$SECONDS" || true)
+    if [ -z "$portada" ]; then
+      problema="${problema:+$problema; }la portada no responde"
+    elif ! grep -q 'data-tarjeta="' <<<"$portada"; then
+      problema="${problema:+$problema; }la portada no muestra las startups seguidas"
+    fi
+    [ -z "$problema" ] && { echo "✅ $sitio: salud ok y portada con las startups seguidas"; return 0; }
+    if [ "$SECONDS" -ge "$limite" ]; then
+      echo "❌ Verificación fallida tras ${ESPERA}s: $problema" >&2
+      return 1
+    fi
+    echo "… $problema. Reintento en 10 s."
+    sleep 10
+  done
+}
 
-if [ "$ALL_OK" != "true" ]; then
-  echo "${RED}❌ Health check falló — producción NO actualizada${NC}"
-  echo "\nDetalle de fallos:"
-  echo $HEALTH | python3 -c "
-import sys, json
-d = json.load(sys.stdin)
-for name, check in d.get('checks', {}).items():
-    if not check.get('ok'):
-        print(f'  ❌ {name}: {check.get(\"error\", \"fallo\")}')
-"
-  echo "\n${YELLOW}El preview está disponible en: $PREVIEW_URL${NC}"
-  echo "Arregla los problemas y vuelve a correr ./deploy.sh"
-  exit 1
-fi
-
-echo "${GREEN}✅ Health check OK — 11/11 sistemas funcionando${NC}"
-
-# 4. Alias a producción
-echo "\n🌐 Paso 4/4: Publicando en nebbuler.com..."
-npx vercel alias "$PREVIEW_URL" nebbuler.com --scope jpmonzab-2949s-projects --non-interactive
-echo "${GREEN}✅ nebbuler.com actualizado${NC}"
-
-echo "\n${GREEN}🎉 Deploy completado exitosamente${NC}"
-echo "URL: https://nebbuler.com"
+case "${1:-}" in
+  --solo-validar) validar ;;
+  --verificar) verificar "$SITIO" ;;
+  "")
+    validar
+    anterior=$(version_publicada) || fallar "No pude leer la versión publicada. No se publicó nada."
+    echo "Versión publicada ahora: $anterior"
+    if ! ./deploy-cloudflare.sh; then
+      echo "❌ La publicación falló. Revisa la salida antes de reintentar." >&2
+      comando_vuelta_atras "$anterior"
+      exit 1
+    fi
+    # Si falla la revisión NO se vuelve atrás solo: lo decide una persona.
+    if ! verificar https://nebbuler.com; then
+      comando_vuelta_atras "$anterior"
+      exit 1
+    fi
+    comando_vuelta_atras "$anterior"
+    ;;
+  *) fallar "Opción desconocida: $1" ;;
+esac

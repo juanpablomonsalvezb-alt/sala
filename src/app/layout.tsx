@@ -3,8 +3,6 @@ import type { Metadata, Viewport } from "next"
 import GoogleAnalytics from "@/components/google-analytics"
 import { Libre_Baskerville, Public_Sans, Inter, Playfair_Display, IBM_Plex_Mono } from "next/font/google"
 import { founderRef, ORG_ID } from "@/lib/founder"
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GrowthStackProvider } from "@/components/providers/GrowthStackProvider"
 import { ExitIntentPopup } from "@/components/exit-intent-popup"
 import { AuthWelcomeToast } from "@/components/auth-welcome-toast"
@@ -309,8 +307,6 @@ export default function RootLayout({
           <AuthWelcomeToast />
           <IntroSplash />
         </GrowthStackProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   )

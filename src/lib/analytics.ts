@@ -1,5 +1,5 @@
 // Eventos de GA4. No hace nada si Analytics no está cargado (sin NEXT_PUBLIC_GA_ID).
-export type GaEvent = 'postular_click' | 'boletin_suscripcion' | 'mencionado_click'
+export type GaEvent = 'postular_click' | 'boletin_suscripcion' | 'mencionado_click' | 'startup_seguida_click'
 
 export function trackEvent(name: GaEvent, params?: Record<string, string>) {
   if (typeof window === 'undefined') return

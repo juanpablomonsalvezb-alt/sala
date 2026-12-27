@@ -1,0 +1,42 @@
+/* Medidas y colores copiados de design/reference/startups-seguidas-referencia.html */
+.seccion { position: relative; overflow: hidden; background: #0B0A0A; color: #fff; font-family: var(--font-sans), sans-serif; line-height: normal; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; min-height: 860px; box-sizing: border-box; padding: 64px 24px 36px; display: flex; flex-direction: column; }
+.lienzo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.sinGl { background: radial-gradient(circle at 70% 45%, #6B2A0E, #0B0A0A 60%); }
+.sinGl .lienzo { visibility: hidden; }
+.seccion a { color: #fff; text-decoration: none; }
+.seccion a:hover { opacity: .88; }
+.seccion a:focus-visible, .seccion button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.cuerpo { position: relative; width: 100%; max-width: 1160px; margin: 0 auto; flex: 1; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 32px; pointer-events: none; }
+.columna { flex: 1 1 420px; max-width: 500px; min-width: 0; align-self: center; pointer-events: auto; }
+.escena { position: relative; flex: 1 1 440px; align-self: stretch; min-height: 440px; }
+.titulo { margin: 0; color: #fff; letter-spacing: normal; font-family: var(--font-serif), Georgia, serif; font-weight: 700; font-size: 42px; line-height: 1.22; }
+.titulo span { background: #E8521A; color: #0D0D0D; padding: 0 8px; white-space: nowrap; }
+.recuadro { margin-top: 28px; min-height: 480px; }
+
+.tarjeta { background: #1A1917; border: 1px solid; border-radius: 20px; overflow: hidden; animation: subir .8s cubic-bezier(.2,.8,.2,1); }
+@keyframes subir { from { transform: translateY(28px); opacity: 0; } }
+.vista { position: relative; }
+.vista > img { display: block; width: 100%; height: 200px; object-fit: cover; object-position: 50% 30%; }
+.liso { width: 100%; height: 200px; background: #2B2824; display: flex; align-items: center; justify-content: center; }
+.seccion a.etiqueta { position: absolute; right: 12px; bottom: 12px; background: rgba(13,13,13,.86); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+
+.datos { padding: 22px 26px 26px; }
+.cabecera { display: flex; align-items: center; gap: 16px; }
+.logo { width: 56px; height: 56px; flex: none; background: #fff; color: #0D0D0D; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; overflow: hidden; }
+.logo img { width: 48px; height: 48px; object-fit: contain; }
+.meta { font-size: 14px; color: #BDB7AD; }
+.cabecera h3 { margin: 4px 0 0; color: #fff; letter-spacing: normal; font-family: var(--font-serif), Georgia, serif; font-weight: 700; font-size: 27px; line-height: 1.2; }
+.datos p { margin: 16px 0 0; min-height: 75px; font-size: 16px; line-height: 1.55; color: #E8E4DC; }
+.pie { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.pie b { font-size: 15px; }
+.seccion a.boton { color: #0D0D0D; border-radius: 999px; padding: 15px 20px; font-size: 15px; font-weight: 700; }
+
+.barra { position: relative; width: 100%; max-width: 1160px; margin: 24px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pestana { cursor: pointer; border-radius: 999px; padding: 13px 20px; font-size: 15px; font-weight: 600; border: 1px solid #8A857C; background: rgba(11,10,10,.72); color: #fff; transition: background .3s, color .3s, border-color .3s; }
+.pausa { margin-left: auto; cursor: pointer; background: none; border: 0; color: #fff; padding: 13px 0; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta { animation: none; }
+  .pestana { transition: none; }
+}

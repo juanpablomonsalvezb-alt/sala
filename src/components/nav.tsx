@@ -43,11 +43,23 @@ export default async function Nav({ showMasthead = true, showLogo = true }: { sh
           >
             Servicios
           </Link>
+          <Link
+            href="/radar/semillero"
+            className="h-full flex items-center px-5 text-[12.5px] font-medium text-[#0D0D0D] hover:bg-[#F8F7F5] transition-colors"
+          >
+            Semillero
+          </Link>
         </nav>
 
         <Link
-          href="/servicios"
+          href="/radar/semillero"
           className="md:hidden ml-auto flex items-center px-2 text-[11px] font-medium text-[#0D0D0D]"
+        >
+          Semillero
+        </Link>
+        <Link
+          href="/servicios"
+          className="md:hidden flex items-center px-2 text-[11px] font-medium text-[#0D0D0D]"
         >
           Servicios
         </Link>

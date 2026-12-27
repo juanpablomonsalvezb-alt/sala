@@ -21,6 +21,8 @@ import { getFounder } from '@/lib/founder-server'
 import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
 import PostMentions from '@/components/post-mentions'
 import PostSources from '@/components/post-sources'
+import SpecialArticle, { type PublicSource } from '@/components/special/SpecialArticle'
+import { parseContent } from '@/lib/special/content'
 import PostComments from '@/components/comments/post-comments'
 
 // ISR: revalidate each article every 1 hour on-demand
@@ -548,6 +550,30 @@ export default async function PostPage({
         ? post.tags
         : creator.specialty.split(/[,·&]/).map((s) => s.trim()).filter(Boolean),
   })
+
+  // Especial Nebbuler: mismo renderizador que las vistas previas, sin muro de pago ni comentarios.
+  const specialRow = post as unknown as { article_format?: string; special_content?: unknown; country?: string | null }
+  const special = specialRow.article_format === 'special' ? parseContent(specialRow.special_content) : null
+  if (special && post.published_at) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: sources } = await ((await createClient()) as any)
+      .from('sala_post_sources')
+      .select('title, publisher, url, source_date, consulted_at')
+      .eq('post_id', post.id)
+      .eq('is_public', true)
+      .order('position', { ascending: true })
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+        <PostViewTracker postId={post.id} />
+        <SpecialArticle
+          content={special} mode="public" title={post.title} country={specialRow.country ?? ''} author={author.name}
+          publishedAt={post.published_at} sources={(sources ?? []) as PublicSource[]}
+          shareUrl={`https://nebbuler.com/${creator.slug}/${post.slug}`}
+        />
+      </>
+    )
+  }
 
   const showQuoteHighlighter = post.is_free || isSubscribed
 

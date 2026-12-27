@@ -12,6 +12,11 @@ const withPWA = withPWAInit({
   workboxOptions: {
     skipWaiting: true,
     runtimeCaching: [
+      // Lo privado nunca se guarda en el navegador: debe dejar de verse al revocarlo.
+      {
+        urlPattern: /\/(preview|api\/preview|especiales\/media)(\/|$|\?|#)/i,
+        handler: "NetworkOnly",
+      },
       {
         urlPattern: /^https:\/\/nebbuler\.com\/.*/i,
         handler: "NetworkFirst",
@@ -180,7 +185,7 @@ const nextConfig: NextConfig = {
     return [
       // ISR cache headers: creator profiles (24h revalidation)
       {
-        source: '/([^/]+)$',
+        source: '/((?!preview$)[^/]+)$',
         headers: [
           { key: 'Cache-Control', value: 'public, s-maxage=86400, stale-while-revalidate=604800' },
           { key: 'X-Frame-Options',           value: 'SAMEORIGIN' },
@@ -193,7 +198,7 @@ const nextConfig: NextConfig = {
       },
       // ISR cache headers: articles (1h revalidation)
       {
-        source: '/([^/]+)/([^/]+)$',
+        source: '/((?!preview/|especiales/)[^/]+)/([^/]+)$',
         headers: [
           { key: 'Cache-Control', value: 'public, s-maxage=3600, stale-while-revalidate=86400' },
           { key: 'X-Frame-Options',           value: 'SAMEORIGIN' },
@@ -242,6 +247,15 @@ const nextConfig: NextConfig = {
           { key: 'Content-Security-Policy-Report-Only', value: csp },
         ],
       },
+      // Vistas previas privadas. Al final: estas cabeceras ganan a las anteriores.
+      ...['/preview', '/preview/:path*', '/api/preview/:path*'].map((source) => ({
+        source,
+        headers: [
+          { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      })),
     ]
   },
 }

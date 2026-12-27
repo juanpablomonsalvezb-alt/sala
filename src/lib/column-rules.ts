@@ -13,6 +13,10 @@ export type ColumnSource = {
   url: string
   sourceDate: string // YYYY-MM-DD o ''
   kind: SourceKind | ''
+  isOwn?: boolean // fuente primaria propia (entrevista, correo, documento): sin URL
+  isPublic?: boolean // false: solo se ve en el administrador
+  internalRef?: string // nunca se publica
+  consultedAt?: string // YYYY-MM-DD o ''
 }
 
 export type ColumnDraft = {
@@ -130,7 +134,13 @@ export function validateColumn(d: ColumnDraft, today: Date = new Date()): Column
   filled.forEach((s, i) => {
     const n = i + 1
     if (!s.title.trim()) add('sources', 'field-sources', `Fuente ${n}: falta el título.`)
-    if (!s.url.trim() || !isHttpsUrl(s.url)) add('sources', 'field-sources', `Fuente ${n}: la URL debe ser válida y empezar con https://.`)
+    if (s.isOwn) {
+      if (s.kind !== 'primaria') add('sources', 'field-sources', `Fuente ${n}: una fuente propia debe ser primaria.`)
+      if (!s.sourceDate) add('sources', 'field-sources', `Fuente ${n}: falta la fecha.`)
+      if (!s.internalRef?.trim()) add('sources', 'field-sources', `Fuente ${n}: falta la referencia interna.`)
+    }
+    if (s.isOwn && !s.url.trim()) { /* una fuente propia no necesita URL */ }
+    else if (!s.url.trim() || !isHttpsUrl(s.url)) add('sources', 'field-sources', `Fuente ${n}: la URL debe ser válida y empezar con https://.`)
     else {
       if (isBlockedDomain(s.url)) add('sources', 'field-sources', `Fuente ${n}: Fuente no permitida por política editorial.`)
       const key = normalizeUrl(s.url)

@@ -1,6 +1,8 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import { revalidatePath } from 'next/cache'
+import { contentToHtml, parseContent, specialIssues, type AssetInfo, type SpecialContent } from '@/lib/special/content'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { sendNewPostNotification } from '@/lib/email'
 import {
@@ -40,6 +42,12 @@ interface CreatePostInput {
   sectorsExtra?: string[]
   stage?: string
   sources?: ColumnSource[]
+  // Especial Nebbuler
+  articleFormat?: 'standard' | 'special'
+  specialContent?: unknown
+  specialStartupId?: string | null
+  replaceHistoria?: boolean
+  slug?: string
 }
 
 interface UpdatePostInput extends CreatePostInput {
@@ -171,6 +179,10 @@ function cleanSources(sources: ColumnSource[] | undefined): ColumnSource[] {
       url: (s.url ?? '').trim().slice(0, 1000),
       sourceDate: /^\d{4}-\d{2}-\d{2}$/.test(s.sourceDate ?? '') ? s.sourceDate : '',
       kind: s.kind,
+      isOwn: s.isOwn === true,
+      isPublic: s.isPublic !== false,
+      internalRef: (s.internalRef ?? '').trim().slice(0, 500),
+      consultedAt: /^\d{4}-\d{2}-\d{2}$/.test(s.consultedAt ?? '') ? s.consultedAt : '',
     }))
 }
 
@@ -231,7 +243,11 @@ async function saveSources(db: any, postId: string, sources: ColumnSource[] | un
     console.error('Error clearing sources:', delError)
     return
   }
-  const rows = cleanSources(sources).map((s, i) => ({
+  const clean = cleanSources(sources)
+  if (clean.length === 0) return
+  // Los campos nuevos solo se envían si se usan: así una columna normal no depende de ellos.
+  const extended = clean.some((s) => s.isOwn || !s.isPublic || s.consultedAt)
+  const rows = clean.map((s, i) => ({
     post_id: postId,
     position: i,
     title: s.title,
@@ -239,10 +255,44 @@ async function saveSources(db: any, postId: string, sources: ColumnSource[] | un
     url: s.url,
     source_date: s.sourceDate || null,
     kind: s.kind,
+    ...(extended ? { is_own: s.isOwn, is_public: s.isPublic, consulted_at: s.consultedAt || null } : {}),
   }))
-  if (rows.length === 0) return
-  const { error } = await db.from('sala_post_sources').insert(rows)
-  if (error) console.error('Error saving sources:', error)
+  const { data, error } = await db.from('sala_post_sources').insert(rows).select('id, position')
+  if (error) {
+    console.error('Error saving sources:', error)
+    return
+  }
+  const notes = ((data ?? []) as { id: string; position: number }[])
+    .filter((r) => clean[r.position]?.internalRef)
+    .map((r) => ({ source_id: r.id, internal_ref: clean[r.position].internalRef }))
+  if (notes.length === 0) return
+  const { error: noteError } = await db.from('sala_post_source_notes').insert(notes)
+  if (noteError) console.error('Error saving source notes:', noteError)
+}
+
+// ── Especial Nebbuler ────────────────────────────────────────────────────────
+// El texto del especial (para extracto, búsqueda y RSS) se deriva de sus bloques.
+function prepareSpecial(creator: { is_official?: boolean }, input: CreatePostInput): { content?: SpecialContent; error?: string } {
+  if (input.articleFormat !== 'special') return {}
+  if (!creator.is_official) return { error: 'Solo Nebbuler puede crear especiales.' }
+  const content = parseContent(input.specialContent)
+  return content ? { content } : { error: 'El contenido del especial no es válido. Recarga la página e inténtalo de nuevo.' }
+}
+
+const specialPayload = (content: SpecialContent, input: CreatePostInput) => ({
+  article_format: 'special',
+  special_content: content,
+  special_startup_id: /^[0-9a-f-]{36}$/.test(input.specialStartupId ?? '') ? input.specialStartupId : null,
+  replace_historia: !!input.replaceHistoria,
+})
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function specialGate(db: any, postId: string | null, content: SpecialContent): Promise<string | null> {
+  const { data } = postId
+    ? await db.from('sala_post_assets').select('id, credit, permission').eq('post_id', postId)
+    : { data: [] }
+  const issues = specialIssues(content, (data ?? []) as AssetInfo[])
+  return issues.length ? `Pendiente para publicar: ${issues.join(' ')}` : null
 }
 
 export async function createPost(input: CreatePostInput): Promise<PostResult> {
@@ -259,9 +309,12 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
   const creator = await getCreatorForUser(user.id)
   if (!creator) return { error: 'No tienes un perfil de creador. Configura tu sala primero.' }
 
-  const safeHtml = sanitizeHtml(input.content)
+  const special = prepareSpecial(creator, input)
+  if (special.error) return { error: special.error }
+  const safeHtml = sanitizeHtml(special.content ? contentToHtml(special.content) : input.content)
   const excerpt = stripHtml(safeHtml).slice(0, 200)
-  const uniqueSlug = `${baseSlug}-${Date.now().toString(36)}`
+  // Un especial usa el slug que se le pida; una columna mantiene el sufijo de siempre.
+  const uniqueSlug = (special.content && slugify(input.slug ?? '')) || `${baseSlug}-${Date.now().toString(36)}`
   const { postType, columnKind, coverImageUrl, revistaPdfPath, revistaPdfName, revistaPdfSize } =
     sanitizePostType(creator, input, user.id)
 
@@ -272,13 +325,18 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
     const gateError = await checkPublishGate(supabaseAny, input, coverImageUrl)
     if (gateError) return { error: gateError }
   }
+  if (special.content && input.publish) {
+    const specialError = await specialGate(supabaseAny, null, special.content)
+    if (specialError) return { error: specialError }
+  }
   const basePayload = {
     creator_id: creator.id,
     title: input.title.slice(0, 200),
     content: safeHtml,
     excerpt,
-    is_free: input.isFree,
+    is_free: special.content ? true : input.isFree,
     slug: uniqueSlug,
+    ...(special.content ? specialPayload(special.content, input) : {}),
     read_time_minutes: estimateReadTime(safeHtml),
     published_at: input.publish ? new Date().toISOString() : null,
     post_type: postType,
@@ -306,6 +364,10 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
   // Si la migración de category/sector/tags/meta_description todavía no se
   // aplicó (42703 = columna inexistente), reintenta sin esos campos en vez
   // de romper la publicación entera.
+  if (insertError?.code === '23505') return { error: 'Ya tienes una publicación con ese slug.' }
+  if ((insertError?.code === '42703' || insertError?.code === 'PGRST204') && special.content) {
+    return { error: 'Falta aplicar la migración de especiales en la base de datos.' }
+  }
   if (insertError?.code === '42703' && gated) {
     return { error: 'Falta aplicar la migración de columnas completas en la base de datos.' }
   }
@@ -370,7 +432,9 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
   const creator = await getCreatorForUser(user.id)
   if (!creator) return { error: 'No tienes un perfil de creador.' }
 
-  const safeHtml = sanitizeHtml(input.content)
+  const special = prepareSpecial(creator, input)
+  if (special.error) return { error: special.error }
+  const safeHtml = sanitizeHtml(special.content ? contentToHtml(special.content) : input.content)
   const excerpt = stripHtml(safeHtml).slice(0, 200)
   const { postType, columnKind, coverImageUrl, revistaPdfPath, revistaPdfName, revistaPdfSize } =
     sanitizePostType(creator, input, user.id)
@@ -398,12 +462,20 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     const gateError = await checkPublishGate(supabaseAny, input, coverImageUrl)
     if (gateError) return { error: gateError }
   }
+  if (special.content && (willPublish || wasPublished)) {
+    const specialError = await specialGate(supabaseAny, existing.id, special.content)
+    if (specialError) return { error: specialError }
+  }
+  // El slug solo se cambia mientras es borrador: después ya hay enlaces repartidos.
+  const newSlug = special.content && !wasPublished ? slugify(input.slug ?? '') : ''
+  const slug = newSlug || existing.slug
 
   const updatePayload: Record<string, unknown> = {
     title: input.title.slice(0, 200),
     content: safeHtml,
     excerpt,
-    is_free: input.isFree,
+    is_free: special.content ? true : input.isFree,
+    ...(special.content ? { ...specialPayload(special.content, input), slug } : {}),
     read_time_minutes: estimateReadTime(safeHtml),
     post_type: postType,
     column_kind: columnKind,
@@ -432,6 +504,10 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
 
   // Mismo reintento que en createPost: si la migración de category/sector/
   // tags/meta_description todavía no se aplicó, actualiza sin esos campos.
+  if (updateError?.code === '23505') return { error: 'Ya tienes una publicación con ese slug.' }
+  if ((updateError?.code === '42703' || updateError?.code === 'PGRST204') && special.content) {
+    return { error: 'Falta aplicar la migración de especiales en la base de datos.' }
+  }
   if (updateError?.code === '42703' && gated) {
     return { error: 'Falta aplicar la migración de columnas completas en la base de datos.' }
   }
@@ -458,6 +534,10 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     await saveMentions(supabaseAny, input.postId, input.mentionIds)
   }
   await saveSources(supabaseAny, input.postId, input.sources)
+  if (willPublish || wasPublished) {
+    revalidatePath('/')
+    revalidatePath(`/${creator.slug}/${slug}`)
+  }
 
   // Notificar solo si recién pasó a publicada
   if (!wasPublished && willPublish) {
@@ -468,13 +548,13 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
       publicationName: creator.publication_name ?? creator.name,
       postTitle: input.title,
       postExcerpt: excerpt,
-      postSlug: existing.slug,
+      postSlug: slug,
       isFree: input.isFree,
       price_clp: creator.price_clp ?? 14990,
     })
 
     // Notificar IndexNow — fire and forget
-    const postUrl = `https://nebbuler.com/${creator.slug}/${existing.slug}`
+    const postUrl = `https://nebbuler.com/${creator.slug}/${slug}`
     fetch(`${process.env.NEXT_PUBLIC_APP_URL ?? 'https://nebbuler.com'}/api/indexnow`, {
       method: 'POST',
       headers: {

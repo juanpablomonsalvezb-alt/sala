@@ -20,11 +20,14 @@ function formatDate(iso: string): string {
 export default async function PostSources({ postId }: { postId: string }) {
   const supabase = await createClient()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data } = await (supabase as any)
+  const query = () => (supabase as any)
     .from('sala_post_sources')
     .select('id, title, publisher, url, source_date, kind')
     .eq('post_id', postId)
     .order('position', { ascending: true })
+  // Las privadas no se muestran ni al autor con sesión. Sin la migración no existe la columna.
+  let { data, error } = await query().eq('is_public', true)
+  if (error) ({ data } = await query())
   const rows = (data ?? []) as Row[]
   if (rows.length === 0) return null
 
@@ -37,9 +40,13 @@ export default async function PostSources({ postId }: { postId: string }) {
       <ol className="list-decimal pl-5 space-y-2 font-sans text-[14px] text-[#121212]">
         {rows.map((r) => (
           <li key={r.id} className="pl-1">
-            <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:opacity-80">
-              {r.title}
-            </a>
+            {r.url ? (
+              <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:opacity-80">
+                {r.title}
+              </a>
+            ) : (
+              r.title
+            )}
             <span className="text-[#767676] [font-variant-numeric:tabular-nums]">
               {[r.publisher, r.source_date ? formatDate(r.source_date) : null].filter(Boolean).map((t) => ` · ${t}`).join('')}
             </span>

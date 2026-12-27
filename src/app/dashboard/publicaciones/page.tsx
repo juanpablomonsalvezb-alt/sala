@@ -27,6 +27,11 @@ function PostActions({ post }: { post: Post }) {
       >
         Editar
       </Link>
+      {!post.published_at && (
+        <a href={`/preview/admin/${post.id}`} target="_blank" rel="noreferrer" className="text-[12px] text-[#666666] hover:text-[#121212] underline underline-offset-2">
+          Vista previa
+        </a>
+      )}
       {post.published_at && (
         <form action={unpublishPost}>
           <input type="hidden" name="postId" value={post.id} />
@@ -203,6 +208,7 @@ export default async function PublicacionesPage() {
                     style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
                   >
                     {post.published_at ? 'Publicado' : 'Borrador'}
+                        {(post as { article_format?: string }).article_format === 'special' && ' · ✦ Especial'}
                   </span>
 
                   {/* Actions */}

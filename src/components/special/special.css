@@ -1,0 +1,98 @@
+/* Plantilla "Reportaje interactivo". Copiada del HTML aprobado y limitada a .nbx. */
+/* Se restauran los valores del navegador que el reset global quita. */
+:where(.nbx) :is(h1,h2,h3,p){color:inherit;line-height:inherit}
+:where(.nbx) h3{font-family:inherit;letter-spacing:inherit}
+:where(.nbx) p,:where(.nbx) blockquote{margin:1em 0}
+:where(.nbx) h3{font-size:1.17em;font-weight:700;margin:1em 0}
+:where(.nbx) :is(ul,ol){margin:1em 0;padding-left:40px}
+:where(.nbx) ul{list-style:disc}
+:where(.nbx) ol{list-style:decimal}
+.nbx{line-height:normal;text-rendering:auto;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;letter-spacing:normal;text-align:left;width:100%}
+.nbx img{max-width:100%;height:auto}
+.nbx *{box-sizing:border-box}
+.nbx{margin:0;font:15px Arial;color:#141414;background:#f8f6ef}
+.nbx a{color:inherit;text-decoration:none}
+.nbx a:hover{text-decoration:underline;text-underline-offset:4px}
+.nbx img{display:block;width:100%}
+.nbx b.orange,.nbx .orange{color:#e8521a}
+.nbx h1,.nbx h2,.nbx .brand,.nbx strong{font-family:var(--nbx-serif),Georgia,serif;letter-spacing:-.04em;margin:0}
+.nbx small,.nbx .tag{font:700 10px/1.4 Arial;letter-spacing:1.45px;text-transform:uppercase}
+.nbx .row,.nbx nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nbx .wrap{width:min(1130px,91%);margin:auto}
+.nbx nav{height:67px;border-bottom:1px solid #ffffff35;font-size:13px}
+.nbx .brand{font-size:29px;font-weight:bold}
+.nbx .black{background:#101011;color:white}
+.nbx .pair{position:relative;overflow:hidden;--x:53%;aspect-ratio:896/1200}
+.nbx .pair img{position:absolute;height:100%;object-fit:cover;object-position:50% 43%}
+.nbx .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.nbx .bar{position:absolute;left:var(--x);height:100%;width:2px;background:white;pointer-events:none}
+.nbx .bar:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:white;color:#151515;font:23px/40px Arial;width:40px;text-align:center;border-radius:100%;box-shadow:0 1px 12px #0003}
+.nbx .cta{font:bold 13px Arial;display:inline-block;padding-bottom:5px;border-bottom:1px solid #e8521a;margin-top:18px}
+.nbx .pill,.nbx button{display:inline-block;border:1px solid #888;padding:12px 19px;border-radius:30px;font:bold 12px Arial;background:none;color:inherit;cursor:pointer}
+.nbx .hero,.nbx .split{display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:6%;padding:40px 0 42px}
+.nbx .hero h1{font-size:clamp(42px,4.52vw,64px);line-height:1.035;margin:22px 0;letter-spacing:-.052em}
+.nbx .hero p{color:#d6d4d0;line-height:1.52;font-size:18px;max-width:450px}
+.nbx .by{font:14px/1.65 Arial;margin:27px 0;border-top:1px solid #ffffff35;padding-top:18px;color:#ddd}
+.nbx .by b{color:white}
+.nbx .pair{border-radius:4px}
+.nbx .pair input{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.nbx .pair:focus-within{outline:3px solid #ef632c}
+.nbx .lab{position:absolute;bottom:14px;left:13px;background:#111c;color:white;padding:7px 10px;font:11px Arial;border-radius:3px;pointer-events:none}
+.nbx .lab.r{left:auto;right:13px}
+.nbx figure{margin:0}
+.nbx figcaption{margin-top:10px;font:12px/1.5 Arial;opacity:.8}
+.nbx .hero figure{max-width:460px;justify-self:end;width:100%}
+.nbx .copy{width:min(660px,89%);margin:60px auto;font:20px/1.72 var(--nbx-serif),Georgia,serif}
+.nbx .copy h2,.nbx .split h2,.nbx .gallery h2{font-size:clamp(33px,3.3vw,46px);line-height:1.1;margin:15px 0 22px}
+.nbx .dropcap>p:first-child:first-letter{font:bold 84px/.81 var(--nbx-serif),Georgia,serif;float:left;margin:6px 9px 0 0;color:#cf4916}
+.nbx .split{border-block:1px solid #bfbab1;grid-template-columns:.83fr 1fr;max-width:960px}
+.nbx .split p,.nbx .gallery p{font:18px/1.6 var(--nbx-serif),Georgia,serif}
+.nbx .split .pair{aspect-ratio:1649/2048}
+.nbx .stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #aaa;padding:25px 0;gap:20px}
+.nbx .stats strong{display:block;font-size:36px}
+.nbx .stats div{font:14px/1.6 Arial}
+.nbx .gallery{padding:50px 0}
+.nbx .gallery img{max-height:540px;object-fit:contain}
+.nbx .gallery button[aria-pressed=true]{background:white;color:black}
+.nbx .buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:25px}
+.nbx .gallery .split{border:0;padding:0}
+.nbx .timeline{display:flex;gap:35px;padding:30px 0 60px}
+.nbx .timeline div{border-top:1px solid #999;padding:17px 0;flex:1;line-height:1.6}
+.nbx .timeline b{display:block}
+.nbx .foot{padding:28px 0;font-size:13px;border-top:1px solid #999}
+.nbx .hero .orange,.nbx .black .orange{color:#ff723d}
+@media(max-width:800px){
+.nbx .hero,.nbx .split,.nbx .timeline{display:block}
+.nbx .desk{display:none}
+.nbx .hero h1{font-size:clamp(36px,9.8vw,52px)}
+.nbx .hero figure,.nbx .split figure{margin:30px auto 0}
+.nbx .hero{padding:31px 0}
+.nbx .copy{font-size:18px;margin:35px auto}
+.nbx .stats{grid-template-columns:1fr}
+.nbx .stats strong{font-size:30px}
+.nbx .brand{font-size:23px}
+.nbx nav{font-size:11px}
+.nbx .gallery img{margin-top:20px}
+.nbx .timeline{padding-bottom:10px}
+}
+.nbx .kicker{color:#b44010}
+.nbx .notice{background:#E8521A;color:#0D0D0D;font:600 14px/1.45 system-ui,sans-serif;text-align:center;padding:10px 16px}
+/* Variantes y bloques que Archinode no usa */
+.nbx .light nav{border-color:#0000001f}
+.nbx .light .hero p,.nbx .light .by,.nbx .light .by b{color:inherit}
+.nbx .gallery.light button[aria-pressed=true]{background:#101011;color:white}
+.nbx .quote blockquote p{font:italic 26px/1.45 var(--nbx-serif),Georgia,serif;margin:0}
+.nbx .quote{border-left:3px solid #e8521a;padding-left:22px}
+.nbx .quote.reflexion{border-left:0;border-block:1px solid #bfbab1;padding:24px 0}
+.nbx .quote figcaption{font:13px/1.5 Arial}
+.nbx .unit{font-size:.5em}
+.nbx .src{display:block;margin-top:8px;font:12px/1.5 Arial;opacity:.7}
+.nbx .table-scroll{overflow-x:auto}
+.nbx table{width:100%;border-collapse:collapse;font:15px/1.5 Arial}
+.nbx th,.nbx td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid #bfbab1;vertical-align:top}
+.nbx th{font:700 10px/1.4 Arial;letter-spacing:1.45px;text-transform:uppercase;border-bottom-color:#141414}
+.nbx .after{font:13px/1.6 Arial;padding-bottom:34px}
+.nbx .share{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:6px 0 18px}
+.nbx .share span{font:700 10px/1.4 Arial;letter-spacing:1.45px;text-transform:uppercase}
+.nbx .share button{border:0;border-radius:0;padding:0;font:inherit}
+.nbx summary{cursor:pointer;font-weight:700}

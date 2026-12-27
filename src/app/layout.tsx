@@ -1,6 +1,7 @@
 import { safeJsonLd } from "@/lib/rateLimit"
 import type { Metadata, Viewport } from "next"
 import GoogleAnalytics from "@/components/google-analytics"
+import OutsidePreview from "@/components/private-guard"
 import { Libre_Baskerville, Public_Sans, Inter, Playfair_Display, IBM_Plex_Mono } from "next/font/google"
 import { founderRef, ORG_ID } from "@/lib/founder"
 import { GrowthStackProvider } from "@/components/providers/GrowthStackProvider"
@@ -277,14 +278,16 @@ export default function RootLayout({
         <meta name="ai-keywords" content="startups América Latina, venture capital LATAM, rondas de inversión LATAM, fundadores LATAM, ecosistema emprendedor América Latina, noticias de startups en español, Nebbuler Fundadores, startup news latin america, venture capital latin america" />
       </head>
       <body className="min-h-full flex flex-col bg-[#F6F4F1] text-[#121212] font-sans antialiased">
-        <GoogleAnalytics />
-        {UMAMI_ENABLED && (
-          <script
-            defer
-            src="https://cloud.umami.is/script.js"
-            data-website-id={UMAMI_WEBSITE_ID}
-          />
-        )}
+        <OutsidePreview>
+          <GoogleAnalytics />
+          {UMAMI_ENABLED && (
+            <script
+              defer
+              src="https://cloud.umami.is/script.js"
+              data-website-id={UMAMI_WEBSITE_ID}
+            />
+          )}
+        </OutsidePreview>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(ORG_JSONLD) }}
@@ -303,9 +306,11 @@ export default function RootLayout({
         />
         <GrowthStackProvider>
           {children}
-          <ExitIntentPopup />
-          <AuthWelcomeToast />
-          <IntroSplash />
+          <OutsidePreview>
+            <ExitIntentPopup />
+            <AuthWelcomeToast />
+            <IntroSplash />
+          </OutsidePreview>
         </GrowthStackProvider>
       </body>
     </html>

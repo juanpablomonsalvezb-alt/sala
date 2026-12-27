@@ -2,6 +2,9 @@ import { createClient } from '@/lib/supabase/server'
 import NuevaPublicacionClient from './_components/NuevaPublicacionClient'
 import { COMPANY_COLUMNS, toMentionCompany, type MentionCompany } from '@/lib/mentions'
 import { clampFocus } from '@/lib/cover-focus'
+import { parseContent, type SpecialContent } from '@/lib/special/content'
+import { listAssets, type Asset } from './_asset-actions'
+import type { ProtagonistOption } from './_components/special/SpecialEditor'
 
 type PostInitial = {
   id: string
@@ -31,7 +34,12 @@ type PostInitial = {
   countriesExtra: string[] | null
   sectorsExtra: string[] | null
   stage: string | null
-  sources: { title: string; publisher: string; url: string; sourceDate: string; kind: 'primaria' | 'prensa' | 'dato' | 'declarado' }[]
+  sources: { title: string; publisher: string; url: string; sourceDate: string; kind: 'primaria' | 'prensa' | 'dato' | 'declarado'; isOwn?: boolean; isPublic?: boolean; internalRef?: string; consultedAt?: string }[]
+  articleFormat?: 'standard' | 'special'
+  specialContent?: SpecialContent | null
+  specialStartupId?: string | null
+  replaceHistoria?: boolean
+  slug?: string
 }
 
 export default async function NuevaPublicacionPage({
@@ -44,6 +52,8 @@ export default async function NuevaPublicacionPage({
   let initial: PostInitial | null = null
   let isOfficial = false
   let companies: MentionCompany[] = []
+  let startups: ProtagonistOption[] = []
+  let assets: Asset[] = []
 
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -65,6 +75,9 @@ export default async function NuevaPublicacionPage({
         .select(COMPANY_COLUMNS)
         .order('name', { ascending: true })
       companies = (companyRows ?? []).map(toMentionCompany)
+      const { data: cards } = await db.from('sala_startups_seguidas').select('id, nombre, historia_path').order('orden')
+      startups = ((cards ?? []) as { id: string; nombre: string; historia_path: string | null }[])
+        .map((c) => ({ id: c.id, nombre: c.nombre, historiaPath: c.historia_path }))
     }
 
     if (edit && creator) {
@@ -98,14 +111,28 @@ export default async function NuevaPublicacionPage({
           .filter(Boolean)
           .map(toMentionCompany)
 
-        const { data: sourceRows } = await db
-          .from('sala_post_sources')
-          .select('title, publisher, url, source_date, kind')
-          .eq('post_id', post.id)
-          .order('position', { ascending: true })
-        const sources = ((sourceRows ?? []) as { title: string; publisher: string | null; url: string; source_date: string | null; kind: 'primaria' | 'prensa' | 'dato' | 'declarado' }[]).map((r) => ({
+        // Con la migración de especiales hay más campos; sin ella se leen los de siempre.
+        type SourceRow = { id: string; title: string; publisher: string | null; url: string; source_date: string | null; kind: 'primaria' | 'prensa' | 'dato' | 'declarado'; is_own?: boolean; is_public?: boolean; consulted_at?: string | null }
+        const readSources = (columns: string) => db.from('sala_post_sources').select(columns).eq('post_id', post.id).order('position', { ascending: true })
+        let { data: sourceRows, error: sourceError } = await readSources('id, title, publisher, url, source_date, kind, is_own, is_public, consulted_at')
+        if (sourceError) ({ data: sourceRows } = await readSources('id, title, publisher, url, source_date, kind'))
+        const rows = (sourceRows ?? []) as SourceRow[]
+        const notes = new Map<string, string>()
+        if (rows.length) {
+          const { data: noteRows } = await db.from('sala_post_source_notes').select('source_id, internal_ref').in('source_id', rows.map((r) => r.id))
+          for (const n of (noteRows ?? []) as { source_id: string; internal_ref: string }[]) notes.set(n.source_id, n.internal_ref)
+        }
+        const sources = rows.map((r) => ({
           title: r.title, publisher: r.publisher ?? '', url: r.url, sourceDate: r.source_date ?? '', kind: r.kind,
+          isOwn: !!r.is_own, isPublic: r.is_public !== false, consultedAt: r.consulted_at ?? '', internalRef: notes.get(r.id) ?? '',
         }))
+
+        const { data: special } = await db
+          .from('sala_posts')
+          .select('article_format, special_content, special_startup_id, replace_historia, slug')
+          .eq('id', post.id)
+          .maybeSingle()
+        if (special?.article_format === 'special') assets = await listAssets(post.id)
 
         initial = {
           id: post.id,
@@ -136,10 +163,15 @@ export default async function NuevaPublicacionPage({
           sectorsExtra: post.sectors_extra ?? null,
           stage: post.stage ?? null,
           sources,
+          articleFormat: special?.article_format === 'special' ? 'special' : 'standard',
+          specialContent: parseContent(special?.special_content),
+          specialStartupId: special?.special_startup_id ?? null,
+          replaceHistoria: !!special?.replace_historia,
+          slug: special?.slug ?? '',
         }
       }
     }
   }
 
-  return <NuevaPublicacionClient initial={initial} isOfficial={isOfficial} companies={companies} />
+  return <NuevaPublicacionClient key={initial?.id ?? 'nueva'} initial={initial} isOfficial={isOfficial} companies={companies} startups={startups} assets={assets} />
 }

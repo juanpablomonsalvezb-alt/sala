@@ -222,8 +222,26 @@ export function ColumnFields({
               <input type="text" aria-label={`Fuente ${i + 1}: medio u organización`} placeholder="Medio u organización" value={s.publisher}
                 onChange={(e) => setSource(i, { publisher: e.target.value })} style={INPUT} />
             </div>
-            <input type="url" aria-label={`Fuente ${i + 1}: URL`} placeholder="https://…" value={s.url}
+            <input type="url" aria-label={`Fuente ${i + 1}: URL`} placeholder={s.isOwn ? 'URL (opcional en fuentes propias)' : 'https://…'} value={s.url}
               onChange={(e) => setSource(i, { url: e.target.value })} style={INPUT} />
+            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center', fontSize: '13px', fontFamily: 'var(--font-sans, sans-serif)' }}>
+              <label style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                <input type="checkbox" checked={!!s.isOwn}
+                  onChange={(e) => setSource(i, e.target.checked ? { isOwn: true, kind: 'primaria', isPublic: false } : { isOwn: false, isPublic: true })} />
+                Fuente propia (entrevista, correo o documento)
+              </label>
+              <label style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                <input type="checkbox" checked={s.isPublic !== false} onChange={(e) => setSource(i, { isPublic: e.target.checked })} />
+                Visible al público
+              </label>
+              <label style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                Consultada el
+                <input type="date" aria-label={`Fuente ${i + 1}: fecha de consulta`} value={s.consultedAt ?? ''}
+                  onChange={(e) => setSource(i, { consultedAt: e.target.value })} style={{ ...INPUT, ...NUM, width: 'auto' }} />
+              </label>
+            </div>
+            <input type="text" aria-label={`Fuente ${i + 1}: referencia interna`} placeholder={`Referencia interna (nunca se publica)${s.isOwn ? ' · obligatoria' : ''}`}
+              value={s.internalRef ?? ''} onChange={(e) => setSource(i, { internalRef: e.target.value })} style={INPUT} />
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
               <select aria-label={`Fuente ${i + 1}: tipo`} value={s.kind}
                 onChange={(e) => setSource(i, { kind: e.target.value as ColumnSource['kind'] })}

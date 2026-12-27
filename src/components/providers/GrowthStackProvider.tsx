@@ -15,6 +15,7 @@
 //   </GrowthStackProvider>
 
 import { type ReactNode } from 'react'
+import OutsidePreview from '@/components/private-guard'
 import { PostHogBootstrap } from './PostHogProvider'
 import { GrowthBookBootstrap } from './GrowthBookProvider'
 import { FormbricksBootstrap } from './FormbricksBootstrap'
@@ -34,11 +35,13 @@ export function GrowthStackProvider({
 }: GrowthStackProviderProps) {
   return (
     <>
-      <PostHogBootstrap />
-      <GrowthBookBootstrap userId={userId} />
-      {enableSurveys && userId && userEmail && (
-        <FormbricksBootstrap userId={userId} email={userEmail} />
-      )}
+      <OutsidePreview>
+        <PostHogBootstrap />
+        <GrowthBookBootstrap userId={userId} />
+        {enableSurveys && userId && userEmail && (
+          <FormbricksBootstrap userId={userId} email={userEmail} />
+        )}
+      </OutsidePreview>
       {children}
     </>
   )

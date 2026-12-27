@@ -32,6 +32,9 @@ export async function deletePost(formData: FormData) {
     .eq('id', postId)
     .eq('creator_id', creator.id)
 
+  // La portada y el artículo dejan de mostrar lo que ya no está publicado.
+  revalidatePath('/')
+  revalidatePath('/[creator]/[post]', 'page')
   revalidatePath('/dashboard/publicaciones')
   revalidatePath('/dashboard')
 }
@@ -64,6 +67,9 @@ export async function unpublishPost(formData: FormData) {
     .eq('id', postId)
     .eq('creator_id', creator.id)
 
+  // La portada y el artículo dejan de mostrar lo que ya no está publicado.
+  revalidatePath('/')
+  revalidatePath('/[creator]/[post]', 'page')
   revalidatePath('/dashboard/publicaciones')
   revalidatePath('/dashboard')
 }

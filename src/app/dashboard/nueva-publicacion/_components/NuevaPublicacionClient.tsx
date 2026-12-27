@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback, useTransition, type CSSProperties } from 'react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { createPost, updatePost } from '../_actions'
@@ -12,6 +13,10 @@ import { coverObjectPosition, type CoverFocus } from '@/lib/cover-focus'
 import MentionsField from './MentionsField'
 import { ColumnFields, type ColumnFieldsValue } from './ColumnFields'
 import { validateColumn } from '@/lib/column-rules'
+import { emptyContent, specialIssues, type SpecialContent } from '@/lib/special/content'
+import SpecialEditor, { type ProtagonistOption } from './special/SpecialEditor'
+import SharePreview from './special/SharePreview'
+import type { Asset } from '../_asset-actions'
 
 type PostInitial = {
   id: string
@@ -42,6 +47,11 @@ type PostInitial = {
   sectorsExtra?: string[] | null
   stage?: string | null
   sources?: ColumnFieldsValue['sources']
+  articleFormat?: 'standard' | 'special'
+  specialContent?: SpecialContent | null
+  specialStartupId?: string | null
+  replaceHistoria?: boolean
+  slug?: string
 }
 
 // Guardamos el path dentro del bucket privado, no una URL: la URL se firma
@@ -76,7 +86,11 @@ export default function NuevaPublicacionClient({
   initial,
   isOfficial = false,
   companies: initialCompanies = [],
+  startups = [],
+  assets: initialAssets = [],
 }: {
+  startups?: ProtagonistOption[]
+  assets?: Asset[]
   initial: PostInitial | null
   isOfficial?: boolean
   companies?: MentionCompany[]
@@ -115,7 +129,20 @@ export default function NuevaPublicacionClient({
     stage: initial?.stage ?? '',
     sources: initial?.sources ?? [],
   })
+  const router = useRouter()
+  const [articleFormat, setArticleFormat] = useState<'standard' | 'special'>(initial?.articleFormat ?? 'standard')
+  const isSpecial = articleFormat === 'special'
+  const [specialContent, setSpecialContent] = useState<SpecialContent>(initial?.specialContent ?? emptyContent())
+  const [startupId, setStartupId] = useState(initial?.specialStartupId ?? '')
+  const [replaceHistoria, setReplaceHistoria] = useState(!!initial?.replaceHistoria)
+  const [slug, setSlug] = useState(initial?.slug ?? '')
+  const [assets, setAssets] = useState<Asset[]>(initialAssets)
+  const [sharing, setSharing] = useState(false)
+  const specialFields = isSpecial
+    ? { articleFormat, specialContent, specialStartupId: startupId || null, replaceHistoria, slug }
+    : {}
   const columnExtra = {
+    ...specialFields,
     subtitle: cf.subtitle,
     coverAlt: cf.coverAlt,
     summary: cf.summary,
@@ -147,7 +174,14 @@ export default function NuevaPublicacionClient({
         mentions: mentions.map((m) => ({ name: m.name, websiteUrl: m.websiteUrl })),
       })
     : []
+  if (gateActive && isSpecial) {
+    for (const message of specialIssues(specialContent, assets)) issues.push({ field: 'special', anchor: 'field-assets', message })
+  }
   const publishBlocked = gateActive && issues.length > 0
+  // Huella de lo que se guarda, para avisar que la vista previa muestra lo último guardado.
+  const snapshot = JSON.stringify([title, content, coverImageUrl, cf, mentions.map((m) => m.id), category, sector, tagsInput, metaDescription, isSpecial && [specialContent, startupId, slug]])
+  const [savedSnapshot, setSavedSnapshot] = useState(snapshot)
+  const dirty = snapshot !== savedSnapshot
   const tags = tagsInput.split(',').map((t) => t.trim()).filter(Boolean)
   const [revistaPdf, setRevistaPdf] = useState<RevistaPdf>(
     initial?.revistaPdfPath
@@ -208,16 +242,19 @@ export default function NuevaPublicacionClient({
 
       if (result.error) setError(result.error)
       else {
+        setSavedSnapshot(snapshot)
+        // Un especial recién creado pasa a edición: necesario para imágenes y vista previa.
+        if (isSpecial && !isEditing && result.postId) router.replace(`/dashboard/nueva-publicacion?edit=${result.postId}`)
         setSavedMsg('✓ Borrador guardado')
         setTimeout(() => setSavedMsg(''), 3000)
       }
     })
-  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription, columnExtra])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription, columnExtra, isSpecial, snapshot, router])
 
   const handlePublish = useCallback(() => {
     const plainText = content.replace(/<[^>]*>/g, '').trim()
     // En una edición de la Revista el PDF ES el contenido: no exigimos cuerpo.
-    const hasBody = postType === 'revista' ? !!revistaPdf || !!plainText : !!plainText
+    const hasBody = isSpecial ? specialContent.blocks.length > 0 : postType === 'revista' ? !!revistaPdf || !!plainText : !!plainText
     if (!title.trim() || !hasBody) {
       setError(
         postType === 'revista'
@@ -284,8 +321,10 @@ export default function NuevaPublicacionClient({
           flexShrink: 0,
           background: '#fff',
           borderBottom: '1px solid #DEDEDE',
-          padding: '12px 32px',
+          padding: '12px clamp(12px, 4vw, 32px)',
           display: 'flex',
+          flexWrap: 'wrap',
+          gap: '8px',
           alignItems: 'center',
           justifyContent: 'space-between',
         }}
@@ -303,7 +342,7 @@ export default function NuevaPublicacionClient({
           ← Dashboard
         </Link>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', justifyContent: 'flex-end', marginLeft: 'auto' }}>
           {isEditing && (
             <span
               style={{
@@ -329,6 +368,12 @@ export default function NuevaPublicacionClient({
             </span>
           )}
 
+          {initial && !initial.isPublished && (
+            <>
+              <a href={`/preview/admin/${initial.id}`} target="_blank" rel="noreferrer" title="Muestra la última versión guardada" style={{ fontSize: '13px', color: '#121212', fontFamily: 'var(--font-sans, sans-serif)' }}>Vista previa</a>
+              <button type="button" onClick={() => setSharing(true)} style={{ fontSize: '13px', background: '#fff', border: '1px solid #DEDEDE', padding: '7px 12px', cursor: 'pointer', fontFamily: 'var(--font-sans, sans-serif)' }}>Compartir vista previa</button>
+            </>
+          )}
           <button
             onClick={handleSaveDraft}
             disabled={isPending || (publishBlocked && !!initial?.isPublished)}
@@ -405,6 +450,24 @@ export default function NuevaPublicacionClient({
               </ul>
             </div>
           )}
+          {isOfficial && formato !== 'revista' && (
+            <fieldset style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', border: 0, padding: 0, margin: '24px 0 0', fontFamily: 'var(--font-sans, sans-serif)' }}>
+              <legend style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#666', fontWeight: 600, marginBottom: '8px' }}>Formato de publicación</legend>
+              {([
+                ['standard', 'Columna convencional', 'Noticias, rondas de inversión, análisis de mercado y actualidad del ecosistema emprendedor.'],
+                ['special', '✦ Especial Nebbuler', 'Reportajes originales, entrevistas y experiencias editoriales interactivas.'],
+              ] as const).map(([value, name, help]) => (
+                <label key={value} style={{ flex: '1 1 260px', border: `1px solid ${articleFormat === value ? '#121212' : '#DEDEDE'}`, padding: '10px 12px', cursor: isEditing ? 'default' : 'pointer', opacity: isEditing && articleFormat !== value ? 0.4 : 1 }}>
+                  <span style={{ display: 'flex', gap: '8px', fontSize: '13px', fontWeight: 600 }}>
+                    <input type="radio" name="article-format" checked={articleFormat === value} disabled={isEditing} onChange={() => setArticleFormat(value)} />
+                    {name}
+                  </span>
+                  <span style={{ display: 'block', fontSize: '12px', color: '#666', marginTop: '4px' }}>{help}</span>
+                </label>
+              ))}
+              {isEditing && <span style={{ flexBasis: '100%', fontSize: '11px', color: '#767676' }}>El formato se elige al crear la publicación.</span>}
+            </fieldset>
+          )}
           <input
             id="field-title"
             type="text"
@@ -430,6 +493,7 @@ export default function NuevaPublicacionClient({
             className="placeholder:text-[#CCC]"
           />
 
+          {!isSpecial && (
           <div
             style={{
               display: 'flex',
@@ -494,6 +558,7 @@ export default function NuevaPublicacionClient({
               ))}
             </div>
           </div>
+          )}
 
           {isOfficial && (
             <div
@@ -505,6 +570,7 @@ export default function NuevaPublicacionClient({
                 borderBottom: '1px solid #DEDEDE',
               }}
             >
+              {!isSpecial && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
                 <span
                   style={{
@@ -562,6 +628,7 @@ export default function NuevaPublicacionClient({
                   ))}
                 </div>
               </div>
+              )}
 
               <div id="field-cover">
                 <CoverImageField
@@ -624,13 +691,40 @@ export default function NuevaPublicacionClient({
             </div>
           )}
 
-          <NebbulerEditor
-            content={content}
-            onChange={setContent}
-            placeholder="Escribe tu análisis. Tus lectores lo esperan."
-          />
+          {isSpecial ? (
+            <SpecialEditor
+              postId={initial?.id ?? null}
+              content={specialContent}
+              onChange={setSpecialContent}
+              assets={assets}
+              onAssets={setAssets}
+              slug={slug}
+              onSlug={setSlug}
+              locked={!!initial?.isPublished}
+              startups={startups}
+              startupId={startupId}
+              onStartup={setStartupId}
+              replaceHistoria={replaceHistoria}
+              onReplace={setReplaceHistoria}
+            />
+          ) : (
+            <NebbulerEditor
+              content={content}
+              onChange={setContent}
+              placeholder="Escribe tu análisis. Tus lectores lo esperan."
+            />
+          )}
         </div>
       </div>
+      {sharing && initial && (
+        <SharePreview
+          postId={initial.id}
+          title={title}
+          format={isSpecial ? '✦ Especial Nebbuler' : 'Columna convencional'}
+          dirty={dirty}
+          onClose={() => setSharing(false)}
+        />
+      )}
     </main>
   )
 }

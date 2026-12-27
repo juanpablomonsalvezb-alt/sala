@@ -49,6 +49,16 @@ function isAIBot(ua: string): boolean {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  // Vistas previas privadas: sin caché compartida, sin indexar y sin enviar referencia.
+  // Va antes que todo para que ninguna otra regla (p. ej. la de bots de IA) las cachee.
+  if (pathname === '/preview' || pathname.startsWith('/preview/') || pathname.startsWith('/api/preview/')) {
+    const response = pathname.startsWith('/preview/admin/') ? (await updateSession(request)).supabaseResponse : NextResponse.next()
+    response.headers.set('Cache-Control', 'private, no-store, max-age=0')
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')
+    response.headers.set('Referrer-Policy', 'no-referrer')
+    return response
+  }
+
   // Si Supabase cae al Site URL (redirectTo no permitido), el `code` de OAuth
   // llega a "/" y nadie lo canjea. Lo reenviamos al callback.
   if (pathname === '/' && request.nextUrl.searchParams.has('code')) {
@@ -72,7 +82,7 @@ export async function middleware(request: NextRequest) {
 
   // Enriquecer headers para AI crawlers — mejora citation probability
   const ua = request.headers.get('user-agent') ?? ''
-  if (isAIBot(ua)) {
+  if (isAIBot(ua) && !pathname.startsWith('/especiales/')) {
     const response = supabaseResponse
     response.headers.set('X-Robots-Tag', 'all')
     response.headers.set('X-Content-Type-Options', 'nosniff')

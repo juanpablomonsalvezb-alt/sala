@@ -80,6 +80,12 @@ export default async function AdminPage() {
         </div>
         <div className="flex gap-2 flex-wrap">
           <Link
+            href="/dashboard/admin/startups"
+            className="border border-[#121212] text-[#121212] text-[12px] font-medium px-4 py-2 hover:bg-[#121212] hover:text-white"
+          >
+            Startups que seguimos →
+          </Link>
+          <Link
             href="/dashboard/admin/outreach"
             className="border border-[#121212] text-[#121212] text-[12px] font-medium px-4 py-2 hover:bg-[#121212] hover:text-white"
           >

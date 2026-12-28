@@ -32,7 +32,7 @@ export default async function PostSources({ postId }: { postId: string }) {
   if (rows.length === 0) return null
 
   return (
-    <section className="max-w-[680px] mt-10" aria-labelledby="fuentes-heading">
+    <section className="mt-10" aria-labelledby="fuentes-heading">
       <hr className="nyt-rule mb-6" />
       <h2 id="fuentes-heading" className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-[#666666] mb-4">
         Fuentes

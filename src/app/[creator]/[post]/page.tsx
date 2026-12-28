@@ -18,7 +18,7 @@ import { QuoteSelector } from '@/components/QuoteSelector'
 import { postArticleSchema, breadcrumbListSchema } from '@/lib/json-ld'
 import { type FounderData, FOUNDER_PATH, FOUNDER_URL, FOUNDER_INITIALS, founderRef } from '@/lib/founder'
 import { getFounder } from '@/lib/founder-server'
-import SubscribeWidget from '@/components/newsletter/SubscribeWidget'
+import BoletinCompleto from '@/components/newsletter/BoletinCompleto'
 import PostMentions from '@/components/post-mentions'
 import PostSources from '@/components/post-sources'
 import SpecialArticle, { type PublicSource } from '@/components/special/SpecialArticle'
@@ -266,7 +266,6 @@ function Nav({ creatorSlug, creatorName }: { creatorSlug: string; creatorName: s
               { label: 'Radar', href: '/radar' },
               { label: 'Columnas', href: '/columnas' },
               { label: 'Servicios', href: '/servicios' },
-              { label: 'Recibir noticias', href: '/#newsletter' },
             ].map((item, i) => (
               <span key={item.label} className="flex items-center gap-1">
                 {i > 0 && <span className="text-[#DEDEDE]">·</span>}
@@ -282,48 +281,6 @@ function Nav({ creatorSlug, creatorName }: { creatorSlug: string; creatorName: s
         </div>
       </div>
     </header>
-  )
-}
-
-function CreatorSidebar({ creator, author }: { creator: Creator; author: PostAuthor }) {
-  return (
-    <aside className="hidden lg:block w-[240px] flex-shrink-0">
-      <div className="sticky top-8 border border-[#DEDEDE] p-5">
-        <div
-          className="w-14 h-14 bg-[#F7F7F7] border border-[#DEDEDE] flex items-center justify-center mb-4"
-          aria-hidden="true"
-        >
-          <span className="font-serif text-[20px] font-bold text-[#121212]">
-            {author.initials}
-          </span>
-        </div>
-        <h3
-          className="font-serif text-[16px] font-bold text-[#121212] mb-1 leading-tight"
-          style={{ letterSpacing: '-0.01em' }}
-        >
-          <Link href={author.href} className="hover:underline underline-offset-2">{author.name}</Link>
-        </h3>
-        <span
-          className="font-sans text-[10px] font-semibold uppercase tracking-widest mb-3 block"
-          style={{ color: '#FF4F00' }}
-        >
-          {author.isFounder ? author.role : creator.specialty}
-        </span>
-        <p className="font-sans text-[12px] text-[#666666] leading-relaxed mb-4">
-          {author.bio}
-        </p>
-        <hr className="nyt-rule mb-4" />
-        <p className="font-sans text-[12px] text-[#666666] leading-relaxed mb-4">
-          Las noticias de startups LATAM llegan a tu correo cada semana.
-        </p>
-        <Link
-          href="/#newsletter"
-          className="font-sans text-[12px] font-medium px-4 py-2.5 bg-[#121212] text-white hover:bg-[#333] transition-colors duration-150 block text-center"
-        >
-          Recibir noticias
-        </Link>
-      </div>
-    </aside>
   )
 }
 
@@ -407,16 +364,16 @@ function ArticleContent({
         data-quote-root
         className="prose prose-lg max-w-none
           prose-headings:font-serif prose-headings:text-[#121212] prose-headings:tracking-tight
-          prose-h2:text-[24px] prose-h2:mt-10 prose-h2:mb-4
-          prose-h3:text-[20px] prose-h3:mt-8 prose-h3:mb-3
-          prose-p:text-[18px] prose-p:leading-[1.8] prose-p:text-[#121212] prose-p:mb-6
+          prose-h2:text-[24px] lg:prose-h2:text-[28px] prose-h2:mt-10 prose-h2:mb-4
+          prose-h3:text-[20px] lg:prose-h3:text-[23px] prose-h3:mt-8 prose-h3:mb-3
+          prose-p:text-[18px] lg:prose-p:text-[20px] prose-p:leading-[1.8] prose-p:text-[#121212] prose-p:mb-6
           prose-strong:font-bold prose-strong:text-[#121212]
           prose-em:italic
           prose-a:text-[#FF4F00] prose-a:underline hover:prose-a:text-[#D43D00]
           prose-blockquote:border-l-[3px] prose-blockquote:border-[#FF4F00] prose-blockquote:pl-6
           prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:text-[#121212]
           prose-ul:list-disc prose-ul:pl-6 prose-ol:list-decimal prose-ol:pl-6
-          prose-li:text-[18px] prose-li:leading-[1.8] prose-li:text-[#121212]
+          prose-li:text-[18px] lg:prose-li:text-[20px] prose-li:leading-[1.8] prose-li:text-[#121212]
           prose-img:w-full prose-img:my-8
           prose-hr:border-[#DEDEDE]"
         style={{ fontFamily: 'var(--font-sans), sans-serif' }}
@@ -571,6 +528,7 @@ export default async function PostPage({
           publishedAt={post.published_at} sources={(sources ?? []) as PublicSource[]}
           shareUrl={`https://nebbuler.com/${creator.slug}/${post.slug}`}
         />
+        <BoletinCompleto />
       </>
     )
   }
@@ -616,9 +574,9 @@ export default async function PostPage({
       <Nav creatorSlug={creator.slug} creatorName={creator.name} />
 
       <main className="px-6 py-10">
-        <div className="max-w-5xl mx-auto flex gap-12 items-start">
-          {/* Columna principal */}
-          <div className="flex-1 min-w-0">
+        <div className="max-w-5xl mx-auto">
+          {/* El artículo usa todo el ancho, alineado con la cabecera y el pie */}
+          <div>
             {post.cover_image_url && (
               <div className="relative w-full aspect-[16/9] mb-8 overflow-hidden">
                 <Image
@@ -627,7 +585,7 @@ export default async function PostPage({
                   fill
                   className="object-cover"
                   style={coverObjectPosition(post.cover_focus_x, post.cover_focus_y)}
-                  sizes="(max-width: 1024px) 100vw, 680px"
+                  sizes="(max-width: 1072px) 100vw, 1024px"
                   priority
                 />
               </div>
@@ -714,7 +672,7 @@ export default async function PostPage({
               <RevistaReader url={revistaPdfUrl} name={post.revista_pdf_name ?? null} />
             )}
 
-            <div style={{ maxWidth: '680px' }}>
+            <div>
               <ArticleContent
                 post={post}
                 creator={creator}
@@ -724,7 +682,7 @@ export default async function PostPage({
             </div>
 
             {(post.category || post.sector || (post.tags && post.tags.length > 0)) && (
-              <div className="max-w-[680px] mt-8 pt-6 border-t border-[#DEDEDE] flex flex-wrap items-center gap-2">
+              <div className="mt-8 pt-6 border-t border-[#DEDEDE] flex flex-wrap items-center gap-2">
                 {post.category && (
                   <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white bg-[#121212] px-2.5 py-1">
                     {post.category}
@@ -748,7 +706,7 @@ export default async function PostPage({
 
             {/* Share bar — visible siempre en artículos libres, solo antes del paywall en los de pago */}
             {(post.is_free || isSubscribed) && (
-              <div className="max-w-[680px]">
+              <div>
                 <ShareBar
                   url={`https://nebbuler.com/${creator.slug}/${post.slug}`}
                   title={post.title}
@@ -758,30 +716,30 @@ export default async function PostPage({
               </div>
             )}
 
-            {/* Sobre el autor — solo columnas del fundador */}
-            {author.isFounder && (
+            {/* Sobre el autor */}
+            {author.bio && (
               <aside
                 aria-label="Sobre el autor"
-                className="mt-10 max-w-[680px] bg-white border border-[#DEDEDE] border-t-[3px] border-t-[#121212] p-6 flex gap-5 items-start"
+                className="mt-10 bg-white border border-[#DEDEDE] border-t-[3px] border-t-[#121212] p-6 flex gap-5 items-start"
               >
                 <div
                   aria-hidden="true"
                   className="w-16 h-20 shrink-0 bg-[#E8E4DE] border border-[#DEDEDE] flex items-center justify-center font-serif font-bold text-[20px] text-[#121212]/70 overflow-hidden relative"
                 >
-                  {FOUNDER.photo ? (
+                  {author.isFounder && FOUNDER.photo ? (
                     <Image src={FOUNDER.photo} alt="" fill className="object-cover" sizes="64px" />
                   ) : (
-                    FOUNDER_INITIALS
+                    author.initials
                   )}
                 </div>
                 <div className="min-w-0">
                   <p className="font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#666666] mb-1.5">
                     Sobre el autor
                   </p>
-                  <p className="font-serif font-bold text-[18px] text-[#121212] mb-1.5">{FOUNDER.name}</p>
-                  <p className="font-sans text-[14px] text-[#333] leading-relaxed mb-3">{FOUNDER.shortBio}</p>
+                  <p className="font-serif font-bold text-[18px] text-[#121212] mb-1.5">{author.name}</p>
+                  <p className="font-sans text-[14px] text-[#333] leading-relaxed mb-3">{author.bio}</p>
                   <Link
-                    href={FOUNDER_PATH}
+                    href={author.href}
                     rel="author"
                     className="font-sans text-[13px] font-semibold text-[#121212] hover:text-[#D43D00]"
                   >
@@ -793,7 +751,7 @@ export default async function PostPage({
 
             {/* CTA inferior (solo si está bloqueado) */}
             {!post.is_free && !isSubscribed && (
-              <div className="mt-10 max-w-[680px]">
+              <div className="mt-10">
                 <hr className="nyt-rule mb-6" />
                 <p className="font-sans text-[13px] text-[#666666] mb-4">
                   ¿Te resultó útil el análisis?{' '}
@@ -815,22 +773,10 @@ export default async function PostPage({
             )}
 
             {/* Recomendaciones "También leen" */}
-            <div className="max-w-[680px]">
+            <div>
               <AlsoReading currentSlug={creator.slug} />
             </div>
-
-            {/* Newsletter — captura después de leer */}
-            <div className="max-w-[680px] mt-12">
-              <SubscribeWidget
-                title={`¿Te gustó este análisis?`}
-                description="Recibe los mejores artículos de nuestros creadores cada semana. Gratis."
-                ctaLabel="Suscribirme al boletín"
-              />
-            </div>
           </div>
-
-          {/* Sidebar */}
-          <CreatorSidebar creator={creator} author={author} />
         </div>
       </main>
 
@@ -851,6 +797,7 @@ export default async function PostPage({
         />
       )}
 
+      <BoletinCompleto />
       <Footer />
     </>
   )

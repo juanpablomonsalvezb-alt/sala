@@ -28,7 +28,7 @@ export default async function PostMentions({ postId }: { postId: string }) {
   const banks = companies.filter((c) => c.kind === 'banco')
 
   return (
-    <section className="max-w-[680px] mt-10">
+    <section className="mt-10">
       <hr className="nyt-rule mb-6" />
       <h2 className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-[#666666] mb-4">
         Mencionados en este artículo

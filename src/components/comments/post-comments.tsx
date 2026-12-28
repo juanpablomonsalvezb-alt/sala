@@ -28,7 +28,7 @@ export default async function PostComments({ postId, path }: { postId: string; p
   }
 
   return (
-    <section id="comentarios" className="max-w-[680px] mt-10 scroll-mt-20">
+    <section id="comentarios" className="mt-10 scroll-mt-20">
       <hr className="nyt-rule mb-6" />
       <h2 className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-[#666666] mb-5">
         Comentarios{comments.length > 0 ? ` (${comments.length})` : ''}

@@ -8,6 +8,7 @@ const MIGRATIONS = [
   '20261227000000_startups_seguidas.sql',
   '20261228000000_admin_startups.sql',
   '20261229000000_especiales_previews.sql',
+  '20261230000000_franja_portada.sql',
 ]
 
 export const IDS = {

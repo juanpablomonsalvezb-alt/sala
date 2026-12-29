@@ -13,10 +13,12 @@ import { coverObjectPosition, type CoverFocus } from '@/lib/cover-focus'
 import MentionsField from './MentionsField'
 import { ColumnFields, type ColumnFieldsValue } from './ColumnFields'
 import { validateColumn } from '@/lib/column-rules'
-import { emptyContent, specialIssues, type SpecialContent } from '@/lib/special/content'
+import { emptyContent, franjaIssues, specialIssues, type SpecialContent } from '@/lib/special/content'
 import SpecialEditor, { type ProtagonistOption } from './special/SpecialEditor'
 import SharePreview from './special/SharePreview'
 import type { Asset } from '../_asset-actions'
+import type { FranjaAdmin } from '@/lib/franja'
+import { FranjaDialog, FranjaSwitch, useFranja } from './special/FranjaControl'
 
 type PostInitial = {
   id: string
@@ -88,7 +90,9 @@ export default function NuevaPublicacionClient({
   companies: initialCompanies = [],
   startups = [],
   assets: initialAssets = [],
+  franja: initialFranja = null,
 }: {
+  franja?: FranjaAdmin | null
   startups?: ProtagonistOption[]
   assets?: Asset[]
   initial: PostInitial | null
@@ -138,6 +142,7 @@ export default function NuevaPublicacionClient({
   const [slug, setSlug] = useState(initial?.slug ?? '')
   const [assets, setAssets] = useState<Asset[]>(initialAssets)
   const [sharing, setSharing] = useState(false)
+  const franja = useFranja(initial?.id ?? '', initialFranja)
   const specialFields = isSpecial
     ? { articleFormat, specialContent, specialStartupId: startupId || null, replaceHistoria, slug }
     : {}
@@ -179,7 +184,7 @@ export default function NuevaPublicacionClient({
   }
   const publishBlocked = gateActive && issues.length > 0
   // Huella de lo que se guarda, para avisar que la vista previa muestra lo último guardado.
-  const snapshot = JSON.stringify([title, content, coverImageUrl, cf, mentions.map((m) => m.id), category, sector, tagsInput, metaDescription, isSpecial && [specialContent, startupId, slug]])
+  const snapshot = JSON.stringify([title, content, coverImageUrl, cf, mentions.map((m) => m.id), category, sector, tagsInput, metaDescription, isSpecial && [specialContent, startupId, slug, franja.on]])
   const [savedSnapshot, setSavedSnapshot] = useState(snapshot)
   const dirty = snapshot !== savedSnapshot
   const tags = tagsInput.split(',').map((t) => t.trim()).filter(Boolean)
@@ -196,11 +201,13 @@ export default function NuevaPublicacionClient({
   const [error, setError] = useState('')
   const [isPending, startTransition] = useTransition()
 
-  const handleSaveDraft = useCallback(() => {
+  // `esperado` llega cuando ya se confirmó el reemplazo del especial que está en portada.
+  const handleSaveDraft = useCallback((esperado?: string) => {
     if (!title.trim()) {
       setError('El título es obligatorio para guardar.')
       return
     }
+    if (isSpecial && franja.ask('guardar', esperado)) return
     setError('')
     startTransition(async () => {
       const result = isEditing && initial
@@ -221,6 +228,7 @@ export default function NuevaPublicacionClient({
             tags,
             metaDescription,
             ...columnExtra,
+            ...(isSpecial ? { franja: franja.input(esperado) } : {}),
           })
         : await createPost({
             title: title.trim(),
@@ -243,15 +251,18 @@ export default function NuevaPublicacionClient({
       if (result.error) setError(result.error)
       else {
         setSavedSnapshot(snapshot)
+        if (result.conflicto) return franja.conflict('guardar', result.conflicto)
+        if (isSpecial && isEditing && !result.aviso) franja.saved(title.trim(), !!initial?.isPublished)
+        if (result.aviso) return setError(result.aviso)
         // Un especial recién creado pasa a edición: necesario para imágenes y vista previa.
         if (isSpecial && !isEditing && result.postId) router.replace(`/dashboard/nueva-publicacion?edit=${result.postId}`)
         setSavedMsg('✓ Borrador guardado')
         setTimeout(() => setSavedMsg(''), 3000)
       }
     })
-  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription, columnExtra, isSpecial, snapshot, router])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription, columnExtra, isSpecial, snapshot, router, franja])
 
-  const handlePublish = useCallback(() => {
+  const handlePublish = useCallback((esperado?: string) => {
     const plainText = content.replace(/<[^>]*>/g, '').trim()
     // En una edición de la Revista el PDF ES el contenido: no exigimos cuerpo.
     const hasBody = isSpecial ? specialContent.blocks.length > 0 : postType === 'revista' ? !!revistaPdf || !!plainText : !!plainText
@@ -263,6 +274,7 @@ export default function NuevaPublicacionClient({
       )
       return
     }
+    if (isSpecial && franja.ask('publicar', esperado)) return
     setError('')
     startTransition(async () => {
       const result = isEditing && initial
@@ -283,6 +295,7 @@ export default function NuevaPublicacionClient({
             tags,
             metaDescription,
             ...columnExtra,
+            ...(isSpecial ? { franja: franja.input(esperado) } : {}),
           })
         : await createPost({
             title: title.trim(),
@@ -302,9 +315,11 @@ export default function NuevaPublicacionClient({
             ...columnExtra,
           })
 
-      if (result.error) setError(result.error)
+      if (result?.error) setError(result.error)
+      else if (result?.conflicto) franja.conflict('publicar', result.conflicto)
+      else if (result?.aviso) setError(result.aviso)
     })
-  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription, columnExtra])
+  }, [title, content, visibility, isEditing, initial, postType, columnKind, coverImageUrl, coverFocus, revistaPdf, mentions, category, sector, tags, metaDescription, columnExtra, isSpecial, specialContent, franja])
 
   return (
     <main
@@ -375,7 +390,7 @@ export default function NuevaPublicacionClient({
             </>
           )}
           <button
-            onClick={handleSaveDraft}
+            onClick={() => handleSaveDraft()}
             disabled={isPending || (publishBlocked && !!initial?.isPublished)}
             style={{
               fontSize: '13px',
@@ -393,7 +408,7 @@ export default function NuevaPublicacionClient({
           </button>
 
           <button
-            onClick={handlePublish}
+            onClick={() => handlePublish()}
             disabled={isPending || publishBlocked}
             title={publishBlocked ? 'Completa los pendientes para publicar' : undefined}
             style={{
@@ -415,7 +430,16 @@ export default function NuevaPublicacionClient({
                 : 'Publicar →'}
           </button>
         </div>
+        {isSpecial && (
+          <FranjaSwitch
+            franja={franja}
+            isNew={!initial}
+            isPublished={!!initial?.isPublished}
+            issues={franjaIssues(specialContent, assets)}
+          />
+        )}
       </header>
+      <FranjaDialog franja={franja} onReplace={(action, id) => (action === 'publicar' ? handlePublish(id) : handleSaveDraft(id))} />
 
       <div style={{ flex: 1, overflowY: 'auto' }}>
         <div style={{ maxWidth: '780px', margin: '0 auto', padding: '0 52px' }}>

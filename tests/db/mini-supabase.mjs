@@ -9,6 +9,8 @@ import { IDS, as, createDb } from './create-db.mjs'
 const PORT = Number(process.env.MINI_PORT ?? 54399)
 export const PASSWORD = 'clave-local-de-prueba'
 const db = await createDb()
+// Datos o tablas extra para una prueba concreta.
+if (process.env.MINI_SQL) await db.exec(readFileSync(process.env.MINI_SQL, 'utf8'))
 const files = new Map() // "bucket/ruta" → {bytes, type}
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url')

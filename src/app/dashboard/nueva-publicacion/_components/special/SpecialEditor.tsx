@@ -70,6 +70,9 @@ export default function SpecialEditor({ postId, content, onChange, assets, onAss
   const [open, setOpen] = useState<string | null>(null)
   const [adding, setAdding] = useState<BlockType>('text')
   const protagonist = startups.find((s) => s.id === startupId)
+  const franja = content.settings.franja
+  const setFranja = (patch: Partial<typeof franja>) =>
+    onChange({ ...content, settings: { ...content.settings, franja: { ...franja, ...patch } } })
   const setBlocks = (blocks: Block[]) => onChange({ ...content, blocks })
   const setData = (id: string, data: Data) => setBlocks(content.blocks.map((b) => (b.id === id ? ({ ...b, data } as Block) : b)))
 
@@ -119,6 +122,23 @@ export default function SpecialEditor({ postId, content, onChange, assets, onAss
           <textarea rows={2} className={input} value={content.settings.closing} onChange={(e) => onChange({ ...content, settings: { ...content.settings, closing: e.target.value } })} />
         </label>
       </div>
+      <fieldset className="mb-5 grid gap-3 border border-[#DEDEDE] p-3 sm:grid-cols-2">
+        <legend className={`${label} px-1`}>Imagen de la franja de portada</legend>
+        <label><span className={label}>Qué mostrar</span>
+          <select className={input} value={franja.modo} onChange={(e) => setFranja({ modo: e.target.value as typeof franja.modo })}>
+            <option value="comparacion">Comparación de la cabecera editorial</option>
+            <option value="imagen">Una sola imagen</option>
+          </select>
+        </label>
+        <label><span className={label}>Encuadre vertical (0 arriba, 100 abajo)</span>
+          <input className={input} type="number" min={0} max={100} value={franja.foco} onChange={(e) => setFranja({ foco: Number(e.target.value) })} />
+        </label>
+        {franja.modo === 'imagen' && (
+          <div className="sm:col-span-2">
+            <ImagePicker title="Imagen de la franja" postId={postId} value={franja.image} onChange={(image) => setFranja({ image })} assets={assets} onAssets={onAssets} />
+          </div>
+        )}
+      </fieldset>
       {protagonist?.historiaPath && !protagonist.historiaPath.endsWith(`/${slug}`) && (
         <label className="mb-5 flex items-start gap-2 border-l-4 border-[#FF4F00] bg-[#FAFAFA] p-3 text-[13px]">
           <input type="checkbox" checked={replaceHistoria} onChange={(e) => onReplace(e.target.checked)} />

@@ -2,7 +2,8 @@
 
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
-import { contentToHtml, parseContent, specialIssues, type AssetInfo, type SpecialContent } from '@/lib/special/content'
+import { contentToHtml, franjaIssues, parseContent, specialIssues, type AssetInfo, type SpecialContent } from '@/lib/special/content'
+import type { FranjaInput, PortadaActiva } from '@/lib/franja'
 import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { sendNewPostNotification } from '@/lib/email'
 import {
@@ -52,11 +53,16 @@ interface CreatePostInput {
 
 interface UpdatePostInput extends CreatePostInput {
   postId: string
+  // Franja de portada: solo al editar, porque un especial nuevo aún no tiene imágenes.
+  franja?: FranjaInput
 }
 
 interface PostResult {
   error?: string
   postId?: string
+  // La columna se guardó, pero la franja de portada no quedó como se pidió.
+  aviso?: string
+  conflicto?: PortadaActiva
 }
 
 function slugify(text: string): string {
@@ -295,6 +301,23 @@ async function specialGate(db: any, postId: string | null, content: SpecialConte
   return issues.length ? `Pendiente para publicar: ${issues.join(' ')}` : null
 }
 
+// Guarda la decisión de la franja con la sesión del editor: la base comprueba permisos,
+// formato y que nadie haya cambiado el destacado entre medio.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function saveFranja(db: any, postId: string, franja: FranjaInput): Promise<{ error?: string; conflicto?: PortadaActiva }> {
+  const { data, error } = await db.rpc('sala_portada_definir', {
+    p_post: postId,
+    p_activar: franja.activar === true,
+    p_esperado: /^[0-9a-f-]{36}$/.test(franja.esperado ?? '') ? franja.esperado : null,
+  })
+  if (error) {
+    console.error('Error saving franja:', error)
+    return { error: error.code === 'PGRST202' ? 'Falta aplicar la migración de la franja de portada en la base de datos.' : 'No se pudo guardar la franja de portada.' }
+  }
+  if (data?.estado === 'conflicto') return { conflicto: { id: data.actual_id, titulo: data.actual_titulo } }
+  return {}
+}
+
 export async function createPost(input: CreatePostInput): Promise<PostResult> {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -466,6 +489,19 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     const specialError = await specialGate(supabaseAny, existing.id, special.content)
     if (specialError) return { error: specialError }
   }
+  const franja = special.content ? input.franja : undefined
+  let franjaFalta = ''
+  if (special.content && franja?.activar) {
+    const { data } = await supabaseAny.from('sala_post_assets').select('id, credit, permission').eq('post_id', existing.id)
+    franjaFalta = franjaIssues(special.content, (data ?? []) as AssetInfo[]).join(' ')
+    if (franjaFalta && willPublish) return { error: `Para mostrarlo en la franja de portada: ${franjaFalta}` }
+  }
+  // Antes de publicar: la base aplica la decisión en el mismo paso en que se publica.
+  if (franja?.cambio && !franjaFalta && !wasPublished) {
+    const saved = await saveFranja(supabaseAny, existing.id, franja)
+    if (saved.error && willPublish) return { error: `${saved.error} No se publicó.` }
+    if (saved.error) franjaFalta = saved.error
+  }
   // El slug solo se cambia mientras es borrador: después ya hay enlaces repartidos.
   const newSlug = special.content && !wasPublished ? slugify(input.slug ?? '') : ''
   const slug = newSlug || existing.slug
@@ -534,6 +570,13 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     await saveMentions(supabaseAny, input.postId, input.mentionIds)
   }
   await saveSources(supabaseAny, input.postId, input.sources)
+  let conflicto: PortadaActiva | undefined
+  if (franja?.cambio && !franjaFalta && wasPublished) {
+    const saved = await saveFranja(supabaseAny, existing.id, franja)
+    franjaFalta = saved.error ?? ''
+    conflicto = saved.conflicto
+  }
+  if (special.content) revalidatePath('/dashboard/publicaciones')
   if (willPublish || wasPublished) {
     revalidatePath('/')
     revalidatePath(`/${creator.slug}/${slug}`)
@@ -565,8 +608,15 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     }).catch(() => {})
   }
 
-  if (willPublish) redirect('/dashboard')
-  return { postId: existing.id }
+  if (conflicto) return { postId: existing.id, conflicto }
+  if (willPublish && !franjaFalta) {
+    // Si otro especial ocupó la franja mientras tanto, se publicó sin sustituirlo: el listado lo avisa.
+    const { data: pendiente } = special.content
+      ? await supabaseAny.from('sala_portada_pendiente').select('requiere_confirmacion').eq('post_id', existing.id).maybeSingle()
+      : { data: null }
+    redirect(pendiente?.requiere_confirmacion ? '/dashboard/publicaciones' : '/dashboard')
+  }
+  return { postId: existing.id, ...(franjaFalta ? { aviso: `Contenido guardado. La franja de portada no: ${franjaFalta}` } : {}) }
 }
 
 export async function extractViralQuotes(

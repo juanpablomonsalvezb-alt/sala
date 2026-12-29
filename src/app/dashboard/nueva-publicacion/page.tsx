@@ -4,6 +4,7 @@ import { COMPANY_COLUMNS, toMentionCompany, type MentionCompany } from '@/lib/me
 import { clampFocus } from '@/lib/cover-focus'
 import { parseContent, type SpecialContent } from '@/lib/special/content'
 import { listAssets, type Asset } from './_asset-actions'
+import { getFranjaAdmin, type FranjaAdmin } from '@/lib/franja'
 import type { ProtagonistOption } from './_components/special/SpecialEditor'
 
 type PostInitial = {
@@ -54,6 +55,7 @@ export default async function NuevaPublicacionPage({
   let companies: MentionCompany[] = []
   let startups: ProtagonistOption[] = []
   let assets: Asset[] = []
+  let franja: FranjaAdmin | null = null
 
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -132,7 +134,10 @@ export default async function NuevaPublicacionPage({
           .select('article_format, special_content, special_startup_id, replace_historia, slug')
           .eq('id', post.id)
           .maybeSingle()
-        if (special?.article_format === 'special') assets = await listAssets(post.id)
+        if (special?.article_format === 'special') {
+          assets = await listAssets(post.id)
+          franja = await getFranjaAdmin(db)
+        }
 
         initial = {
           id: post.id,
@@ -173,5 +178,5 @@ export default async function NuevaPublicacionPage({
     }
   }
 
-  return <NuevaPublicacionClient key={initial?.id ?? 'nueva'} initial={initial} isOfficial={isOfficial} companies={companies} startups={startups} assets={assets} />
+  return <NuevaPublicacionClient key={initial?.id ?? 'nueva'} initial={initial} isOfficial={isOfficial} companies={companies} startups={startups} assets={assets} franja={franja} />
 }

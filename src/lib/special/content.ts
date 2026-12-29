@@ -34,10 +34,17 @@ export type BlockData = {
 export type BlockType = keyof BlockData
 export type Block = { [K in BlockType]: { id: string; type: K; data: BlockData[K] } }[BlockType]
 
+// Imagen del especial en la franja de la portada del sitio.
+export type FranjaSettings = {
+  modo: 'comparacion' | 'imagen' // comparación de la cabecera editorial, o una sola imagen
+  image: ImageRef
+  foco: number // encuadre vertical, 0 (arriba) a 100 (abajo)
+}
+
 export type SpecialContent = {
   version: 1
   template: 'interactive-report'
-  settings: { navText: string; closing: string }
+  settings: { navText: string; closing: string; franja: FranjaSettings }
   blocks: Block[]
 }
 
@@ -71,7 +78,7 @@ export const EMPTY_BLOCK: { [K in BlockType]: () => BlockData[K] } = {
 export const emptyContent = (): SpecialContent => ({
   version: 1,
   template: 'interactive-report',
-  settings: { navText: 'Startups que seguimos de cerca', closing: '' },
+  settings: { navText: 'Startups que seguimos de cerca', closing: '', franja: { modo: 'comparacion', image: img(), foco: 62 } },
   blocks: [],
 })
 
@@ -125,7 +132,10 @@ export function parseContent(raw: unknown): SpecialContent | null {
     if (typeof data.ctaTarget === 'string' && !/^[a-z0-9-]{0,40}$/.test(data.ctaTarget)) data.ctaTarget = ''
     blocks.push({ id: b.id, type, data } as unknown as Block)
   }
-  return { version: 1, template: 'interactive-report', settings: shape(emptyContent().settings, c.settings, 'settings'), blocks }
+  const settings = shape(emptyContent().settings, c.settings, 'settings')
+  if (settings.franja.modo !== 'imagen') settings.franja.modo = 'comparacion'
+  settings.franja.foco = Math.min(100, Math.max(0, Math.round(settings.franja.foco)))
+  return { version: 1, template: 'interactive-report', settings, blocks }
 }
 
 export type BlockImage = { ref: ImageRef; where: string }
@@ -189,5 +199,26 @@ export function specialIssues(c: SpecialContent | null, assets: AssetInfo[]): st
     if (b.type === 'stats' && b.data.items.some((s) => !s.value.trim() || !s.source.trim())) out.push(`Cada cifra del ${n} necesita valor y fuente.`)
     if (b.type === 'table' && (!b.data.columns.trim() || !b.data.source.trim())) out.push(`La tabla del ${n} necesita encabezados y fuente.`)
   })
+  return [...new Set(out)]
+}
+
+/** Imágenes de la franja: dos (referencia y resultado) o una sola. */
+export function franjaImages(c: SpecialContent): ImageRef[] {
+  if (c.settings.franja.modo === 'imagen') return [c.settings.franja.image]
+  const hero = c.blocks.find((b) => b.type === 'hero')
+  return hero ? [hero.data.before, hero.data.after] : []
+}
+
+/** Qué falta para poder mostrar el especial en la franja de portada. */
+export function franjaIssues(c: SpecialContent | null, assets: AssetInfo[]): string[] {
+  const refs = c ? franjaImages(c) : []
+  if (!refs.length) return ['Falta la cabecera editorial con su comparación, o elegir una sola imagen para la franja.']
+  const out: string[] = []
+  for (const ref of refs) {
+    const a = assets.find((x) => x.id === ref.assetId)
+    if (!a) { out.push('Falta una imagen para la franja.'); continue }
+    if (!a.credit.trim()) out.push('Falta el crédito de una imagen de la franja.')
+    if (a.permission !== 'autorizada') out.push('Falta confirmar el permiso de una imagen de la franja.')
+  }
   return [...new Set(out)]
 }

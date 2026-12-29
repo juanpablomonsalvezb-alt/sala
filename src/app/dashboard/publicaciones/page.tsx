@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import type { Creator, Post } from '@/types/database'
 import { deletePost, unpublishPost } from './_actions'
+import { getFranjaAdmin } from '@/lib/franja'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -88,6 +89,15 @@ export default async function PublicacionesPage() {
 
   const posts: Post[] = (postsRaw as Post[] | null) ?? []
 
+  const hasSpecials = posts.some((p) => (p as { article_format?: string }).article_format === 'special')
+  const franja = hasSpecials ? await getFranjaAdmin(db) : null
+  const franjaMark = (id: string) => {
+    if (franja?.activo?.id === id) return 'En portada'
+    const pending = franja?.pendientes[id]
+    if (!pending) return ''
+    return pending.requiereConfirmacion ? 'Franja: requiere confirmación' : 'Franja: pendiente de publicación'
+  }
+
   const published = posts.filter((p) => p.published_at !== null)
   const drafts = posts.filter((p) => p.published_at === null)
 
@@ -172,6 +182,11 @@ export default async function PublicacionesPage() {
                     >
                       {post.title}
                     </Link>
+                    {franjaMark(post.id) && (
+                      <span className="mt-1 block w-fit border border-[#C8420F] px-1.5 py-0.5 text-[11px] font-medium text-[#C8420F]" style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}>
+                        ✦ {franjaMark(post.id)}
+                      </span>
+                    )}
                     {post.excerpt && (
                       <p
                         className="text-[12px] text-[#666666] mt-0.5 line-clamp-1"

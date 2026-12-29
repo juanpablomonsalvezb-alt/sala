@@ -12,6 +12,8 @@ import { NebbulerWordmark } from "@/components/nebbuler-wordmark"
 import { PolaroidSticker } from "@/components/polaroid-sticker"
 import { ArticulosArtwork, RondasArtwork, SemilleroArtwork, PatrocinioArtwork } from "@/components/polaroid-artwork"
 import { getFounderColumns } from "@/lib/official-content"
+import { getEspecialPortada } from "@/lib/portada-especial"
+import FranjaEspecial from "@/components/special/FranjaEspecial"
 import { getRadarDeals } from "@/lib/radar"
 import { getSemilleroProjects, stageLabel } from "@/lib/semillero"
 import { getStartupsSeguidas } from "@/lib/startups-seguidas"
@@ -54,7 +56,11 @@ function metaLine(...parts: (string | null | undefined)[]): string {
 
 export default async function Home() {
   const FOUNDER = await getFounder()
-  const columnPosts = await getFounderColumns(8)
+  const especial = await getEspecialPortada()
+  // El especial de la franja no se repite en las listas: se pide uno más y se descarta por ID.
+  const columnPosts = especial
+    ? (await getFounderColumns(9)).filter((p) => p.id !== especial.id)
+    : await getFounderColumns(8)
   const heroDeals = await getRadarDeals(2)
   const semilleroAll = await getSemilleroProjects()
   const featuredProject = semilleroAll.find((p) => p.isFeatured) ?? null
@@ -112,7 +118,9 @@ export default async function Home() {
           </div>
         </div>
 
-        <main className="relative max-w-[1120px] mx-auto px-6 py-6 flex flex-wrap gap-y-8">
+        {especial && <FranjaEspecial especial={especial} />}
+
+        <main className={`relative max-w-[1120px] mx-auto px-6 ${especial ? 'pt-5 pb-6' : 'py-6'} flex flex-wrap gap-y-8`}>
 
           {heroDeals.length > 0 && (
             <section aria-labelledby="h-rondas" className="flex-1 basis-[240px] min-w-0 pr-7 border-r border-[#0D0D0D]/[0.12] flex flex-col">

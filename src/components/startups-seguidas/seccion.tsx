@@ -1,35 +1,13 @@
 'use client'
 
-import Link from 'next/link'
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { trackEvent } from '@/lib/analytics'
 import type { Destino, StartupSeguida } from '@/lib/startups-seguidas-shared'
 import type { Nebulosa } from './nebulosa'
 import s from './seccion.module.css'
+import Tarjeta from './tarjeta'
 
 const INTERVALO = 7000
-
-function Enlace({ href, className, style, onClick, children }: {
-  href: string; className: string; style?: CSSProperties; onClick: () => void; children: ReactNode
-}) {
-  const props = { className, style, onClick }
-  return href.startsWith('/') ? (
-    <Link href={href} {...props}>{children}</Link>
-  ) : (
-    <a href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>
-  )
-}
-
-function Logo({ item }: { item: StartupSeguida }) {
-  return (
-    <div className={s.logo}>
-      {item.logoUrl
-        // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={item.logoUrl} alt="" width={48} height={48} loading="lazy" />
-        : <span aria-hidden="true">{item.nombre.charAt(0)}</span>}
-    </div>
-  )
-}
 
 export default function StartupsSeguidas({ items }: { items: StartupSeguida[] }) {
   const [sel, setSel] = useState(items[0].slug)
@@ -108,13 +86,13 @@ export default function StartupsSeguidas({ items }: { items: StartupSeguida[] })
     return () => clearInterval(t)
   }, [auto, calma, items])
 
-  const medir = (startup: string, destino: Destino) => () => trackEvent('startup_seguida_click', { startup, destino })
+  const medir = (startup: string, destino: Destino) => trackEvent('startup_seguida_click', { startup, destino })
 
   return (
     <section
       ref={root}
       aria-labelledby="h-seguidas"
-      className={`${s.seccion} ${sinGl ? s.sinGl : ''}`}
+      className={`${s.ambito} ${s.seccion} ${sinGl ? s.sinGl : ''}`}
       onPointerMove={(e) => {
         const b = e.currentTarget.getBoundingClientRect()
         nebulosa.current?.puntero(((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1)
@@ -134,37 +112,7 @@ export default function StartupsSeguidas({ items }: { items: StartupSeguida[] })
           >
             {items.map((item) => (
               <div key={item.slug} hidden={item.slug !== sel} data-tarjeta={item.slug}>
-                <article className={s.tarjeta} style={{ borderColor: item.colores.borde }}>
-                  <div className={s.vista}>
-                    {item.previewUrl
-                      // eslint-disable-next-line @next/next/no-img-element
-                      ? <img src={item.previewUrl} alt={`Vista previa del sitio de ${item.nombre}`} loading="lazy" />
-                      : <div className={s.liso}><Logo item={item} /></div>}
-                    {item.sitioUrl && (
-                      <Enlace href={item.sitioUrl} className={s.etiqueta} onClick={medir(item.slug, 'sitio')}>
-                        {new URL(item.sitioUrl).hostname.replace(/^www\./, '')} ↗
-                      </Enlace>
-                    )}
-                  </div>
-                  <div className={s.datos}>
-                    <div className={s.cabecera}>
-                      <Logo item={item} />
-                      <div>
-                        <div className={s.meta}>{item.pais} · {item.sector}</div>
-                        <h3>{item.nombre}</h3>
-                      </div>
-                    </div>
-                    <p>{item.descripcion}</p>
-                    <div className={s.pie}>
-                      <b>{item.dato}</b>
-                      {item.boton && (
-                        <Enlace href={item.boton.href} className={s.boton} style={{ background: item.colores.boton }} onClick={medir(item.slug, item.boton.destino)}>
-                          {item.boton.texto}
-                        </Enlace>
-                      )}
-                    </div>
-                  </div>
-                </article>
+                <Tarjeta item={item} alPulsar={(destino) => medir(item.slug, destino)} />
               </div>
             ))}
           </div>

@@ -1,12 +1,12 @@
 // Único renderizador del especial: vista previa del admin, enlace privado y publicación.
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import localFont from 'next/font/local'
 import type { Block, BlockData, Comparison, ImageRef, SpecialContent } from '@/lib/special/content'
 import { rich } from '@/lib/special/rich'
 import { formatDate } from '@/lib/special/format'
+import type { ImageSizes, PublicSource } from '@/lib/special/load'
 import ImageComparison from './ImageComparison'
 import PerspectiveGallery from './PerspectiveGallery'
-import ShareRow from './ShareRow'
 import './special.css'
 
 const lora = localFont({
@@ -19,8 +19,6 @@ const lora = localFont({
 })
 
 export type RenderMode = 'admin-preview' | 'private-preview' | 'public'
-
-export type PublicSource = { title: string; publisher: string | null; url: string; source_date: string | null; consulted_at: string | null }
 
 export const assetUrl = (ref: ImageRef) => (ref.assetId ? `/especiales/media/${ref.assetId}` : '')
 const image = (ref: ImageRef) => ({ src: assetUrl(ref), alt: ref.alt })
@@ -35,12 +33,12 @@ const Kicker = ({ text, onDark }: { text: string; onDark?: boolean }) =>
 const Cta = ({ text, target }: { text: string; target: string }) =>
   text && target ? <a href={`#${target}`} className="cta">{text} ↓︎</a> : null
 
-function Figure({ data, label, withHint }: { data: Comparison; label: string; withHint?: boolean }) {
+function Figure({ data, label, withHint, priority }: { data: Comparison; label: string; withHint?: boolean; priority?: boolean }) {
   return (
     <figure>
       <ImageComparison
         before={image(data.before)} after={image(data.after)} beforeLabel={data.beforeLabel} afterLabel={data.afterLabel}
-        initial={data.initial} ratio={data.ratio} ariaLabel={`Comparar imágenes · ${label}`}
+        initial={data.initial} ratio={data.ratio} ariaLabel={`Comparar imágenes · ${label}`} priority={priority}
       />
       {withHint ? (
         <figcaption className="row"><span>{data.caption}</span><span>{data.captionRight}</span></figcaption>
@@ -74,22 +72,33 @@ export function SpecialArticleHero({ id, data, ctx }: { id: string; data: BlockD
             </div>
             <Cta text={data.ctaText} target={data.ctaTarget} />
           </div>
-          <Figure data={data} label={data.caption.replace(/^\d+\s*\/\s*/, '').trim() || 'portada'} withHint />
+          <Figure data={data} label={data.caption.replace(/^\d+\s*\/\s*/, '').trim() || 'portada'} withHint priority />
         </div>
       </div>
     </div>
   )
 }
 
-export const EditorialText = ({ id, data }: { id: string; data: BlockData['text'] }) => (
-  <article id={id} className="copy">
+// `cont`: el bloque sigue dentro de la misma sección que el anterior, sin abrir un espacio nuevo.
+type BlockProps<K extends keyof BlockData> = { id: string; data: BlockData[K]; cont?: boolean }
+const copy = (cont?: boolean, extra = '') => `copy${cont ? ' cont' : ''}${extra}`
+
+export const EditorialText = ({ id, data, cont }: BlockProps<'text'>) => (
+  <article id={id} className={copy(cont, data.highlight ? ' final' : '')}>
     <Kicker text={data.kicker} />
     {data.heading && <h2>{data.heading}</h2>}
     <Rich html={data.body} className={data.dropCap ? 'dropcap' : undefined} />
   </article>
 )
 
-export const EditorialQuote = ({ id, data }: { id: string; data: BlockData['quote'] }) => (
+export const EditorialQuote = ({ id, data }: { id: string; data: BlockData['quote'] }) => data.kind === 'destacada' ? (
+  <div id={id} className={copy(true)}>
+    <blockquote className="destacada">
+      {data.text}
+      <cite>{[data.name, data.role, data.attribution].filter(Boolean).join(' · ')}</cite>
+    </blockquote>
+  </div>
+) : (
   <div id={id} className="copy">
     <figure className={`quote ${data.kind}`}>
       <blockquote><p>{data.text}</p></blockquote>
@@ -102,7 +111,15 @@ export const EditorialQuote = ({ id, data }: { id: string; data: BlockData['quot
   </div>
 )
 
-export const EditorialMetrics = ({ id, data }: { id: string; data: BlockData['stats'] }) => (
+export const EditorialMetrics = ({ id, data }: { id: string; data: BlockData['stats'] }) => data.variant === 'panel' ? (
+  <section id={id} className="panel nums">
+    {data.kicker && <small>{data.kicker}</small>}
+    <div className="puntos">
+      {data.items.map((s, i) => <div key={i}><strong>{[s.value, s.unit].filter(Boolean).join(' ')}</strong>{s.description}</div>)}
+    </div>
+    {data.note && <aside>{data.note}</aside>}
+  </section>
+) : (
   <div id={id} className="copy">
     <div className="stats">
       {data.items.map((s, i) => (
@@ -132,11 +149,11 @@ function ComparisonBlock({ id, data }: { id: string; data: BlockData['comparison
   )
 }
 
-const GalleryBlock = ({ id, data }: { id: string; data: BlockData['gallery'] }) => (
+const GalleryBlock = ({ id, data, sizes }: { id: string; data: BlockData['gallery']; sizes: ImageSizes }) => (
   <div id={id} className={`gallery ${data.theme === 'dark' ? 'black' : 'light'}`}>
     <PerspectiveGallery
       theme={data.theme} credit={data.credit}
-      items={data.items.map((it) => ({ label: it.label, caption: it.caption, ...image(it.image) }))}
+      items={data.items.map((it) => ({ label: it.label, caption: it.caption, ...image(it.image), ...sizes[it.image.assetId] }))}
     >
       {data.theme === 'dark' ? <Kicker text={data.kicker} onDark /> : <Kicker text={data.kicker} />}
       {data.heading && <h2>{data.heading}</h2>}
@@ -165,7 +182,17 @@ export const EditorialTable = ({ id, data }: { id: string; data: BlockData['tabl
   )
 }
 
-export const EditorialTimeline = ({ id, data }: { id: string; data: BlockData['timeline'] }) => (
+export const EditorialTimeline = ({ id, data }: { id: string; data: BlockData['timeline'] }) => data.variant === 'panel' ? (
+  <section id={id} className="panel">
+    {data.kicker && <small>{data.kicker}</small>}
+    {data.heading && <h2>{data.heading}</h2>}
+    <div className="puntos">
+      {data.items.map((t, i) => (
+        <div key={i}><b>{[t.date, t.title, t.status === 'proyectado' && 'Proyectado'].filter(Boolean).join(' · ')}</b>{t.description}</div>
+      ))}
+    </div>
+  </section>
+) : (
   <div id={id} className="wrap">
     {data.heading && <div className="copy"><h2>{data.heading}</h2></div>}
     <div className="timeline">
@@ -181,20 +208,49 @@ export const EditorialTimeline = ({ id, data }: { id: string; data: BlockData['t
   </div>
 )
 
-function renderBlock(b: Block, ctx: HeroContext): ReactNode {
+export const EditorialChart = ({ id, data }: { id: string; data: BlockData['chart'] }) => (
+  <section id={id} className="panel">
+    {data.kicker && <small>{data.kicker}</small>}
+    {data.heading && <h2>{data.heading}</h2>}
+    <div className="bars">
+      {data.items.map((x, i) => (
+        <Fragment key={i}>
+          <span>{x.label}</span>
+          <div aria-hidden="true"><i className={x.highlight ? 'new' : undefined} style={{ width: `${Math.min(100, Math.max(0, (x.value / data.max) * 100))}%` }} /></div>
+          <b>{x.value.toLocaleString('es-CL')} {data.unit}</b>
+        </Fragment>
+      ))}
+    </div>
+    {data.note && <aside>{data.note}</aside>}
+  </section>
+)
+
+export const PendingNote = ({ id, data }: { id: string; data: BlockData['note'] }) => (
+  <div id={id} className={copy(true)}>
+    <aside className="pend"><b>{data.heading}</b> {data.body}</aside>
+  </div>
+)
+
+/** Un texto sin encabezado justo después de una cita destacada continúa la sección. */
+const continues = (b: Block, prev?: Block) =>
+  b.type === 'text' && !b.data.heading && !b.data.kicker && prev?.type === 'quote' && prev.data.kind === 'destacada'
+
+function renderBlock(b: Block, ctx: HeroContext, sizes: ImageSizes, prev?: Block): ReactNode {
   switch (b.type) {
     case 'hero': return <SpecialArticleHero key={b.id} id={b.id} data={b.data} ctx={ctx} />
-    case 'text': return <EditorialText key={b.id} id={b.id} data={b.data} />
+    case 'text': return <EditorialText key={b.id} id={b.id} data={b.data} cont={continues(b, prev)} />
     case 'quote': return <EditorialQuote key={b.id} id={b.id} data={b.data} />
     case 'stats': return <EditorialMetrics key={b.id} id={b.id} data={b.data} />
     case 'comparison': return <ComparisonBlock key={b.id} id={b.id} data={b.data} />
-    case 'gallery': return <GalleryBlock key={b.id} id={b.id} data={b.data} />
+    case 'gallery': return <GalleryBlock key={b.id} id={b.id} data={b.data} sizes={sizes} />
     case 'table': return <EditorialTable key={b.id} id={b.id} data={b.data} />
     case 'timeline': return <EditorialTimeline key={b.id} id={b.id} data={b.data} />
+    case 'chart': return <EditorialChart key={b.id} id={b.id} data={b.data} />
+    case 'note': return <PendingNote key={b.id} id={b.id} data={b.data} />
   }
 }
 
-export default function SpecialArticle({ content, mode, title, country, author, publishedAt, sources = [], shareUrl }: {
+export default function SpecialArticle({ content, mode, title, country, author, publishedAt, sources = [], sizes = {} }: {
   content: SpecialContent
   mode: RenderMode
   title: string
@@ -202,39 +258,32 @@ export default function SpecialArticle({ content, mode, title, country, author, 
   author: string
   publishedAt: string | null
   sources?: PublicSource[]
-  shareUrl?: string
+  sizes?: ImageSizes
 }) {
   const isPublic = mode === 'public'
   const ctx = {
     title, country, author, navText: content.settings.navText,
     date: isPublic && publishedAt ? formatDate(publishedAt) : 'Borrador',
   }
+  // Los pendientes editoriales nunca llegan al público, aunque la columna se publicara por otra vía.
+  const blocks = isPublic ? content.blocks.filter((b) => b.type !== 'note') : content.blocks
+  const linked = sources.filter((s) => s.url)
   return (
     <section id="reportaje" className={`nbx ${lora.variable}`} data-mode={mode}>
       {!isPublic && <div className="notice">Borrador para revisión de datos. No publicado. Por favor, no compartir.</div>}
-      {content.blocks.map((b) => renderBlock(b, ctx))}
-      <div className="wrap foot">
-        {content.settings.closing} &nbsp; <a href="#reportaje">Volver al inicio ↑</a>
-      </div>
-      {isPublic && (
-        <div className="wrap after">
-          {shareUrl && <ShareRow url={shareUrl} title={title} />}
-          {sources.length > 0 && (
-            <details>
-              <summary>Fuentes ({sources.length})</summary>
-              <ol>
-                {sources.map((s, i) => (
-                  <li key={i}>
-                    {s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer"><u>{s.title}</u></a> : s.title}
-                    {[s.publisher, s.source_date && formatDate(s.source_date), s.consulted_at && `consultado el ${formatDate(s.consulted_at)}`]
-                      .filter(Boolean).map((t) => ` · ${t}`).join('')}
-                  </li>
-                ))}
-              </ol>
-            </details>
-          )}
-        </div>
-      )}
+      {blocks.map((b, i) => renderBlock(b, ctx, sizes, blocks[i - 1]))}
+      <footer className="wrap foot">
+        <small>Fuentes y créditos</small>
+        {content.settings.closing && <p>{content.settings.closing}</p>}
+        {linked.length > 0 && (
+          <ul>
+            {linked.map((s, i) => (
+              <li key={i}><a href={s.url} target="_blank" rel="noopener noreferrer">{[s.publisher, s.title].filter(Boolean).join(' · ')}</a></li>
+            ))}
+          </ul>
+        )}
+        <a href="#reportaje">Volver al inicio ↑</a>
+      </footer>
     </section>
   )
 }

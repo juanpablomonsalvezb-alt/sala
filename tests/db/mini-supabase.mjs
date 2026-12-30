@@ -118,7 +118,8 @@ async function rest(req, url, table, body, who) {
       const rows = Array.isArray(body) ? body : [body]
       const cols = [...new Set(rows.flatMap(Object.keys))].map(ident).join(',')
       params.push(JSON.stringify(rows))
-      const insert = `insert into ${ident(table)} (${cols}) select ${cols} from jsonb_populate_recordset(null::${ident(table)}, $1::jsonb)`
+      const insert = `insert into ${ident(table)} (${cols}) select ${cols} from jsonb_populate_recordset(null::${ident(table)}, $1::jsonb)${prefer.includes('merge-duplicates')
+        ? ` on conflict (${split(url.searchParams.get('on_conflict') ?? 'id').map(ident).join(',')}) do update set ${[...new Set(rows.flatMap(Object.keys))].map((c) => `${ident(c)} = excluded.${ident(c)}`).join(',')}` : ''}`
       sql = wants ? `with r as (${insert} returning *) select row_to_json(r) j from r` : insert
     } else if (req.method === 'PATCH') {
       const cols = Object.keys(body).map(ident)

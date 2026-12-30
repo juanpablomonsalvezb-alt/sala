@@ -180,7 +180,10 @@ export default function NuevaPublicacionClient({
       })
     : []
   if (gateActive && isSpecial) {
-    for (const message of specialIssues(specialContent, assets)) issues.push({ field: 'special', anchor: 'field-assets', message })
+    for (const message of specialIssues(specialContent, assets, {
+      coverUrl: coverImageUrl,
+      fields: [title, cf.subtitle, cf.summary, cf.coverAlt, metaDescription, tagsInput, slug, cf.sources.filter((s) => s.isPublic !== false).map((s) => [s.title, s.publisher])],
+    })) issues.push({ field: 'special', anchor: 'field-assets', message })
   }
   const publishBlocked = gateActive && issues.length > 0
   // Huella de lo que se guarda, para avisar que la vista previa muestra lo último guardado.

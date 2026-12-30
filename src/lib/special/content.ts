@@ -18,9 +18,9 @@ type Head = { kicker: string; heading: string }
 
 export type BlockData = {
   hero: Comparison & { kicker: string; intro: string; attribution: string; ctaText: string; ctaTarget: string; theme: 'dark' | 'light' }
-  text: Head & { body: string; dropCap: boolean }
-  quote: { kind: 'cita' | 'reflexion'; text: string; name: string; role: string; attribution: string }
-  stats: { items: { value: string; unit: string; description: string; source: string; date: string }[] }
+  text: Head & { body: string; dropCap: boolean; highlight: boolean }
+  quote: { kind: 'cita' | 'reflexion' | 'destacada'; text: string; name: string; role: string; attribution: string }
+  stats: { variant: 'lineas' | 'panel'; kicker: string; note: string; items: { value: string; unit: string; description: string; source: string; date: string }[] }
   comparison: Comparison & Head & { layout: 'solo' | 'texto'; body: string; ctaText: string; ctaTarget: string }
   gallery: Head & {
     theme: 'dark' | 'light'
@@ -29,7 +29,10 @@ export type BlockData = {
     items: { label: string; image: ImageRef; caption: string }[]
   }
   table: { heading: string; columns: string; rows: string; source: string; date: string }
-  timeline: { heading: string; items: { date: string; title: string; description: string; source: string; status: 'realizado' | 'proyectado' }[] }
+  timeline: { variant: 'lineas' | 'panel'; kicker: string; heading: string; items: { date: string; title: string; description: string; source: string; status: 'realizado' | 'proyectado' }[] }
+  chart: Head & { unit: string; max: number; note: string; items: { label: string; value: number; highlight: boolean }[] }
+  /** Nota interna: se ve en el borrador y en la vista previa, nunca en público, y bloquea la publicación. */
+  note: { heading: string; body: string }
 }
 export type BlockType = keyof BlockData
 export type Block = { [K in BlockType]: { id: string; type: K; data: BlockData[K] } }[BlockType]
@@ -57,6 +60,8 @@ export const BLOCK_LABELS: Record<BlockType, string> = {
   gallery: 'Galería',
   table: 'Tabla',
   timeline: 'Trayectoria',
+  chart: 'Gráfico de barras',
+  note: 'Pendiente editorial (no se publica)',
 }
 
 const img = (): ImageRef => ({ assetId: '', alt: '' })
@@ -66,13 +71,15 @@ const comparison = (): Comparison => ({
 
 export const EMPTY_BLOCK: { [K in BlockType]: () => BlockData[K] } = {
   hero: () => ({ ...comparison(), kicker: 'Especial Nebbuler', intro: '', attribution: '', ctaText: 'Empezar a leer', ctaTarget: '', theme: 'dark' }),
-  text: () => ({ kicker: '', heading: '', body: '', dropCap: false }),
+  text: () => ({ kicker: '', heading: '', body: '', dropCap: false, highlight: false }),
   quote: () => ({ kind: 'cita', text: '', name: '', role: '', attribution: '' }),
-  stats: () => ({ items: [] }),
+  stats: () => ({ variant: 'lineas', kicker: '', note: '', items: [] }),
   comparison: () => ({ ...comparison(), kicker: '', heading: '', layout: 'solo', body: '', ctaText: '', ctaTarget: '' }),
   gallery: () => ({ kicker: '', heading: '', theme: 'dark', body: '', credit: '', items: [] }),
   table: () => ({ heading: '', columns: '', rows: '', source: '', date: '' }),
-  timeline: () => ({ heading: '', items: [] }),
+  timeline: () => ({ variant: 'lineas', kicker: '', heading: '', items: [] }),
+  chart: () => ({ kicker: '', heading: '', unit: '%', max: 100, note: '', items: [] }),
+  note: () => ({ heading: '[CONFIRMAR] · ', body: '' }),
 }
 
 export const emptyContent = (): SpecialContent => ({
@@ -97,9 +104,10 @@ const LIST_ITEMS = {
   stats: { value: '', unit: '', description: '', source: '', date: '' },
   gallery: { label: '', image: img(), caption: '' },
   timeline: { date: '', title: '', description: '', source: '', status: 'realizado' },
+  chart: { label: '', value: 0, highlight: false },
 }
 const ENUMS: Record<string, readonly string[]> = {
-  theme: ['dark', 'light'], layout: ['solo', 'texto'], kind: ['cita', 'reflexion'], status: ['realizado', 'proyectado'],
+  theme: ['dark', 'light'], layout: ['solo', 'texto'], kind: ['cita', 'reflexion', 'destacada'], variant: ['lineas', 'panel'], status: ['realizado', 'proyectado'],
 }
 
 function fixEnums(o: Record<string, unknown>) {
@@ -128,6 +136,7 @@ export function parseContent(raw: unknown): SpecialContent | null {
     }
     fixEnums(data)
     if (typeof data.ratio === 'string' && !/^\d{1,5}\/\d{1,5}$/.test(data.ratio)) data.ratio = '896/1200'
+    if (typeof data.max === 'number' && data.max <= 0) data.max = 100
     if (typeof data.initial === 'number') data.initial = Math.min(100, Math.max(0, Math.round(data.initial)))
     if (typeof data.ctaTarget === 'string' && !/^[a-z0-9-]{0,40}$/.test(data.ctaTarget)) data.ctaTarget = ''
     blocks.push({ id: b.id, type, data } as unknown as Block)
@@ -160,20 +169,34 @@ export function contentToHtml(c: SpecialContent): string {
         case 'hero': return p(b.data.intro, b.data.attribution)
         case 'text': return h(b.data.heading) + b.data.body
         case 'quote': return p(b.data.text, b.data.name)
-        case 'stats': return p(...b.data.items.map((i) => `${i.value} ${i.unit} ${i.description}`))
+        case 'stats': return p(...b.data.items.map((i) => `${i.value} ${i.unit} ${i.description}`), b.data.note)
         case 'comparison': return h(b.data.heading) + b.data.body
         case 'gallery': return h(b.data.heading) + p(b.data.body)
         case 'table': return h(b.data.heading) + p(b.data.columns, ...b.data.rows.split('\n'))
         case 'timeline': return h(b.data.heading) + p(...b.data.items.map((i) => `${i.date} ${i.title} ${i.description}`))
+        case 'chart': return h(b.data.heading) + p(...b.data.items.map((i) => `${i.label}: ${i.value} ${b.data.unit}`), b.data.note)
+        case 'note': return ''
       }
     })
     .join('\n')
 }
 
+const PENDING = /\[\s*confirmar\b/i
+
+/** Marcas [CONFIRMAR] en cualquier texto de un valor, por anidado que esté. */
+export function hasPending(value: unknown): boolean {
+  if (typeof value === 'string') return PENDING.test(value.replace(/<[^>]+>/g, ''))
+  return !!value && typeof value === 'object' && Object.values(value).some(hasPending)
+}
+
+/** La portada puede ser una imagen privada del especial: así respeta el mismo permiso que las demás. */
+export const coverAssetId = (url: string | null | undefined): string | null =>
+  /^\/especiales\/media\/([0-9a-f-]{36})$/.exec(url?.trim() ?? '')?.[1] ?? null
+
 export type AssetInfo = { id: string; credit: string; permission: 'pendiente' | 'autorizada' | 'restringida' }
 
 /** Requisitos propios del especial para publicar (se suman a los de cualquier columna). */
-export function specialIssues(c: SpecialContent | null, assets: AssetInfo[]): string[] {
+export function specialIssues(c: SpecialContent | null, assets: AssetInfo[], extra: { coverUrl?: string | null; fields?: unknown } = {}): string[] {
   if (!c || !c.blocks.length) return ['El especial no tiene bloques.']
   const out: string[] = []
   if (c.blocks[0].type !== 'hero' || c.blocks.filter((b) => b.type === 'hero').length !== 1) {
@@ -190,11 +213,26 @@ export function specialIssues(c: SpecialContent | null, assets: AssetInfo[]): st
     if (!a.credit.trim()) out.push(`Falta el crédito de una imagen en: ${where}.`)
     if (a.permission !== 'autorizada') out.push(`Falta confirmar el permiso de una imagen en: ${where}.`)
   }
+  const coverId = coverAssetId(extra.coverUrl)
+  if (coverId) {
+    const a = byId.get(coverId)
+    if (!a) out.push('La portada apunta a una imagen que no existe.')
+    else {
+      if (!a.credit.trim()) out.push('Falta el crédito de la portada.')
+      if (a.permission !== 'autorizada') out.push('Falta confirmar el permiso de la portada.')
+    }
+  }
+  if (hasPending(extra.fields)) out.push('Queda un texto [CONFIRMAR] en los datos de la columna.')
+  if (hasPending(c.settings)) out.push('Queda un texto [CONFIRMAR] en el cierre o la navegación del especial.')
   c.blocks.forEach((b, i) => {
     const n = `bloque ${i + 1}`
+    if (b.type === 'note') out.push(`Hay un pendiente editorial sin resolver en el ${n}: resuélvelo y elimina el bloque.`)
+    else if (hasPending(b.data)) out.push(`Queda un texto [CONFIRMAR] en el ${n}.`)
+    if (b.type === 'chart' && (b.data.items.length < 2 || b.data.items.some((x) => !x.label.trim() || x.value < 0 || x.value > b.data.max))) out.push(`El gráfico del ${n} necesita al menos dos datos con nombre y dentro de la escala.`)
+    if (b.type === 'chart' && !b.data.note.trim()) out.push(`El gráfico del ${n} necesita una nota con su fuente.`)
     if (b.type === 'text' && !b.data.body.trim()) out.push(`El texto del ${n} está vacío.`)
     if (b.type === 'quote' && !b.data.text.trim()) out.push(`La cita del ${n} está vacía.`)
-    if (b.type === 'quote' && b.data.kind === 'cita' && !b.data.name.trim()) out.push(`La cita del ${n} no dice de quién es.`)
+    if (b.type === 'quote' && b.data.kind !== 'reflexion' && !b.data.name.trim()) out.push(`La cita del ${n} no dice de quién es.`)
     if (b.type === 'gallery' && !b.data.items.length) out.push(`La galería del ${n} no tiene imágenes.`)
     if (b.type === 'stats' && b.data.items.some((s) => !s.value.trim() || !s.source.trim())) out.push(`Cada cifra del ${n} necesita valor y fuente.`)
     if (b.type === 'table' && (!b.data.columns.trim() || !b.data.source.trim())) out.push(`La tabla del ${n} necesita encabezados y fuente.`)

@@ -1,5 +1,6 @@
 // Imágenes de especiales desde el bucket privado. Se autoriza en cada solicitud:
 // publicada → cualquiera; borrador → su autor o un enlace de vista previa vigente.
+import { coverAssetId } from '@/lib/special/content'
 import { cookieAllowsPost } from '@/lib/preview/access'
 import { requireOwnPost } from '@/lib/preview/owner'
 import { createServiceClient } from '@/lib/supabase/server'
@@ -16,12 +17,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ asse
   const db = createServiceClient() as any
   const { data: asset } = await db.from('sala_post_assets').select('post_id, storage_path, mime, permission').eq('id', assetId).maybeSingle()
   if (!asset) return missing()
-  const { data: post } = await db.from('sala_posts').select('published_at, special_content').eq('id', asset.post_id).maybeSingle()
+  const { data: post } = await db.from('sala_posts').select('published_at, special_content, cover_image_url').eq('id', asset.post_id).maybeSingle()
   if (!post) return missing()
 
   // Pública solo si la columna está publicada y la imagen forma parte de ella.
   const isPublic = !!post.published_at && new Date(post.published_at).getTime() <= Date.now()
     && (JSON.stringify(post.special_content?.blocks ?? '').includes(assetId)
+      || (coverAssetId(post.cover_image_url) === assetId && asset.permission === 'autorizada')
       || (post.special_content?.settings?.franja?.image?.assetId === assetId && asset.permission === 'autorizada'))
   if (!isPublic && !(await cookieAllowsPost(asset.post_id)) && !(await requireOwnPost(asset.post_id))) return missing()
 

@@ -3,6 +3,7 @@
 // Los islands interactivos (animaciones, ticker, FAQ) se cargan como Client Components
 // importados con next/dynamic donde aplica ssr: false para los más pesados.
 
+import { coverAssetId } from '@/lib/special/content'
 import Link from "next/link";
 import Image from "next/image";
 import { coverObjectPosition } from "@/lib/cover-focus";
@@ -172,6 +173,7 @@ export default async function Home() {
                   <div className="relative aspect-[2/1] rounded-image overflow-hidden bg-[#0D0D0D]">
                     <Image
                       src={article.coverImageUrl}
+                      unoptimized={!!coverAssetId(article.coverImageUrl)}
                       alt={article.title}
                       fill
                       className="object-cover"
@@ -221,6 +223,7 @@ export default async function Home() {
                     <div className="relative aspect-[2/1] rounded-image overflow-hidden bg-[#0D0D0D]">
                       <Image
                         src={post.coverImageUrl}
+                      unoptimized={!!coverAssetId(post.coverImageUrl)}
                         alt=""
                         fill
                         className="object-cover"

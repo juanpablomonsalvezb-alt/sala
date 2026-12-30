@@ -41,7 +41,8 @@ export async function GET() {
       items.push({
         title: p.title,
         link: `${BASE}/${p.sala_creators.slug}/${p.slug}`,
-        description: p.summary ?? p.title,
+        // summary es una lista de frases, no un texto.
+        description: [p.summary ?? []].flat().filter(Boolean).join(' ') || p.title,
         pubDate: new Date(p.published_at).toUTCString(),
         category: 'Post de creador',
       })

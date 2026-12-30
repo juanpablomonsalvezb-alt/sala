@@ -4,6 +4,7 @@ import { PGlite } from '@electric-sql/pglite'
 
 const MIGRATIONS = [
   '20261022100000_post_mentions.sql',
+  '20261028100000_company_kind_corporacion.sql',
   '20261221000000_columnas_completas.sql',
   '20261227000000_startups_seguidas.sql',
   '20261228000000_admin_startups.sql',

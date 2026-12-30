@@ -21,8 +21,9 @@ import { getFounder } from '@/lib/founder-server'
 import BoletinCompleto from '@/components/newsletter/BoletinCompleto'
 import PostMentions from '@/components/post-mentions'
 import PostSources from '@/components/post-sources'
-import SpecialArticle, { type PublicSource } from '@/components/special/SpecialArticle'
-import { parseContent } from '@/lib/special/content'
+import SpecialArticle from '@/components/special/SpecialArticle'
+import { coverAssetId, parseContent } from '@/lib/special/content'
+import { loadSpecialExtras } from '@/lib/special/load'
 import PostComments from '@/components/comments/post-comments'
 
 // ISR: revalidate each article every 1 hour on-demand
@@ -213,6 +214,12 @@ export async function generateMetadata({
   // para pantalla) cuando existe.
   const seoDescription = post.meta_description ?? post.excerpt ?? undefined
 
+  // Los especiales comparten su portada en redes. Las columnas estándar siguen igual.
+  const special = post as unknown as { article_format?: string; cover_image_url?: string | null; cover_alt?: string | null }
+  const images = special.article_format === 'special' && special.cover_image_url
+    ? [{ url: new URL(special.cover_image_url, 'https://nebbuler.com').href, alt: special.cover_alt ?? post.title, ...(coverAssetId(special.cover_image_url) ? { width: 1200, height: 630 } : {}) }]
+    : undefined
+
   return {
     title: `${post.title} — ${metaAuthor}`,
     description: seoDescription,
@@ -228,11 +235,13 @@ export async function generateMetadata({
       siteName: 'Nebbuler',
       publishedTime: post.published_at ?? undefined,
       authors: [official ? FOUNDER_URL : `https://nebbuler.com/${creator.slug}`],
+      ...(images ? { images } : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} — ${metaAuthor}`,
       description: seoDescription,
+      ...(images ? { images } : {}),
     },
   }
 }
@@ -508,27 +517,18 @@ export default async function PostPage({
         : creator.specialty.split(/[,·&]/).map((s) => s.trim()).filter(Boolean),
   })
 
-  // Especial Nebbuler: mismo renderizador que las vistas previas, sin muro de pago ni comentarios.
+  // Especial Nebbuler: mismo renderizador que las vistas previas, sin muro de pago, comentarios ni boletín.
   const specialRow = post as unknown as { article_format?: string; special_content?: unknown; country?: string | null }
   const special = specialRow.article_format === 'special' ? parseContent(specialRow.special_content) : null
   if (special && post.published_at) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: sources } = await ((await createClient()) as any)
-      .from('sala_post_sources')
-      .select('title, publisher, url, source_date, consulted_at')
-      .eq('post_id', post.id)
-      .eq('is_public', true)
-      .order('position', { ascending: true })
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
         <PostViewTracker postId={post.id} />
         <SpecialArticle
           content={special} mode="public" title={post.title} country={specialRow.country ?? ''} author={author.name}
-          publishedAt={post.published_at} sources={(sources ?? []) as PublicSource[]}
-          shareUrl={`https://nebbuler.com/${creator.slug}/${post.slug}`}
+          publishedAt={post.published_at} {...(await loadSpecialExtras(post.id))}
         />
-        <BoletinCompleto />
       </>
     )
   }

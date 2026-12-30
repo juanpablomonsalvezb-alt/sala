@@ -1,3 +1,4 @@
+import { coverAssetId } from '@/lib/special/content'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -82,6 +83,7 @@ export default async function ColumnasPage({
                   <div className="relative w-32 aspect-[4/3] shrink-0 overflow-hidden border border-[#E0E0E0] hidden sm:block">
                     <Image
                       src={column.coverImageUrl}
+                      unoptimized={!!coverAssetId(column.coverImageUrl)}
                       alt={column.title}
                       fill
                       className="object-cover group-hover:scale-[1.02] transition-transform duration-500"

@@ -292,12 +292,18 @@ const specialPayload = (content: SpecialContent, input: CreatePostInput) => ({
   replace_historia: !!input.replaceHistoria,
 })
 
+// Todo lo que llega al público fuera de los bloques. internalRef no: nunca se publica.
+const editorialFields = (i: CreatePostInput) => [
+  i.title, i.subtitle, i.summary, i.coverAlt, i.metaDescription, i.tags, i.slug,
+  (i.sources ?? []).filter((s) => s.isPublic !== false).map((s) => [s.title, s.publisher]),
+]
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function specialGate(db: any, postId: string | null, content: SpecialContent): Promise<string | null> {
+async function specialGate(db: any, postId: string | null, content: SpecialContent, input: CreatePostInput): Promise<string | null> {
   const { data } = postId
     ? await db.from('sala_post_assets').select('id, credit, permission').eq('post_id', postId)
     : { data: [] }
-  const issues = specialIssues(content, (data ?? []) as AssetInfo[])
+  const issues = specialIssues(content, (data ?? []) as AssetInfo[], { coverUrl: input.coverImageUrl, fields: editorialFields(input) })
   return issues.length ? `Pendiente para publicar: ${issues.join(' ')}` : null
 }
 
@@ -349,7 +355,7 @@ export async function createPost(input: CreatePostInput): Promise<PostResult> {
     if (gateError) return { error: gateError }
   }
   if (special.content && input.publish) {
-    const specialError = await specialGate(supabaseAny, null, special.content)
+    const specialError = await specialGate(supabaseAny, null, special.content, input)
     if (specialError) return { error: specialError }
   }
   const basePayload = {
@@ -468,13 +474,17 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
   // Leer el post para saber si ya estaba publicado
   const { data: existingRaw } = await supabaseAny
     .from('sala_posts')
-    .select('id, slug, published_at')
+    .select('id, slug, published_at, special_content')
     .eq('id', input.postId)
     .eq('creator_id', creator.id)
     .single()
 
-  const existing = existingRaw as { id: string; slug: string; published_at: string | null } | null
+  const existing = existingRaw as { id: string; slug: string; published_at: string | null; special_content: { blocks?: unknown[] } | null } | null
   if (!existing) return { error: 'Publicación no encontrada.' }
+  // El editor abre vacío lo que no entiende: guardar encima borraría el reportaje.
+  if (special.content && existing.special_content?.blocks?.length && !parseContent(existing.special_content)) {
+    return { error: 'Este especial tiene bloques que esta versión del sitio no reconoce. No se guardó nada.' }
+  }
 
   const wasPublished = !!existing.published_at
   const willPublish = input.publish
@@ -486,7 +496,7 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
     if (gateError) return { error: gateError }
   }
   if (special.content && (willPublish || wasPublished)) {
-    const specialError = await specialGate(supabaseAny, existing.id, special.content)
+    const specialError = await specialGate(supabaseAny, existing.id, special.content, input)
     if (specialError) return { error: specialError }
   }
   const franja = special.content ? input.franja : undefined
@@ -580,6 +590,7 @@ export async function updatePost(input: UpdatePostInput): Promise<PostResult> {
   if (willPublish || wasPublished) {
     revalidatePath('/')
     revalidatePath(`/${creator.slug}/${slug}`)
+    if (special.content) for (const path of ['/columnas', '/rss.xml', '/sitemap.xml', '/sitemap-news.xml']) revalidatePath(path)
   }
 
   // Notificar solo si recién pasó a publicada

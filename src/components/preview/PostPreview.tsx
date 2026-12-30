@@ -2,10 +2,12 @@
 // la columna convencional, una versión de lectura sin elementos interactivos.
 import SpecialArticle, { type RenderMode } from '@/components/special/SpecialArticle'
 import { parseContent } from '@/lib/special/content'
+import { loadSpecialExtras } from '@/lib/special/load'
 import { getFounder } from '@/lib/founder-server'
 import { sanitizeHtml } from '@/lib/sanitize'
 
 export type PreviewPost = {
+  id: string
   title: string
   article_format?: string | null
   special_content?: unknown
@@ -19,7 +21,7 @@ export type PreviewPost = {
 
 // Solo lo necesario para dibujar el artículo: nada administrativo sale de la base.
 export const PREVIEW_COLUMNS =
-  'title, article_format, special_content, subtitle, summary, content, country, cover_image_url, cover_alt'
+  'id, title, article_format, special_content, subtitle, summary, content, country, cover_image_url, cover_alt'
 
 export default async function PostPreview({ post, mode }: { post: PreviewPost; mode: Exclude<RenderMode, 'public'> }) {
   const author = (await getFounder()).name
@@ -29,6 +31,7 @@ export default async function PostPreview({ post, mode }: { post: PreviewPost; m
     return (
       <SpecialArticle
         content={content} mode={mode} title={post.title} country={post.country ?? ''} author={author} publishedAt={null}
+        {...(await loadSpecialExtras(post.id))}
       />
     )
   }

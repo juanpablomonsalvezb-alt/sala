@@ -17,9 +17,10 @@ const small = 'border border-[#DEDEDE] bg-white px-2.5 py-1 text-[12px] disabled
 
 type Data = Record<string, unknown>
 // Campos de cada bloque: [clave, etiqueta, tipo, opciones]
-type Field = [string, string, 'text' | 'area' | 'rich' | 'select' | 'check' | 'image' | 'number' | 'target' | 'date', [string, string][]?]
+type Field = [string, string, 'text' | 'area' | 'rich' | 'select' | 'check' | 'image' | 'number' | 'target' | 'date' | 'help', [string, string][]?]
 
 const THEME: Field = ['theme', 'Fondo', 'select', [['dark', 'Oscuro'], ['light', 'Claro']]]
+const VARIANT: Field = ['variant', 'Presentación', 'select', [['lineas', 'Sobre el fondo de la página'], ['panel', 'Panel destacado']]]
 const RATIOS: [string, string][] = [['896/1200', 'Vertical (3:4)'], ['1649/2048', 'Vertical (4:5)'], ['1/1', 'Cuadrada'], ['4/3', 'Horizontal (4:3)'], ['16/9', 'Panorámica (16:9)']]
 const COMPARISON: Field[] = [
   ['before', 'Imagen de referencia', 'image'], ['after', 'Imagen resultante', 'image'],
@@ -31,18 +32,21 @@ const CTA: Field[] = [['ctaText', 'Texto del enlace interno', 'text'], ['ctaTarg
 
 const FIELDS: Record<BlockType, Field[]> = {
   hero: [['kicker', 'Identificador editorial', 'text'], ['intro', 'Texto introductorio', 'area'], ['attribution', 'Atribución de la entrevista (una línea por renglón)', 'area'], THEME, ...COMPARISON, ['captionRight', 'Texto a la derecha del pie', 'text'], ...CTA],
-  text: [['kicker', 'Antetítulo', 'text'], ['heading', 'Encabezado', 'text'], ['body', 'Texto', 'rich'], ['dropCap', 'Letra capitular en el primer párrafo', 'check']],
-  quote: [['kind', 'Tipo', 'select', [['cita', 'Declaración textual verificada'], ['reflexion', 'Reflexión de Nebbuler']]], ['text', 'Cita o reflexión', 'area'], ['name', 'Nombre de la fuente', 'text'], ['role', 'Cargo', 'text'], ['attribution', 'Atribución', 'text']],
-  stats: [],
+  text: [['kicker', 'Antetítulo', 'text'], ['heading', 'Encabezado', 'text'], ['body', 'Texto', 'rich'], ['dropCap', 'Letra capitular en el primer párrafo', 'check'], ['highlight', 'Línea naranja sobre la sección', 'check']],
+  quote: [['kind', 'Tipo', 'select', [['cita', 'Declaración textual verificada'], ['destacada', 'Declaración textual destacada (grande)'], ['reflexion', 'Reflexión de Nebbuler']]], ['text', 'Cita o reflexión', 'area'], ['name', 'Nombre de la fuente', 'text'], ['role', 'Cargo', 'text'], ['attribution', 'Atribución', 'text']],
+  stats: [VARIANT, ['kicker', 'Antetítulo (solo panel)', 'text'], ['note', 'Nota y fuente al pie (solo panel)', 'area']],
   comparison: [['layout', 'Presentación', 'select', [['solo', 'Solo el comparador'], ['texto', 'Acompañado de texto']]], ['kicker', 'Antetítulo', 'text'], ['heading', 'Encabezado', 'text'], ['body', 'Texto', 'rich'], ...COMPARISON, ...CTA],
   gallery: [['kicker', 'Antetítulo', 'text'], ['heading', 'Encabezado', 'text'], ['body', 'Texto', 'area'], ['credit', 'Crédito bajo las imágenes', 'text'], THEME],
   table: [['heading', 'Título', 'text'], ['columns', 'Encabezados (separados por |)', 'text'], ['rows', 'Filas (una por línea, celdas separadas por |)', 'area'], ['source', 'Fuente', 'text'], ['date', 'Fecha de consulta', 'date']],
-  timeline: [['heading', 'Título', 'text']],
+  timeline: [VARIANT, ['kicker', 'Antetítulo (solo panel)', 'text'], ['heading', 'Título', 'text']],
+  chart: [['kicker', 'Antetítulo', 'text'], ['heading', 'Título', 'text'], ['unit', 'Unidad', 'text'], ['max', 'Tope de la escala', 'number'], ['note', 'Aclaración y fuentes', 'area']],
+  note: [['help', 'Se ve en el borrador y en la vista previa privada. Nunca se publica, y la columna no se puede publicar mientras exista: cuando lo resuelvas, elimina este bloque.', 'help'], ['heading', 'Título del pendiente', 'text'], ['body', 'Qué falta confirmar', 'area']],
 }
 const ITEMS: Partial<Record<BlockType, { name: string; empty: () => Data; fields: Field[] }>> = {
   stats: { name: 'cifra', empty: () => ({ value: '', unit: '', description: '', source: '', date: '' }), fields: [['value', 'Valor', 'text'], ['unit', 'Unidad', 'text'], ['description', 'Descripción', 'text'], ['source', 'Fuente', 'text'], ['date', 'Fecha de referencia', 'date']] },
   gallery: { name: 'perspectiva', empty: () => ({ label: '', image: { assetId: '', alt: '' }, caption: '' }), fields: [['label', 'Nombre del botón', 'text'], ['image', 'Imagen', 'image'], ['caption', 'Pie (vacío usa el crédito)', 'text']] },
   timeline: { name: 'hito', empty: () => ({ date: '', title: '', description: '', source: '', status: 'realizado' }), fields: [['date', 'Fecha', 'text'], ['title', 'Hito', 'text'], ['description', 'Descripción', 'area'], ['source', 'Fuente', 'text'], ['status', 'Estado', 'select', [['realizado', 'Realizado'], ['proyectado', 'Proyectado']]]] },
+  chart: { name: 'barra', empty: () => ({ label: '', value: 0, highlight: false }), fields: [['label', 'Nombre', 'text'], ['value', 'Valor', 'number'], ['highlight', 'Destacar en naranja', 'check']] },
 }
 
 const move = <T,>(list: T[], i: number, d: -1 | 1) => {
@@ -81,6 +85,7 @@ export default function SpecialEditor({ postId, content, onChange, assets, onAss
     const put = (v: unknown) => set({ ...data, [key]: v })
     if (type === 'image') return <ImagePicker key={key} title={text} postId={postId} value={data[key] as ImageRef} onChange={put} assets={assets} onAssets={onAssets} />
     if (type === 'rich') return <RichField key={id} label={text} value={data[key] as string} onChange={put} />
+    if (type === 'help') return <p key={key} className="border-l-4 border-[#FF4F00] bg-white p-3 text-[13px]">{text}</p>
     if (type === 'check') return (
       <label key={key} className="flex items-center gap-2 text-[14px]"><input type="checkbox" checked={!!data[key]} onChange={(e) => put(e.target.checked)} /> {text}</label>
     )
@@ -118,7 +123,7 @@ export default function SpecialEditor({ postId, content, onChange, assets, onAss
             {startups.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
           </select>
         </label>
-        <label className="sm:col-span-2"><span className={label}>Cierre al final del reportaje</span>
+        <label className="sm:col-span-2"><span className={label}>Cierre al final del reportaje (cita aquí las entrevistas: las fuentes con enlace se listan solas)</span>
           <textarea rows={2} className={input} value={content.settings.closing} onChange={(e) => onChange({ ...content, settings: { ...content.settings, closing: e.target.value } })} />
         </label>
       </div>
@@ -154,9 +159,9 @@ export default function SpecialEditor({ postId, content, onChange, assets, onAss
           const items = ITEMS[b.type]
           const list = (data.items ?? []) as Data[]
           const isOpen = open === b.id
-          const summary = String(data.heading || data.intro || data.text || data.caption || String(data.body ?? '').replace(/<[^>]+>/g, ' ')).slice(0, 60)
+          const summary = String(data.heading || data.kicker || data.intro || data.text || data.caption || String(data.body ?? '').replace(/<[^>]+>/g, ' ')).slice(0, 60)
           return (
-            <li key={b.id} className="border border-[#DEDEDE]" data-block={b.type}>
+            <li key={b.id} className={b.type === 'note' ? 'border-2 border-[#FF4F00]' : 'border border-[#DEDEDE]'} data-block={b.type}>
               <div className="flex flex-wrap items-center gap-2 p-2">
                 <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : b.id)} className="min-w-0 flex-1 truncate text-left text-[13px]">
                   <b>{i + 1}. {BLOCK_LABELS[b.type]}</b> <span className="text-[#666]">{summary}</span>

@@ -7,6 +7,7 @@
 // naranja como único acento. La opinión del fundador se distingue con su
 // firma y un filete naranja arriba; el análisis lleva solo la etiqueta.
 
+import { coverAssetId } from '@/lib/special/content'
 import { useRef, useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -80,6 +81,7 @@ export function ColumnCarousel({ posts, founderName, founderInitials, founderPho
                 {post.coverImageUrl ? (
                   <Image
                     src={post.coverImageUrl}
+                      unoptimized={!!coverAssetId(post.coverImageUrl)}
                     alt={post.title}
                     fill
                     className="object-cover group-hover:scale-[1.03] transition-transform duration-700"

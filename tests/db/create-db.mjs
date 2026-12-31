@@ -3,6 +3,11 @@ import { readFileSync } from 'node:fs'
 import { PGlite } from '@electric-sql/pglite'
 
 const MIGRATIONS = [
+  '20261016000000_radar_deals.sql',
+  '20261021000000_radar_deals_directory.sql',
+  '20261205000000_radar_home_position.sql',
+  '20261211000000_radar_announced_on.sql',
+  '20261231000000_radar_detalle.sql',
   '20261022100000_post_mentions.sql',
   '20261028100000_company_kind_corporacion.sql',
   '20261221000000_columnas_completas.sql',

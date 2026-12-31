@@ -17,10 +17,13 @@ export default async function RadarPage() {
 
   if (!creator?.is_official) redirect('/dashboard')
 
-  const { data: deals } = await db
-    .from('sala_radar_deals')
-    .select('id, country_name, flag_emoji, amount_label, startup_name, stage, sort_order, is_active, sector, description, website_url, logo_url, announced_on, home_position')
-    .order('sort_order', { ascending: true })
+  const [{ data: deals }, { data: internal }] = await Promise.all([
+    db.from('sala_radar_deals').select('*').order('sort_order', { ascending: true }),
+    db.from('sala_radar_deals_internal').select('*'),
+  ])
+  const byDeal = new Map((internal ?? []).map((r: { deal_id: string }) => [r.deal_id, r]))
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rows = (deals ?? []).map((d: any) => ({ ...d, internal: byDeal.get(d.id) ?? null }))
 
-  return <RadarClient initialDeals={deals ?? []} />
+  return <RadarClient initialDeals={rows} />
 }

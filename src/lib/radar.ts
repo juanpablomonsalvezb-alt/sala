@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { cleanUrl } from '@/lib/radar-shared'
 
 export type RadarDeal = {
   id: string
@@ -12,12 +13,28 @@ export type RadarDeal = {
   websiteUrl: string | null
   logoUrl: string | null
   announcedOn: string | null
+  leadInvestor: string | null
+  coInvestors: string[]
+  postValuationUsd: number | null
+  stakeSoldPct: number | null
+  foundersStakePct: number | null
+  useOfFunds: string | null
+  sourceTitle: string | null
+  sourceOutlet: string | null
+  sourceUrl: string | null
+  sourceDate: string | null
+  columnUrl: string | null
 }
 
+// Lista explícita: lo que no está aquí no viaja al navegador. Las notas internas
+// viven en sala_radar_deals_internal y esta librería no la consulta.
+const BASE_COLUMNS =
+  'id, country_name, flag_emoji, amount_label, startup_name, stage, sector, description, website_url, logo_url'
 const DEAL_COLUMNS =
-  'id, country_name, flag_emoji, amount_label, startup_name, stage, sector, description, website_url, logo_url, announced_on'
-// Sin announced_on: si la migración aún no corrió (42703), la portada no se vacía.
-const DEAL_COLUMNS_LEGACY = DEAL_COLUMNS.replace(', announced_on', '')
+  `${BASE_COLUMNS}, announced_on, lead_investor, co_investors, post_valuation_usd, stake_sold_pct, ` +
+  'founders_stake_pct, use_of_funds, source_title, source_outlet, source_url, source_date, column_url'
+// Si una migración aún no corrió (42703), la portada y el Radar no se vacían.
+const DEAL_COLUMNS_LEGACY = BASE_COLUMNS
 
 function isSupabaseConfigured(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
@@ -41,9 +58,20 @@ function toRadarDeal(row: any): RadarDeal {
     stage: row.stage,
     sector: row.sector ?? null,
     description: row.description ?? null,
-    websiteUrl: row.website_url ?? null,
+    websiteUrl: cleanUrl(row.website_url) || null,
     logoUrl: row.logo_url ?? null,
     announcedOn: row.announced_on ?? null,
+    leadInvestor: row.lead_investor ?? null,
+    coInvestors: row.co_investors ?? [],
+    postValuationUsd: row.post_valuation_usd ?? null,
+    stakeSoldPct: row.stake_sold_pct ?? null,
+    foundersStakePct: row.founders_stake_pct ?? null,
+    useOfFunds: row.use_of_funds ?? null,
+    sourceTitle: row.source_title ?? null,
+    sourceOutlet: row.source_outlet ?? null,
+    sourceUrl: cleanUrl(row.source_url) || null,
+    sourceDate: row.source_date ?? null,
+    columnUrl: cleanUrl(row.column_url) || null,
   }
 }
 

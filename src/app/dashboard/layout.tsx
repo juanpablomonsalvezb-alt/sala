@@ -31,11 +31,11 @@ export default async function DashboardLayout({
 
   return (
     <div
-      className="flex h-screen overflow-hidden bg-[#F7F7F7]"
+      className="flex flex-col md:flex-row h-screen overflow-hidden bg-[#F7F7F7]"
       style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
     >
       <SidebarWrapper creator={creator} isSuperAdmin={isSuperAdmin} />
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
         {creator && <PlanBanner plan={creator.plan} />}
         {children}
       </div>

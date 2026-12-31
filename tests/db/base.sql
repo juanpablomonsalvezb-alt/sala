@@ -25,7 +25,6 @@ create table sala_posts (
   countries_extra text[], sectors_extra text[], stage text,
   unique (creator_id, slug)
 );
-create table sala_radar_deals (id uuid primary key default gen_random_uuid(), company_name text, website_url text);
 create table sala_semillero (id uuid primary key default gen_random_uuid(), slug text, name text, country_name text, website_url text, tagline text, logo_url text, is_active boolean default true, startup_id uuid, updated_at timestamptz default now());
 create table sala_subscriptions (id uuid primary key default gen_random_uuid(), subscriber_id uuid, creator_id uuid, status text, channel_preference text);
 

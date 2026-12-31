@@ -1,9 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Image from 'next/image'
 import type { RadarDeal } from '@/lib/radar'
 import { buildSectorColorMap, sectorColor } from './_sector-colors'
+import DealCard from './_deal-card'
 
 const ALL = 'Todos'
 
@@ -49,76 +49,9 @@ export default function RadarDirectoryClient({ deals }: { deals: RadarDeal[] }) 
         <p className="text-[14px] text-[#767676]">Ninguna ronda coincide con esos filtros.</p>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((deal) => {
-            const accent = sectorColor(colors, deal.sector)
-            return (
-              <div
-                key={deal.id}
-                id={`deal-${deal.id}`}
-                className="bg-white p-6 flex flex-col border border-[#DEDEDE] border-t-[3px] transition-shadow hover:shadow-[0_2px_16px_rgba(0,0,0,0.06)]"
-                style={{ borderTopColor: accent }}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  {deal.logoUrl ? (
-                    <div className="relative w-11 h-11 shrink-0 border border-[#E0E0E0] bg-[#FAFAFA]">
-                      <Image src={deal.logoUrl} alt={deal.startupName} fill className="object-contain p-1.5" sizes="44px" />
-                    </div>
-                  ) : (
-                    <span className="text-[30px] leading-none shrink-0">{deal.flagEmoji || '🚀'}</span>
-                  )}
-                  <div className="min-w-0">
-                    <h3 className="font-serif font-bold text-[18px] leading-tight text-[#111] truncate">
-                      {deal.startupName}
-                    </h3>
-                    <p className="text-[11px] text-[#767676] uppercase tracking-[0.06em]">
-                      {deal.flagEmoji} {deal.countryName}
-                    </p>
-                  </div>
-                </div>
-
-                {deal.description && (
-                  <p className="text-[13px] text-[#555] leading-relaxed mb-4 line-clamp-3">
-                    {deal.description}
-                  </p>
-                )}
-
-                <div className="mt-auto pt-4 border-t border-[#EFEFEF]">
-                  <p className="font-serif text-[22px] font-bold text-[#111] mb-1">{deal.amountLabel}</p>
-                  {deal.announcedOn && (
-                    <p className="text-[11px] text-[#888] mb-2">
-                      <time dateTime={deal.announcedOn}>
-                        {new Date(deal.announcedOn + 'T12:00:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}
-                      </time>
-                    </p>
-                  )}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#FF4F00] bg-[#FFF0E8] px-2 py-0.5">
-                      {deal.stage}
-                    </span>
-                    {deal.sector && (
-                      <span
-                        className="text-[10px] font-bold uppercase tracking-[0.06em] px-2 py-0.5"
-                        style={{ color: accent, background: `${accent}1A`, border: `1px solid ${accent}4D` }}
-                      >
-                        {deal.sector}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {deal.websiteUrl && (
-                  <a
-                    href={deal.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 text-[11px] font-bold uppercase tracking-[0.08em] text-[#FF4F00] hover:text-[#D43D00] transition-colors"
-                  >
-                    Visitar sitio →
-                  </a>
-                )}
-              </div>
-            )
-          })}
+          {filtered.map((deal) => (
+            <DealCard key={deal.id} deal={deal} accent={sectorColor(colors, deal.sector)} />
+          ))}
         </div>
       )}
     </div>
